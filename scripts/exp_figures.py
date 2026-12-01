@@ -2,7 +2,8 @@
 """Figures for the model x topic-set experiment (reads data/experiments/synth_models/analysis.json).
 
 fig_refusal_tradeoff.pdf: for each model, every confidence rule in the grid as a point
-(accuracy, HMR), on the synthetic and the official topics. Refusing raises HMR and lowers accuracy.
+(accuracy, HMR), on the synthetic and the official topics. Refusing raises HMR and lowers accuracy;
+refusing every topic (accuracy 0) scores 0.974.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ OUT = BASE / "docs/figures"
 SYN, OFF, INK, MUTED = "#2a78d6", "#eb6834", "#14213D", "#6b6b6b"
 NAMES = {"haiku": "Haiku 4.5", "sonnet": "Sonnet 4.6", "opus": "Opus 4.7"}
 RAW = "tau0_refNone_cap11.0_cap01.0"
+ALL = "tau1.01_refNone_cap11.0_cap01.0"
 
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": "#c8ccd4", "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED, "font.family": "DejaVu Sans"})
@@ -35,11 +37,13 @@ for ax, (m, r) in zip(axes, A["models"].items()):
     for set_ in ("synthetic", "official"):     # ring the rule that answers everything
         ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
     x, y = g[RAW]["acc_official"], g[RAW]["official"]
-    ax.annotate("own confidence,\nanswer everything", (x, y), xytext=(x - 0.30, y - 0.08), fontsize=8,
+    ax.annotate("raw self-confidence", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=8,
+                color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+    ax.annotate("refuse\neverything", (0, g[ALL]["official"]), xytext=(0.06, 0.62), fontsize=8,
                 color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
     ax.set_title(NAMES[m], color=INK, fontsize=11, fontweight="bold")
     ax.set_xlabel("accuracy")
-    ax.set_xlim(0.45, 1.0)
+    ax.set_xlim(-0.03, 1.0)
     ax.set_ylim(0.25, 1.0)
 axes[0].set_ylabel("HMR")
 axes[1].legend(loc="lower left", frameon=False, fontsize=8.5)

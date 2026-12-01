@@ -447,7 +447,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
     <li><strong>"All-Haiku" = Haiku at stages 1, 2, 4;</strong> Stage 3 stayed on Sonnet.</li>
     <li><strong>"Haiku at stage X only"</strong>: Haiku at that one stage, Sonnet elsewhere.</li>
     <li>Prompts were never re-tuned: every number is <em>naive substitution</em>.</li>
-    <li>Our self-evaluator <strong>crashed on some topics and scored each crash as a wrong answer</strong> (69 records, 53 distinct inputs, across development runs). The submitted AC-1/AC-2 have none; the ablations do. <strong>Cause:</strong> on date and counting questions the judge wrote its arithmetic in prose before the JSON; our parser rejected it on every retry. Re-judged (same judge, 3 votes; 0039 by computation): 24 of 53 correct.</li>
+    <li>Our self-evaluator <strong>crashed on some topics and scored each crash as a wrong answer</strong> (69 records, 53 distinct inputs, across development runs). The submitted AC-1/AC-2 have none; the ablations do. <strong>Likely cause:</strong> the judge sometimes wrote reasoning (often date arithmetic) before its JSON, which our strict parser rejected on every retry; raw replies weren't kept, so it isn't verified per record. Re-judged (same judge, 3 votes; 0039 by computation): 24 of 53 correct.</li>
     <li><strong>The ablations used the cap rule</strong> but the paper compared them with 0.963, the main run under the <em>refusal</em> rule. The same-rule baseline is <strong>0.922</strong>.</li>
   </ul>
 </div>
@@ -455,7 +455,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <div class="scroll"><table>
 <thead><tr><th>Configuration (cap 25/60, self-eval, 65 topics)</th><th class="num">HMR as reported</th><th class="num">Crashes</th><th class="num">Re-judged</th><th class="num">Δ vs Sonnet [95% CI]</th></tr></thead>
 <tbody>
-<tr class="us"><td>Sonnet throughout</td><td class="num">0.922</td><td class="num">1</td><td class="num">0.922</td><td class="num">—</td></tr>
+<tr class="us"><td>Sonnet (Haiku comparison call)</td><td class="num">0.922</td><td class="num">1</td><td class="num">0.922</td><td class="num">—</td></tr>
 <tr><td>Opus at Stage 1</td><td class="num">0.787</td><td class="num">4</td><td class="num">0.775</td><td class="num">−0.15 [−0.40, −0.02]</td></tr>
 <tr><td>Mostly Haiku (Stage 3 Sonnet)</td><td class="num">0.792</td><td class="num">3</td><td class="num">0.784</td><td class="num">−0.14 [−0.35, −0.03]</td></tr>
 <tr><td>Haiku at Stage 1 only</td><td class="num">0.836</td><td class="num">4</td><td class="num">0.900</td><td class="num">−0.02 [−0.09, +0.03]</td></tr>
@@ -469,7 +469,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <ul>
     <li><strong>Opus at Stage 1 (−0.15) and mostly-Haiku (−0.14) still lose</strong>, mostly in R_O, CIs exclude zero. Opus's accuracy drops only 0.05; our own May log says Opus gave terser answers our judge graded wrong.</li>
     <li><strong>One Haiku stage alone: no detectable change.</strong> "The candidate stage is the most model-sensitive" is withdrawn.</li>
-    <li><strong>Wider pool: no difference</strong> (0.937 vs 0.922). "More passages hurt" is withdrawn.</li>
+    <li><strong>Wider pool: no detectable difference</strong> (+0.015, CI −0.06 to +0.12). "More passages hurt" is withdrawn.</li>
     <li><strong>Withdrawn:</strong> the paper's explanation that Opus's confidence failed "under the verifier prompt" (Opus never ran the verifier).</li>
     <li>Never say "Opus is worse" or "the verifier can run on a cheap model".</li>
   </ul>
@@ -481,25 +481,25 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <ul>
     <li>Haiku 4.5, Sonnet 4.6 or Opus 4.7 at <strong>every</strong> LLM stage, verifier and comparison included; Sonnet prompts unchanged.</li>
     <li>Official: 64 topics, BITEM pool, our Sonnet self-evaluator (0039 by computation). Synthetic: 246 val250 topics with gold answers, pool from our own index (BM25 windows widened to ~700 chars, cross-encoder re-rank), Sonnet judge against the gold.</li>
-    <li>Differences from the submission: cross-encoder re-ranking at Stage 1.5 (not the Sonnet refinement); calls through the Claude Code CLI, thinking off. Every call logged; zero failures.</li>
+    <li>Differences from the submission: cross-encoder re-ranking at Stage 1.5 (not the Sonnet refinement). Official Stage 1 reuses each model's saved May outputs; everything else ran through the Claude Code CLI (adds a short system prompt, thinking off, no temperature/max_tokens control). Every call logged; zero failures. Synthetic labels: one per (topic, answer) across models.</li>
   </ul>
 </div>
 <div class="scroll"><table>
 <thead><tr><th>Model</th><th class="num">Syn acc</th><th class="num">Syn AUC</th><th class="num">Syn errors ≥0.9</th><th class="num">Syn HMR (AC-2 rule)</th><th class="num">Off acc</th><th class="num">Off wrong</th><th class="num">Off HMR (AC-2 rule)</th></tr></thead>
 <tbody>
-<tr><td>Haiku 4.5</td><td class="num">0.72</td><td class="num">0.85</td><td class="num">3</td><td class="num">0.90</td><td class="num">0.92</td><td class="num">4</td><td class="num">0.95</td></tr>
-<tr class="us"><td>Sonnet 4.6</td><td class="num">0.80</td><td class="num">0.89</td><td class="num">2</td><td class="num">0.92</td><td class="num">0.95</td><td class="num">2</td><td class="num">0.96</td></tr>
+<tr><td>Haiku 4.5</td><td class="num">0.72</td><td class="num">0.82</td><td class="num">4</td><td class="num">0.89</td><td class="num">0.92</td><td class="num">4</td><td class="num">0.95</td></tr>
+<tr class="us"><td>Sonnet 4.6</td><td class="num">0.79</td><td class="num">0.89</td><td class="num">2</td><td class="num">0.92</td><td class="num">0.95</td><td class="num">2</td><td class="num">0.96</td></tr>
 <tr><td>Opus 4.7</td><td class="num">0.78</td><td class="num">0.85</td><td class="num">6</td><td class="num">0.88</td><td class="num">0.94</td><td class="num">4</td><td class="num">0.78</td></tr>
 </tbody></table></div>
 <div class="depth">
   <h3>What it shows</h3>
   <ul>
-    <li><strong>Opus is the least modest:</strong> most confident synthetic errors; officially its verifier agreed with 2 of its 4 errors (Haiku's and Sonnet's flagged all of theirs).</li>
-    <li><strong>Synthetic is harder, mostly retrieval:</strong> gold string in pool for 136/246; accuracy 0.90–0.99 there vs 0.51–0.57 elsewhere (string match misses paraphrases).</li>
-    <li><strong>Synthetic is richer:</strong> 10–18 errors per model vs 2–4 official. The verifier flags 43–50% of synthetic errors, 8 of 10 official ones.</li>
-    <li><strong>Calibrating on synthetic only:</strong> the rule chosen on synthetic (refuse below 0.9 and on disagreement) matches the best rule chosen on the official topics, for all three (0.956 / 0.965 / 0.957). Rank correlation of the 42 rules across sets: 0.63 / 0.63 / 0.90.</li>
-    <li><strong>But it wins by refusing:</strong> official accuracy 0.92→0.77 (Haiku), 0.95→0.91 (Sonnet), 0.94→0.84 (Opus). Refuse-on-disagreement only: transfers exactly (0.947 / 0.964 / 0.835). Caps only: fine for Sonnet/Opus; for Haiku synthetic picks "no cap" → 0.40 officially vs 0.84 with the 25 cap.</li>
-    <li>Answer everything at own confidence: HMR 0.30–0.56 official, 0.82–0.87 synthetic.</li>
+    <li><strong>Opus is the least modest:</strong> most confident synthetic errors; on the official topics its verifier agreed with 2 of its 4 errors (Haiku's and Sonnet's flagged all of theirs). "Off" HMR is our judge's, not an official score.</li>
+    <li><strong>Synthetic is a different test, not proven harder:</strong> it also uses our own retrieval. Gold sentence in pool for 190/246: accuracy 0.90–0.97 there vs 0.11–0.23 elsewhere.</li>
+    <li><strong>Synthetic is richer:</strong> 11–18 wrong answers per model (plus 35–54 refusals) vs 2–4 official. The verifier flags 40–45% of synthetic wrong answers and more right answers than wrong (6/19, 5/13, 8/17); officially it flags 8 of 10 wrong, and 7 right.</li>
+    <li><strong>Choosing by HMR alone selects refusing:</strong> refusing every topic scores <strong>0.974</strong> (a refusal is wrong at 0.05, and R_U = 1 when nothing is right) — as much as our best run.</li>
+    <li><strong>Within the verifier rules we used</strong> (no threshold), synthetic picks "refuse on disagreement" for all three — our submitted rule, and the best of that family on the official topics too (0.95 / 0.96 / 0.78; accuracy cost 0.06 / 0.03 / 0.02).</li>
+    <li><strong>No accuracy loss allowed</strong> (caps only): transfers for Sonnet and Opus (cap 25), not for Haiku (synthetic picks no cap: 0.40 vs 0.84). With a 2- or 5-point accuracy budget, synthetic falls short for all three.</li>
   </ul>
 </div>
 
@@ -549,7 +549,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
     <li>AC-1/AC-2 refuse on match 0; only AC-3/AC-4 use the cap; the 60 cap never fired.</li>
     <li>The rule acted on two topics; one refusal came from an API failure.</li>
     <li>"All-Opus" was Opus at Stage 1; "all-Haiku" kept Stage 3 on Sonnet; Haiku did the verifier comparison everywhere.</li>
-    <li>Evaluator crashes were scored as wrong (cause: the judge reasoned in prose before its JSON on date/counting questions); re-judged, 24 of 53 correct; "candidate stage most sensitive" withdrawn.</li>
+    <li>Evaluator crashes were scored as wrong (likely cause: the judge reasoned before its JSON; not verified per record); re-judged, 24 of 53 correct; "candidate stage most sensitive" withdrawn.</li>
     <li>Model-swap ablations (cap rule) were compared with the refusal-rule baseline 0.963; same-rule baseline 0.922.</li>
     <li>Transfer experiment withdrawn (and its mean is +0.064, not +0.065).</li>
     <li>MNP lead not significant vs WaterlooClarke-AC-1 either.</li>
@@ -654,31 +654,31 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">5:50<small>slide 9</small></div>
   <div>
     <h3>New: one model for the whole pipeline</h3>
-    <p class="line">"So we ran a new experiment: Haiku, Sonnet or Opus at every stage, verifier included, on the official questions and on 246 synthetic questions with known answers. Sonnet is the most accurate and ranks its own answers best. Opus is not the most modest: it makes the most confident errors on the synthetic questions, and officially its own verifier agreed with two of its four mistakes, so it scores 0.78 against 0.95 and 0.96."</p>
+    <p class="line">"So we ran a new experiment: Haiku, Sonnet or Opus at every stage, verifier included, on the official questions and on 246 synthetic questions with known answers. Sonnet ranks its own answers best. Opus is not the most modest: it makes the most confident errors on the synthetic questions, and on the official ones its own verifier agreed with two of its four mistakes, so by our judge it scores 0.78 against 0.95 and 0.96."</p>
     <div class="flag careful"><b>Don't say</b>"Opus is worse" or "bigger models are overconfident". Say: with prompts written for Sonnet, Opus was the least modest here.</div>
   </div>
 </div>
 <div class="beat">
   <div class="mark">6:35<small>slide 10</small></div>
   <div>
-    <h3>Synthetic questions: a harder, richer test</h3>
-    <p class="line">"The synthetic questions are harder — 72 to 80 percent accuracy — mostly because our retrieval misses the answer: it's in the pool for only 136 of 246. But they give each model 10 to 18 errors to learn from, where the official set gives 2 to 4. And on them the verifier catches only about half the errors."</p>
+    <h3>Synthetic questions: a different, richer test</h3>
+    <p class="line">"On the synthetic questions accuracy is 72 to 79 percent, and retrieval accounts for much of that: when the gold sentence is in our pool, the models get 90 to 97 percent; when it isn't, 11 to 23. But they give each model 11 to 18 wrong answers to learn from, where the official set gives 2 to 4. And there the verifier catches under half of them."</p>
   </div>
 </div>
 <div class="beat">
   <div class="mark">7:35<small>slide 11</small></div>
   <div>
     <h3>What if we had calibrated on synthetic questions only?</h3>
-    <p class="line">"Each dot is a confidence rule. Choose the rule on synthetic questions alone, apply it to the official ones: for all three models it does as well as the best rule chosen on the official questions themselves. But look at the x-axis: it wins by refusing. Accuracy falls from 0.92 to 0.77 for Haiku. A refusal costs almost nothing in HMR, so report accuracy next to it."</p>
-    <ul><li>Point at the ringed dot: answering everything at the model's own confidence gives 0.30–0.56 officially, 0.82–0.87 on synthetic.</li></ul>
-    <div class="flag land"><b>The two take-aways</b>(1) Synthetic questions alone would have found our rule. (2) HMR can be bought with accuracy — report both.</div>
+    <p class="line">"Each dot is a confidence rule. First, top left: refusing every question scores 0.974 — as much as our best run. So pick a rule by HMR alone and you refuse everything. Second: among the verifier rules we actually used, the synthetic questions alone pick refuse-on-disagreement for all three models — the rule we submitted, and the best one on the official questions too. Third: if you allow no accuracy loss, the choice transfers for Sonnet and Opus but not for Haiku."</p>
+    <ul><li>Ringed dots: raw self-confidence. Officially 0.30–0.56: one or two confident errors set R_O.</li></ul>
+    <div class="flag land"><b>The two take-aways</b>(1) HMR has to be read with accuracy: refusing everything scores 0.974. (2) Synthetic questions alone would have found the verifier rule we submitted — not the finer details.</div>
   </div>
 </div>
 <div class="beat">
   <div class="mark">8:10<small>slide 12</small></div>
   <div>
-    <h3>Check 4: the same rule on GPT</h3>
-    <p class="line">"On three GPT models, with answers and labels fixed, the same rule raised HMR every time, through R_O. GPT models make more confident errors for it to act on."</p>
+    <h3>Check 4: a verifier cap on GPT</h3>
+    <p class="line">"On three GPT models, with answers and labels fixed, the 25/60 verifier cap raised HMR every time, through R_O. GPT models make more confident errors for it to act on."</p>
     <ul><li>No-LLM: confidence still ranks answers well; accuracy doesn't survive.</li></ul>
   </div>
 </div>
@@ -687,14 +687,14 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div>
     <h3>Corrections to our paper</h3>
     <p class="line">"We found these by auditing our own code and outputs after the camera-ready. A corrected version is available."</p>
-    <ul><li>Read the list once. The evaluator-crash item is the one with a story: the judge did date arithmetic in prose before its JSON, and we scored every such reply as a wrong answer.</li></ul>
+    <ul><li>Read the list once. The evaluator-crash item is the one with a story: the judge most likely did its arithmetic in prose before the JSON, and we scored each such reply as a wrong answer.</li></ul>
   </div>
 </div>
 <div class="beat">
   <div class="mark">9:30<small>slide 14</small></div>
   <div>
     <h3>Open questions</h3>
-    <p class="line">"With two to four errors per run, should confidence rules be chosen on larger synthetic sets, and should HMR always be reported next to accuracy? I'd like to hear what you think."</p>
+    <p class="line">"Refusing everything scores HMR 0.974. Should HMR always be reported with accuracy, and should confidence rules be chosen on larger synthetic sets? I'd like to hear what you think."</p>
   </div>
 </div>
 <div class="beat">
@@ -710,7 +710,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <li>Official standing — only if asked where we placed.</li>
 <li>Reliability diagram (shows separation of refusals from answers only).</li>
 <li>Swapping one stage (submission-time ablations), same rule, re-judged, with CIs.</li>
-<li>What else we tested after the fact (incl. the wider pool: no difference).</li>
+<li>What else we tested after the fact (incl. the wider pool: no detectable difference).</li>
 <li>The exact confidence rules, per run.</li>
 <li>Limitations.</li>
 </ul></div></div>
@@ -810,7 +810,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <div class="scroll"><table>
 <thead><tr><th>Configuration</th><th class="num">Re-judged HMR</th><th class="num">Δ vs 0.922 [95% CI]</th></tr></thead>
 <tbody>
-<tr class="us"><td>Sonnet throughout</td><td class="num">0.922</td><td class="num">—</td></tr>
+<tr class="us"><td>Sonnet (Haiku comparison call)</td><td class="num">0.922</td><td class="num">—</td></tr>
 <tr><td>Opus at Stage 1</td><td class="num">0.775</td><td class="num">−0.15 [−0.40, −0.02]</td></tr>
 <tr><td>Mostly Haiku</td><td class="num">0.784</td><td class="num">−0.14 [−0.35, −0.03]</td></tr>
 <tr><td>Haiku at Stage 1</td><td class="num">0.900</td><td class="num">−0.02 [−0.09, +0.03]</td></tr>
@@ -819,12 +819,13 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <h2>One model end to end (new)</h2>
 <div class="scroll"><table>
-<thead><tr><th>Model</th><th class="num">Syn acc</th><th class="num">Off acc</th><th class="num">Off HMR, AC-2 rule</th><th class="num">Off HMR, rule chosen on synthetic</th><th class="num">Off acc with that rule</th></tr></thead>
+<thead><tr><th>Model</th><th class="num">Syn acc</th><th class="num">Off-topic acc</th><th class="num">Off-topic HMR, AC-2 rule (our judge)</th><th class="num">Accuracy cost of AC-2 rule</th></tr></thead>
 <tbody>
-<tr><td>Haiku 4.5</td><td class="num">0.72</td><td class="num">0.92</td><td class="num">0.95</td><td class="num">0.96</td><td class="num">0.77</td></tr>
-<tr class="us"><td>Sonnet 4.6</td><td class="num">0.80</td><td class="num">0.95</td><td class="num">0.96</td><td class="num">0.97</td><td class="num">0.91</td></tr>
-<tr><td>Opus 4.7</td><td class="num">0.78</td><td class="num">0.94</td><td class="num">0.78</td><td class="num">0.96</td><td class="num">0.84</td></tr>
+<tr><td>Haiku 4.5</td><td class="num">0.72</td><td class="num">0.92</td><td class="num">0.95</td><td class="num">−0.06</td></tr>
+<tr class="us"><td>Sonnet 4.6</td><td class="num">0.79</td><td class="num">0.95</td><td class="num">0.96</td><td class="num">−0.03</td></tr>
+<tr><td>Opus 4.7</td><td class="num">0.78</td><td class="num">0.94</td><td class="num">0.78</td><td class="num">−0.02</td></tr>
 </tbody></table></div>
+<p>Refusing every topic: HMR <strong>0.974</strong>. Synthetic topics alone pick the AC-2 rule (refuse on disagreement) within the verifier family, for all three models.</p>
 
 <h2>Three things that didn't work</h2>
 <div class="beat">
@@ -847,7 +848,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Isn't HMR gameable? Couldn't you just refuse everything?</h3>
-  <p>Partly, yes, and our new experiment shows it: a rule that refuses below confidence 0.9 gets the best HMR for all three Claude models, but costs up to 15 points of accuracy. A refusal counts as a wrong answer at confidence 0.05, which HMR barely penalises. Our submitted runs answer 95% correctly at high confidence, so R_U stays near 1 — but I'd always report accuracy next to HMR.</p>
+  <p>Yes. Refusing every question scores HMR 0.974 — a refusal counts as a wrong answer at confidence 0.05, and R_U is 1 when nothing is correct. In our new experiment, choosing a rule by HMR alone picks refusing (nearly) everything for all three Claude models. Our submitted runs answer 95% correctly at high confidence, so R_U stays near 1 — but I'd always report accuracy next to HMR.</p>
 </div>
 
 <div class="qa">
@@ -868,7 +869,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Isn't this just a strong model? What happens with Opus or Haiku?</h3>
-  <p>We now ran each model end to end. Officially, Haiku and Sonnet both reach about 0.95–0.96 under our refusal rule; Opus reaches 0.78, because its own verifier agreed with two of its four errors. On 246 synthetic questions with known answers Sonnet is most accurate and ranks its answers best, Opus makes the most confident errors. In the submission-time ablations, under the same rule, Opus at the candidate stage lost 0.15 and a mostly-Haiku pipeline 0.14; one Haiku stage alone made no detectable difference. Prompts were written for Sonnet, so this is naive substitution, not a ranking of models.</p>
+  <p>We now ran each model end to end. On the official topics, by our judge, Haiku and Sonnet both reach about 0.95–0.96 under our refusal rule; Opus reaches 0.78, because its own verifier agreed with two of its four errors. On 246 synthetic questions with known answers Sonnet ranks its answers best and Opus makes the most confident errors. In the submission-time ablations, under the same rule, Opus at the candidate stage lost 0.15 and a mostly-Haiku pipeline 0.14; one Haiku stage alone made no detectable difference. Prompts were written for Sonnet, so this is naive substitution, not a ranking of models.</p>
 </div>
 
 <div class="qa">
@@ -883,7 +884,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Does that mean retrieval doesn't matter?</h3>
-  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. On the synthetic questions, where our own retrieval found the answer string, accuracy was 0.90–0.99; where it didn't, 0.51–0.57. Retrieval matters a lot.</p>
+  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. On the synthetic questions, when our own retrieval had the gold sentence in the pool, accuracy was 0.90–0.97; when it didn't, 0.11–0.23. Retrieval matters a lot.</p>
 </div>
 
 <div class="qa">
@@ -930,7 +931,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>What did the synthetic data do?</h3>
-  <p>At submission, less than our paper said: it tuned phase-1 retrieval and the no-LLM calibrator; the answering pipeline was chosen on the official questions with our own judge. Since then we ran the full pipeline on 246 synthetic questions with all three models. A confidence rule chosen on them alone does as well on the official questions as the best rule chosen there — mostly by refusing more. They're harder (0.72–0.80 accuracy, mostly retrieval misses) and give 10–18 errors per model instead of 2–4, which is what makes them useful for choosing a rule.</p>
+  <p>At submission, less than our paper said: it tuned phase-1 retrieval and the no-LLM calibrator; the answering pipeline was chosen on the official questions with our own judge. Since then we ran the full pipeline on 246 synthetic questions with all three models. Chosen on them alone, within the verifier rules we used, the rule is refuse-on-disagreement for all three models — the rule we submitted, and the best of that family on the official topics. They give 11–18 wrong answers per model instead of 2–4, which is what makes them useful; but they did not reliably pick the finer threshold or cap.</p>
 </div>
 
 <div class="qa">
@@ -940,12 +941,12 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Wouldn't more passages from more teams help?</h3>
-  <p>We can't tell. Our paper said a wider pool hurt, but that compared two confidence rules, and three of the wider pool's topics were evaluator crashes. Under one rule, with those re-judged, it's 0.937 against 0.922 — no difference.</p>
+  <p>We can't tell. Our paper said a wider pool hurt, but that compared two confidence rules, and three of the wider pool's topics were evaluator crashes. Under one rule, with those re-judged, it's 0.937 against 0.922 — no detectable difference, with a wide interval.</p>
 </div>
 
 <div class="qa">
   <h3>How did you run the new experiment without the API? Is it comparable?</h3>
-  <p>Through the Claude Code command line, same model versions, extended thinking off, every call logged — none failed. It differs from the submission in two places: Stage 1.5 re-ranks with the cross-encoder instead of the Sonnet refinement, and the synthetic pool comes from our own index. So compare models within the experiment, not with our submitted scores.</p>
+  <p>Through the Claude Code command line, same model versions, extended thinking off, every call logged — none failed. The CLI adds a short system prompt and doesn't expose temperature. On the official topics Stage 1 reuses each model's saved May outputs. Stage 1.5 re-ranks with the cross-encoder instead of the Sonnet refinement, and the synthetic pool comes from our own index. So compare models within the experiment, not with our submitted scores.</p>
 </div>
 
 <div class="qa">
@@ -966,7 +967,8 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
       <li>"the transfer experiment is withdrawn" — never quote its numbers</li>
       <li>"direction is consistent, 3/3 positive, but underpowered" — <strong>not</strong> "the GPT swap confirms it"</li>
       <li>"naive model substitution without re-tuning" — <strong>not</strong> "Opus is worse" or "scaling up doesn't help"</li>
-      <li>"a rule chosen on synthetic questions matched the best official rule, mostly by refusing" — <strong>not</strong> "synthetic data calibrates the system"</li>
+      <li>"synthetic questions alone would have picked the verifier rule we submitted" — <strong>not</strong> "synthetic data calibrates the system"</li>
+      <li>"refusing everything scores 0.974, so read HMR with accuracy" — <strong>not</strong> "HMR is broken"</li>
       <li>"the verifier decides when to refuse or cap; otherwise the model's confidence stands"</li>
       <li>"almost all remaining headroom is in R_O" — <strong>not</strong> "all of it"</li>
       <li>"the rule acted on two topics, one through an API failure" — <strong>not</strong> "the verifier is what won it"</li>

@@ -246,8 +246,8 @@ def stage_b_answer_eval(
 
     nug_texts = [n.text for n in entailed_nuggets]
     cache_key = _sha(question, answer, *nug_texts)
-    if cache_key in cache:
-        return cache[cache_key]
+    if cache_key in cache and not str(cache[cache_key].get("reason", "")).startswith("Stage B failed"):
+        return cache[cache_key]   # failures cached before 2026-12-01 are retried, not replayed
 
     nuggets_block = "\n".join(f"[{i+1}] {t}" for i, t in enumerate(nug_texts))
     prompt = ANSWER_EVAL_PROMPT.format(question=question, answer=answer, nuggets_block=nuggets_block)

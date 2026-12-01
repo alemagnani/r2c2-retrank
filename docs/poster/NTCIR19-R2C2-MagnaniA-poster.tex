@@ -169,10 +169,10 @@ real disagreement refused a \textbf{correct} answer. Had that call succeeded and
 
 \vspace{0.5cm}
 \textbf{4. Layer or model?} Under the same rule, Opus at the candidate stage $-0.15$, mostly
-Haiku $-0.14$, both mostly in $\RO$ (prompts fixed). Run end to end, Opus scores lowest
-(official \HMR{} 0.78 vs 0.95--0.96). A rule chosen on 246 \textbf{synthetic} questions alone matches
-the best rule chosen on the official ones, mostly by refusing more. On
-three GPT models the same rule raised \HMR{} 3/3 (one significant; GPT judge): the cleanest
+Haiku $-0.14$, both mostly in $\RO$ (prompts fixed). Run end to end, Opus scores lowest on the
+official topics (our judge: 0.78 vs 0.95--0.96). On 246 \textbf{synthetic} questions alone we would
+have picked the same verifier rule. Note: refusing \emph{everything} scores \HMR{} 0.974. On
+three GPT models the 25/60 cap raised \HMR{} 3/3 (one significant; GPT judge): the cleanest
 evidence the rule helps. With no LLM, confidence still ranks answers (AUC 0.80); accuracy 0.52.
 }
 \end{block}

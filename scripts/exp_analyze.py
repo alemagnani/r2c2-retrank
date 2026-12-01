@@ -8,9 +8,14 @@ topics and on the official topics:
   2. "calibrate on synthetic only": pick the confidence rule on the synthetic topics, apply it
      unchanged to the official topics, and compare with the best rule picked on the official
      topics themselves (in-sample, what the submission effectively did) and with fixed rules.
+     Under HMR a refusal is a wrong answer at confidence 0.05 and R_U = 1 when nothing is correct,
+     so refusing every topic scores 0.974: picking a rule by HMR alone drifts toward refusing.
+     Rules are therefore picked under an accuracy budget: at most `delta` below the accuracy of
+     answering with raw self-confidence, on the set the rule is picked on.
 
-Labels: synthetic = Sonnet 4.6 judge against the gold answer; official = our Sonnet 4.6
-self-evaluator (scripts/ac_eval.py). Official topic 0025 is dropped (not officially scored).
+Labels: synthetic = Sonnet 4.6 judge against the gold answer, one label per (topic, answer) across
+models (scripts/exp_unify_synth_labels.py); official = our Sonnet 4.6 self-evaluator
+(scripts/ac_eval.py), so "official" means the official topics, not official scores. Official topic 0025 is dropped (not officially scored).
 Output: data/experiments/synth_models/analysis.json
 """
 from __future__ import annotations
@@ -34,10 +39,30 @@ FACT_LABELS = {"0039": lambda ans: re.sub(r"[^0-9]", "", ans.split("day")[0]) ==
 REFUSE = 0.05
 
 
+def _norm(x):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", (x or "").lower()).split())
+
+
+_SPAN = None
+
+
+def span_in_pool():
+    """Whether the gold answer's full source sentence (answer_span) appears in the synthetic pool."""
+    global _SPAN
+    if _SPAN is None:
+        topics = {t["topic_id"]: t for t in json.load(open(BASE / "data/synthetic_val/synthetic_topics_val250.json"))}
+        pool = json.load(open(D / "ac_pool_val250.json"))["topics"]
+        _SPAN = {q: _norm(topics[q]["answer_span"]) in " ".join(_norm(p["text"]) for p in ps)
+                 for q, ps in pool.items()}
+    return _SPAN
+
+
 def load(set_, m):
     """Per-topic rows: answered, self-confidence c in [0,1], match_score, correct."""
     s5 = json.load(open(D / f"stage5_{set_}_{m}.json"))["topics"]
     ev = json.load(open(D / f"eval_{set_}_{m}.json"))["per_question"]
+    unified = D / "synth_labels_unified.json"
+    uni = json.load(open(unified)).get("labels", {}) if set_ == "synth" and unified.exists() else {}
     rows = []
     for q, r in sorted(s5.items()):
         if set_ == "official" and q == "0025":
@@ -52,19 +77,22 @@ def load(set_, m):
                 correct = FACT_LABELS[q](ans)
             failed = answered and str(e.get("answer_reason", "")).startswith("Stage B failed")
         else:
-            correct = bool(e.get("correct")) if answered else False
+            correct = bool(uni.get(f"{q}::{ans}", e.get("correct"))) if answered else False
             failed = answered and bool(e.get("judge_failed"))
         rows.append({"q": q, "answered": answered, "c": (r.get("candidate_confidence") or 0) / 100,
                      "ms": r.get("match_score"), "correct": correct, "label_failed": failed,
-                     "gold_in_pool": e.get("gold_in_pool")})
+                     "gold_in_pool": e.get("gold_in_pool"),
+                     "span_in_pool": span_in_pool().get(q) if set_ == "synth" else None})
     return rows
 
 
 # ---- confidence rules -------------------------------------------------------------------------
 def rule_grid():
-    """A small family covering the rules we actually used (raw, cap 25/60, refuse on 0)."""
+    """A family covering the rules we used (raw, cap 25/60, refuse on 0) plus confidence thresholds;
+    tau 1.01 refuses every topic."""
     out = {}
-    for tau, ms_refuse, cap1, cap0 in itertools.product((0, .5, .6, .7, .8, .9), (None, 0, 1),
+    for tau, ms_refuse, cap1, cap0 in itertools.product((0, .5, .6, .7, .8, .85, .9, .92, .94, .96, .98, 1.01),
+                                                        (None, 0, 1),
                                                         (1.0, .6), (1.0, .25)):
         if ms_refuse is not None and cap0 != 1.0:
             continue          # refusing on 0 makes the 0-cap irrelevant
@@ -126,6 +154,10 @@ def describe(rows):
            "auroc_selfconf": auroc(rows),
            "match0_answered": sum(1 for r in a if r["ms"] == 0),
            "match0_and_wrong": sum(1 for r in a if r["ms"] == 0 and not r["correct"]),
+           "hard_refusals": len(rows) - len(a),
+           "incorrect_total": sum(not r["correct"] for r in rows),
+           "verifier_flags_wrong_correct": [sum(1 for r in a if r["ms"] == 0 and not r["correct"]),
+                                            sum(1 for r in a if r["ms"] == 0 and r["correct"])],
            "label_failures": sum(r["label_failed"] for r in rows)}
     if any(r["gold_in_pool"] is not None for r in rows):
         g = [r for r in rows if r["gold_in_pool"]]
@@ -133,6 +165,11 @@ def describe(rows):
         out["gold_in_pool"] = len(g)
         out["accuracy_gold_in_pool"] = round(sum(r["correct"] for r in g) / max(1, len(g)), 4)
         out["accuracy_gold_not_in_pool"] = round(sum(r["correct"] for r in ng) / max(1, len(ng)), 4)
+        sp = [r for r in rows if r["span_in_pool"]]
+        nsp = [r for r in rows if r["span_in_pool"] is False]
+        out["span_in_pool"] = len(sp)
+        out["accuracy_span_in_pool"] = round(sum(r["correct"] for r in sp) / max(1, len(sp)), 4)
+        out["accuracy_span_not_in_pool"] = round(sum(r["correct"] for r in nsp) / max(1, len(nsp)), 4)
     return out
 
 
@@ -164,9 +201,27 @@ def spearman(a, b):
     return cov / (sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb)) ** .5
 
 
+RAW = (0, None, 1.0, 1.0)
+DELTAS = (0.0, 0.02, 0.05, None)      # accuracy budget; None = unconstrained
+
+
+def pick(rows, grid, delta):
+    """Best-HMR rule within the accuracy budget; ties broken by accuracy, then by grid order.
+    Returns (key, list of all keys tied on HMR and accuracy)."""
+    floor = -1 if delta is None else summary(apply(rows, RAW))["acc"] - delta - 1e-9
+    scored = [(round(hmr(apply(rows, p)), 6), summary(apply(rows, p))["acc"], k) for k, p in grid.items()]
+    ok = [x for x in scored if x[1] >= floor]
+    best = max(ok, key=lambda x: (x[0], x[1]))
+    return best[2], [k for h, acc, k in ok if (h, acc) == best[:2]]
+
+
 def main():
     grid = rule_grid()
-    res = {"rules_in_grid": len(grid), "models": {}}
+    res = {"rules_in_grid": len(grid), "refuse_all_HMR": round(hmr([QuestionResult(str(i), False, REFUSE, 0, 0)
+                                                                    for i in range(64)]), 4), "models": {}}
+    families = {"all rules": grid,
+                "refuse only on match 0 or never (no threshold)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] != 1},
+                "caps only (no refusal)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] is None}}
     for m in MODELS:
         try:
             syn, off = load("synth", m), load("official", m)
@@ -176,30 +231,18 @@ def main():
         r = {"describe": {"synthetic": describe(syn), "official": describe(off)}, "fixed_rules": {}}
         for name, p in FIXED.items():
             r["fixed_rules"][name] = {"synthetic": summary(apply(syn, p)), "official": summary(apply(off, p))}
-        best_syn = max(grid, key=lambda k: hmr(apply(syn, grid[k])))
-        best_off = max(grid, key=lambda k: hmr(apply(off, grid[k])))
-        r["calibrate_on_synthetic"] = {
-            "rule_chosen_on_synthetic": best_syn,
-            "synthetic_HMR_in_sample": summary(apply(syn, grid[best_syn])),
-            "official_HMR_when_transferred": summary(apply(off, grid[best_syn])),
-            "rule_chosen_on_official_in_sample": best_off,
-            "official_HMR_in_sample_best": summary(apply(off, grid[best_off])),
-            "transferred_minus_selfconf_official_ci95": paired_ci(off, grid[best_syn], FIXED["self-confidence only"]),
-            "transferred_minus_selfconf_official": round(hmr(apply(off, grid[best_syn]))
-                                                         - hmr(apply(off, FIXED["self-confidence only"])), 4),
-        }
-        # Refusing is cheap under HMR (a refusal is a wrong answer at confidence 0.05), so the
-        # unconstrained best rule buys HMR with accuracy. Two narrower families, chosen on synthetic:
-        families = {"no refusal (caps only)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] is None},
-                    "refuse only on match 0": {k: p for k, p in grid.items() if p[0] == 0}}
-        r["calibrate_on_synthetic_by_family"] = {}
+        r["transfer"] = {}
         for fam, g in families.items():
-            bs = max(g, key=lambda k: hmr(apply(syn, g[k])))
-            bo = max(g, key=lambda k: hmr(apply(off, g[k])))
-            r["calibrate_on_synthetic_by_family"][fam] = {
-                "chosen_on_synthetic": bs, "official_when_transferred": summary(apply(off, g[bs])),
-                "chosen_on_official": bo, "official_in_sample": summary(apply(off, g[bo]))}
-        # Does the synthetic ranking of rules predict the official ranking? Spearman over the grid.
+            for delta in DELTAS:
+                ks, ties_s = pick(syn, g, delta)
+                ko, ties_o = pick(off, g, delta)
+                key = f"{fam} | budget {'none' if delta is None else delta}"
+                r["transfer"][key] = {
+                    "chosen_on_synthetic": ks, "synthetic_ties": ties_s, "synthetic": summary(apply(syn, g[ks])),
+                    "official_when_transferred": summary(apply(off, g[ks])),
+                    "chosen_on_official": ko, "official_ties": ties_o, "official_in_sample": summary(apply(off, g[ko])),
+                    "transferred_minus_in_sample_HMR": round(hmr(apply(off, g[ks])) - hmr(apply(off, g[ko])), 4),
+                    "transferred_minus_raw_ci95": paired_ci(off, g[ks], RAW)}
         ks = sorted(grid)
         hs = [hmr(apply(syn, grid[k])) for k in ks]
         ho = [hmr(apply(off, grid[k])) for k in ks]
@@ -209,7 +252,15 @@ def main():
                          "acc_official": summary(apply(off, grid[k]))["acc"]} for k, a, b in zip(ks, hs, ho)}
         res["models"][m] = r
     json.dump(res, open(D / "analysis.json", "w"), indent=1)
-    print(json.dumps(res, indent=1))
+    for m, r in res["models"].items():
+        print("=====", m, "spearman", r["rule_rank_spearman_synth_vs_official"])
+        for side in ("synthetic", "official"):
+            print(" ", side, {k: v for k, v in r["describe"][side].items()})
+        for k, v in r["transfer"].items():
+            print(f"  {k:62s} syn->{v['chosen_on_synthetic']:32s} off {v['official_when_transferred']['HMR']:.3f}/"
+                  f"{v['official_when_transferred']['acc']:.3f}  in-sample {v['chosen_on_official']:32s} "
+                  f"{v['official_in_sample']['HMR']:.3f}/{v['official_in_sample']['acc']:.3f}  ties {len(v['synthetic_ties'])}/{len(v['official_ties'])}")
+    print("refuse all:", res["refuse_all_HMR"])
 
 
 if __name__ == "__main__":
