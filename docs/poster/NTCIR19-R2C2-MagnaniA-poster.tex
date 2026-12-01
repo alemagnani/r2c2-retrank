@@ -115,7 +115,7 @@ confidence stands. Sonnet 4.6 at stages 1--4; the verifier's comparison is a Hai
 \node[stage,below=of s0] (s1) {\textbf{1. Candidate answer} \;--\; answer + self-confidence, from the passages only};
 \node[stage,below=of s1] (s15) {\textbf{1.5 Refine} \;--\; re-rank the pool for that answer, keep 30};
 \node[stage,below=of s15] (s2) {\textbf{2--3. Nuggets + filter} \;--\; 3--8 atomic claims, each citing a passage, entailment-checked (drives \MNP)};
-\node[key,below=of s2]   (s4) {\textbf{4. Independent verifier} \;--\; re-derives the answer from the \emph{entailed nuggets only} (no passages), compares: match 0/1/2};
+\node[key,below=of s2]   (s4) {\textbf{4. Separate verifier} \;--\; re-derives the answer from the \emph{entailed nuggets only} (no passages), compares: match 0/1/2};
 \node[key,below=of s4]   (s5) {\textbf{5. Confidence rule} \;--\; no support $\Rightarrow$ refuse at 5; match 0 $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4); match 2 $\Rightarrow$ unchanged};
 \draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s0)--(s1);
 \draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s1)--(s15);
@@ -128,8 +128,8 @@ confidence stands. Sonnet 4.6 at stages 1--4; the verifier's comparison is a Hai
 \begin{block}{Tuning and the four submitted runs}
 {\large We chose the runs by scoring $\sim$40 candidates with \textbf{our own Claude judge on the
 65 official questions}, before official labels existed. (Our camera-ready said synthetic
-topics; those tuned only retrieval.) Re-selecting on half the topics and scoring the other
-half: optimism $\approx$0.02 \HMR, a lower bound.\par}
+topics; those tuned only retrieval and the no-LLM arm.) Re-selecting on half the topics and scoring the other
+half: optimism $\approx$0.01--0.02 \HMR, a lower bound.\par}
 \vspace{0.4cm}
 \centering\normalsize
 \begin{tabular}{llcccc}
@@ -155,7 +155,7 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \begin{block}{After the results: four checks}
 {\large
 \textbf{1. Is \HMR{} driven by $\RO$?} Yes. Across our runs $\RU\in[0.96,1.00]$ but
-$\RO\in[0.79,0.95]$. With 3--4 wrong answers, one confident error moves $\RO$ by $\sim$0.3.
+$\RO\in[0.79,0.95]$. With 3 wrong answers (AC-1/AC-2), one confident error moves $\RO$ by $\sim$0.3.
 
 \vspace{0.5cm}
 \textbf{2. What did our rule actually do?} It acted on \textbf{two topics}. Rescoring the same

@@ -64,6 +64,8 @@ def paired_bootstrap_delta(results_a: list[QuestionResult],
     rng = random.Random(seed)
     n = len(results_a)
     assert len(results_b) == n, "Paired bootstrap requires same topic count"
+    assert [r.question_id for r in results_a] == [r.question_id for r in results_b], \
+        "Paired bootstrap requires the same topic order"
     base_a = compute_metrics(results_a).HMR
     base_b = compute_metrics(results_b).HMR
     base_delta = base_b - base_a

@@ -2,8 +2,8 @@
 """Self-evaluator crashes ("Stage B failed: RuntimeError") were scored as incorrect answers.
 
 For every evaluated run, recompute self-evaluated HMR with crashed topics treated as
-incorrect (as reported), correct, or excluded, to bound how much the crashes move each
-number. Output: data/eval/ac_runs/eval_crash_bounds.json
+incorrect (as reported), correct, or excluded. These are scenarios, not bounds: HMR is
+nonlinear, so mixed assignments can fall outside them. Output: data/eval/ac_runs/eval_crash_bounds.json
 """
 from __future__ import annotations
 

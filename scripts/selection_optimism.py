@@ -29,9 +29,11 @@ SUBMITTED = {
 }
 # A configuration fixed before seeing any AC result: plain pipeline on the first planned pool.
 A_PRIORI = "broad_A"
+N_CANDIDATES = 38  # pinned: the 65-topic candidate set as of 2026-12-01 (listed in the output)
+CRASH = "Stage B failed"  # self-evaluator API failure, scored as incorrect
 
 
-def load():
+def load(crash_as_right=False):
     cands = {}
     for f in sorted(glob.glob(os.path.join(RUNS, "*.json"))):
         name = os.path.basename(f)[:-5]
@@ -44,13 +46,31 @@ def load():
         pq = d.get("per_question") if isinstance(d, dict) else None
         if not isinstance(pq, dict) or len(pq) != 65:
             continue
-        cands[name] = {k: QuestionResult(k, bool(v["correct"]), float(v["confidence"]), 0, 0)
+        crashed = lambda v: str(v.get("answer_reason", "")).startswith(CRASH)
+        cands[name] = {k: QuestionResult(k, bool(v["correct"]) or (crash_as_right and crashed(v)),
+                                         float(v["confidence"]), 0, 0)
                        for k, v in pq.items()}
+    assert len(cands) == N_CANDIDATES, f"candidate set changed: {len(cands)}"
     return cands
 
 
 def score(run, topics):
     return hmr([run[t] for t in topics])
+
+
+def split_half(cands, topics, B=2000, seed=0):
+    names = sorted(cands)
+    rng = random.Random(seed)
+    h = len(topics) // 2 + len(topics) % 2
+    dev_l, test_l = [], []
+    for _ in range(B):
+        t = topics[:]
+        rng.shuffle(t)
+        dev, test = t[:h], t[h:]
+        pick = max(names, key=lambda n: score(cands[n], dev))
+        dev_l.append(score(cands[pick], dev))
+        test_l.append(score(cands[pick], test))
+    return round(sum(dev_l) / B - sum(test_l) / B, 4)
 
 
 def main():
@@ -91,6 +111,13 @@ def main():
             "oracle_hmr_test": round(mean(oracle_test), 4),
             "most_often_chosen": sorted(chosen.items(), key=lambda kv: -kv[1])[:6],
         },
+        # Same procedure under alternative choices (the reported number is the first one).
+        "optimism_sensitivity": {
+            "reported_65_topics_crashes_wrong": round(mean(sel_dev) - mean(sel_test), 4),
+            "64_official_topics": split_half(cands, [t for t in topics if t != "0025"]),
+            "crashes_as_correct": split_half(load(crash_as_right=True), topics),
+        },
+        "candidates": names,
     }
     json.dump(out, open(os.path.join(RUNS, "selection_optimism.json"), "w"), indent=2)
     print(json.dumps({k: v for k, v in out.items() if k != "full_hmr"}, indent=2))

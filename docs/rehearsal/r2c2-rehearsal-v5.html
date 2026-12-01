@@ -345,7 +345,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
     <li>Same answers, the wrong one at 0.25: <em class="t">R_O = 0.75</em>, <em class="t">HMR ≈ 0.82</em>.</li>
     <li>Everything at 0.25: <em class="t">R_U = 0.25</em>, <em class="t">HMR = 0.375</em>.</li>
   </ul>
-  <p><strong>R_O is an average over the wrong answers only.</strong> Our runs have 3–4 wrong answers, so one confident error moves R_O by about 0.3. That is the single most important thing to understand about our result (see "What the rule actually did" below).</p>
+  <p><strong>R_O is an average over the wrong answers only.</strong> Our runs have 2–7 wrong answers (3 in AC-1/AC-2), so one confident error moves R_O by about 0.3 in our best runs. That is the single most important thing to understand about our result (see "What the rule actually did" below).</p>
 </div>
 
 <h2>Phase 1 (retrieval): what we did</h2>
@@ -400,7 +400,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <ul>
     <li><strong>Correction:</strong> the paper said thresholds were chosen on val250 and the official topics were never used. In fact we built ~40 candidate runs on the 65 official topics (4–9 May), scored them with our Claude self-evaluator, and picked the four runs and the refusal rule from those scores. The 25/60 caps were set by hand.</li>
     <li><strong>What mitigates it:</strong> official labels came out on 1 Aug, so we never saw them; we selected on the test <em>questions</em>, scored by our own judge.</li>
-    <li><strong>How much it inflated things:</strong> choosing the best of 38 saved candidates on half the topics and scoring on the other half (2,000 splits): 0.978 on the selection half, 0.960 on the held-out half, optimism ≈ <span class="n">0.018</span>; the same configuration wins 88% of splits. This is a lower bound: the candidates themselves were built from full-topic scores, and the refusal sweep isn't included.</li>
+    <li><strong>How much it inflated things:</strong> choosing the best of 38 saved candidates on half the topics and scoring on the other half (2,000 splits): 0.978 on the selection half, 0.960 on the held-out half, optimism ≈ <span class="n">0.018</span>; the same configuration wins 88% of splits. On the 64 officially scored topics it is 0.010, and 0.014 if evaluator failures count as correct, so say "0.01 to 0.02". It is a lower bound: the candidates themselves were built from full-topic scores, and the refusal sweep isn't included.</li>
   </ul>
   <div class="scroll"><table>
   <thead><tr><th>Run</th><th>What it is</th><th class="num">R_O</th><th class="num">R_U</th><th class="num">Acc</th><th class="num">HMR</th></tr></thead>
@@ -512,7 +512,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 </div>
 
 <h2>Corrections to the camera-ready (the list to know)</h2>
-<div class="flag careful"><b>13 items, all in v2 §"Corrections"</b>
+<div class="flag careful"><b>17 items, all in v2 §"Corrections"</b>
   <ol>
     <li>Tuning was on the official topics with our own judge, not val250.</li>
     <li>AC-1/AC-2 refuse on match 0; only AC-3/AC-4 use the cap; the 60 cap never fired.</li>
@@ -527,6 +527,10 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
     <li>Bootstrap used B = 2000, not 5000.</li>
     <li>No-LLM table HMR values corrected; those runs abstain.</li>
     <li>Some other teams' runs were scored on fewer than 64 topics.</li>
+    <li>Nugget-first comparison withdrawn: scored by word overlap, accuracy not equal (0.90 vs 0.95).</li>
+    <li>Reliability figure: main configuration plus three development configurations, two bins occupied; per-bin claim withdrawn.</li>
+    <li>No-LLM vs BITEM "same judge" comparison withdrawn (different evaluator procedures).</li>
+    <li>Wrong answers per run are 2–7 (3 in AC-1/AC-2), not "three or four".</li>
   </ol>
 </div>
 
@@ -586,7 +590,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">3:25<small>slide 5</small></div>
   <div>
     <h3>How we chose the runs</h3>
-    <p class="line">"We picked the runs by scoring about forty candidates with our own Claude judge on the official questions — before the official labels existed. Our paper says we tuned on synthetic topics; that was wrong. Re-selecting on half the topics suggests about 0.02 of optimism."</p>
+    <p class="line">"We picked the runs by scoring about forty candidates with our own Claude judge on the official questions — before the official labels existed. Our paper says we tuned on synthetic topics; that was wrong. Re-selecting on half the topics suggests about 0.01 to 0.02 of optimism."</p>
     <div class="flag careful"><b>Say it plainly</b>No hedging, no apology theatre. One sentence, then move on.</div>
   </div>
 </div>
@@ -594,7 +598,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">4:05<small>slide 6</small></div>
   <div>
     <h3>Check 1: is HMR driven by R_O?</h3>
-    <p class="line">"R_U barely moves; R_O decides the score. And with three or four wrong answers per run, one confident error moves R_O by about 0.3."</p>
+    <p class="line">"R_U barely moves; R_O decides the score. And our best runs have only three wrong answers, so one confident error moves R_O by about 0.3."</p>
   </div>
 </div>
 <div class="beat">
@@ -617,7 +621,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">7:00<small>slide 9</small></div>
   <div>
     <h3>Check 4: swapping Claude models</h3>
-    <p class="line">"Opus at the candidate stage and a mostly-Haiku pipeline both lose about 0.17, mostly in R_O. Our paper called the first 'all-Opus'; it wasn't. And our evaluator scored its own crashes as wrong answers, so the per-stage differences don't survive."</p>
+    <p class="line">"Opus at the candidate stage and a mostly-Haiku pipeline both lose about 0.17, mostly in R_O. Our paper called the first 'all-Opus'; it wasn't. And our evaluator scored its own crashes as wrong answers, so the claim that the candidate stage matters most doesn't survive."</p>
     <div class="flag careful"><b>Don't say</b>"Opus is worse" or "the verifier can be cheap".</div>
   </div>
 </div>
@@ -634,7 +638,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div>
     <h3>What else we tested</h3>
     <p class="line">"Briefly, the other hypotheses."</p>
-    <ul><li>Pick two rows: nugget-first loses 0.29, and the transfer experiment is withdrawn.</li></ul>
+    <ul><li>Pick two rows: the nugget-first comparison and the transfer experiment are both withdrawn (design flaws).</li></ul>
   </div>
 </div>
 <div class="beat">
@@ -649,7 +653,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">9:40<small>slide 13</small></div>
   <div>
     <h3>Open questions</h3>
-    <p class="line">"How should HMR be reported when a run has only three or four wrong answers? I'd like to hear what you think."</p>
+    <p class="line">"How should HMR be reported when a run has only a handful of wrong answers? I'd like to hear what you think."</p>
   </div>
 </div>
 <div class="beat">
@@ -663,7 +667,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <h2>Backup slides</h2>
 <div class="beat"><div class="mark">—</div><div><ul>
 <li>Official standing — only if asked where we placed.</li>
-<li>Reliability diagram.</li>
+<li>Reliability diagram (shows separation of refusals from answers only).</li>
 <li>The exact confidence rules, per run.</li>
 <li>Limitations.</li>
 </ul></div></div>
@@ -716,33 +720,14 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <tr><td>AC-1</td><td>saturation</td><td class="num">0.95</td><td class="num">1.00</td><td class="num">0.953</td><td class="num">0.974</td></tr>
 <tr><td>AC-2</td><td>main system</td><td class="num">0.95</td><td class="num">0.976</td><td class="num">0.953</td><td class="num">0.963</td></tr>
 <tr><td>AC-3</td><td>accuracy hedge</td><td class="num">0.85</td><td class="num">0.964</td><td class="num">0.969</td><td class="num">0.903</td></tr>
-<tr><td>AC-4</td><td>6-team pool</td><td class="num">0.79</td><td class="num">0.962</td><td class="num">0.891</td><td class="num">0.868</td></tr>
+<tr><td>AC-4</td><td>multi-team pool (5 teams)</td><td class="num">0.79</td><td class="num">0.962</td><td class="num">0.891</td><td class="num">0.868</td></tr>
 </tbody></table></div>
 
-<h2>Withdrawn: calibration transfer per run</h2>
-<p><strong>Do not present these.</strong> One Sonnet call produced both the correctness label and the score used for the cap, and an API failure returned "wrong" plus cap together. Kept here only so you recognise the numbers if someone quotes the camera-ready.</p>
-<div class="scroll"><table>
-<thead><tr><th>Team run</th><th class="num">Acc</th><th class="num">HMR orig</th><th class="num">+layer</th><th class="num">Δ</th></tr></thead>
-<tbody>
-<tr><td>slr2c2-AC-4 <em>(quarantined)</em></td><td class="num">0.68</td><td class="num">0.243</td><td class="num">0.619</td><td class="num">+0.376</td></tr>
-<tr><td>Error404-AC-3</td><td class="num">0.71</td><td class="num">0.553</td><td class="num">0.697</td><td class="num">+0.144</td></tr>
-<tr><td>BITEM-AC-2</td><td class="num">0.92</td><td class="num">0.599</td><td class="num">0.725</td><td class="num">+0.125</td></tr>
-<tr><td>WaterlooClarke-AC-2</td><td class="num">0.83</td><td class="num">0.820</td><td class="num">0.827</td><td class="num">+0.007</td></tr>
-<tr><td>hit-u-AC-1 (under-conf.)</td><td class="num">0.81</td><td class="num">0.197</td><td class="num">0.179</td><td class="num">−0.018</td></tr>
-</tbody></table></div>
+<h2>Withdrawn: calibration transfer</h2>
+<p><strong>Do not present.</strong> One Sonnet call produced both the correctness label and the score used for the cap, and an API failure returned "wrong" plus cap together. If someone quotes the camera-ready's +0.065: "we withdrew it; the design coupled label and cap."</p>
 
-<h2>Only if asked: held-out judge check per run</h2>
-<div class="scroll"><table>
-<thead><tr><th>Competitor run</th><th class="num">Our self-eval</th><th class="num">Official</th></tr></thead>
-<tbody>
-<tr><td>WaterlooClarke-AC-2</td><td class="num">0.750</td><td class="num">0.761</td></tr>
-<tr><td>hit-u-AC-1</td><td class="num">0.187</td><td class="num">0.184</td></tr>
-<tr><td>Error404-AC-3</td><td class="num">0.504</td><td class="num">0.518</td></tr>
-<tr><td>BITEM-AC-2</td><td class="num">0.621</td><td class="num">0.492</td></tr>
-<tr><td>slr2c2-AC-4 <em>(the big miss)</em></td><td class="num">0.286</td><td class="num">0.729</td></tr>
-</tbody></table></div>
-<p>ρ=0.60 on n=5, permutation p≈0.35, MAE 0.12. <strong>Not significant.</strong> Describe it as a diagnostic that orders the extremes.</p>
-<p>If someone notices that the baselines here (BITEM 0.621, slr2c2 0.286) differ from the transfer table (0.599, 0.243): the two lightweight evaluators use different correctness prompts. Each experiment holds its own evaluator fixed, so its comparisons are internally consistent.</p>
+<h2>Only if asked: held-out judge check</h2>
+<p>Our self-evaluator against official HMR on five other teams' runs: ρ=0.60, n=5, permutation p≈0.35, MAE 0.12, with one large miss. <strong>Not significant.</strong> Describe it as a diagnostic that orders the extremes; don't name runs.</p>
 
 <h2>Base-model swap on GPT (fixed GPT-5.5 judge)</h2>
 <div class="scroll"><table>
@@ -754,14 +739,14 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 </tbody></table></div>
 <p>3/3 positive; only gpt-4.1-mini individually significant. The GPT-5.6 variants are ≥93% accurate, so they have only 3–4 errors to recalibrate — underpowered, not null.</p>
 
-<h2>No-LLM lower bound</h2>
+<h2>No-LLM baseline (saved runs; they abstain on 11–16 topics)</h2>
 <div class="scroll"><table>
 <thead><tr><th>System</th><th class="num">Accuracy</th><th class="num">HMR</th><th class="num">Margin AUC</th></tr></thead>
 <tbody>
-<tr><td>Committee-1 (RoBERTa)</td><td class="num">0.415</td><td class="num">0.629</td><td class="num">0.849</td></tr>
-<tr><td>Committee-2 (+ELECTRA)</td><td class="num">0.462</td><td class="num">0.677</td><td class="num">0.85</td></tr>
-<tr><td>Committee-3 (+MiniLM)</td><td class="num">0.523</td><td class="num">0.659</td><td class="num">0.766</td></tr>
-<tr><td>Committee-5</td><td class="num">0.523</td><td class="num">0.644</td><td class="num">0.736</td></tr>
+<tr><td>Committee-1 (RoBERTa)</td><td class="num">0.415</td><td class="num">0.644</td><td class="num">0.849</td></tr>
+<tr><td>Committee-2 (+ELECTRA)</td><td class="num">0.462</td><td class="num">0.676</td><td class="num">0.85</td></tr>
+<tr><td>Committee-3 (+MiniLM)</td><td class="num">0.523</td><td class="num">0.660</td><td class="num">0.766</td></tr>
+<tr><td>Committee-5</td><td class="num">0.523</td><td class="num">0.641</td><td class="num">0.736</td></tr>
 <tr class="us"><td>LLM pipeline (AC-2)</td><td class="num">0.953</td><td class="num">0.963</td><td class="num">—</td></tr>
 </tbody></table></div>
 <p>About the poster's "AUC 0.80": that's the three-model committee <em>with</em> the second-order interaction calibrator (0.766 → 0.803). The raw margin AUC peaks at 0.85 with two models. Quote whichever one is on the slide, and say which it is.</p>
@@ -794,7 +779,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div>
     <ul>
       <li><strong>Opus at Stage 1, prompts fixed.</strong> −0.176, mostly R_O; accuracy −0.05.</li>
-      <li><strong>Mostly Haiku.</strong> −0.170. Per-stage claims withdrawn (evaluator crashes).</li>
+      <li><strong>Mostly Haiku.</strong> −0.170. The "candidate stage matters most" claim is withdrawn (evaluator crashes).</li>
       <li><strong>Wider pool.</strong> 0.922 → 0.874 under the same rule; suggestive.</li>
       <li><strong>Per-topic oracle pool selection.</strong> Also lowered HMR — verifier agreement is a good <em>ranking</em> signal but a biased <em>selection</em> criterion, favouring confidently-wrong candidates on hard topics.</li>
     </ul>
@@ -826,12 +811,12 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <div class="qa">
   <h3>Your judge is Claude, and you chose runs with it. Isn't that circular?</h3>
   <p>Partly, yes. We chose our runs by scoring candidates with our own Claude judge on the official questions — before official labels existed. The official labels come from Qwen-3.5 and GPT-5.5, a different family, and they match our judge to 0.0004 on the two main runs; but those are the runs we selected, so that's corroboration, not a held-out test.</p>
-  <p>Held out, on five other teams' runs, agreement is weak: ρ = 0.60, n = 5, p ≈ 0.35. Re-selecting on half the topics suggests about 0.02 of optimism from choosing on the test questions — a lower bound.</p>
+  <p>Held out, on five other teams' runs, agreement is weak: ρ = 0.60, n = 5, p ≈ 0.35. Re-selecting on half the topics suggests about 0.01 to 0.02 of optimism from choosing on the test questions — a lower bound.</p>
 </div>
 
 <div class="qa">
   <h3>Isn't this just a strong model? What happens with Opus or Haiku?</h3>
-  <p>With the Sonnet prompts unchanged, Opus at the candidate stage lost 0.18 HMR and a mostly-Haiku pipeline 0.17, both mostly in R_O. Our paper called the first 'all-Opus'; it was Opus at Stage 1 only, and I've corrected that. Our evaluator scored its own crashes as wrong answers, but the two drops survive however you count those. The per-stage differences don't, so I won't claim which stage needs the strong model. It's naive substitution — we didn't re-tune — so it says nothing about which model is better.</p>
+  <p>With the Sonnet prompts unchanged, Opus at the candidate stage lost 0.18 HMR and a mostly-Haiku pipeline 0.17, both mostly in R_O. Our paper called the first 'all-Opus'; it was Opus at Stage 1 only, and I've corrected that. Our evaluator scored its own crashes as wrong answers, but the two drops survive however you count those. What doesn't survive is the claim that the candidate stage is the most sensitive, so I won't claim which stage needs the strong model. It's naive substitution — we didn't re-tune — so it says nothing about which model is better.</p>
 </div>
 
 <div class="qa">
@@ -888,7 +873,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Is mean confidence matching mean accuracy just an aggregate coincidence?</h3>
-  <p>It could be. A near-zero mean calibration error can hide poor per-bin reliability. That's why the paper includes a reliability diagram, and it's on a backup slide. Confidence tracks accuracy across bins, not just on average.</p>
+  <p>It could be. A near-zero mean calibration error can hide poor per-bin reliability. Honestly, we can't show per-bin reliability: in the main run the answers sit at about 0.98 and are all correct, the refusals at 0.05 and are all wrong, and the middle bins are empty. What we can show is that the two groups separate cleanly.</p>
 </div>
 
 <div class="qa">

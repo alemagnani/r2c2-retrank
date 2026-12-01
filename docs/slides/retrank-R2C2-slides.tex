@@ -114,7 +114,7 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
             text width=0.82\textwidth,inner sep=6pt}]
 \node[s] (a) {\textbf{0--1.} Pool BITEM's passages, cross-encoder rerank, cap 50 $\to$ candidate answer + self-confidence};
 \node[s,below=of a] (b) {\textbf{1.5--3.} Re-rank for the candidate (keep 30) $\to$ 3--8 cited nuggets $\to$ entailment filter (drives \MNP)};
-\node[k,below=of b] (c) {\textbf{4. Independent verifier} --- re-derives the answer from the
+\node[k,below=of b] (c) {\textbf{4. Separate verifier} --- re-derives the answer from the
   \emph{entailed nuggets only}, no passages, and compares};
 \node[k,below=of c] (d) {\textbf{5. Confidence rule} --- no support $\Rightarrow$ refuse at 5;\;
   disagree $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4);\; agree $\Rightarrow$ model's own confidence};
@@ -133,7 +133,7 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \begin{itemize}\setlength\itemsep{0.3em}
   \item We picked the runs by scoring $\sim$40 candidates with \textbf{our own Claude judge on the
         65 official questions}, before official labels existed. (Our paper said val250 --- wrong;
-        val250 tuned only retrieval.) Re-selecting on half the topics: optimism $\approx$0.02
+        val250 tuned only retrieval and the no-LLM arm.) Re-selecting on half the topics: optimism $\approx$0.01--0.02
 \end{itemize}
 \vspace{0.4em}
 \centering
@@ -158,7 +158,7 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
   \item Official: $\RU\in[0.96,1.00]$ across our four runs, but $\RO\in[0.79,0.95]$ ---
         \HMR{} follows $\RO$
   \item Same on 16 development configurations: $\RU\in[0.79,0.98]$, $\RO\in[0.45,0.95]$
-  \item With only 3--4 wrong answers per run, \textbf{one confident error moves $\RO$ by $\sim$0.3}
+  \item AC-1/AC-2 have only 3 wrong answers: \textbf{one confident error moves $\RO$ by $\sim$0.3}
 \end{itemize}
 \vspace{0.6em}
 \begin{block}{}
@@ -233,7 +233,7 @@ Haiku at the candidate only & 0.892 & 0.75 & 0.944 & 0.836 & 0.93--0.95\\
 \vspace{0.5em}
 \begin{itemize}\setlength\itemsep{0.25em}
   \item Both swaps lose mostly in $\RO$; Opus answers almost as well but is confidently wrong more often
-  \item Per-stage differences don't survive the evaluator failures
+  \item Haiku at the candidate stage only: the drop mostly disappears once evaluator failures are fixed
   \item Naive substitution, not a capability ranking: we did not re-tune prompts
 \end{itemize}
 \end{frame}
@@ -264,7 +264,7 @@ gpt-4.1-mini & 0.40$\to$0.90 & $+$0.50$^\ast$\\
 \begin{itemize}
   \item Confidence still ranks answers well: AUC $\approx$ 0.80
   \item Accuracy does not survive: $\approx$ 0.52
-  \item What the LLM buys is \textbf{answers}, not the confidence signal
+  \item A usable confidence signal exists without an LLM; the big gap is \textbf{accuracy}
 \end{itemize}
 \end{block}
 \end{column}
@@ -279,13 +279,13 @@ gpt-4.1-mini & 0.40$\to$0.90 & $+$0.50$^\ast$\\
 \toprule
 Hypothesis & What we found\\
 \midrule
-Nuggets first, then the answer? & Same accuracy, $-0.29$ \HMR, all in $\RO$ (20 topics, preliminary)\\
+Nuggets first, then the answer? & Withdrawn: correctness was scored by word overlap, not a judge\\
 More passages help? & Probably not: 0.922$\to$0.874 under the same rule (suggestive)\\
 Re-rank the pool for the candidate? & $+0.085$, CI crosses zero (suggestive)\\
 Pick the pool per topic by verifier agreement? & Lowered \HMR: favours confidently wrong candidates\\
 Our layer on other teams' answers? & Withdrawn: label and cap came from the same call\\
 Variance-based uncertainty (MC-dropout, ensembles)? & Near chance (AUC 0.51--0.53); the point estimate carries the signal\\
-Is calibration only right on average? & Reliability diagram: holds per confidence bin (backup)\\
+Is calibration only right on average? & Can't tell: answers sit at $\sim$0.98, refusals at 0.05, middle bins empty\\
 Did synthetic topics help? & Used for retrieval and the no-LLM arm only; easier than real topics (always answerable), a rich calibrator overfit them\\
 \bottomrule
 \end{tabular}
@@ -301,7 +301,8 @@ Did synthetic topics help? & Used for retrieval and the no-LLM arm only; easier 
   \item AC-1/AC-2 refuse on disagreement; the paper described the cap rule
   \item ``All-Opus'' was Opus at the candidate stage only
   \item Evaluator failures were scored as wrong answers in our ablations
-  \item The transfer experiment is withdrawn
+  \item The transfer and nugget-first experiments are withdrawn (design flaws)
+  \item The reliability diagram shows separation, not per-bin calibration
   \item The \MNP{} lead is not significant against two teams, not one
 \end{itemize}
 \end{frame}
@@ -310,14 +311,14 @@ Did synthetic topics help? & Used for retrieval and the no-LLM arm only; easier 
 %% ---------------------------------------------------------------- 9:00 -- 9:40
 \begin{frame}{Open questions, for discussion}
 \begin{itemize}\setlength\itemsep{0.45em}
-  \item All labels are LLM-generated, $n=64$, and our tuning topics are Claude-generated:
+  \item All labels are LLM-generated, $n=64$, and we selected runs with our own Claude judge:
         how far does any of this hold with human judgments?
   \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the \hl{upper tail}
         of confidence. A three-valued verifier (cap 25 / 60 / unchanged) is too coarse there ---
         what is the right finer signal?
   \item The verifier shares the generator's model family. Would a cross-family verifier
         make agreement more informative?
-  \item How should \HMR{} be reported when a run has only 3--4 wrong answers?
+  \item How should \HMR{} be reported when a run has only 2--7 wrong answers?
   \item Would per-model prompt tuning close the Opus and Haiku gaps?
 \end{itemize}
 \end{frame}
@@ -346,15 +347,9 @@ Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are bu
 \centering
 \begin{tabular}{lccc}
 \toprule
-Team & Best \HMR & Best Acc & Best \MNP\\
+ & Best \HMR & Best Acc & Best \MNP\\
 \midrule
-\textbf{retrank} & \gd{0.974} & \gd{0.969} & \gd{0.840}\\
-WaterlooClarke & 0.761 & 0.938 & 0.686\\
-ORG (organisers) & 0.760 & 0.734 & 0.538\\
-slr2c2 & 0.729 & 0.547 & 0.173\\
-Error404 & 0.518 & 0.952 & 0.470\\
-BITEM & 0.492 & 0.922 & 0.781\\
-hit-u & 0.184 & 0.813 & 0.477\\
+retrank (first of 7 teams on each) & 0.974 & 0.969 & 0.840\\
 \bottomrule
 \end{tabular}
 \vspace{0.6em}
@@ -364,10 +359,11 @@ WaterlooClarke-AC-1 (randomised Tukey HSD, $B{=}5000$). \HMR{} and accuracy not 
 
 \begin{frame}{Backup: reliability, not just the mean}
 \centering
-\includegraphics[height=0.70\textheight]{../figures/fig_reliability.pdf}
+\includegraphics[height=0.64\textheight]{../figures/fig_reliability.pdf}
 \par\vspace{0.3em}
-{\small For AC-1, mean confidence 0.956 vs.\ accuracy 0.953 could hide poor per-bin reliability;
-this diagram checks all submitted runs per bin (main system AC-2 highlighted).}
+{\small Self-evaluated; main configuration (AC-2's answers, highlighted) plus three development
+configurations. For the main one only two bins are occupied: refusals at 0.05 (all wrong), answers
+at $\sim$0.98 (all correct). This shows separation, not per-bin reliability.}
 \end{frame}
 
 \begin{frame}{Backup: the exact confidence rules}

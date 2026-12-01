@@ -35,7 +35,13 @@ MAIN = json.load(open(os.path.join(BASE, "data/eval/ac_runs/bitem_only_refined_s
 KEPT = json.load(open(os.path.join(BASE, "data/eval/ac_runs/bitem_only_refined_sonnet_A_recovered.json")))["per_question"]
 
 
+# Labels for the two topics the verifier refused (match_score 0), which the main run never judged.
+# 0065: from the recovered self-evaluation of the same answer. 0039: that self-evaluation crashed,
+# so the label comes from a factual check ("8636" days; the saved dates give 8605) -> wrong.
+# Official per-topic labels are not available; official AC-3 accuracy/R_O are consistent with this.
 LABEL_MS0 = {"0039": False, "0065": True}
+assert KEPT["0065"]["correct"] is True
+assert str(KEPT["0039"].get("answer_reason", "")).startswith("Stage B failed")
 VERIFIER_CRASHED = {"0039"}
 OFFICIAL_OMITTED = {"0025"}
 

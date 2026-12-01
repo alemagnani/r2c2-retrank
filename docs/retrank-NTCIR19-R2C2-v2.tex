@@ -31,7 +31,7 @@
 
 \begin{abstract}
 \textbf{Revised version (December 2026).} This version corrects the camera-ready paper after an
-audit of our own code and outputs; every change is listed in Section~\ref{sec:corrections}.
+audit of our own code and outputs; every correction is summarised in Section~\ref{sec:corrections}.
 The official results are unchanged; several statements about how the system was tuned and
 what drove its confidence were wrong.
 
@@ -44,11 +44,11 @@ scores among 25 runs from 7 teams ($0.868$--$0.974$), and placed first on Accura
 other teams' passages. The answering pipeline is answer-first with a separate verifier that
 re-derives the answer from entailed nuggets. An audit shows that, in our two best runs, the
 confidence rule changed the outcome on only two topics, one of them through a verifier API
-failure that refused a wrong answer: with only three or four wrong answers per run, \HMR{} is
-decided by a handful of topics. Configuration choices were made by self-evaluating candidate
+failure that refused a wrong answer: with only two to seven wrong answers per run (three in
+our two best), \HMR{} is decided by a handful of topics. Configuration choices were made by self-evaluating candidate
 runs on the 65 official topics (before official labels existed), not on held-out synthetic
 topics as the camera-ready stated; a split-half analysis puts the resulting optimism at about
-$0.02$ \HMR{} within the candidate set, a lower bound. Our Claude self-evaluator reproduces the
+$0.01$--$0.02$ \HMR{} within the candidate set, a lower bound. Our Claude self-evaluator reproduces the
 official \HMR{} of our two main runs to $0.0004$ (in-sample) but agrees only weakly on five
 held-out runs. The cleanest evidence that a verifier-based confidence cap helps is a base-model
 swap: on three GPT models, with answers and labels held fixed, the cap raised \HMR{} in all
@@ -84,7 +84,7 @@ camera-ready version attributed our result mainly to a verifier-anchored confide
 The audit in Section~\ref{sec:whatdid} shows that in our best runs that layer acted on two
 topics only; our result rests on high accuracy, high and mostly well-placed self-confidence,
 and refusals on four topics, one of which was caused by an API failure. Because \HMR{} with
-only three or four wrong answers is decided by a handful of topics, we now present the
+only a few wrong answers is decided by a handful of topics, we now present the
 mechanism evidence with that fragility in view.
 
 \paragraph{The LLM-judging question, up front.} All R2C2 relevance labels are LLM-generated
@@ -107,7 +107,7 @@ and a base-model swap.
     runs used other teams' passages (\S\ref{sec:pool}).
   \item Checks against LLM-based evaluation: self-evaluator agreement (in-sample and held
     out), model-tier substitutions, a base-model swap onto three GPT models under a fixed GPT
-    judge (3/3 positive, one significant), and a no-LLM lower bound (\S\ref{sec:judge},
+    judge (3/3 positive, one significant), and an encoder-only (no-LLM) baseline (\S\ref{sec:judge},
     \S\ref{sec:nollm}), with the design flaws we found stated (\S\ref{sec:corrections}).
 \end{enumerate}
 
@@ -176,7 +176,9 @@ released on 1 August, so the official \emph{labels} were never seen, but the off
 To size the effect we repeated the selection on random halves of the topics (2,000 splits):
 choosing the best of 38 saved candidates on one half and scoring it on the other gives
 self-evaluated \HMR{} $0.978$ on the selection half and $0.960$ on the held-out half, an
-optimism of about $0.018$; the same configuration is chosen in 88\% of splits. This is a lower
+optimism of about $0.018$; the same configuration is chosen in 88\% of splits. The figure
+depends on analysis choices: $0.010$ on the 64 officially scored topics and $0.014$ if
+self-evaluator failures are counted as correct. It is also a lower
 bound: the candidates themselves were built adaptively from full-topic scores, and the
 refusal-rule sweep is not included.
 
@@ -245,15 +247,18 @@ confidence $0.956$ vs.\ accuracy $0.953$); the one other well-calibrated team,
 WaterlooClarke, tracks less tightly and at lower \HMR. Because a near-zero \emph{mean}
 calibration error
 ($+0.003$) can coexist with poor per-level reliability, we also report a reliability
-diagram (Fig.~\ref{fig:reliability})~\cite{guo2017}: confidence tracks accuracy across
-bins, keeping $\RO$ and $\RU$ simultaneously high.
+diagram (Fig.~\ref{fig:reliability})~\cite{guo2017}. It shows separation rather than
+fine-grained calibration: in the main configuration the four refusals sit at confidence
+$0.05$ and are all wrong, the 61 answers average $0.98$ and are all correct (self-eval), and
+every intermediate bin is empty.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\columnwidth]{figures/fig_reliability.pdf}
-\caption{Reliability diagram for retrank's submitted runs (main system AC-2 highlighted):
-reported confidence vs.\ empirical accuracy per bin. Confidence tracks accuracy
-(near-diagonal), not merely in the mean.}
+\caption{Reliability diagram (self-evaluated, 65 topics) for the main configuration
+(AC-2's answers, highlighted) and three development configurations; confidence vs.\
+accuracy per bin. For the main configuration only the lowest and highest bins are
+occupied, so the figure shows separation of refusals from answers, not per-bin reliability.}
 \label{fig:reliability}
 \end{figure}
 
@@ -268,7 +273,7 @@ the official topics) $\RU$ occupies a narrow high band ($[0.79,0.98]$) while $\R
 widely ($[0.45,0.95]$), so at this operating point \HMR{} is far more sensitive to $\RO$. The
 official scores agree: across our four submitted runs $\RU\in[0.96,1.00]$ but
 $\RO\in[0.79,0.95]$, and \HMR{} tracks $\RO$. With so few wrong answers, $\RO$ is an average
-over three or four topics, so it moves in large steps (\S\ref{sec:whatdid}). The practical lesson for confidence-scored RAG is therefore asymmetric:
+over two to seven topics (three in AC-1/AC-2), so it moves in large steps (\S\ref{sec:whatdid}). The practical lesson for confidence-scored RAG is therefore asymmetric:
 \emph{engineer to suppress confident errors, not to make correct answers more confident.}
 
 \paragraph{What overconfidence looks like.} BITEM's best-\HMR{} run (BITEM-AC-2, the run in
@@ -343,8 +348,9 @@ self-confidence alone, 63 topics have an answer and only one of them (0039) is w
 the large difference between ``self-confidence only'' and the submitted rules comes from that one topic, 0039, whose
 refusal was caused by an API failure rather than by the verifier's judgment; the one genuine
 verifier intervention (0065) refused a correct answer. A paired topic bootstrap ($B{=}5000$) of
-refuse-vs-self-confidence gives $+0.17$ \HMR{} with 95\% CI $[-0.02, +0.78]$. Third, with three
-or four wrong answers per run, one confident error moves $\RO$ by about $0.3$: \HMR{} at this
+refuse-vs-self-confidence gives $+0.17$ \HMR{} with 95\% CI $[-0.02, +0.78]$ (self-eval, $n{=}65$;
+on the 64 official topics $+0.28$, CI $[-0.02,+0.78]$). Third, with three wrong answers
+(AC-1/AC-2), one confident error moves $\RO$ by about $0.3$: \HMR{} at this
 accuracy level is decided by a handful of topics, and our first place on \HMR{} should be read
 with that in mind. The rule's value is better measured where errors are more numerous
 (\S\ref{sec:gptswap}).
@@ -412,8 +418,9 @@ multiplicity-adjusted; we label the evidence grade accordingly.
   \item[Suggestive.] Answer-conditional pool refinement helps ($+0.085$, CI
     $[-0.045,+0.44]$); a strong single-team pool beats naive multi-team pooling
     ($-0.11$, CI $[-0.46,+0.04]$).
-  \item[Preliminary.] Answer-first beats nugget-first on a 20-topic head-to-head (equal
-    accuracy, $-0.29$ \HMR{} for nugget-first, \emph{entirely} attributable to $\RO$).
+  \item[Withdrawn.] The camera-ready reported an answer-first vs.\ nugget-first
+    head-to-head. Nugget-first correctness was assigned by token overlap with the
+    answer-first answer, not by a judge, so the comparison is not valid; we no longer report it.
 \end{description}
 \noindent \emph{Correction:} the camera-ready version said verifier-based abstention adds
 nothing on the BITEM pool. On that pool, refusing on \texttt{match\_score}$=0$ instead of
@@ -422,7 +429,7 @@ difference comes from two topics, one of them an API failure (\S\ref{sec:whatdid
 
 \section{Robustness to LLM-Based Evaluation}
 \label{sec:judge}
-Every R2C2 team used large language models: the task is LLM-based RAG and the rules place
+The task is LLM-based RAG and the rules place
 no restriction on model choice, so using an LLM --- Claude included --- is not an advantage
 anyone can contest. The legitimate questions are therefore not about \emph{permission} but
 about \emph{validity} and \emph{attribution}: (i) whether an evaluation whose ground truth
@@ -500,7 +507,7 @@ version answered this by saying we tuned only on val250. We did not: the AC conf
 refusal rule were chosen by self-evaluating candidate runs on the 65 official topics
 (\S\ref{sec:method}). The official labels were not available, so the selection could not fit
 them directly, and a split-half re-selection suggests the optimism within the candidate set is
-about $0.02$ \HMR. The self-vs-official agreement of $0.0004$ is on the selected runs, so it is
+about $0.01$--$0.02$ \HMR. The self-vs-official agreement of $0.0004$ is on the selected runs, so it is
 corroboration, not held-out evidence.
 
 \paragraph{Is the confidence rule model-agnostic?} Section~\ref{sec:whatdid} shows our own
@@ -611,12 +618,10 @@ Per-answer calibration degrades as the committee grows (margin AUC $0.85$ at two
 answerers to $0.74$ at five; Table~\ref{tab:nollm}), so \HMR{} peaks at a two-model
 committee. With its tuned abstention threshold the committee scores \HMR{} $0.66$ \emph{under our
 self-evaluator}. Because this is a surrogate score, not an official run, we do not insert it
-into the official ranking; but scored by the \emph{same} self-evaluator, the committee
-(\HMR{} $0.66$, Acc $0.52$) draws level with the far more accurate BITEM (\HMR{} $0.62$
-under the same judge, Table~\ref{tab:heldout}; Acc $0.92$, Table~\ref{tab:transfer}). This is the calibration thesis in
-miniature: a \emph{calibrated but inaccurate} system matches
-an \emph{accurate but overconfident} one, under a fixed judge, precisely because \HMR{}
-rewards the alignment of confidence with correctness, not correctness itself.
+into the official ranking or compare it with other teams' runs, which we scored with
+different evaluator procedures. What the arm shows is that an encoder-only system's
+confidence separates right from wrong answers (margin AUC up to $0.85$) even though its
+accuracy is far lower.
 
 \paragraph{Which non-LLM techniques help?} Table~\ref{tab:sweep} sweeps the
 techniques available without a generative model. \emph{Confidence is aleatoric and
@@ -637,10 +642,10 @@ $0.14$ accuracy (from our experiment notes; not reproduced from saved outputs).
 reaches only $0.48$, \emph{below} the extractive committee, over-generalising where
 extraction stays precise.
 
-\textbf{So the LLM's measured contribution is answer accuracy at scale} --- not the
-confidence layer, and not, in these experiments, alignment with an LLM judge. ``You only won because you
-used a strong LLM'' reduces to ``the LLM answers harder questions,'' which is the
-task.
+\textbf{So, descriptively, the largest gap between the two arms is answer accuracy}
+($0.52$ vs.\ $0.94$); a usable confidence signal exists without an LLM. The no-LLM arm
+replaces the answerer, the evidence, the confidence features and the abstention mechanism
+at once, so it does not isolate the contribution of any one of them.
 
 \paragraph{Statistical power.} Following Sakai's advocacy for reporting significance
 and power rather than bare point estimates~\cite{sakai-reform,sakai-sigtest}, we
@@ -653,7 +658,8 @@ $80\%$ power is $\approx0.15$ --- above the observed gain --- so this collection
 power to detect an effect of the observed size; the result is inconclusive, not a
 demonstrated null. We therefore report it as a trend; only the $0.52\!\to\!0.94$
 committee-vs-LLM accuracy gap (both self-evaluated on $n{=}65$) far exceeds the detectable
-threshold, so it is robust to the judge and to the $64$-vs-$65$-topic denominator.
+threshold; both arms were scored by one Claude evaluator, so we have not tested whether it
+holds under a different judge.
 
 \paragraph{Per-topic failure analysis.} Following the organisers' request for
 per-topic analysis, we heuristically type the 65 questions (rule-based, no LLM) and
@@ -758,8 +764,8 @@ We are deliberately conservative about what the result does and does not show.
   \item \textbf{The AC configuration was selected on the official topics.} Using our own
     judge's labels, before official labels existed (\S\ref{sec:method}). val250, itself
     Claude-generated, was used only for retrieval and the no-LLM calibrator.
-  \item \textbf{\HMR{} at high accuracy rests on a handful of topics.} Our runs have three or
-    four wrong answers; one topic decided by an API failure moves official \HMR{} by $0.17$--$0.20$
+  \item \textbf{\HMR{} at high accuracy rests on a handful of topics.} Our runs have two to
+    seven wrong answers officially (three in AC-1/AC-2); one topic decided by an API failure moves official \HMR{} by $0.17$--$0.20$
     (\S\ref{sec:whatdid}).
   \item \textbf{Cross-system evidence is limited.} The base-model swap
     (\S\ref{sec:gptswap}) is the clean test (3/3 positive, one significant, GPT judge); the
@@ -772,8 +778,7 @@ We are deliberately conservative about what the result does and does not show.
     free. The ``all-Opus'' run used Opus only at Stage 1, and the
     ``all-Haiku'' run kept Stage 3 on Sonnet (\S\ref{sec:judge}).
   \item \textbf{Small sample and evidence grades.} $n=64$ topics. Some findings are
-    suggestive (answer-conditional refinement, CIs cross zero) or preliminary
-    (answer-first vs.\ nugget-first, 20 topics); we mark them as such rather than
+    suggestive (answer-conditional refinement, CIs cross zero); we mark them as such rather than
     headlining them.
   \item \textbf{The confidence signal is coarse, and that is now the binding
     constraint.} Our rules (\S\ref{sec:repro}) map a three-valued \texttt{match\_score} to
@@ -860,8 +865,8 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
 \begin{enumerate}
   \item \textbf{Tuning.} The AC configuration and refusal rule were chosen by self-evaluation
     on the 65 official topics, not on val250 (\S\ref{sec:method}).
-  \item \textbf{Stage-5 rule.} AC-1 and AC-2 refuse on \texttt{match\_score}$=0$; only AC-3
-    and AC-4 use the 25/60 cap. The 60 cap never fired in the main run (\S\ref{sec:repro}).
+  \item \textbf{Stage-5 rule.} AC-1 and AC-2 refuse on \texttt{match\_score}$=0$; AC-1 then sets
+    every answered topic to confidence 100; only AC-3 and AC-4 use the 25/60 cap. The 60 cap never fired in the main run (\S\ref{sec:repro}).
   \item \textbf{What drove the main runs.} The rule acted on two topics; one refusal was
     caused by a Stage-4 API failure recorded as \texttt{match\_score}$=0$ (\S\ref{sec:whatdid}).
   \item \textbf{Model ablations.} ``All-Opus'' was Opus at Stage 1 only; ``all-Haiku'' kept
@@ -887,6 +892,17 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
     saved outputs (\S\ref{sec:nollm}).
   \item \textbf{Topic counts.} Official metrics are over 64 topics for most runs; some
     other teams' runs were scored on fewer.
+  \item \textbf{Nugget-first comparison.} Withdrawn: nugget-first correctness was set by token
+    overlap with the answer-first answer, and accuracy was not equal ($0.90$ vs.\ $0.95$)
+    (\S\ref{sec:ablations}).
+  \item \textbf{Reliability figure.} It shows the main configuration and three development
+    configurations, not the four submitted runs, and only two bins are occupied for the main
+    configuration; the per-bin reliability claim is withdrawn (\S\ref{sec:results}).
+  \item \textbf{No-LLM vs.\ BITEM.} The ``same judge'' comparison used different evaluator
+    procedures and is withdrawn, as are the claims that the LLM's contribution is accuracy
+    alone and that the accuracy gap is robust to the judge (\S\ref{sec:nollm}).
+  \item \textbf{Number of wrong answers.} Officially two to seven per run (AC-3: 2, AC-1/AC-2:
+    3, AC-4: 7), not ``three or four''.
 \end{enumerate}
 
 \begin{thebibliography}{99}
