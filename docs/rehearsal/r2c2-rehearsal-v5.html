@@ -1,0 +1,985 @@
+<title>R2C2 Rehearsal Pack v5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: a speaker's script — mono timing rail at the left of each beat,
+   content kept to a readable measure, five hash-routed sections. */
+:root{
+  --paper:#f2f4f7;
+  --card:#ffffff;
+  --ink:#16233c;
+  --ink-soft:#44546f;
+  --muted:#6b7a92;
+  --rule:#d7dde6;
+  --rail:#16233c;
+  --warn:#8d3a1e;
+  --warn-bg:#fbeee9;
+  --good:#1d5a3e;
+  --good-bg:#e8f2ec;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151f;
+    --card:#19202d;
+    --ink:#e6ecf5;
+    --ink-soft:#b3c0d4;
+    --muted:#8494ab;
+    --rule:#2b3545;
+    --rail:#8fa6c9;
+    --warn:#eda184;
+    --warn-bg:#2d1b14;
+    --good:#8ed3ad;
+    --good-bg:#12271d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10151f;
+  --card:#19202d;
+  --ink:#e6ecf5;
+  --ink-soft:#b3c0d4;
+  --muted:#8494ab;
+  --rule:#2b3545;
+  --rail:#8fa6c9;
+  --warn:#eda184;
+  --warn-bg:#2d1b14;
+  --good:#8ed3ad;
+  --good-bg:#12271d;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:1.0625rem;
+  line-height:1.6;
+  margin:0;
+}
+.wrap{
+  max-width:52rem;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 4rem;
+}
+
+/* ---------- header ---------- */
+header{padding-block:2.25rem 1.25rem;border-bottom:1px solid var(--rule)}
+h1{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:clamp(1.5rem,4.5vw,2.1rem);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin:0 0 .5rem;
+  text-wrap:balance;
+}
+.slot{
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem .9rem;
+  margin-top:.75rem;
+}
+.slot b{color:var(--ink-soft);font-weight:500}
+.dl a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+
+/* ---------- thesis ---------- */
+.thesis{
+  margin-top:1.5rem;
+  padding:1.25rem 1.4rem;
+  background:var(--card);
+  border-left:3px solid var(--rail);
+  font-size:1.2rem;
+  line-height:1.45;
+  font-weight:500;
+}
+.thesis span{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;font-weight:600}
+
+/* ---------- tabs ---------- */
+nav{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  background:var(--paper);
+  z-index:5;
+  display:flex;
+  gap:.3rem;
+  flex-wrap:wrap;
+  padding-block:.7rem;
+  border-bottom:1px solid var(--rule);
+  margin-bottom:2rem;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+nav button{
+  font-family:var(--sans);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:var(--muted);
+  background:none;
+  border:1px solid transparent;
+  border-radius:3px;
+  padding:.4rem .7rem;
+  cursor:pointer;
+}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected="true"]{background:var(--rail);color:var(--paper);border-color:var(--rail)}
+nav button:focus-visible{outline:2px solid var(--rail);outline-offset:2px}
+
+/* ---------- beats ---------- */
+h2{
+  font-family:var(--sans);
+  font-size:.74rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+  margin:2.75rem 0 1rem;
+  padding-bottom:.45rem;
+  border-bottom:1px solid var(--rule);
+}
+h2:first-child{margin-top:0}
+.beat{
+  display:grid;
+  grid-template-columns:4.1rem 1fr;
+  gap:0 1.1rem;
+  padding-block:1.35rem;
+  border-bottom:1px solid var(--rule);
+}
+.beat:last-child{border-bottom:none}
+.mark{
+  font-family:var(--mono);
+  font-size:.82rem;
+  font-weight:500;
+  color:var(--rail);
+  padding-top:.2rem;
+  font-variant-numeric:tabular-nums;
+}
+.mark small{display:block;font-size:.66rem;color:var(--muted);margin-top:.15rem;letter-spacing:.02em}
+.beat h3{
+  font-family:var(--sans);
+  font-size:1.03rem;
+  font-weight:600;
+  margin:0 0 .5rem;
+  line-height:1.3;
+  text-wrap:balance;
+}
+.line{
+  font-size:1.08rem;
+  font-style:italic;
+  color:var(--ink);
+  margin:0 0 .75rem;
+  padding-left:.8rem;
+  border-left:2px solid var(--rule);
+}
+.beat ul{margin:.5rem 0 0;padding-left:1.1rem}
+.beat li{margin-bottom:.4rem}
+.beat li::marker{color:var(--muted)}
+.beat p{margin:.5rem 0 0}
+@media (max-width:560px){
+  .beat{grid-template-columns:1fr;gap:.4rem}
+  .mark{padding-top:0;display:flex;gap:.6rem;align-items:baseline}
+  .mark small{margin-top:0}
+}
+
+/* ---------- flags ---------- */
+.flag{
+  margin-top:.8rem;
+  padding:.65rem .85rem;
+  border-radius:3px;
+  font-size:.95rem;
+  line-height:1.5;
+}
+.flag b{font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.25rem;font-weight:700}
+.careful{background:var(--warn-bg);color:var(--warn)}
+.careful b{color:var(--warn)}
+.land{background:var(--good-bg);color:var(--good)}
+.land b{color:var(--good)}
+.flag .n{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;margin:1rem 0;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:30rem}
+th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--rule)}
+th{font-family:var(--sans);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.86rem}
+tr:last-child td{border-bottom:none}
+tr.us td{font-weight:600}
+tr.us td:first-child::before{content:"▸ ";color:var(--rail)}
+
+/* ---------- qa ---------- */
+.qa{padding-block:1.3rem;border-bottom:1px solid var(--rule)}
+.qa:last-child{border-bottom:none}
+.qa h3{
+  font-family:var(--sans);
+  font-size:1rem;
+  font-weight:600;
+  margin:0 0 .6rem;
+  line-height:1.35;
+}
+.qa h3::before{content:"Q ";font-family:var(--mono);color:var(--muted);font-weight:500}
+.qa p{margin:.5rem 0}
+.qa p:first-of-type::before{content:"A ";font-family:var(--mono);color:var(--muted);font-weight:500}
+
+/* ---------- depth cards ---------- */
+.depth{background:var(--card);border:1px solid var(--rule);padding:1.1rem 1.25rem;margin-bottom:1.1rem}
+.depth h3{font-family:var(--sans);font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .6rem}
+.depth p{margin:0 0 .6rem}
+.depth p:last-child{margin-bottom:0}
+.depth ul,.depth ol{margin:0 0 .6rem;padding-left:1.15rem}
+.depth li{margin-bottom:.45rem}
+.depth li::marker{color:var(--muted)}
+.depth .n,.flag .n{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+.flag ul{margin:.3rem 0 0;padding-left:1.1rem}
+.flag li{margin-bottom:.3rem}
+
+/* ---------- panel map ---------- */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1.2rem 0}
+.col{background:var(--card);border:1px solid var(--rule);padding:1rem;min-width:0}
+.col h4{font-family:var(--mono);font-size:.74rem;color:var(--rail);margin:0 0 .6rem;letter-spacing:.04em;font-weight:600}
+.col ol{margin:0;padding-left:1.15rem;font-size:.95rem}
+.col li{margin-bottom:.55rem}
+.col li::marker{color:var(--muted);font-family:var(--mono);font-size:.8rem}
+
+em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;font-variant-numeric:tabular-nums}
+.foot{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <h1>R2C2 Rehearsal Pack v5</h1>
+  <div class="slot">
+    <span><b>Wed 9 Dec</b> · 13:20–14:20 · Room 2</span>
+    <span><b>12 min</b> (10 talk + 2 Q&amp;A)</span>
+    <span><b>4th of 4</b> in the session</span>
+    <span>Posters <b>Tue 8 Dec 12:30</b> · 3F Cafeteria</span>
+  </div>
+  <div class="slot dl">
+    <span>Download: <a href="NTCIR19-R2C2-MagnaniA-poster.pdf" target="_blank" rel="noopener" data-save>Poster PDF (A0, print-ready)</a></span>
+    <span><a href="retrank-R2C2-slides.pdf" target="_blank" rel="noopener" data-save>Slides PDF (16:9, 16 pp)</a></span>
+  </div>
+  <div class="thesis">
+    <span>The whole talk in one sentence</span>
+    Our retrieval came last, so we built on another team's passages. At high accuracy,
+    HMR is decided by a handful of topics — check what your confidence rule actually does.
+  </div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-view="paper" aria-selected="true">Paper &amp; setup</button>
+  <button role="tab" data-view="talk" aria-selected="false">The 10-minute talk</button>
+  <button role="tab" data-view="poster" aria-selected="false">At the poster</button>
+  <button role="tab" data-view="numbers" aria-selected="false">Numbers cold</button>
+  <button role="tab" data-view="qa" aria-selected="false">Q&amp;A</button>
+</nav>
+
+<!-- ===================== PAPER ===================== -->
+<section id="view-paper">
+
+<div class="flag careful"><b>Read this first: we found errors in our own paper</b>
+  Auditing our code and outputs on 1 Dec showed that the camera-ready paper misstates how the runs were tuned, which confidence rule AC-1/AC-2 used, what the "all-Opus" run was, and how the transfer experiment worked. A corrected version is in <span class="n">docs/retrank-NTCIR19-R2C2-v2.tex</span>; the evidence is in <span class="n">docs/AUDIT_2026-12-01.md</span>. Everything below follows the corrected version. The official results are unchanged.
+</div>
+
+<div class="flag careful"><b>Tone</b>
+  Talk about how we ran it and how we checked it. Minimal comparisons with other teams. Name BITEM only to thank them for the passages.
+</div>
+
+<h2>The competition — what R2C2 is</h2>
+
+<div class="depth">
+  <h3>NTCIR-19 R2C2 · "RAG Responses: Confident and Correct?"</h3>
+  <ul>
+    <li><strong>Two subtasks, run in sequence.</strong> Phase 1 is passage retrieval (PR). Phase 2 is answering with confidence (AC), where teams may answer using passages from <em>any</em> team's PR run.</li>
+    <li><strong>Corpus.</strong> Movie articles from Wikipedia and Wookieepedia.</li>
+    <li><strong>Topics.</strong> 65 official questions; topic 0025 was dropped from official scoring, so official numbers are over <span class="n">64</span> (a few other teams' runs over fewer). Our self-evaluations use all 65.</li>
+    <li><strong>Ground truth is LLM-generated</strong> (Qwen-3.5 and GPT-5.5).</li>
+    <li><strong>Size.</strong> 7 teams; 22 PR runs, 25 AC runs.</li>
+  </ul>
+</div>
+
+<div class="cols">
+  <div class="col">
+    <h4>PR — passage retrieval</h4>
+    <ol>
+      <li>Up to 20 ranked passages per question; no length cap.</li>
+      <li>Scored after AC by nDCG@20; a passage's grade is how many relevant nuggets AC runs drew from it.</li>
+    </ol>
+  </div>
+  <div class="col">
+    <h4>AC — answering with confidence</h4>
+    <ol>
+      <li>One answer, a confidence 0–100, and nuggets citing passages from any team's PR run.</li>
+      <li>Up to 4 runs. Metrics: Accuracy, MNP (share of cited nuggets judged relevant), HMR.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>HMR, exactly</h2>
+
+<div class="depth">
+  <h3>The definitions</h3>
+  <p>Each answer has confidence <em class="t">c</em> in [0, 1]. <em class="t">W</em> = topics answered wrongly, <em class="t">C</em> = topics answered correctly.</p>
+  <ul>
+    <li><em class="t">R_O = 1 − (sum of c over W) / |W|</em>: one minus the average confidence on wrong answers (1 if nothing is wrong).</li>
+    <li><em class="t">R_U = (sum of c over C) / |C|</em>: the average confidence on right answers (1 if nothing is right).</li>
+    <li><em class="t">HMR = 2 · R_O · R_U / (R_O + R_U)</em>.</li>
+  </ul>
+  <p>Our evaluator implements exactly this (<span class="n">src/eval/hmr.py</span>) and reproduces the official HMR of AC-1, AC-2 and AC-3 from the same answers.</p>
+</div>
+
+<div class="depth">
+  <h3>Worked example, and why few errors make HMR jumpy</h3>
+  <ul>
+    <li>10 topics, 9 right, 1 wrong, confidence 0.9 everywhere: <em class="t">R_U = 0.9</em>, <em class="t">R_O = 0.1</em>, <em class="t">HMR = 0.18</em>.</li>
+    <li>Same answers, the wrong one at 0.25: <em class="t">R_O = 0.75</em>, <em class="t">HMR ≈ 0.82</em>.</li>
+    <li>Everything at 0.25: <em class="t">R_U = 0.25</em>, <em class="t">HMR = 0.375</em>.</li>
+  </ul>
+  <p><strong>R_O is an average over the wrong answers only.</strong> Our runs have 3–4 wrong answers, so one confident error moves R_O by about 0.3. That is the single most important thing to understand about our result (see "What the rule actually did" below).</p>
+</div>
+
+<h2>Phase 1 (retrieval): what we did</h2>
+
+<div class="depth">
+  <h3>retrank-PG-1…4 (24 Apr 2026)</h3>
+  <ol>
+    <li><strong>Rebuild articles</strong> from the organisers' passage metadata.</li>
+    <li><strong>Segment</strong> into sliding windows of ≤ <span class="n">200</span> characters, stride ~16 words, min 50: <span class="n">2,529,673</span> windows from <span class="n">551,653</span> articles.</li>
+    <li><strong>BM25</strong> (BM25S) pools of 200 or 500.</li>
+    <li><strong>Cross-encoder rerank</strong> (ms-marco-MiniLM-L-12-v2).</li>
+    <li><strong>Diversity selection</strong> to 20 (Jaccard overlap or MMR, ≤3 per article; top-k control).</li>
+    <li><strong>Tuned on val250</strong>, 248 synthetic topics we generated, with a Claude judge counting distinct answer facts. (This is the one place val250 tuned the LLM-era system.)</li>
+    <li>Dense retrieval and a LoRA bi-encoder didn't help.</li>
+  </ol>
+</div>
+
+<div class="flag careful"><b>What went wrong</b>
+  <ul>
+    <li>Last of 22, nDCG@20 <span class="n">0.09–0.11</span> (top 0.44).</li>
+    <li>Partly self-inflicted: the 200-character cap was never a rule; we misread the 200-character <span class="n">text_snippet</span> preview as the limit. Organiser reference passages average ~2,300 characters; ours 181–200.</li>
+    <li>Synthetic validation couldn't see it: it only compared our own short windows. Synthetic topics were also easier (generated from the corpus, always answerable): 26% of real topics found no nugget vs 7.7% of synthetic ones.</li>
+    <li>PR is graded by AC citations, and no AC run cited ours.</li>
+    <li>So in phase 2: AC-1/2/3 cite only BITEM-PG-1 and PG-2; AC-4 several teams; none ours.</li>
+  </ul>
+</div>
+
+<h2>Phase 2 (answering): what we did</h2>
+
+<div class="depth">
+  <h3>The pipeline behind retrank-AC-1…4 (15 May 2026)</h3>
+  <ol>
+    <li><strong>Stage 0 · Pool.</strong> BITEM-PG-1 + PG-2, deduplicated by (article, first 64 characters), cross-encoder rerank, cap 50.</li>
+    <li><strong>Stage 1 · Candidate.</strong> Sonnet 4.6 returns an answer and its own confidence, from the passages only.</li>
+    <li><strong>Stage 1.5 · Refine.</strong> Re-rank the pool for question + candidate; keep 30.</li>
+    <li><strong>Stage 2 · Nuggets.</strong> 3–8 atomic claims supporting the candidate, each citing a passage.</li>
+    <li><strong>Stage 3 · Entailment filter.</strong> Drop nuggets their passage doesn't support (drives MNP).</li>
+    <li><strong>Stage 4 · Verifier.</strong> Sonnet derives an answer from the surviving nuggets only; a <strong>Haiku 4.5</strong> call compares it with the candidate: match 0 / 1 / 2. <strong>An API failure here was recorded as match 0.</strong></li>
+    <li><strong>Stage 5 · Confidence rule.</strong> All runs: no entailed nuggets or empty answer → "I don't know", 5. Then:
+      <ul>
+        <li><strong>AC-2:</strong> match 0 → "I don't know", 5; otherwise the model's own confidence.</li>
+        <li><strong>AC-1:</strong> as AC-2, then every answered topic at 100.</li>
+        <li><strong>AC-3, AC-4:</strong> match 0 → cap 25, match 1 → cap 60, match 2 → unchanged.</li>
+      </ul>
+    </li>
+  </ol>
+  <p>The camera-ready described only the cap rule, as if it applied to every run. In the main run the verifier gave match 2 on 61 topics and 0 on 4; the 60 cap never fired.</p>
+</div>
+
+<div class="depth">
+  <h3>How the runs were actually chosen</h3>
+  <ul>
+    <li><strong>Correction:</strong> the paper said thresholds were chosen on val250 and the official topics were never used. In fact we built ~40 candidate runs on the 65 official topics (4–9 May), scored them with our Claude self-evaluator, and picked the four runs and the refusal rule from those scores. The 25/60 caps were set by hand.</li>
+    <li><strong>What mitigates it:</strong> official labels came out on 1 Aug, so we never saw them; we selected on the test <em>questions</em>, scored by our own judge.</li>
+    <li><strong>How much it inflated things:</strong> choosing the best of 38 saved candidates on half the topics and scoring on the other half (2,000 splits): 0.978 on the selection half, 0.960 on the held-out half, optimism ≈ <span class="n">0.018</span>; the same configuration wins 88% of splits. This is a lower bound: the candidates themselves were built from full-topic scores, and the refusal sweep isn't included.</li>
+  </ul>
+  <div class="scroll"><table>
+  <thead><tr><th>Run</th><th>What it is</th><th class="num">R_O</th><th class="num">R_U</th><th class="num">Acc</th><th class="num">HMR</th></tr></thead>
+  <tbody>
+  <tr><td>AC-1</td><td>AC-2's answers, answered topics at 100</td><td class="num">0.95</td><td class="num">1.00</td><td class="num">0.953</td><td class="num">0.974</td></tr>
+  <tr><td>AC-2</td><td>main system, refuse on match 0</td><td class="num">0.95</td><td class="num">0.976</td><td class="num">0.953</td><td class="num">0.963</td></tr>
+  <tr><td>AC-3</td><td>main system, cap 25/60</td><td class="num">0.85</td><td class="num">0.964</td><td class="num">0.969</td><td class="num">0.903</td></tr>
+  <tr><td>AC-4</td><td>wider multi-team pool, cap</td><td class="num">0.79</td><td class="num">0.962</td><td class="num">0.891</td><td class="num">0.868</td></tr>
+  </tbody></table></div>
+  <p>Official, 64 topics. Best MNP 0.840. If asked: first on all three; only MNP was tested for significance, and its lead is not significant against BITEM's runs or WaterlooClarke-AC-1.</p>
+</div>
+
+<h2>What the confidence rule actually did</h2>
+
+<div class="depth">
+  <h3>Two topics decide it</h3>
+  <ul>
+    <li><strong>0020, 0025:</strong> no entailed nuggets → refused under every rule.</li>
+    <li><strong>0039</strong> "8636 days" (correct: 8,605): wrong, model confidence 90. The verifier's Stage-4 call <strong>failed with an API error</strong>, recorded as match 0 → refused in AC-2.</li>
+    <li><strong>0065</strong>: correct, confidence 82. A genuine verifier disagreement → refused in AC-2 (a correct answer thrown away).</li>
+  </ul>
+  <div class="scroll"><table>
+  <thead><tr><th>Same answers, confidence rule</th><th class="num">Official HMR (64)</th><th class="num">Self-eval (65)</th></tr></thead>
+  <tbody>
+  <tr><td>Model's own confidence only</td><td class="num">0.682</td><td class="num">0.791</td></tr>
+  <tr><td>Cap 25/60 (= AC-3)</td><td class="num">0.903</td><td class="num">0.922</td></tr>
+  <tr class="us"><td>Refuse on match 0 (= AC-2)</td><td class="num">0.963</td><td class="num">0.963</td></tr>
+  <tr><td>Refuse, answered at 100 (= AC-1)</td><td class="num">0.974</td><td class="num">0.974</td></tr>
+  <tr><td>Refuse, if the 0039 call had succeeded and agreed</td><td class="num">0.792</td><td class="num">0.840</td></tr>
+  <tr><td>Refuse at 100, same assumption</td><td class="num">0.776</td><td class="num">0.832</td></tr>
+  <tr><td>Cap 25/60, same assumption</td><td class="num">0.680</td><td class="num">0.788</td></tr>
+  </tbody></table></div>
+  <p>The rescoring reproduces the official AC-1, AC-2 and AC-3 exactly. "If it had succeeded and agreed" is an assumption: a working verifier might also have disagreed. Refuse vs own-confidence: +0.17, paired bootstrap 95% CI [−0.02, +0.78].</p>
+  <p><strong>The honest reading:</strong> Sonnet's own confidence was high and mostly right (1 wrong among 63 answered). The verifier's one real intervention refused a correct answer; the big gain came from an API failure that happened to refuse the one confident error. At this accuracy, HMR is decided by a handful of topics.</p>
+</div>
+
+<h2>Sonnet vs Opus vs Haiku — what was actually swapped, and what we checked</h2>
+
+<div class="depth">
+  <h3>What each run really used (from the run metadata)</h3>
+  <ul>
+    <li><strong>Submitted pipeline:</strong> Sonnet 4.6 at stages 1–4, Haiku 4.5 for the verifier's answer comparison.</li>
+    <li><strong>"All-Opus" in the paper = Opus 4.7 at Stage 1 only</strong> (candidate + its confidence); stages 2–4 Sonnet.</li>
+    <li><strong>"All-Haiku" = Haiku at stages 1, 2, 4;</strong> Stage 3 stayed on Sonnet.</li>
+    <li><strong>"Haiku at stage X only"</strong>: Haiku at that one stage, Sonnet elsewhere.</li>
+    <li>Prompts were never re-tuned: every number is <em>naive substitution</em>.</li>
+    <li>Our self-evaluator <strong>crashed on some topics and scored each crash as a wrong answer</strong> (69 records, 53 distinct inputs, across development runs). The submitted AC-1/AC-2 have none; the ablations do.</li>
+  </ul>
+</div>
+
+<div class="scroll"><table>
+<thead><tr><th>Configuration</th><th class="num">Acc</th><th class="num">R_O</th><th class="num">R_U</th><th class="num">HMR</th><th class="num">Crashes</th><th class="num">HMR, crashes right / excluded</th><th class="num">Opus judge</th></tr></thead>
+<tbody>
+<tr class="us"><td>Sonnet (submitted pipeline)</td><td class="num">0.938</td><td class="num">0.95</td><td class="num">0.976</td><td class="num">0.963</td><td class="num">0</td><td class="num">—</td><td class="num">0.963</td></tr>
+<tr><td>Opus at Stage 1</td><td class="num">0.892</td><td class="num">0.68</td><td class="num">0.936</td><td class="num">0.787</td><td class="num">4</td><td class="num">0.705 / 0.719</td><td class="num">0.792</td></tr>
+<tr><td>Mostly Haiku (Stage 3 Sonnet)</td><td class="num">0.877</td><td class="num">0.71</td><td class="num">0.900</td><td class="num">0.792</td><td class="num">3</td><td class="num">0.764 / 0.776</td><td class="num">0.790</td></tr>
+<tr><td>Haiku at Stage 1 only</td><td class="num">0.892</td><td class="num">0.75</td><td class="num">0.944</td><td class="num">0.836</td><td class="num">4</td><td class="num">0.929 / 0.947</td><td class="num">0.763</td></tr>
+<tr><td>Haiku at Stage 2 only</td><td class="num">0.908</td><td class="num">0.85</td><td class="num">0.953</td><td class="num">0.899</td><td class="num">1</td><td class="num">0.904 / 0.910</td><td class="num">0.915</td></tr>
+<tr><td>Haiku at Stage 4 only</td><td class="num">0.923</td><td class="num">0.87</td><td class="num">0.961</td><td class="num">0.913</td><td class="num">1</td><td class="num">0.924 / 0.929</td><td class="num">0.834</td></tr>
+</tbody></table></div>
+
+<div class="depth">
+  <h3>What survives</h3>
+  <ul>
+    <li><strong>Opus at Stage 1 and mostly-Haiku both lose ~0.17</strong>, mostly in R_O, whichever way crashes are counted. Opus's accuracy drops only 0.05; our own May log says Opus gave terser answers our judge graded wrong.</li>
+    <li><strong>Withdrawn:</strong> the paper's explanation that Opus's confidence failed "under the verifier prompt" (Opus never ran the verifier), and "the candidate stage is the most model-sensitive" (with its 4 crashes fixed, Haiku-at-Stage-1 is 0.93–0.95).</li>
+    <li>Mixed crash outcomes can fall slightly outside the two endpoints shown (HMR isn't linear), so treat the ranges as scenarios, not hard bounds.</li>
+    <li>Never say "Opus is worse" or "the verifier can run on a cheap model".</li>
+  </ul>
+</div>
+
+<div class="depth">
+  <h3>How we checked the judge</h3>
+  <ul>
+    <li>Self vs official on AC-1/AC-2: <span class="n">0.0004</span> — but these are the runs we selected on the official topics, so it's corroboration only.</li>
+    <li>Opus re-judge of the four submitted runs: same order, main runs move ≤ 0.001. For AC-3 and AC-4 the official score is <strong>below both</strong> Claude judges (the paper wrongly said "between").</li>
+    <li>Held out on five other teams' runs: ρ = 0.60, n = 5, p ≈ 0.35, MAE 0.12. Not significant.</li>
+  </ul>
+</div>
+
+<h2>Other cross-checks</h2>
+<div class="depth">
+  <ul>
+    <li><strong>GPT base-model swap — the cleanest evidence the rule helps.</strong> Streamlined pipeline on three GPT models, separate nuggets-only verifier, fixed GPT-5.5 judge; ON and OFF share answers and labels. The cap raised HMR 3/3 (+0.16, +0.14, +0.50), always via R_O; only gpt-4.1-mini individually significant. GPT models make 3–5 confident errors here, so the rule has more to act on.</li>
+    <li><strong>No-LLM floor:</strong> extractive committee with a val250-fit calibrator: confidence ranks answers (AUC ≈ 0.80) but accuracy ≈ 0.52.</li>
+    <li><strong>Calibration transfer — withdrawn.</strong> One Sonnet call returned both the correctness label and the "support" score used for the cap, and an API failure returned "wrong" + cap together. Not evidence of transfer.</li>
+  </ul>
+</div>
+
+<h2>Contributions, as corrected</h2>
+<div class="depth">
+  <ol>
+    <li>An answer-first AC pipeline with a separate nuggets-only verifier, documented exactly as submitted.</li>
+    <li>The official result read through the R_O/R_U decomposition, and an audit of which topics produced it.</li>
+    <li>A case where phase-1 standing didn't carry over: our retrieval came last; our AC used other teams' passages.</li>
+    <li>Checks against LLM-based evaluation — judge agreement, model swaps, the GPT swap, a no-LLM floor — with the design flaws we found stated.</li>
+  </ol>
+</div>
+
+<h2>What did not work</h2>
+<div class="depth">
+  <ul>
+    <li>Our phase-1 retrieval (the 200-character cap).</li>
+    <li>Swapping models without re-tuning (−0.17 either way).</li>
+    <li>A wider pool: 0.922 → 0.874 under the same rule, suggestive (the paper's 0.963 → 0.868 mixed two rules).</li>
+    <li>Per-topic pool selection by verifier agreement: favoured confidently wrong candidates.</li>
+    <li>Variance-based uncertainty (MC-dropout, ensembles): near chance.</li>
+  </ul>
+</div>
+
+<h2>Corrections to the camera-ready (the list to know)</h2>
+<div class="flag careful"><b>13 items, all in v2 §"Corrections"</b>
+  <ol>
+    <li>Tuning was on the official topics with our own judge, not val250.</li>
+    <li>AC-1/AC-2 refuse on match 0; only AC-3/AC-4 use the cap; the 60 cap never fired.</li>
+    <li>The rule acted on two topics; one refusal came from an API failure.</li>
+    <li>"All-Opus" was Opus at Stage 1; "all-Haiku" kept Stage 3 on Sonnet; Haiku did the verifier comparison everywhere.</li>
+    <li>Evaluator crashes were scored as wrong; "candidate stage most sensitive" withdrawn.</li>
+    <li>Transfer experiment withdrawn (and its mean is +0.064, not +0.065).</li>
+    <li>MNP lead not significant vs WaterlooClarke-AC-1 either.</li>
+    <li>Refusing vs capping does matter on the BITEM pool (+0.04 / +0.06).</li>
+    <li>Pool-dilution contrast confounded by the rule.</li>
+    <li>Official AC-3/AC-4 below both Claude judges.</li>
+    <li>Bootstrap used B = 2000, not 5000.</li>
+    <li>No-LLM table HMR values corrected; those runs abstain.</li>
+    <li>Some other teams' runs were scored on fewer than 64 topics.</li>
+  </ol>
+</div>
+
+<h2>Limitations</h2>
+<div class="flag careful"><b>Say them before you're asked</b>
+  <ul>
+    <li>LLM-generated labels; nothing human-validated; n = 64.</li>
+    <li>Runs chosen on the official topics with our own judge.</li>
+    <li>HMR at our accuracy rests on a handful of topics.</li>
+    <li>Judge agreement: in-sample tight, held-out weak.</li>
+    <li>Model swaps hold prompts fixed and carry evaluator crashes.</li>
+    <li>The verifier shares the generator's model family.</li>
+  </ul>
+</div>
+
+<div class="flag land"><b>Timeline</b>
+  PR 24 Apr 2026 · AC 15 May · results 1 Aug · camera-ready 27 Oct · posters uploaded 26 Nov · audit 1 Dec · conference 8–10 Dec, NII Tokyo.<br>
+  <strong>Both posters (R2C2 + CAMEO): Tue 8 Dec, 12:30–14:00, 3F Cafeteria.</strong> CAMEO talk Wed 9 Dec 11:16. R2C2 talk Wed 9 Dec 14:03–14:15, Room 2.
+</div>
+
+</section>
+
+<!-- ===================== TALK ===================== -->
+<section id="view-talk" hidden>
+
+<h2>Fourteen slides, paced to ten minutes</h2>
+
+<div class="beat">
+  <div class="mark">0:15<small>slide 1</small></div>
+  <div>
+    <h3>Title</h3>
+    <p class="line">"retrank at R2C2: how badly phase 1 went, what we built for phase 2, and what we found when we audited our own result."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">1:00<small>slide 2</small></div>
+  <div>
+    <h3>Phase 1: we came last</h3>
+    <p class="line">"We came last of 22 in retrieval, partly our own doing: we capped passages at 200 characters, a rule that didn't exist. So for answering we used BITEM's passages — thank you, the pooling rule saved us."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">1:50<small>slide 3</small></div>
+  <div>
+    <h3>How AC is scored</h3>
+    <p class="line">"R_O is one minus your average confidence on wrong answers; R_U is your average confidence on right answers; HMR is their harmonic mean."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">2:45<small>slide 4</small></div>
+  <div>
+    <h3>Phase 2 pipeline</h3>
+    <p class="line">"Answer first, then a separate verifier re-derives the answer from the nuggets alone. If it disagrees, we refuse or cap; otherwise the model's own confidence stands."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">3:25<small>slide 5</small></div>
+  <div>
+    <h3>How we chose the runs</h3>
+    <p class="line">"We picked the runs by scoring about forty candidates with our own Claude judge on the official questions — before the official labels existed. Our paper says we tuned on synthetic topics; that was wrong. Re-selecting on half the topics suggests about 0.02 of optimism."</p>
+    <div class="flag careful"><b>Say it plainly</b>No hedging, no apology theatre. One sentence, then move on.</div>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">4:05<small>slide 6</small></div>
+  <div>
+    <h3>Check 1: is HMR driven by R_O?</h3>
+    <p class="line">"R_U barely moves; R_O decides the score. And with three or four wrong answers per run, one confident error moves R_O by about 0.3."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">5:15<small>slide 7</small></div>
+  <div>
+    <h3>Check 2: what did our rule actually do?</h3>
+    <p class="line">"Same answers, only the confidence rule changes. The rule acted on two topics. One wrong answer was refused because the verifier's API call failed. The one genuine disagreement refused a correct answer. Without that failure, our main run would be about 0.79, not 0.96."</p>
+    <ul><li>Pause after this slide. It's the most important finding of the talk.</li></ul>
+    <div class="flag land"><b>Frame it as the lesson</b>At this accuracy, HMR is decided by a handful of topics — check what your confidence rule actually does.</div>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">6:00<small>slide 8</small></div>
+  <div>
+    <h3>Check 3: our own judge</h3>
+    <p class="line">"Our judge matches the official score to 0.0004 on our two main runs — but those are the runs we selected. Held out, agreement is weak and not significant."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">7:00<small>slide 9</small></div>
+  <div>
+    <h3>Check 4: swapping Claude models</h3>
+    <p class="line">"Opus at the candidate stage and a mostly-Haiku pipeline both lose about 0.17, mostly in R_O. Our paper called the first 'all-Opus'; it wasn't. And our evaluator scored its own crashes as wrong answers, so the per-stage differences don't survive."</p>
+    <div class="flag careful"><b>Don't say</b>"Opus is worse" or "the verifier can be cheap".</div>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">7:45<small>slide 10</small></div>
+  <div>
+    <h3>Check 5: the same rule on GPT</h3>
+    <p class="line">"On three GPT models, with answers and labels fixed, the same rule raised HMR every time, through R_O. That's the cleanest evidence the rule helps — GPT models make more confident errors for it to act on."</p>
+    <ul><li>No-LLM: confidence still ranks answers well; accuracy doesn't survive.</li></ul>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">8:25<small>slide 11</small></div>
+  <div>
+    <h3>What else we tested</h3>
+    <p class="line">"Briefly, the other hypotheses."</p>
+    <ul><li>Pick two rows: nugget-first loses 0.29, and the transfer experiment is withdrawn.</li></ul>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">9:00<small>slide 12</small></div>
+  <div>
+    <h3>Corrections to our paper</h3>
+    <p class="line">"We found these by auditing our own code and outputs after the camera-ready. A corrected version is available."</p>
+    <ul><li>Read the list once.</li></ul>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">9:40<small>slide 13</small></div>
+  <div>
+    <h3>Open questions</h3>
+    <p class="line">"How should HMR be reported when a run has only three or four wrong answers? I'd like to hear what you think."</p>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">10:00<small>slide 14</small></div>
+  <div>
+    <h3>Thank you</h3>
+    <p class="line">"Our retrieval came last; the task let us build on others'. At high accuracy HMR is decided by a handful of topics — check what your confidence rule actually does. Thank you to the organisers and to BITEM."</p>
+  </div>
+</div>
+
+<h2>Backup slides</h2>
+<div class="beat"><div class="mark">—</div><div><ul>
+<li>Official standing — only if asked where we placed.</li>
+<li>Reliability diagram.</li>
+<li>The exact confidence rules, per run.</li>
+<li>Limitations.</li>
+</ul></div></div>
+
+</section>
+
+<!-- ===================== POSTER ===================== -->
+<section id="view-poster" hidden>
+
+<h2>Both posters: Tue 8 Dec, 12:30–14:00, 3F Cafeteria</h2>
+<div class="flag careful"><b>Printed poster vs uploaded poster</b>
+  The file uploaded on 26 Nov is the old version. Print the corrected one; say so if someone has read the online copy.
+</div>
+
+<h2>Three depths</h2>
+<div class="depth"><h3>30 seconds</h3>
+<p>"Our retrieval came last, so we answered from another team's passages with a verifier that can refuse. When we audited our result, we found the verifier only changed two topics — and one of those changes came from an API failure. At our accuracy, HMR is decided by a handful of topics."</p></div>
+<div class="depth"><h3>2 minutes</h3>
+<p>Phase-1 box → HMR definitions → the pipeline (finger on the red stages) → check 2, what the rule actually did.</p></div>
+<div class="depth"><h3>5 minutes</h3>
+<p>Add how the runs were chosen (official questions, our judge), the judge checks, the model swaps with the evaluator-crash caveat, and the GPT swap as the clean evidence. End on the corrections note in the limits box.</p></div>
+
+<h2>Panel-by-panel</h2>
+<div class="cols">
+  <div class="col"><h4>COLUMN 1</h4><ol>
+    <li><strong>Phase 1: we came last</strong> — the 200-character mistake.</li>
+    <li><strong>What we built for phase 1.</strong></li>
+    <li><strong>How AC is scored</strong> — exact formulas.</li></ol></div>
+  <div class="col"><h4>COLUMN 2</h4><ol>
+    <li><strong>Phase 2 pipeline</strong>; stage 5 shows both rules.</li>
+    <li><strong>How runs were chosen</strong> and our four runs.</li></ol></div>
+  <div class="col"><h4>COLUMN 3</h4><ol>
+    <li><strong>Four checks</strong>, with check 2 (what the rule did) as the centre.</li>
+    <li><strong>Limits</strong>, including the corrections note.</li></ol></div>
+</div>
+
+<div class="flag land"><b>If asked where we placed</b>
+  "First on the three official metrics. Only nugget precision was tested for significance, and at our accuracy HMR turns on a few topics — one of ours on an API failure." Then back to the method.
+</div>
+
+</section>
+
+<!-- ===================== NUMBERS ===================== -->
+<section id="view-numbers" hidden>
+
+<h2>Our four runs</h2>
+<div class="scroll"><table>
+<thead><tr><th>Run</th><th>Role</th><th class="num">R_O</th><th class="num">R_U</th><th class="num">Acc</th><th class="num">HMR</th></tr></thead>
+<tbody>
+<tr><td>AC-1</td><td>saturation</td><td class="num">0.95</td><td class="num">1.00</td><td class="num">0.953</td><td class="num">0.974</td></tr>
+<tr><td>AC-2</td><td>main system</td><td class="num">0.95</td><td class="num">0.976</td><td class="num">0.953</td><td class="num">0.963</td></tr>
+<tr><td>AC-3</td><td>accuracy hedge</td><td class="num">0.85</td><td class="num">0.964</td><td class="num">0.969</td><td class="num">0.903</td></tr>
+<tr><td>AC-4</td><td>6-team pool</td><td class="num">0.79</td><td class="num">0.962</td><td class="num">0.891</td><td class="num">0.868</td></tr>
+</tbody></table></div>
+
+<h2>Withdrawn: calibration transfer per run</h2>
+<p><strong>Do not present these.</strong> One Sonnet call produced both the correctness label and the score used for the cap, and an API failure returned "wrong" plus cap together. Kept here only so you recognise the numbers if someone quotes the camera-ready.</p>
+<div class="scroll"><table>
+<thead><tr><th>Team run</th><th class="num">Acc</th><th class="num">HMR orig</th><th class="num">+layer</th><th class="num">Δ</th></tr></thead>
+<tbody>
+<tr><td>slr2c2-AC-4 <em>(quarantined)</em></td><td class="num">0.68</td><td class="num">0.243</td><td class="num">0.619</td><td class="num">+0.376</td></tr>
+<tr><td>Error404-AC-3</td><td class="num">0.71</td><td class="num">0.553</td><td class="num">0.697</td><td class="num">+0.144</td></tr>
+<tr><td>BITEM-AC-2</td><td class="num">0.92</td><td class="num">0.599</td><td class="num">0.725</td><td class="num">+0.125</td></tr>
+<tr><td>WaterlooClarke-AC-2</td><td class="num">0.83</td><td class="num">0.820</td><td class="num">0.827</td><td class="num">+0.007</td></tr>
+<tr><td>hit-u-AC-1 (under-conf.)</td><td class="num">0.81</td><td class="num">0.197</td><td class="num">0.179</td><td class="num">−0.018</td></tr>
+</tbody></table></div>
+
+<h2>Only if asked: held-out judge check per run</h2>
+<div class="scroll"><table>
+<thead><tr><th>Competitor run</th><th class="num">Our self-eval</th><th class="num">Official</th></tr></thead>
+<tbody>
+<tr><td>WaterlooClarke-AC-2</td><td class="num">0.750</td><td class="num">0.761</td></tr>
+<tr><td>hit-u-AC-1</td><td class="num">0.187</td><td class="num">0.184</td></tr>
+<tr><td>Error404-AC-3</td><td class="num">0.504</td><td class="num">0.518</td></tr>
+<tr><td>BITEM-AC-2</td><td class="num">0.621</td><td class="num">0.492</td></tr>
+<tr><td>slr2c2-AC-4 <em>(the big miss)</em></td><td class="num">0.286</td><td class="num">0.729</td></tr>
+</tbody></table></div>
+<p>ρ=0.60 on n=5, permutation p≈0.35, MAE 0.12. <strong>Not significant.</strong> Describe it as a diagnostic that orders the extremes.</p>
+<p>If someone notices that the baselines here (BITEM 0.621, slr2c2 0.286) differ from the transfer table (0.599, 0.243): the two lightweight evaluators use different correctness prompts. Each experiment holds its own evaluator fixed, so its comparisons are internally consistent.</p>
+
+<h2>Base-model swap on GPT (fixed GPT-5.5 judge)</h2>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th class="num">Acc</th><th class="num">HMR off</th><th class="num">HMR on</th><th class="num">Δ [95% CI]</th></tr></thead>
+<tbody>
+<tr><td>gpt-5.6-sol</td><td class="num">0.939</td><td class="num">0.444</td><td class="num">0.599</td><td class="num">+0.156 [−0.03,+0.63]</td></tr>
+<tr><td>gpt-5.6-luna</td><td class="num">0.954</td><td class="num">0.577</td><td class="num">0.717</td><td class="num">+0.140 [−0.04,+0.49]</td></tr>
+<tr><td>gpt-4.1-mini</td><td class="num">0.923</td><td class="num">0.399</td><td class="num">0.899</td><td class="num">+0.500 [+0.10,+0.81] *</td></tr>
+</tbody></table></div>
+<p>3/3 positive; only gpt-4.1-mini individually significant. The GPT-5.6 variants are ≥93% accurate, so they have only 3–4 errors to recalibrate — underpowered, not null.</p>
+
+<h2>No-LLM lower bound</h2>
+<div class="scroll"><table>
+<thead><tr><th>System</th><th class="num">Accuracy</th><th class="num">HMR</th><th class="num">Margin AUC</th></tr></thead>
+<tbody>
+<tr><td>Committee-1 (RoBERTa)</td><td class="num">0.415</td><td class="num">0.629</td><td class="num">0.849</td></tr>
+<tr><td>Committee-2 (+ELECTRA)</td><td class="num">0.462</td><td class="num">0.677</td><td class="num">0.85</td></tr>
+<tr><td>Committee-3 (+MiniLM)</td><td class="num">0.523</td><td class="num">0.659</td><td class="num">0.766</td></tr>
+<tr><td>Committee-5</td><td class="num">0.523</td><td class="num">0.644</td><td class="num">0.736</td></tr>
+<tr class="us"><td>LLM pipeline (AC-2)</td><td class="num">0.953</td><td class="num">0.963</td><td class="num">—</td></tr>
+</tbody></table></div>
+<p>About the poster's "AUC 0.80": that's the three-model committee <em>with</em> the second-order interaction calibrator (0.766 → 0.803). The raw margin AUC peaks at 0.85 with two models. Quote whichever one is on the slide, and say which it is.</p>
+
+
+<h2>What the rule did (same answers, official 64 topics)</h2>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th class="num">HMR</th></tr></thead>
+<tbody>
+<tr><td>Own confidence only</td><td class="num">0.682</td></tr>
+<tr><td>Cap 25/60 (AC-3)</td><td class="num">0.903</td></tr>
+<tr class="us"><td>Refuse on match 0 (AC-2)</td><td class="num">0.963</td></tr>
+<tr><td>Refuse, answered at 100 (AC-1)</td><td class="num">0.974</td></tr>
+<tr><td>AC-2 if the 0039 verifier call had succeeded and agreed</td><td class="num">0.792</td></tr>
+</tbody></table></div>
+
+<h2>Model swaps (self-evaluated, prompts fixed)</h2>
+<div class="scroll"><table>
+<thead><tr><th>Configuration</th><th class="num">HMR</th><th class="num">Crashes right / excluded</th></tr></thead>
+<tbody>
+<tr class="us"><td>Sonnet (submitted)</td><td class="num">0.963</td><td class="num">—</td></tr>
+<tr><td>Opus at Stage 1</td><td class="num">0.787</td><td class="num">0.705 / 0.719</td></tr>
+<tr><td>Mostly Haiku</td><td class="num">0.792</td><td class="num">0.764 / 0.776</td></tr>
+<tr><td>Haiku at Stage 1</td><td class="num">0.836</td><td class="num">0.929 / 0.947</td></tr>
+</tbody></table></div>
+
+<h2>Four things that didn't work</h2>
+<div class="beat">
+  <div class="mark">—</div>
+  <div>
+    <ul>
+      <li><strong>Opus at Stage 1, prompts fixed.</strong> −0.176, mostly R_O; accuracy −0.05.</li>
+      <li><strong>Mostly Haiku.</strong> −0.170. Per-stage claims withdrawn (evaluator crashes).</li>
+      <li><strong>Wider pool.</strong> 0.922 → 0.874 under the same rule; suggestive.</li>
+      <li><strong>Per-topic oracle pool selection.</strong> Also lowered HMR — verifier agreement is a good <em>ranking</em> signal but a biased <em>selection</em> criterion, favouring confidently-wrong candidates on hard topics.</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<!-- ===================== QA ===================== -->
+<section id="view-qa" hidden>
+
+<h2>What they'll actually ask</h2>
+
+<div class="qa">
+  <h3>Isn't HMR gameable? Couldn't you just refuse everything?</h3>
+  <p>In principle yes — an always-refuse strategy does score high HMR. But it does so at near-zero accuracy. Our HMR comes <em>with</em> about 95% of topics answered correctly at high confidence, so R_U stays near 1. That's the distinction between being calibrated and being merely modest.</p>
+</div>
+
+<div class="qa">
+  <h3>So did your verifier matter at all?</h3>
+  <p>In our own best runs, barely. It acted on two topics: one refusal came from a failed API call that happened to hit our one confident wrong answer; the one genuine disagreement refused a correct answer. Had that call succeeded and agreed, our main run would score about 0.79 instead of 0.96. Where models make more confident errors — the GPT swap — the same rule helped every time. The lesson I'd take away is that at high accuracy HMR is decided by a handful of topics.</p>
+</div>
+
+<div class="qa">
+  <h3>Your talk says something different from your paper.</h3>
+  <p>Yes — after the camera-ready I audited our code and outputs and found errors: how runs were chosen, which rule AC-1/AC-2 used, what the Opus run was, and a flawed transfer experiment. The official results don't change. I've written a corrected version and I'm happy to share it.</p>
+</div>
+
+<div class="qa">
+  <h3>Your judge is Claude, and you chose runs with it. Isn't that circular?</h3>
+  <p>Partly, yes. We chose our runs by scoring candidates with our own Claude judge on the official questions — before official labels existed. The official labels come from Qwen-3.5 and GPT-5.5, a different family, and they match our judge to 0.0004 on the two main runs; but those are the runs we selected, so that's corroboration, not a held-out test.</p>
+  <p>Held out, on five other teams' runs, agreement is weak: ρ = 0.60, n = 5, p ≈ 0.35. Re-selecting on half the topics suggests about 0.02 of optimism from choosing on the test questions — a lower bound.</p>
+</div>
+
+<div class="qa">
+  <h3>Isn't this just a strong model? What happens with Opus or Haiku?</h3>
+  <p>With the Sonnet prompts unchanged, Opus at the candidate stage lost 0.18 HMR and a mostly-Haiku pipeline 0.17, both mostly in R_O. Our paper called the first 'all-Opus'; it was Opus at Stage 1 only, and I've corrected that. Our evaluator scored its own crashes as wrong answers, but the two drops survive however you count those. The per-stage differences don't, so I won't claim which stage needs the strong model. It's naive substitution — we didn't re-tune — so it says nothing about which model is better.</p>
+</div>
+
+<div class="qa">
+  <h3>Why did your retrieval do so badly?</h3>
+  <p>Mostly a mistake of ours. We capped every passage at 200 characters because we misread a 200-character preview field in the corpus metadata as the length rule. There is no length limit; the organisers' own passages average about 2,300 characters. Our internal judge only ever compared our own short windows, so it couldn't catch it. And because PR is scored by how often answering runs cited each passage, and nobody cited ours, the score fell further.</p>
+</div>
+
+<div class="qa">
+  <h3>You used another team's passages. Isn't the result partly theirs?</h3>
+  <p>Yes, and I'm glad to say so. The task explicitly allows answering from any team's retrieval; our main runs answer only from BITEM's passages. What we contributed is the answering and confidence layer on top. The retrieval is theirs.</p>
+</div>
+
+<div class="qa">
+  <h3>Does that mean retrieval doesn't matter?</h3>
+  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. And adding weaker passages to the pool lowered HMR, which says pool quality matters a lot.</p>
+</div>
+
+<div class="qa">
+  <h3>What happened to your transfer experiment?</h3>
+  <p>We withdrew it. One Sonnet call produced both the correctness label and the 'support' score we used for the cap, so the cap and the label weren't independent — and an API failure in that call returned 'wrong' and 'cap' together, which can only raise HMR. The clean version of that test is the GPT base-model swap, where a separate verifier and a fixed GPT judge are used: the rule raised HMR on all three models.</p>
+</div>
+
+<div class="qa">
+  <h3>Three confidence levels seems crude.</h3>
+  <p>It is, and in our main run it barely acted: the verifier returned full agreement on 61 topics and disagreement on 4; the 60 cap never fired. AC-2 refuses on disagreement rather than capping. With R_U near saturation, any further gain is in separating the few near-boundary topics in the upper tail, which a three-valued signal can't do. A finer verifier score is the obvious next step.</p>
+</div>
+
+<div class="qa">
+  <h3>Is the verifier really independent of the generator?</h3>
+  <p>No, and that's in the Limitations. It re-derives the answer from a different view of the evidence — entailed nuggets only, no passages — but it's the same model family, so the two share failure modes and their agreement carries less information than its form suggests. Drawing verification from a different family would test whether the gain I'm attributing to separation is limited by their residual correlation.</p>
+</div>
+
+<div class="qa">
+  <h3>n=64 is small. How much of this is noise?</h3>
+  <p>A fair amount, and we grade accordingly rather than headlining weak results. One power analysis in the paper puts the minimum detectable accuracy difference at about 0.15. It applies only to the no-LLM committee comparison, not to the official HMR or Accuracy results. Findings are labelled robust, suggestive, or preliminary in the paper; the ablation CIs that cross zero are marked as crossing zero.</p>
+</div>
+
+<div class="qa">
+  <h3>Did you try proper uncertainty estimation?</h3>
+  <p>Yes, in the no-LLM arm, and every variance-based estimator failed: MC-dropout AUC 0.53, deep-ensemble score dispersion 0.51 — both near chance. What worked was the point estimate: the answerability margin reaches AUC 0.85. The useful signal is the estimate, not its spread. We'd predict a last-layer Laplace approximation behaves like the others since it targets the same posterior-predictive variance, but we didn't run it and say so.</p>
+</div>
+
+<div class="qa">
+  <h3>Are your results statistically significant?</h3>
+  <p>Only the nugget-precision lead was tested (randomised Tukey HSD), and it's significant against most but not all runs. For HMR and accuracy we report point estimates, on 64 LLM-judged topics. I wouldn't put a p-value on them.</p>
+</div>
+
+
+
+<div class="qa">
+  <h3>In the GPT swap, GPT-5.5 judges GPT answers. Isn't that the same family bias you said you avoided?</h3>
+  <p>Yes, it can share family-level agreement, and the paper says so. The ON and OFF arms share answers and correctness labels, so the paired confidence delta is interpretable conditional on that judge, but it isn't judge-independent. It's also a streamlined pipeline, without the submitted reranker, 50-passage cap or entailment filter.</p>
+</div>
+
+<div class="qa">
+  <h3>Is mean confidence matching mean accuracy just an aggregate coincidence?</h3>
+  <p>It could be. A near-zero mean calibration error can hide poor per-bin reliability. That's why the paper includes a reliability diagram, and it's on a backup slide. Confidence tracks accuracy across bins, not just on average.</p>
+</div>
+
+<div class="qa">
+  <h3>What did the synthetic data do?</h3>
+  <p>Less than our paper said. It tuned our phase-1 retrieval and the no-LLM calibrator. The answering pipeline was chosen on the official questions with our own judge — the paper said val250, and that was wrong. Where we did use it, it was easier than the real topics (always answerable) and a rich calibrator overfit it.</p>
+</div>
+
+<div class="qa">
+  <h3>Was val250 really held out?</h3>
+  <p>For retrieval and the no-LLM arm, yes — but it's Claude-generated, so it generalises within a Claude-imagined distribution. For the answering pipeline it wasn't used at all; we selected on the official questions.</p>
+</div>
+
+<div class="qa">
+  <h3>Wouldn't more passages from more teams help?</h3>
+  <p>Probably not naively: under the same confidence rule, a wider multi-team pool scored 0.874 against 0.922 for the BITEM-only pool (self-evaluated, suggestive). Our paper's 0.963 → 0.868 mixed two confidence rules, so I've corrected it.</p>
+</div>
+
+<h2>Phrases to keep exactly as written</h2>
+<div class="beat">
+  <div class="mark">—</div>
+  <div>
+    <p>The paper is scrupulous about what it does and doesn't claim. Under questioning it's easy to round these up — don't.</p>
+    <ul>
+      <li>"our retrieval came last; the task let us build on others'" — say it early, without hedging</li>
+      <li>"≈0.79 on Haiku is an estimate, not a submitted run" — <strong>not</strong> "it still wins on Haiku"</li>
+      <li>"our phase-1 standing didn't carry over" — <strong>not</strong> "retrieval doesn't matter"</li>
+      <li>No comparative claims about other teams' systems — describe our runs and our checks</li>
+      <li>"the transfer experiment is withdrawn" — never quote its numbers</li>
+      <li>"direction is consistent, 3/3 positive, but underpowered" — <strong>not</strong> "the GPT swap confirms it"</li>
+      <li>"naive model substitution without re-tuning" — <strong>not</strong> "Opus is worse" or "scaling up doesn't help"</li>
+      <li>"the verifier decides when to refuse or cap; otherwise the model's confidence stands"</li>
+      <li>"almost all remaining headroom is in R_O" — <strong>not</strong> "all of it"</li>
+      <li>"the rule acted on two topics, one through an API failure" — <strong>not</strong> "the verifier is what won it"</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<div class="foot">
+  v5 (1 Dec): rewritten after auditing our own code and outputs. Follows the corrected paper <span style="font-family:var(--mono);font-size:.9em">docs/retrank-NTCIR19-R2C2-v2.tex</span>; evidence in <span style="font-family:var(--mono);font-size:.9em">docs/AUDIT_2026-12-01.md</span>. Official metrics over 64 topics; self-evaluations over 65.
+</div>
+
+</div>
+
+<script>
+(function(){
+  var views=["paper","talk","poster","numbers","qa"];
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('nav button'));
+  function show(v){
+    if(views.indexOf(v)<0)v="paper";
+    views.forEach(function(n){
+      var el=document.getElementById("view-"+n);
+      if(el)el.hidden=(n!==v);
+    });
+    tabs.forEach(function(b){
+      b.setAttribute("aria-selected",String(b.dataset.view===v));
+    });
+  }
+  tabs.forEach(function(b){
+    b.addEventListener("click",function(){
+      location.hash=b.dataset.view;
+      show(b.dataset.view);
+      window.scrollTo(0,0);
+    });
+  });
+  window.addEventListener("hashchange",function(){
+    show(location.hash.replace(/^#/,""));
+  });
+  show(location.hash.replace(/^#/,"")||"paper");
+})();
+
+/* PDF links: save through the downloads capability when the viewer offers it;
+   otherwise the plain link opens the file in a new tab. */
+(function(){
+  var dl=null;
+  if(window.claude&&window.claude.use){
+    window.claude.use("downloads").then(function(d){dl=d;}).catch(function(){});
+  }
+  document.querySelectorAll("a[data-save]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      if(!dl)return;
+      e.preventDefault();
+      var name=a.getAttribute("href");
+      fetch(name).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob();})
+        .then(function(b){
+          return dl.save({filename:name,data:b}).catch(function(err){
+            if(err&&err.code!=="declined"&&err.code!=="rate_limited")window.open(name,"_blank","noopener");
+          });
+        },function(){window.open(name,"_blank","noopener");});
+    });
+  });
+})();
+</script>

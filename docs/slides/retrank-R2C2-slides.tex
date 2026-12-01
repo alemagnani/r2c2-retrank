@@ -1,7 +1,7 @@
 %% retrank @ NTCIR-19 R2C2 --- oral presentation
 %% SLOT: Wed 9 Dec 2026, 13:20-14:20 session, Room 2. retrank is 4th of 4 teams (~14:03).
 %% BUDGET: 12 min total = 10 min talk + 2 min Q&A.
-%% 13 main slides. Pacing target below is ~10:00. Timings are in the \note{} on each slide.
+%% 14 main slides. Pacing target below is ~10:00. Timings are in the \note{} on each slide.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{default}
 \usepackage[utf8]{inputenc}
@@ -43,13 +43,13 @@
 
 \begin{document}
 
-%% ---------------------------------------------------------------- 0:00 -- 0:20
+%% ---------------------------------------------------------------- 0:00 -- 0:15
 \begin{frame}[plain]
   \titlepage
 \end{frame}
-\note{0:20 cumulative. Say the title sentence and move -- do not linger.}
+\note{0:15 cumulative. Say the title sentence and move -- do not linger.}
 
-%% ---------------------------------------------------------------- 0:20 -- 1:10
+%% ---------------------------------------------------------------- 0:15 -- 1:00
 \begin{frame}{Phase 1: we came last}
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
@@ -75,9 +75,9 @@ We are grateful the task was designed this way.
 \vspace{0.6em}
 {\small Everything that follows runs on another team's retrieval.\par}
 \end{frame}
-\note{1:10. Say it plainly and with a smile: our phase 1 was a disaster, partly self-inflicted. Thank BITEM and the organisers for the pooling rule. This sets the tone for the rest: modest.}
+\note{1:00. Say it plainly and with a smile: our phase 1 was a disaster, partly self-inflicted. Thank BITEM and the organisers for the pooling rule. This sets the tone for the rest: modest.}
 
-%% ---------------------------------------------------------------- 1:10 -- 2:05
+%% ---------------------------------------------------------------- 1:00 -- 1:50
 \begin{frame}{How AC is scored: \HMR}
 \begin{columns}[T]
 \begin{column}{0.50\textwidth}
@@ -102,9 +102,9 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \end{column}
 \end{columns}
 \end{frame}
-\note{2:05. R_O is one minus the average confidence on wrong answers; R_U is the average confidence on right answers. Read the two lines, not the symbols.}
+\note{1:50. R_O is one minus the average confidence on wrong answers; R_U is the average confidence on right answers. Read the two lines, not the symbols.}
 
-%% ---------------------------------------------------------------- 2:05 -- 3:05
+%% ---------------------------------------------------------------- 1:50 -- 2:45
 \begin{frame}{Phase 2 pipeline: answer first, then verify}
 \centering\vspace{0.2em}
 \begin{tikzpicture}[font=\small,node distance=0.4cm,
@@ -116,23 +116,24 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \node[s,below=of a] (b) {\textbf{1.5--3.} Re-rank for the candidate (keep 30) $\to$ 3--8 cited nuggets $\to$ entailment filter (drives \MNP)};
 \node[k,below=of b] (c) {\textbf{4. Independent verifier} --- re-derives the answer from the
   \emph{entailed nuggets only}, no passages, and compares};
-\node[k,below=of c] (d) {\textbf{5. Confidence cap} --- disagree $\Rightarrow$ 25;\;
-  partial $\Rightarrow$ 60;\; agree $\Rightarrow$ unchanged;\; no support $\Rightarrow$ refuse at 5};
+\node[k,below=of c] (d) {\textbf{5. Confidence rule} --- no support $\Rightarrow$ refuse at 5;\;
+  disagree $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4);\; agree $\Rightarrow$ model's own confidence};
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (a)--(b);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (b)--(c);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (c)--(d);
 \end{tikzpicture}
 
 \vspace{0.5em}
-{\large Confidence is anchored to the \hl{verifier}, not the generator's self-report.}
+{\large The \hl{verifier} decides when to refuse or cap; otherwise the model's confidence stands.}
 \end{frame}
-\note{3:05. Claude Sonnet 4.6 at every stage. The red boxes are the confidence mechanism; self-confidence still passes through when the verifier fully agrees.}
+\note{2:45. Sonnet 4.6 at stages 1-4; the verifier's answer comparison is a Haiku call. Fifty-five seconds.}
 
-%% ---------------------------------------------------------------- 3:05 -- 3:40
+%% ---------------------------------------------------------------- 2:45 -- 3:25
 \begin{frame}{How we chose the runs, and what they scored}
 \begin{itemize}\setlength\itemsep{0.3em}
-  \item All thresholds chosen on \textbf{val250}: 248 synthetic topics we generated
-        (50 question types, 559 movies). The 65 official topics were never used for tuning
+  \item We picked the runs by scoring $\sim$40 candidates with \textbf{our own Claude judge on the
+        65 official questions}, before official labels existed. (Our paper said val250 --- wrong;
+        val250 tuned only retrieval.) Re-selecting on half the topics: optimism $\approx$0.02
 \end{itemize}
 \vspace{0.4em}
 \centering
@@ -140,24 +141,24 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \toprule
 Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
 \midrule
-AC-1 & confidence saturation & 0.95 & 1.00 & 0.953 & 0.974\\
-AC-2 & main system & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & accuracy hedge & 0.85 & 0.964 & 0.969 & 0.903\\
-AC-4 & 6-team pool & 0.79 & 0.962 & 0.891 & 0.868\\
+AC-1 & AC-2 answers at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
+AC-2 & main, refuse on disagree & 0.95 & 0.976 & 0.953 & 0.963\\
+AC-3 & main, cap 25 on disagree & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \bottomrule
 \end{tabular}
 \vspace{0.4em}
 \par{\small Official scores, 64 topics, LLM-judged. Best \MNP{} 0.840.\par}
 \end{frame}
-\note{3:40. Our own numbers only. AC-4 added more passages and scored lower: the extra passages diluted the pool.}
+\note{3:25. Forty seconds. Say the correction about tuning plainly.}
 
-%% ---------------------------------------------------------------- 3:40 -- 4:30
+%% ---------------------------------------------------------------- 3:25 -- 4:05
 \begin{frame}{After the results, check 1: is \HMR{} driven by $\RO$?}
 \begin{itemize}\setlength\itemsep{0.55em}
   \item Official: $\RU\in[0.96,1.00]$ across our four runs, but $\RO\in[0.79,0.95]$ ---
         \HMR{} follows $\RO$
   \item Same on 16 development configurations: $\RU\in[0.79,0.98]$, $\RO\in[0.45,0.95]$
-  \item Every design choice that helped did so by \textbf{lowering confidence on wrong answers}
+  \item With only 3--4 wrong answers per run, \textbf{one confident error moves $\RO$ by $\sim$0.3}
 \end{itemize}
 \vspace{0.6em}
 \begin{block}{}
@@ -165,10 +166,40 @@ AC-4 & 6-team pool & 0.79 & 0.962 & 0.891 & 0.868\\
 Lesson: suppress confident errors; don't make correct answers more confident.
 \end{block}
 \end{frame}
-\note{4:30. This is the main finding. Say the lesson slowly.}
+\note{4:05. This is the main finding. Say the lesson slowly.}
 
-%% ---------------------------------------------------------------- 4:30 -- 5:20
-\begin{frame}{Check 2: can we trust our own judge?}
+%% ---------------------------------------------------------------- 4:05 -- 5:15
+\begin{frame}{Check 2: what did our confidence rule actually do?}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small Same answers, only the confidence rule changes (official, 64 topics):\\[0.4em]
+\begin{tabular}{lc}
+\toprule
+Rule & \HMR\\
+\midrule
+Model's own confidence only & 0.68\\
+Cap 25 on disagree (= AC-3) & 0.90\\
+Refuse on disagree (= AC-2) & 0.96\\
+Refuse, answers at 100 (= AC-1) & 0.97\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{itemize}\setlength\itemsep{0.4em}
+  \item The rule acted on \textbf{two topics}
+  \item One wrong answer (conf.\ 90) was refused because the verifier's \hl{API call failed}
+  \item The one real disagreement refused a \hl{correct} answer
+  \item Without the failure, AC-2 would be $\approx$0.79
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+{\small At this accuracy, \HMR{} is decided by a handful of topics.\par}
+\end{frame}
+\note{5:15. Seventy seconds. This is the most important slide: say it straight. "We found this auditing our own outputs after the paper."}
+
+%% ---------------------------------------------------------------- 5:15 -- 6:00
+\begin{frame}{Check 3: can we trust our own judge?}
 \vspace{0.1em}{\small We tuned against a Claude judge; the official labels come from Qwen-3.5 and GPT-5.5.}
 \vspace{0.5em}
 \begin{itemize}\setlength\itemsep{0.55em}
@@ -181,39 +212,35 @@ Lesson: suppress confident errors; don't make correct answers more confident.
 \vspace{0.6em}
 {\small We treat the judge as a diagnostic, not as validated.\par}
 \end{frame}
-\note{5:20. Lead with the weakness, not the 0.0004.}
+\note{6:00. Forty-five seconds. Lead with the weakness, not the 0.0004.}
 
-%% ---------------------------------------------------------------- 5:20 -- 6:30
-\begin{frame}{Check 3: Sonnet vs.\ Opus vs.\ Haiku}
-\vspace{0.1em}{\small Same pipeline, prompts kept exactly as developed on Sonnet; 65 topics, self-evaluated,
-re-scored by an Opus judge as a cross-check.\par}
+%% ---------------------------------------------------------------- 6:00 -- 7:00
+\begin{frame}{Check 4: swapping Claude models}
+\vspace{0.1em}{\small Prompts unchanged from Sonnet; 65 topics, our judge. Evaluator failures were scored as
+wrong; the range shows them counted right or excluded.\par}
 \vspace{0.4em}
 \centering\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccc}
 \toprule
-Configuration & Acc & $\RO$ & $\RU$ & \HMR & $\Delta$ [95\% CI] & Opus judge\\
+Configuration & Acc & $\RO$ & $\RU$ & \HMR & with failures fixed\\
 \midrule
-All Sonnet (submitted) & 0.938 & 0.95 & 0.976 & 0.963 & --- & 0.963\\
-All Opus & 0.892 & \hl{0.68} & 0.936 & 0.787 & $-$0.18 [$-$0.37,$-$0.08] & 0.792\\
-All Haiku & 0.877 & \hl{0.71} & 0.900 & 0.792 & $-$0.17 [$-$0.33,$-$0.08] & 0.790\\
-Haiku: candidate only & 0.892 & 0.75 & 0.944 & 0.836 & $-$0.13 [$-$0.30,$-$0.03] & 0.763\\
-Haiku: nuggets only & 0.908 & 0.85 & 0.953 & 0.899 & $-$0.06 & 0.915\\
-Haiku: verifier only & 0.923 & 0.87 & 0.961 & 0.913 & $-$0.05 [$-$0.12,$-$0.004] & 0.834\\
+Sonnet (submitted pipeline) & 0.938 & 0.95 & 0.976 & 0.963 & ---\\
+Opus at the candidate stage & 0.892 & \hl{0.68} & 0.936 & 0.787 & 0.71--0.72\\
+Mostly Haiku (stage 3 Sonnet) & 0.877 & \hl{0.71} & 0.900 & 0.792 & 0.76--0.78\\
+Haiku at the candidate only & 0.892 & 0.75 & 0.944 & 0.836 & 0.93--0.95\\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \vspace{0.5em}
 \begin{itemize}\setlength\itemsep{0.25em}
-  \item Opus answers almost as well ($-0.05$ accuracy) but is \textbf{confidently wrong} more
-        often: the loss is in $\RO$, and recalibrating does not recover it
-  \item The candidate-answer stage needs the strong model most --- under \emph{both} judges
-  \item Naive substitution, not a capability ranking: we did not re-tune prompts per model
+  \item Both swaps lose mostly in $\RO$; Opus answers almost as well but is confidently wrong more often
+  \item Per-stage differences don't survive the evaluator failures
+  \item Naive substitution, not a capability ranking: we did not re-tune prompts
 \end{itemize}
 \end{frame}
-\note{6:30. Seventy seconds. Do not say "Opus is worse". The verifier row flips under the Opus judge (-0.05 vs -0.13), so do not claim the verifier can be cheap.}
+\note{7:00. Sixty seconds. Our paper called it "all-Opus"; it was Opus at the candidate stage only. Say so.}
 
-%% ---------------------------------------------------------------- 6:30 -- 7:20
-\begin{frame}{Check 4: beyond Claude}
+%% ---------------------------------------------------------------- 7:00 -- 7:45
+\begin{frame}{Check 5: the same rule on GPT, and with no LLM}
 \begin{columns}[T]
 \begin{column}{0.50\textwidth}
 \begin{block}{Same rule on three GPT models}
@@ -243,42 +270,44 @@ gpt-4.1-mini & 0.40$\to$0.90 & $+$0.50$^\ast$\\
 \end{column}
 \end{columns}
 \end{frame}
-\note{7:20. Fifty seconds. GPT judge scoring GPT answers can share family bias; say so if asked.}
+\note{7:45. Forty-five seconds. This is the cleanest evidence that the rule helps. GPT judge scoring GPT answers can share family bias; say so if asked.}
 
-%% ---------------------------------------------------------------- 7:20 -- 8:00
-\begin{frame}{Check 5: does the layer work on other answer engines?}
-\begin{itemize}\setlength\itemsep{0.55em}
-  \item Took the \emph{submitted answers} of other teams' runs, held them fixed,
-        and replaced only the confidence with our verifier + cap
-  \item \HMR{} rose for \textbf{3 of 4} runs; mean $+0.065$ (four point deltas, no interval)
-  \item It cannot help a run that is already under-confident --- it only lowers confidence
-  \item A fifth run was excluded: our evaluator mis-scores it badly
-\end{itemize}
-\vspace{0.6em}
-{\small Scored by our self-evaluator; the official judge cannot be re-run.\par}
-\end{frame}
-\note{8:00. Forty seconds. "Under our evaluator it raised", never "it transfers".}
-
-%% ---------------------------------------------------------------- 8:00 -- 8:50
+%% ---------------------------------------------------------------- 7:45 -- 8:25
 \begin{frame}{What else we tested after the fact}
-\small
+\footnotesize
 \begin{tabular}{p{0.40\textwidth}p{0.50\textwidth}}
 \toprule
 Hypothesis & What we found\\
 \midrule
 Nuggets first, then the answer? & Same accuracy, $-0.29$ \HMR, all in $\RO$ (20 topics, preliminary)\\
-More passages help? & No: adding other teams' runs, 0.963$\to$0.868 (dilution)\\
+More passages help? & Probably not: 0.922$\to$0.874 under the same rule (suggestive)\\
 Re-rank the pool for the candidate? & $+0.085$, CI crosses zero (suggestive)\\
 Pick the pool per topic by verifier agreement? & Lowered \HMR: favours confidently wrong candidates\\
-Does abstaining help? & $+0.04$ on a noisy pool, nothing on the clean pool\\
+Our layer on other teams' answers? & Withdrawn: label and cap came from the same call\\
 Variance-based uncertainty (MC-dropout, ensembles)? & Near chance (AUC 0.51--0.53); the point estimate carries the signal\\
 Is calibration only right on average? & Reliability diagram: holds per confidence bin (backup)\\
+Did synthetic topics help? & Used for retrieval and the no-LLM arm only; easier than real topics (always answerable), a rich calibrator overfit them\\
 \bottomrule
 \end{tabular}
 \end{frame}
-\note{8:50. Don't read the table. Pick two rows: nugget-first (all R_O) and dilution.}
+\note{8:25. Forty seconds. Pick two rows.}
 
-%% ---------------------------------------------------------------- 8:50 -- 9:35
+%% ---------------------------------------------------------------- 8:25 -- 9:00
+\begin{frame}{Corrections to our paper}
+\vspace{0.1em}{\small Found by auditing our own code and outputs after the camera-ready; a corrected version is available.\par}
+\vspace{0.5em}
+\begin{itemize}\setlength\itemsep{0.35em}
+  \item Runs were chosen on the official questions with our own judge, not on synthetic topics
+  \item AC-1/AC-2 refuse on disagreement; the paper described the cap rule
+  \item ``All-Opus'' was Opus at the candidate stage only
+  \item Evaluator failures were scored as wrong answers in our ablations
+  \item The transfer experiment is withdrawn
+  \item The \MNP{} lead is not significant against two teams, not one
+\end{itemize}
+\end{frame}
+\note{9:00. Thirty-five seconds. Read the list once, without apology theatre.}
+
+%% ---------------------------------------------------------------- 9:00 -- 9:40
 \begin{frame}{Open questions, for discussion}
 \begin{itemize}\setlength\itemsep{0.45em}
   \item All labels are LLM-generated, $n=64$, and our tuning topics are Claude-generated:
@@ -288,17 +317,18 @@ Is calibration only right on average? & Reliability diagram: holds per confidenc
         what is the right finer signal?
   \item The verifier shares the generator's model family. Would a cross-family verifier
         make agreement more informative?
+  \item How should \HMR{} be reported when a run has only 3--4 wrong answers?
   \item Would per-model prompt tuning close the Opus and Haiku gaps?
 \end{itemize}
 \end{frame}
-\note{9:35. Invite the room in. These are genuine open questions, not rhetorical ones.}
+\note{9:40. Invite the room in. These are genuine open questions, not rhetorical ones.}
 
-%% ---------------------------------------------------------------- 9:35 -- 10:00
+%% ---------------------------------------------------------------- 9:40 -- 10:00
 \begin{frame}{Thank you}
 \begin{block}{}
 \centering\large
 Our retrieval came last; the task let us build on others'.\\[0.3em]
-What mattered for us was \textbf{knowing when an answer was well supported}.
+At high accuracy, \HMR{} is decided by a handful of topics --- \textbf{check what your confidence rule actually does}.
 \end{block}
 \vspace{0.8em}
 \centering
@@ -328,8 +358,8 @@ hit-u & 0.184 & 0.813 & 0.477\\
 \bottomrule
 \end{tabular}
 \vspace{0.6em}
-\par{\small \MNP{} lead significant at $\alpha{=}0.05$ over every team but BITEM
-(randomised Tukey HSD, $B{=}5000$).}
+\par{\small \MNP{} lead significant at $\alpha{=}0.05$ over every team's runs except BITEM's and
+WaterlooClarke-AC-1 (randomised Tukey HSD, $B{=}5000$). \HMR{} and accuracy not tested.}
 \end{frame}
 
 \begin{frame}{Backup: reliability, not just the mean}
@@ -340,18 +370,18 @@ hit-u & 0.184 & 0.813 & 0.477\\
 this diagram checks all submitted runs per bin (main system AC-2 highlighted).}
 \end{frame}
 
-\begin{frame}{Backup: the exact confidence rule}
-\begin{itemize}\setlength\itemsep{0.5em}
-  \item Verifier emits \texttt{match\_score} $\in\{0,1,2\}$ by re-deriving the answer
-        from the entailed nuggets alone
-  \item No entailed nuggets, or empty answer $\Rightarrow$ \textbf{refuse} (\texttt{conf}$=5$)
-  \item \texttt{match\_score}$=0 \Rightarrow$ cap self-confidence at \textbf{25}
-  \item \texttt{match\_score}$=1 \Rightarrow$ cap at \textbf{60}
-  \item \texttt{match\_score}$=2 \Rightarrow$ leave unchanged
+\begin{frame}{Backup: the exact confidence rules}
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item Verifier (Sonnet) re-derives the answer from the entailed nuggets alone; a Haiku call
+        compares it with the candidate: \texttt{match\_score} $\in\{0,1,2\}$
+  \item All runs: no entailed nuggets or empty answer $\Rightarrow$ ``I don't know'', \texttt{conf}$=5$
+  \item AC-2: \texttt{match\_score}$=0 \Rightarrow$ ``I don't know'', 5; else the model's confidence
+  \item AC-1: as AC-2, then every answered topic at 100
+  \item AC-3, AC-4: \texttt{match\_score}$=0/1 \Rightarrow$ cap at 25 / 60; $2 \Rightarrow$ unchanged
+  \item A failed verifier API call was recorded as \texttt{match\_score}$=0$
 \end{itemize}
-\vspace{0.6em}
-{\small Abstention behaviour and configuration selected on val250 (248 synthetic topics);
-the 65 official topics were never used for tuning.}
+\vspace{0.5em}
+{\small Main run: match 2 on 61 topics, 0 on 4; the 60 cap never fired.\par}
 \end{frame}
 
 \begin{frame}{Backup: limitations}
@@ -360,11 +390,11 @@ the 65 official topics were never used for tuning.}
   \item Self-evaluator validation is partly \textbf{in-sample}; the held-out
         cross-family check is weak ($\rho{=}0.60$, $n{=}5$, not significant)
   \item Synthetic tuning data is itself LLM-generated (Claude)
-  \item Transfer and base-model swap are scored by a \textbf{surrogate judge}
+  \item The base-model swap is scored by a GPT \textbf{surrogate judge}; the transfer experiment is withdrawn
   \item Model-tier ablations hold prompts fixed --- they measure naive substitution,
         not model capability
-  \item $n=64$ topics. Significance is reported only for the \MNP{} lead; the \HMR{}
-        and Accuracy standings and the $+$0.065 transfer mean are point estimates
+  \item $n=64$ topics. Significance is reported only for the \MNP{} lead (not significant
+        vs.\ BITEM or WaterlooClarke-AC-1); \HMR{} and Accuracy standings are point estimates
 \end{itemize}
 \end{frame}
 

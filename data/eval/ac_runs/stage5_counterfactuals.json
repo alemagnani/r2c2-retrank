@@ -1,0 +1,127 @@
+{
+  "raw": {
+    "HMR": 0.7912,
+    "R_O": 0.6667,
+    "R_U": 0.9731,
+    "n_wrong": 3,
+    "acc": 0.9538
+  },
+  "capA": {
+    "HMR": 0.9218,
+    "R_O": 0.8833,
+    "R_U": 0.9639,
+    "n_wrong": 3,
+    "acc": 0.9538
+  },
+  "refuse0": {
+    "HMR": 0.9626,
+    "R_O": 0.95,
+    "R_U": 0.9756,
+    "n_wrong": 4,
+    "acc": 0.9385
+  },
+  "saturate": {
+    "HMR": 0.9744,
+    "R_O": 0.95,
+    "R_U": 1.0,
+    "n_wrong": 4,
+    "acc": 0.9385
+  },
+  "capA_nocrash": {
+    "HMR": 0.7882,
+    "R_O": 0.6667,
+    "R_U": 0.9639,
+    "n_wrong": 3,
+    "acc": 0.9538
+  },
+  "refuse0_nocrash": {
+    "HMR": 0.84,
+    "R_O": 0.7375,
+    "R_U": 0.9756,
+    "n_wrong": 4,
+    "acc": 0.9385
+  },
+  "saturate_nocrash": {
+    "HMR": 0.8321,
+    "R_O": 0.7125,
+    "R_U": 1.0,
+    "n_wrong": 4,
+    "acc": 0.9385
+  },
+  "on_64_official_topics": {
+    "raw": {
+      "HMR": 0.682,
+      "R_O": 0.525,
+      "R_U": 0.9731,
+      "n_wrong": 2,
+      "acc": 0.9688
+    },
+    "capA": {
+      "HMR": 0.9034,
+      "R_O": 0.85,
+      "R_U": 0.9639,
+      "n_wrong": 2,
+      "acc": 0.9688
+    },
+    "refuse0": {
+      "HMR": 0.9626,
+      "R_O": 0.95,
+      "R_U": 0.9756,
+      "n_wrong": 3,
+      "acc": 0.9531
+    },
+    "saturate": {
+      "HMR": 0.9744,
+      "R_O": 0.95,
+      "R_U": 1.0,
+      "n_wrong": 3,
+      "acc": 0.9531
+    },
+    "capA_nocrash": {
+      "HMR": 0.6798,
+      "R_O": 0.525,
+      "R_U": 0.9639,
+      "n_wrong": 2,
+      "acc": 0.9688
+    },
+    "refuse0_nocrash": {
+      "HMR": 0.7921,
+      "R_O": 0.6667,
+      "R_U": 0.9756,
+      "n_wrong": 3,
+      "acc": 0.9531
+    },
+    "saturate_nocrash": {
+      "HMR": 0.7755,
+      "R_O": 0.6333,
+      "R_U": 1.0,
+      "n_wrong": 3,
+      "acc": 0.9531
+    }
+  },
+  "check_AC2_selfeval_HMR": 0.9626,
+  "match_score_counts": {
+    "0": 4,
+    "1": 0,
+    "2": 61
+  },
+  "verifier_triggered_topics": {
+    "0039": {
+      "candidate_confidence": 90,
+      "candidate_correct": false,
+      "verifier_api_failure": true
+    },
+    "0065": {
+      "candidate_confidence": 82,
+      "candidate_correct": true,
+      "verifier_api_failure": false
+    }
+  },
+  "refuse0_minus_raw": {
+    "delta": 0.1714,
+    "ci95": [
+      -0.0226,
+      0.782
+    ]
+  }
+}

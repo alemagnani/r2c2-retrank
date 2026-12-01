@@ -1,0 +1,78 @@
+{
+  "n_candidates": 38,
+  "n_topics": 65,
+  "splits": 2000,
+  "full_hmr": {
+    "ensemble_top1": 0.9744,
+    "ensemble_top3": 0.9692,
+    "bitem_only_refined_sonnet_A": 0.9626,
+    "bitem_only_broad_A": 0.9368,
+    "bitem_only_refined_sonnet_A_recovered": 0.9218,
+    "ensemble_top12": 0.9175,
+    "ensemble_top2": 0.9165,
+    "bitem_only_s4_haiku_A": 0.9132,
+    "refined_sonnet_A": 0.9114,
+    "retrank_plus_error404_broad_A": 0.9098,
+    "bitem_only_s2_haiku_A": 0.8987,
+    "tier1plus2_refined_sonnet_A": 0.8738,
+    "ensemble_top4": 0.8726,
+    "waterlooclarke_only_refined_sonnet_A": 0.8704,
+    "per_topic_best": 0.8702,
+    "ensemble_top7": 0.8692,
+    "retrank_only_broad_A": 0.8583,
+    "ensemble": 0.8572,
+    "ensemble_top5": 0.8568,
+    "refined_sonnet_B": 0.8515,
+    "ensemble_top9": 0.8481,
+    "tier1plus2_broad_A": 0.8404,
+    "retrank_only_refined_sonnet_A": 0.8377,
+    "bitem_only_s1_haiku_A": 0.8361,
+    "refined_lexical_A": 0.8332,
+    "waterlooclarke_only_broad_A": 0.8326,
+    "broad_A": 0.8263,
+    "refined_ce_A": 0.8024,
+    "bitem_only_all_haiku_A": 0.7924,
+    "bitem_only_opus_A": 0.7867,
+    "per_topic_best_maxconf": 0.7755,
+    "bitem_only_hybrid_SHSH_A": 0.7646,
+    "refined_lexical_B": 0.7436,
+    "retrank_plus_error404_refined_sonnet_A": 0.7377,
+    "error404_only_broad_A": 0.7301,
+    "broad_B": 0.7111,
+    "error404_only_refined_sonnet_A": 0.6842,
+    "refined_ce_B": 0.6133
+  },
+  "best_in_sample": "ensemble_top1",
+  "submitted_full_hmr": {
+    "retrank-AC-1": 0.9744,
+    "retrank-AC-2": 0.9626,
+    "retrank-AC-3": 0.9218,
+    "retrank-AC-4": 0.8738
+  },
+  "split_half": {
+    "selected_on_dev_hmr_dev": 0.9776,
+    "selected_on_dev_hmr_test": 0.9595,
+    "optimism": 0.0181,
+    "apriori_config_hmr_test": 0.8121,
+    "gain_of_selection_over_apriori": 0.1474,
+    "oracle_hmr_test": 0.9778,
+    "most_often_chosen": [
+      [
+        "ensemble_top1",
+        1768
+      ],
+      [
+        "per_topic_best_maxconf",
+        122
+      ],
+      [
+        "bitem_only_refined_sonnet_A_recovered",
+        93
+      ],
+      [
+        "bitem_only_hybrid_SHSH_A",
+        17
+      ]
+    ]
+  }
+}

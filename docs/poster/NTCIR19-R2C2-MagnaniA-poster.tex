@@ -102,8 +102,8 @@ lower $\RO$, diffident right answers lower $\RU$. The organisers call this \emph
 \begin{column}{.315\paperwidth}
 
 \begin{block}{Phase 2 (answering): answer first, then verify}
-{\large Confidence is \textbf{anchored to an independent verifier}, not the
-generator's self-report. Claude Sonnet 4.6 at every stage.\par}
+{\large A separate \textbf{verifier} decides when to refuse or cap; otherwise the model's own
+confidence stands. Sonnet 4.6 at stages 1--4; the verifier's comparison is a Haiku call.\par}
 \vspace{0.5cm}
 \centering
 \begin{tikzpicture}[node distance=0.8cm,
@@ -116,7 +116,7 @@ generator's self-report. Claude Sonnet 4.6 at every stage.\par}
 \node[stage,below=of s1] (s15) {\textbf{1.5 Refine} \;--\; re-rank the pool for that answer, keep 30};
 \node[stage,below=of s15] (s2) {\textbf{2--3. Nuggets + filter} \;--\; 3--8 atomic claims, each citing a passage, entailment-checked (drives \MNP)};
 \node[key,below=of s2]   (s4) {\textbf{4. Independent verifier} \;--\; re-derives the answer from the \emph{entailed nuggets only} (no passages), compares: match 0/1/2};
-\node[key,below=of s4]   (s5) {\textbf{5. Confidence cap} \;--\; match 0 $\Rightarrow$ cap 25; 1 $\Rightarrow$ cap 60; 2 $\Rightarrow$ unchanged; no support $\Rightarrow$ refuse at 5};
+\node[key,below=of s4]   (s5) {\textbf{5. Confidence rule} \;--\; no support $\Rightarrow$ refuse at 5; match 0 $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4); match 2 $\Rightarrow$ unchanged};
 \draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s0)--(s1);
 \draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s1)--(s15);
 \draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s15)--(s2);
@@ -126,24 +126,25 @@ generator's self-report. Claude Sonnet 4.6 at every stage.\par}
 \end{block}
 
 \begin{block}{Tuning and the four submitted runs}
-{\large Thresholds chosen on \textbf{val250}: 248 synthetic topics we generated (50 question
-types, 559 movies). The 65 official topics were never used for tuning.\par}
+{\large We chose the runs by scoring $\sim$40 candidates with \textbf{our own Claude judge on the
+65 official questions}, before official labels existed. (Our camera-ready said synthetic
+topics; those tuned only retrieval.) Re-selecting on half the topics and scoring the other
+half: optimism $\approx$0.02 \HMR, a lower bound.\par}
 \vspace{0.4cm}
 \centering\normalsize
 \begin{tabular}{llcccc}
 \toprule
 Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
 \midrule
-AC-1 & confidence saturation & 0.95 & 1.00 & 0.953 & 0.974\\
-AC-2 & main system & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & accuracy hedge & 0.85 & 0.964 & 0.969 & 0.903\\
-AC-4 & 6-team pool & 0.79 & 0.962 & 0.891 & 0.868\\
+AC-1 & AC-2 at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
+AC-2 & main, refuse & 0.95 & 0.976 & 0.953 & 0.963\\
+AC-3 & main, cap 25 & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \bottomrule
 \end{tabular}
 
 \vspace{0.4cm}
-{\large Official scores, 64 LLM-judged topics; best \MNP{} 0.840. AC-4 added more
-teams' passages and scored \emph{lower}: more passages diluted the pool.\par}
+{\large Official scores, 64 LLM-judged topics; best \MNP{} 0.840.\par}
 \end{block}
 
 \end{column}
@@ -154,29 +155,23 @@ teams' passages and scored \emph{lower}: more passages diluted the pool.\par}
 \begin{block}{After the results: four checks}
 {\large
 \textbf{1. Is \HMR{} driven by $\RO$?} Yes. Across our runs $\RU\in[0.96,1.00]$ but
-$\RO\in[0.79,0.95]$; on 16 development configurations $\RU\in[0.79,0.98]$,
-$\RO\in[0.45,0.95]$. Every change that helped lowered confidence on \emph{wrong} answers.
+$\RO\in[0.79,0.95]$. With 3--4 wrong answers, one confident error moves $\RO$ by $\sim$0.3.
 
 \vspace{0.5cm}
-\textbf{2. Can we trust our own judge?} Only partly. Self-evaluated and official \HMR{} agree
-to \textbf{0.0004} on our two main runs, but we tuned on them. Held out on 5 runs we did not tune
-against: weak, $\rho{=}0.60$, $n{=}5$, $p{\approx}0.35$, \textbf{not significant}.
+\textbf{2. What did our rule actually do?} It acted on \textbf{two topics}. Rescoring the same
+answers (official, 64 topics): own confidence only 0.68; cap 0.90; refuse 0.96; refuse at 100
+0.97. One wrong answer was refused because the verifier's \textbf{API call failed}; the one
+real disagreement refused a \textbf{correct} answer. Without the failure AC-2 would be $\approx$0.79.
 
 \vspace{0.5cm}
-\textbf{3. Layer or model?} With prompts held fixed, all-Opus $-0.18$ \HMR{} (almost all in
-$\RO$) and all-Haiku $-0.17$: naive substitution, not a capability claim. The strong model
-matters most at the candidate stage ($-0.13$), least at the verifier ($-0.05$). On three GPT
-models the cap raised \HMR{} 3/3 (mean $+0.27$, one significant; GPT judge). With no LLM,
-confidence still ranks answers well (AUC 0.80) but accuracy drops to 0.52.
+\textbf{3. Can we trust our own judge?} Partly: 0.0004 from official on our two main runs
+(in-sample); held out on 5 runs, $\rho{=}0.60$, $n{=}5$, \textbf{not significant}.
 
 \vspace{0.5cm}
-\textbf{4. Does the layer work on other answer engines?} Holding other teams' submitted
-answers fixed and replacing only the confidence: \HMR{} rose for 3 of 4 runs, mean $+0.065$
-(no interval). It cannot help an already under-confident run. A fifth run was excluded
-because our evaluator mis-scores it.
-
-\vspace{0.4cm}
-{\normalsize Checks 3--4 use our self-evaluator or a GPT judge, not the official Qwen$+$GPT judges.\par}
+\textbf{4. Layer or model?} Opus at the candidate stage $-0.18$, mostly Haiku $-0.17$, both
+mostly in $\RO$ (prompts fixed; evaluator failures counted wrong, ranges in the paper). On
+three GPT models the same rule raised \HMR{} 3/3 (one significant; GPT judge): the cleanest
+evidence the rule helps. With no LLM, confidence still ranks answers (AUC 0.80); accuracy 0.52.
 }
 \end{block}
 
@@ -184,12 +179,14 @@ because our evaluator mis-scores it.
 {\large
 \begin{itemize}
   \item All labels are LLM-generated; nothing is human-validated; $n=64$
-  \item Our tuning topics are themselves Claude-generated
+  \item Runs were chosen on the official questions with our own Claude judge
   \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the
         \textbf{upper tail} of confidence
   \item A three-valued verifier (cap 25 / cap 60 / unchanged) is too coarse for that tail
   \item The verifier shares the generator's \textbf{model family}, so their agreement is
         less independent than it looks
+  \item \textbf{Corrections:} our camera-ready misstated how runs were tuned, the rule used by
+        AC-1/AC-2 and the Opus run; its transfer experiment is withdrawn. A corrected version is available.
 \end{itemize}
 }
 \end{block}
@@ -201,7 +198,7 @@ because our evaluator mis-scores it.
 \begin{beamercolorbox}[wd=\paperwidth,sep=28pt]{block title}
 \centering{\fontsize{44}{52}\selectfont\bfseries
 Our retrieval came last; the task let us build on others'.\\[0.3cm]
-What mattered was knowing when an answer was well supported.}
+At high accuracy, \HMR{} is decided by a handful of topics.}
 \end{beamercolorbox}
 
 \end{frame}
