@@ -511,118 +511,106 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <!-- ===================== TALK ===================== -->
 <section id="view-talk" hidden>
 
-<h2>Eleven slides, paced to ten minutes</h2>
+<h2>Thirteen slides, paced to ten minutes</h2>
 
 <div class="beat">
   <div class="mark">0:20<small>slide 1</small></div>
   <div>
     <h3>Title</h3>
-    <p class="line">"retrank at R2C2. I'll tell you how badly our first phase went, what we built for the second, and how we checked it after the results came out."</p>
+    <p class="line">"retrank at R2C2. How badly our first phase went, what we built for the second, and the hypotheses we tested once the results were out."</p>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">1:20<small>slide 2</small></div>
+  <div class="mark">1:10<small>slide 2</small></div>
   <div>
     <h3>Phase 1: we came last</h3>
-    <p class="line">"In retrieval we came last of 22. Partly our own doing: we capped every passage at 200 characters — a rule that didn't exist. We'd misread a 200-character preview field as the length limit."</p>
-    <ul>
-      <li>The organisers' own passages average about 2,300 characters; ours were under 200.</li>
-      <li>"So for answering we dropped our own passages. The task lets you use any team's retrieval, and our main runs use BITEM's. Thank you — that rule saved us."</li>
-    </ul>
-    <div class="flag land"><b>Tone</b>Say it with a smile. Opening with your own failure sets a modest tone for everything after it.</div>
+    <p class="line">"In retrieval we came last of 22. Partly our own doing: we capped every passage at 200 characters, a rule that didn't exist — we'd misread a 200-character preview field."</p>
+    <ul><li>The organisers' passages average about 2,300 characters; ours were under 200.</li><li>"So for answering we dropped our own passages. Our main runs use BITEM's. Thank you — the pooling rule saved us."</li></ul>
+    <div class="flag land"><b>Tone</b>Say it with a smile. It sets a modest tone for the rest.</div>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">2:20<small>slide 3</small></div>
+  <div class="mark">2:05<small>slide 3</small></div>
   <div>
-    <h3>How AC is scored: HMR</h3>
+    <h3>How AC is scored</h3>
     <p class="line">"R_O is one minus your average confidence on wrong answers. R_U is your average confidence on right answers. HMR is their harmonic mean, so the smaller one dominates."</p>
-    <ul>
-      <li>Read the two sentences, not the symbols.</li>
-      <li>"The organisers call the property modesty: confident when right, diffident when wrong."</li>
-    </ul>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">3:30<small>slide 4</small></div>
+  <div class="mark">3:05<small>slide 4</small></div>
   <div>
     <h3>Phase 2 pipeline</h3>
-    <p class="line">"Answer first, then verify. The confidence we submit is anchored to an independent verifier, not to the model's own self-report."</p>
-    <ul>
-      <li>Pool → candidate answer → refine → nuggets → entailment filter.</li>
-      <li>Stage 4: a separate call re-derives the answer from the entailed nuggets alone and compares.</li>
-      <li>Stage 5: disagree → cap 25, partial → 60, agree → keep the model's own confidence; no support → refuse at 5.</li>
-      <li>Sonnet 4.6 at every stage.</li>
-    </ul>
+    <p class="line">"Answer first, then verify. The confidence we submit is anchored to an independent verifier, not the model's self-report."</p>
+    <ul><li>Verifier re-derives the answer from the entailed nuggets alone.</li><li>Disagree → cap 25, partial → 60, agree → keep, no support → refuse at 5. Sonnet 4.6 throughout.</li></ul>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">4:20<small>slide 5</small></div>
+  <div class="mark">3:40<small>slide 5</small></div>
   <div>
-    <h3>How we chose the runs, and what they scored</h3>
-    <p class="line">"Every threshold was tuned on 248 synthetic topics we generated ourselves; the official topics were never used. We sent four deliberately different runs."</p>
-    <ul>
-      <li>Our own numbers only. HMR 0.868–0.974, R_U at least 0.96 on all four.</li>
-      <li>AC-4 added more teams' passages and scored lower: more passages diluted the pool.</li>
-    </ul>
+    <h3>Runs and scores</h3>
+    <p class="line">"Thresholds tuned on 248 synthetic topics we generated; the official topics were never used. Four deliberately different runs."</p>
+    <ul><li>Our numbers only; 35 seconds.</li></ul>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">5:15<small>slide 6</small></div>
+  <div class="mark">4:30<small>slide 6</small></div>
   <div>
     <h3>Check 1: is HMR driven by R_O?</h3>
-    <p class="line">"Once the results were out, the first question was where the score actually comes from. On our runs, R_U barely moves and R_O decides everything."</p>
+    <p class="line">"On our runs R_U barely moves; R_O decides the score. Every change that helped lowered confidence on wrong answers."</p>
     <div class="flag land"><b>Say slowly</b>"Suppress confident errors; don't make correct answers more confident."</div>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">6:15<small>slide 7</small></div>
+  <div class="mark">5:20<small>slide 7</small></div>
   <div>
-    <h3>Check 2: can we trust our own judge?</h3>
-    <p class="line">"We tuned against a Claude judge; the official labels come from Qwen and GPT. On our two main runs they agree to 0.0004 — but we tuned on those runs. Held out, on five runs we never tuned against, the agreement is weak and not significant."</p>
-    <ul><li>Lead with the weakness. Mention the Opus re-judge in one clause.</li></ul>
+    <h3>Check 2: our own judge</h3>
+    <p class="line">"On our two main runs our judge matches the official score to 0.0004 — but we tuned on those runs. Held out on five runs, agreement is weak and not significant."</p>
+    <ul><li>Lead with the weakness.</li></ul>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">7:35<small>slide 8</small></div>
+  <div class="mark">6:30<small>slide 8</small></div>
   <div>
-    <h3>Check 3: layer or model?</h3>
-    <p class="line">"Swapping Opus or Haiku into the Sonnet-tuned pipeline lowers HMR by about 0.17 either way — almost all of it in R_O. That's naive substitution; we didn't re-tune prompts."</p>
-    <ul>
-      <li>Candidate stage needs the strong model most.</li>
-      <li>On three GPT models the cap raised HMR 3/3, one significant.</li>
-      <li>With no LLM at all, confidence still ranks answers well; accuracy doesn't survive.</li>
-    </ul>
-    <div class="flag careful"><b>Don't say</b>"Opus is worse" or "the verifier doesn't need a strong model" — the latter flips under an Opus judge.</div>
+    <h3>Check 3: Sonnet vs Opus vs Haiku</h3>
+    <p class="line">"Same pipeline, prompts unchanged from Sonnet. Both Opus and Haiku lose about 0.17, and almost all of it is R_O."</p>
+    <ul><li>Opus: accuracy only −0.05, but it's confidently wrong more often; recalibrating afterwards doesn't fix it.</li><li>An Opus judge gives the same numbers, so it's not a Sonnet-judge artefact.</li><li>One stage at a time: the candidate answer is where the strong model matters, under both judges.</li></ul>
+    <div class="flag careful"><b>Don't say</b>"Opus is worse" (we didn't re-tune), or "the verifier can be cheap" (it flips under the Opus judge: −0.05 vs −0.13).</div>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">8:35<small>slide 9</small></div>
+  <div class="mark">7:20<small>slide 9</small></div>
   <div>
-    <h3>Check 4: other answer engines</h3>
-    <p class="line">"We took other teams' submitted answers, kept them fixed, and replaced only the confidence. Under our evaluator, HMR rose for three of four. It can't help a run that is already under-confident."</p>
-    <ul><li>Don't name teams or read per-run numbers. Say "under our evaluator", and mention the excluded fifth run before anyone asks.</li></ul>
+    <h3>Check 4: beyond Claude</h3>
+    <p class="line">"On three GPT models the same rule raised HMR every time, through R_O; one of the three is individually significant. With no LLM at all, confidence still ranks answers well, but accuracy drops to about half."</p>
+    <ul><li>What the LLM buys is answers, not the confidence signal.</li></ul>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">9:30<small>slide 10</small></div>
+  <div class="mark">8:00<small>slide 10</small></div>
   <div>
-    <h3>Limits, and what is still open</h3>
-    <p class="line">"Everything here is LLM-judged, on 64 topics. The headroom left is in the upper tail of confidence, and our three-level verifier is too coarse to reach it."</p>
+    <h3>Check 5: other answer engines</h3>
+    <p class="line">"Holding other teams' answers fixed and replacing only the confidence, HMR rose for three of four under our evaluator. It can't help a run that's already under-confident."</p>
+    <ul><li>No team names. Mention the excluded fifth run unprompted.</li></ul>
   </div>
 </div>
-
 <div class="beat">
-  <div class="mark">10:00<small>slide 11</small></div>
+  <div class="mark">8:50<small>slide 11</small></div>
+  <div>
+    <h3>What else we tested</h3>
+    <p class="line">"A few more hypotheses, briefly."</p>
+    <ul><li>Pick two rows: nugget-first loses 0.29, all in R_O; adding more passages diluted the pool.</li><li>Don't read the table.</li></ul>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">9:35<small>slide 12</small></div>
+  <div>
+    <h3>Open questions, for discussion</h3>
+    <p class="line">"These are the questions we couldn't answer, and I'd like to hear what you think."</p>
+    <ul><li>Human judgments; a finer verifier signal for the upper tail; a cross-family verifier; per-model prompt tuning.</li></ul>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">10:00<small>slide 13</small></div>
   <div>
     <h3>Thank you</h3>
     <p class="line">"Our retrieval came last; the task let us build on others'. What mattered for us was knowing when an answer was well supported. Thank you to the organisers, and to BITEM."</p>
@@ -634,7 +622,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">—</div>
   <div>
     <ul>
-      <li>Official standing — show only if someone asks where we placed.</li>
+      <li>Official standing — only if someone asks where we placed.</li>
       <li>Reliability diagram — the per-bin check behind confidence 0.956 vs accuracy 0.953.</li>
       <li>The exact Stage-5 rule.</li>
       <li>The limitations list.</li>
