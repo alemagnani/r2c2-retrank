@@ -424,7 +424,7 @@
       0.8516
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.0": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.0": {
      "chosen_on_synthetic": "self-confidence only",
      "synthetic_ties": [
       "self-confidence only"
@@ -460,7 +460,7 @@
       0.0
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.02": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.02": {
      "chosen_on_synthetic": "self-confidence only",
      "synthetic_ties": [
       "self-confidence only"
@@ -496,7 +496,7 @@
       0.0
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.05": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.05": {
      "chosen_on_synthetic": "self-confidence only",
      "synthetic_ties": [
       "self-confidence only"
@@ -532,7 +532,7 @@
       0.0
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget none": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget none": {
      "chosen_on_synthetic": "refuse on match 0 (AC-2 rule)",
      "synthetic_ties": [
       "refuse on match 0 (AC-2 rule)"
@@ -1636,7 +1636,7 @@
       0.7838
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.0": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.0": {
      "chosen_on_synthetic": "cap 25/60 (AC-3/4 rule)",
      "synthetic_ties": [
       "cap 25/60 (AC-3/4 rule)"
@@ -1672,7 +1672,7 @@
       0.6628
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.02": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.02": {
      "chosen_on_synthetic": "cap 25/60 (AC-3/4 rule)",
      "synthetic_ties": [
       "cap 25/60 (AC-3/4 rule)"
@@ -1708,7 +1708,7 @@
       0.6628
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.05": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.05": {
      "chosen_on_synthetic": "cap 25/60 (AC-3/4 rule)",
      "synthetic_ties": [
       "cap 25/60 (AC-3/4 rule)"
@@ -1744,7 +1744,7 @@
       0.6628
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget none": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget none": {
      "chosen_on_synthetic": "refuse on match 0 (AC-2 rule)",
      "synthetic_ties": [
       "refuse on match 0 (AC-2 rule)"
@@ -2837,7 +2837,7 @@
       0.8534
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.0": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.0": {
      "chosen_on_synthetic": "cap 25/60 (AC-3/4 rule)",
      "synthetic_ties": [
       "cap 25/60 (AC-3/4 rule)"
@@ -2873,7 +2873,7 @@
       0.7304
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.02": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.02": {
      "chosen_on_synthetic": "cap 25/60 (AC-3/4 rule)",
      "synthetic_ties": [
       "cap 25/60 (AC-3/4 rule)"
@@ -2909,7 +2909,7 @@
       0.7304
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.05": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget 0.05": {
      "chosen_on_synthetic": "cap 25/60 (AC-3/4 rule)",
      "synthetic_ties": [
       "cap 25/60 (AC-3/4 rule)"
@@ -2945,7 +2945,7 @@
       0.7304
      ]
     },
-    "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse) | budget none": {
+    "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse) | budget none": {
      "chosen_on_synthetic": "refuse on match 0 (AC-2 rule)",
      "synthetic_ties": [
       "refuse on match 0 (AC-2 rule)"

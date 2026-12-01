@@ -574,7 +574,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
     <li>Runs chosen on the official topics with our own judge.</li>
     <li>HMR at our accuracy rests on a handful of topics.</li>
     <li>Judge agreement: in-sample tight, held-out weak.</li>
-    <li>Model swaps hold prompts fixed; the end-to-end runs were made after the results, via the CLI.</li>
+    <li>Model swaps hold prompts fixed; the end-to-end runs were made after the results. Official-topic Stage 1 reused each model's saved May outputs; every later official stage and all synthetic stages ran via the CLI.</li>
     <li>The verifier shares the generator's model family.</li>
   </ul>
 </div>
@@ -662,7 +662,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">6:35<small>slide 10</small></div>
   <div>
     <h3>Synthetic questions: a different, richer test</h3>
-    <p class="line">"On the synthetic questions accuracy is 72 to 79 percent, and it's strongly tied to retrieval: when the gold answer is in our pool, the models get 90 to 97 percent; when it isn't, 11 to 23. But they give each model 11 to 18 wrong answers to learn from, where the official set gives 2 to 4. And there the verifier catches under half of them."</p>
+    <p class="line">"On the synthetic questions accuracy is 72 to 79 percent, and it's strongly associated with whether the gold answer span is found in our pool: when it is, the models get 90 to 97 percent; when it isn't, 11 to 23. But they give each model 11 to 18 wrong answers to learn from, where the official set gives 2 to 4. And there the verifier catches under half of them."</p>
   </div>
 </div>
 <div class="beat">
@@ -825,7 +825,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <tr class="us"><td>Sonnet 4.6</td><td class="num">0.79</td><td class="num">0.95</td><td class="num">0.96</td><td class="num">−0.03</td></tr>
 <tr><td>Opus 4.7</td><td class="num">0.78</td><td class="num">0.94</td><td class="num">0.78</td><td class="num">−0.02</td></tr>
 </tbody></table></div>
-<p>Refusing every topic: HMR <strong>0.974</strong>. Synthetic topics alone pick the AC-2 rule (refuse on disagreement) within the verifier family, for all three models.</p>
+<p>Refusing every topic: HMR <strong>0.974</strong>. Within the six no-threshold verifier rules, synthetic topics alone pick the AC-2 rule (refuse on disagreement) for all three models.</p>
 
 <h2>Three things that didn't work</h2>
 <div class="beat">
@@ -884,7 +884,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Does that mean retrieval doesn't matter?</h3>
-  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. On the synthetic questions, when the gold answer was in our pool, accuracy was 0.90–0.97; when it wasn't, 0.11–0.23. That's an association, but a strong one.</p>
+  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. On the synthetic questions, when the normalised gold answer span was found in our pool, accuracy was 0.90–0.97; when it wasn't, 0.11–0.23. That's a strong association, not an isolated retrieval effect.</p>
 </div>
 
 <div class="qa">
@@ -951,7 +951,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Your synthetic questions are written by Claude and judged by Sonnet. Doesn't that favour Sonnet?</h3>
-  <p>It might. The gold answer is fixed, which limits how much the judge can favour anyone, but we haven't checked the judge against people. The official-topic labels come from the same Sonnet self-evaluator. I'd treat the model comparison as indicative.</p>
+  <p>It might. The gold answer is fixed, which limits how much the judge can favour anyone, but we haven't checked the judge against people. The official-topic labels come from the same Sonnet self-evaluator, except topic 0039, which is computed. I'd treat the model comparison as indicative.</p>
 </div>
 
 <h2>Phrases to keep exactly as written</h2>

@@ -15,7 +15,8 @@ topics and on the official topics:
 
 Labels: synthetic = Sonnet 4.6 judge against the gold answer, one label per (topic, answer) across
 models (scripts/exp_unify_synth_labels.py); official = our Sonnet 4.6 self-evaluator
-(scripts/ac_eval.py), so "official" means the official topics, not official scores. Official topic 0025 is dropped (not officially scored).
+(scripts/ac_eval.py), except topic 0039, computed (FACT_LABELS); "official" means the official
+topics, not official scores. Official topic 0025 is dropped (not officially scored).
 Output: data/experiments/synth_models/analysis.json
 """
 from __future__ import annotations
@@ -47,7 +48,7 @@ _SPAN = None
 
 
 def span_in_pool():
-    """Whether the gold answer's full source sentence (answer_span) appears in the synthetic pool."""
+    """Whether the normalised synthetic answer_span appears in the retrieval pool."""
     global _SPAN
     if _SPAN is None:
         topics = {t["topic_id"]: t for t in json.load(open(BASE / "data/synthetic_val/synthetic_topics_val250.json"))}
@@ -223,7 +224,7 @@ def main():
                                                                     for i in range(64)]), 4), "models": {}}
     families = {"all rules": grid,
                 "refuse only on match 0 or never (no threshold)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] != 1},
-                "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse)": {k: FIXED[k] for k in FIXED},
+                "the three fixed comparison rules (raw, AC-3/4 cap, AC-2 refuse)": {k: FIXED[k] for k in FIXED},
                 "caps only (no refusal)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] is None}}
     for m in MODELS:
         try:
