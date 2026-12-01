@@ -1,0 +1,1962 @@
+{
+ "claude-opus-4-7:89227f7e9bbced6e013777e5": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S0011",
+  "question": "What single utterance escaped Charles Foster Kane's lips in the moments before he drew his final breath?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9b7d2ab19d73cba139438511": {
+  "answer": "12",
+  "confidence": 95,
+  "reason": "P7 states Diamond and Wilder wrote the scripts for twelve films in total.",
+  "topic_id": "S0189",
+  "question": "Across their entire professional association, on how many motion pictures did Billy Wilder and his Some Like It Hot co-scenarist pool their talents?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:424729e55a7f040b0b822736": {
+  "answer": "2001: A Space Odyssey",
+  "confidence": 95,
+  "reason": "P1 and P2 state the critic compared the special effects unfavorably to those in 2001: A Space Odyssey.",
+  "topic_id": "S0334",
+  "question": "A critic who reviewed a later science fiction film expressed disappointment that its special effects did not live up to claims, comparing them unfavorably to which earlier film's effects?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fc0151ab38b58ed1730699ed": {
+  "answer": "D. M. Marshman (Donald McGill Marshman Jr.)",
+  "confidence": 95,
+  "reason": "P1 states Marshman was born December 21, 1922, credited as D. M. Marshman for Sunset Boulevard (1950).",
+  "topic_id": "S0496",
+  "question": "Which screenwriter, born on December 21, 1922, is credited under initials rather than his full first name for his work on a famous 1950 Hollywood screenplay?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:5fccb3ba898ca0d7e40da2a9": {
+  "answer": "Spartacus' potential to live on in legend as a martyr",
+  "confidence": 90,
+  "reason": "P1/P2 state the incident leaves Crassus worried about Spartacus' potential to live in legend as a martyr.",
+  "topic_id": "S0559",
+  "question": "In the 1960 film, after Spartacus kills Antoninus to spare him a terrible fate, what specific concern does this act raise for Crassus?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fe07ef179fd47b9070fde3cb": {
+  "answer": "Spartacus (1960)",
+  "confidence": 95,
+  "reason": "P1 identifies Sins of Rome (1953) by Freda as loosely based on Spartacus, and P29 describes the 1960 American epic Spartacus directed by Kubrick.",
+  "topic_id": "S0570",
+  "question": "Riccardo Freda's 1953 historical picture, which took creative liberties with the biography of a famous ancient Roman slave revolt leader, shares its subject with which later American epic?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b93fa3b379d89c2e79987be2": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S0603",
+  "question": "In the early-1980s Gallic comedic feature centered on a garage worker with a name borrowed from a famous Hollywood epic hero, what is that character's full designation?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8d200aa5829b03a34e5628c7": {
+  "answer": "a meticulous account",
+  "confidence": 85,
+  "reason": "P1/P2 quote Publishers Weekly describing Rebello's book on On the Waterfront as 'a meticulous account of On the Waterfront's bumpy path to the silver screen.'",
+  "topic_id": "S0649",
+  "question": "A journalist named Rebello wrote a book tracing the 'bumpy path to the silver screen' of a famous 1954 film — what phrase did Publishers Weekly use to describe his account?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7acb319cfbbf7a443c68cc46": {
+  "answer": "Best Written Dramatic Material",
+  "confidence": 85,
+  "reason": "P1 and P2 list Twelve Angry Men under Emmy Awards with the category 'Best Written Dramatic Material'.",
+  "topic_id": "S0697",
+  "question": "What award category was Reginald Rose nominated for at the Emmy Awards for his work on the television version of Twelve Angry Men?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:cff756ad33cf8f1270cfb3f5": {
+  "answer": "The Maltese Falcon (1931)",
+  "confidence": 15,
+  "reason": "P14 mentions Ricardo Cortez was in a film with a 1941 Bogart remake, but the passages don't clearly identify which 1941 Bogart crime film is a remake or name the earlier film explicitly.",
+  "topic_id": "S0721",
+  "question": "The 1941 crime film starring Humphrey Bogart was actually a remake of which earlier film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:5e11d4777d67cd09ba98a753": {
+  "answer": "La bella confusione",
+  "confidence": 95,
+  "reason": "P2 states Flaiano suggested 'La bella confusione' (literally The Beautiful Confusion) as the title.",
+  "topic_id": "S0748",
+  "question": "What title did Ennio Flaiano suggest for the film that became known as 8½?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:abee303c6e4728b415658b02": {
+  "answer": "Tombstone Rashomon",
+  "confidence": 95,
+  "reason": "P1 identifies Tombstone Rashomon as a 2017 Western about the Gunfight at the O.K. Corral in Arizona, and the title references Kurosawa's 1950 multiple-viewpoint film Rashomon (P35).",
+  "topic_id": "S0922",
+  "question": "Which 2017 Western film retells a famous Arizona gunfight using the narrative structure of Kurosawa's 1950 multiple-viewpoint film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d07a2ca69866fe817353c162": {
+  "answer": "Bicycle Thieves",
+  "confidence": 95,
+  "reason": "P1 and P2 quote Roy Andersson calling Bicycle Thieves 'the most humanistic and political film in history' and his absolute favourite.",
+  "topic_id": "S0985",
+  "question": "A film critic described one work as 'the most humanistic and political film in history' and named it his absolute favourite — which 1948 film received this praise?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:674b67b422c2b7507da3b3cc": {
+  "answer": "Dark Horse Comics",
+  "confidence": 100,
+  "reason": "P1 states Jedi Academy: Leviathan 4, the final issue, was published by Dark Horse Comics.",
+  "topic_id": "S10166",
+  "question": "The final chapter of the Jedi Academy: Leviathan miniseries was put out by which publishing house?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:791e2dde17a9261ec01fc80e": {
+  "answer": "Interdictor-class cruiser",
+  "confidence": 85,
+  "reason": "P3 states the Leviathan was an Interdictor-class cruiser that served as the flagship of the former Republic (Revan, supreme commander) during the Jedi Civil War.",
+  "topic_id": "S10169",
+  "question": "The warship designated as the supreme commander's flagship throughout the Jedi Civil War fell under which naval vessel category?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:750eb8ef8fe54c0450e60dc8": {
+  "answer": "the room",
+  "confidence": 95,
+  "reason": "P2 states that emerging from the tunnel called the 'meat grinder' by the Stalker, they arrive at the entrance of their destination, the room.",
+  "topic_id": "S10236",
+  "question": "In Tarkovsky's 1979 film, what specific destination do the characters reach after emerging from the tunnel known by its dangerous nickname?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6aa774915d06acb891726679": {
+  "answer": "a shift from local history to global concerns",
+  "confidence": 90,
+  "reason": "P1 states these films represent a break in Quebec cinema from focus on local history to global concerns.",
+  "topic_id": "S10284",
+  "question": "Along with Incendies, War Witch, and one other film, Monsieur Lazhar is cited as representing a shift in Quebec cinema toward what thematic focus?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:557f7e5103390298016238fc": {
+  "answer": "Special Award",
+  "confidence": 90,
+  "reason": "P1 and P2 list Princess Mononoke (1997 Miyazaki film) receiving a Special Award at the 40th Blue Ribbon Awards.",
+  "topic_id": "S10419",
+  "question": "What special distinction did a 1997 Hayao Miyazaki film hold at the 40th Blue Ribbon Awards?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7961249b0e0afaa471146c10": {
+  "answer": "Art House",
+  "confidence": 90,
+  "reason": "P3 on arthouse animation lists Grave of the Fireflies (1988) as 'Art House: wartime' alongside Akira (1988) by Katsuhiro Otomo.",
+  "topic_id": "S10652",
+  "question": "In the passage that situates Grave of the Fireflies alongside Katsuhiro Otomo's 1988 feature within a specialized cinematic context, what classification term is applied to the former?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d5e4637055a1c332b3cea747": {
+  "answer": "The Fossil, directed by Masaki Kobayashi",
+  "confidence": 95,
+  "reason": "P1 lists The Fossil (Japanese) by Masaki Kobayashi alongside Amarcord on the 47th Academy Awards foreign-language submissions.",
+  "topic_id": "S1070",
+  "question": "Among the nominees sharing the foreign-language film ballot with Amarcord, which entry was spoken in Japanese, and what is the name of the filmmaker behind it?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0273ee1f0fbc09cda3e336fc": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages mention Tangled (2010 Disney princess-and-thief film) but do not identify a specific song nominated at the Academy Awards nor the winning song that beat it.",
+  "topic_id": "S10936",
+  "question": "At which prestigious Hollywood ceremony did a musical number from the 2010 Disney princess-and-thief animated feature contend for the top songwriting honor, and which winning composition denied it the accolade?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:65c382872525dd2efd5f4f44": {
+  "answer": "Rapunzel and Flynn's story; the short is called Tangled Ever After",
+  "confidence": 95,
+  "reason": "P1, P3, and P6 confirm Tangled Ever After is a 2012 short sequel continuing the story of Rapunzel and Flynn from Tangled (2010).",
+  "topic_id": "S10953",
+  "question": "A short sequel to the 2010 Disney animated musical was released in 2012. Which character's story does it continue, and what is the short film called?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ca7316e2ace032d976791595": {
+  "answer": "Kingdom Hearts III",
+  "confidence": 98,
+  "reason": "P1 states Wreck-It Ralph (from the 2012 Disney film) appears in the 2019 video game Kingdom Hearts III as a Link who places and destroys explosive blocks when summoned.",
+  "topic_id": "S10968",
+  "question": "In a 2019 video game, a character from the 2012 Disney film places explosive blocks and destroys them when summoned — which game features this mechanic?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1dc6c8ebb7cb4a5e8dfdf21b": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not identify the first sequel to win Best Picture",
+  "topic_id": "S1104",
+  "question": "In the history of the Academy Awards, which motion picture broke precedent by becoming the inaugural follow-up installment to claim the top prize for cinematic excellence?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8b487f62c45cbc6a373d916c": {
+  "answer": "El Capitan Theatre",
+  "confidence": 98,
+  "reason": "P1 states Lightyear premiered at the El Capitan Theatre in Hollywood on June 8, 2022.",
+  "topic_id": "S11066",
+  "question": "Which storied Hollywood screening venue hosted the inaugural public showing of Pixar's 2022 animated tale of a Space Ranger?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c128907f55ae88f9bc1b8ed7": {
+  "answer": "In a dogfight using aeroplanes from a fairground ride",
+  "confidence": 90,
+  "reason": "P1 states Gromit subdues Victor's dog Philip in a dogfight using aeroplanes from a fairground ride.",
+  "topic_id": "S11121",
+  "question": "In the climax of the 2005 Aardman feature film, how does Gromit defeat Victor's dog Philip?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ec2b6ed26d82ed0553bc3409": {
+  "answer": "eight",
+  "confidence": 95,
+  "reason": "P1 and P3 state God inflicts eight more plagues onto Egypt after the Nile-to-blood plague fails to move Rameses.",
+  "topic_id": "S11295",
+  "question": "After God's first plague turning the Nile to blood fails to move Rameses, how many additional plagues does God inflict upon Egypt?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d3668cd52ca60da50e8ff209": {
+  "answer": "Fox Animation Studios",
+  "confidence": 90,
+  "reason": "P11 states Fox Animation Studios did sub-contract work for DreamWorks Animation's The Prince of Egypt (1998), and the studio produced Anastasia (Russian princess) and Bartok the Magnificent (bat companion).",
+  "topic_id": "S11317",
+  "question": "Which animation studio, whose own output around that era included a Russian princess and her comedic bat companion, provided outsourced animation labor on the 1998 DreamWorks Moses film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e7b9c6af88188dc3049e7359": {
+  "answer": "Animafest Zagreb",
+  "confidence": 95,
+  "reason": "P1 and P3 list Animafest Zagreb Grand Prize alongside the Annie Awards nominations for Waltz with Bashir.",
+  "topic_id": "S11364",
+  "question": "Which festival awarded Waltz with Bashir its Grand Prize alongside the Annie Award nominations the film received?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2cd657e889e9b3063088a955": {
+  "answer": "Animafest Zagreb",
+  "confidence": 85,
+  "reason": "P1/P3 show Waltz with Bashir (animated Lebanon War film) competed in Annie Awards and won the Grand Prize at Animafest Zagreb.",
+  "topic_id": "S11366",
+  "question": "Which festival's Grand Prix for documentary work went to the same animated Lebanese War film that competed in the Annie Awards?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6245aeb3b80484ba6e7c93bf": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages identify Anomalisa as the 2015 animated film directed by Charlie Kaufman but do not state which actress voiced Lisa.",
+  "topic_id": "S11379",
+  "question": "Which actress provided the voice of Lisa in the 2015 animated film directed by Charlie Kaufman?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fafc856d2f0466f5e96488a1": {
+  "answer": "Fax Bahr and George Hickenlooper",
+  "confidence": 98,
+  "reason": "P2 states Hearts of Darkness: A Filmmaker's Apocalypse is a 1991 documentary by Fax Bahr and George Hickenlooper about the production of Apocalypse Now.",
+  "topic_id": "S1141",
+  "question": "Who directed the 1991 documentary about the making of Francis Ford Coppola's 1979 Vietnam War epic?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d55d826ce1926328847a22fd": {
+  "answer": "Celtic-inspired",
+  "confidence": 90,
+  "reason": "P5 shows Wolfwalkers (2020 Cartoon Saloon film) consensus describes it as 'A mesmerizing Celtic-inspired adventure'.",
+  "topic_id": "S11430",
+  "question": "What description does the critical consensus on the review aggregator website use to characterize the adventure style of the 2020 Cartoon Saloon film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:85fe0ca57bf046bc72bed23c": {
+  "answer": "Will: G. Gordon Liddy",
+  "confidence": 95,
+  "reason": "P1 states Lloyd appeared in Will: G. Gordon Liddy (1982) after The Shining before retiring.",
+  "topic_id": "S11484",
+  "question": "After his role as Danny Torrance in Kubrick's 1980 film, in which subsequent production did Daniel Lloyd appear before retiring from acting?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7ceafc9011bd25e328c0723d": {
+  "answer": "New Line Cinema",
+  "confidence": 95,
+  "reason": "P1 states that following the critical failure of A Nightmare on Elm Street 2, New Line Cinema developed the third installment.",
+  "topic_id": "S11598",
+  "question": "Following the poor critical reception of the second Elm Street film, which studio decided to develop the third installment?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:19bb87c6c2985dd776881f09": {
+  "answer": "50 years; the film's 50th anniversary",
+  "confidence": 95,
+  "reason": "P1 states the book was published October 24, 2023 as part of the film's 50th anniversary, and the film is from 1973.",
+  "topic_id": "S11655",
+  "question": "How many years after the 1973 film was The Wicker Man: The Official Story of the Film published, and what milestone did that publication mark?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:71fcd0e38c7127877736053c": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages mention Don't Look Now (1973 Roeg film with Sutherland) but do not list its home-viewing format releases.",
+  "topic_id": "S11677",
+  "question": "Across how many separate physical and digital home-viewing formats has the 1973 Roeg feature with Donald Sutherland been made commercially available to consumers?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e5ca386d4ea51649bc4ea979": {
+  "answer": "Seven Below (stylized as Se7en Below)",
+  "confidence": 95,
+  "reason": "P1 shows Seven Below stars Val Kilmer and Ving Rhames and is stylized Se7en Below, matching the Se7en (1995) format from P49.",
+  "topic_id": "S11730",
+  "question": "Which film featuring Val Kilmer and Ving Rhames shares a stylized title format — replacing a letter with a number — with a famous 1995 thriller?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1d4703ae1333ffd0229b26c1": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S11745",
+  "question": "Which films were cited as examples that a 2021 (or later) serial-killer thriller failed to live up to, according to a critic who called the newer film 'inadequate'?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2b85b5ea5672bbd2ffba3d62": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S11867",
+  "question": "What ancillary label was employed to bring Argento's 1977 Italian horror feature to U.S. theaters when the primary studio balked at releasing it directly?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d4b2b31dac9a703b158c65db": {
+  "answer": "Gone Girl",
+  "confidence": 95,
+  "reason": "P3/P4 list Essie Davis (Amelia in The Babadook) nominated alongside Rosamund Pike as Amy Elliott-Dunne in Gone Girl.",
+  "topic_id": "S12003",
+  "question": "The actress who played Amelia in the 2014 Jennifer Kent horror film was nominated alongside an actress playing Amy Elliott-Dunne — what film featured that competing character?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2946a3a64912dca52172a36e": {
+  "answer": "$370.9 million",
+  "confidence": 85,
+  "reason": "P5 states Gone Girl grossed $167.8 million domestically and $203.1 million internationally, summing to $370.9 million.",
+  "topic_id": "S12123",
+  "question": "What is the exact combined domestic and international gross earned by David Fincher's 2014 psychological thriller starring Ben Affleck and Rosamund Pike?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fb9b2d9eaa264abed681db0f": {
+  "answer": "Jake Gyllenhaal",
+  "confidence": 95,
+  "reason": "P1 identifies Nightcrawler as Dan Gilroy's 2014 directorial debut starring Jake Gyllenhaal as a stringer seeking out crime scenes.",
+  "topic_id": "S12170",
+  "question": "Whose physical transformation and performance anchors the story of a man who manufactures his own luck by arriving first at crime scenes with a camera in Gilroy's 2014 inaugural directorial work?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:772fdd8bab8235402de3c7f5": {
+  "answer": "Roddy McDowall",
+  "confidence": 95,
+  "reason": "P2 and P3 state McDowall was cast as the ape Cornelius in Planet of the Apes and appeared in three sequels and a TV spin-off.",
+  "topic_id": "S12180",
+  "question": "Which actor played the ape character Cornelius in the original Planet of the Apes franchise, also appearing in three sequels and a TV spin-off?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:40866656154370be7a756304": {
+  "answer": "Ted Post (director) and Paul Dehn (screenwriter)",
+  "confidence": 35,
+  "reason": "Passage P2/P5 identifies Paul Dehn as the writer whose story became the basis for Beneath the Planet of the Apes, but the passages do not explicitly name the director Ted Post.",
+  "topic_id": "S12200",
+  "question": "The second installment in the original ape film series, released three years after the Schaffner picture and depicting a subterranean human cult, was shaped by which filmmaker and which scriptwriter respectively?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:741e0c3765fc878a0c42b517": {
+  "answer": "Mordecai Lawner",
+  "confidence": 95,
+  "reason": "P1 states Lawner appeared in Annie Hall (1977), Raw Deal (1986 Schwarzenegger film), and Ghostbusters II (1989).",
+  "topic_id": "S1221",
+  "question": "An actor appearing in Woody Allen's 1977 romantic comedy also accumulated credits in a mid-1980s Arnold Schwarzenegger action vehicle and a late-1980s paranormal comedy follow-up — who was this performer?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:039859a73eb26140e8a5ac2a": {
+  "answer": "by drowning him in the Missouri River",
+  "confidence": 85,
+  "reason": "P1 states Clayton kills Logan's young friend Little Tod, who cannot swim, by drowning him in the Missouri River.",
+  "topic_id": "S12256",
+  "question": "In the original prose narrative that preceded the film adaptation, by what means does the antagonist Clayton bring about the death of Logan's young companion Little Tod?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b20640e50b1fc398012980b9": {
+  "answer": "Alien",
+  "confidence": 95,
+  "reason": "P1 states Arnold considered The Thing as the result of Alien raising the requirement for horrific spectacle.",
+  "topic_id": "S12282",
+  "question": "According to critics, which earlier sci-fi horror film raised the bar for horrific spectacle in a way that directly influenced the creation of Carpenter's 1982 Antarctic thriller?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ef4da1f74e72279dc0d95ef1": {
+  "answer": "the far right",
+  "confidence": 95,
+  "reason": "P1 and P2 state that on the library programme Talking in the Library, Brazil is apparently a favourite film of the far right in America.",
+  "topic_id": "S12294",
+  "question": "Which political group in America reportedly considers the 1985 Terry Gilliam film a favourite, according to a library discussion programme?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:064269fc2126b1c626773868": {
+  "answer": "Ingmar Bergman",
+  "confidence": 95,
+  "reason": "P1 and P2 state the murder occurred after the scene in which Annie and Alvy miss the Ingmar Bergman film.",
+  "topic_id": "S1237",
+  "question": "According to Woody Allen, the murder mystery plot of an early version of Annie Hall occurred after a scene involving Alvy and Annie missing which filmmaker's movie?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:86ca159f3d3f950cd853f4e3": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S12371",
+  "question": "What category of action films, known for celebrating martial valor and hyper-masculine physiques, did scholars liken Verhoeven's 1997 Heinlein adaptation to in terms of its ideological content?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:69400e20b39844190196f5c9": {
+  "answer": "Christopher \"Kick\" Gurry",
+  "confidence": 95,
+  "reason": "P1 states Kick Gurry (b. 1978) is an Australian actor known for Looking for Alibrandi, Speed Racer, and Edge of Tomorrow.",
+  "topic_id": "S12615",
+  "question": "Which Australian actor born in 1978, known for Looking for Alibrandi and Speed Racer, appeared in Edge of Tomorrow?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1514f87d9cc2d0c174c9c53d": {
+  "answer": "Allen Maris, Jedediah Smith, Guillaume Rocheron, and Scott R. Fisher",
+  "confidence": 98,
+  "reason": "P1 and P2 explicitly list these four as nominated for Best Use of Visual Effects for Ad Astra at the December 14, 2019 Chicago Film Critics Association Awards.",
+  "topic_id": "S12699",
+  "question": "Name all four individuals nominated alongside the Best Use of Visual Effects category for Ad Astra at the December 2019 Chicago Film Critics Association Awards.",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9d746a2c1e0eef86d57ae44f": {
+  "answer": "Allen Maris, Jedediah Smith, Guillaume Rocheron and Scott R. Fisher",
+  "confidence": 95,
+  "reason": "P1 and P18 list these four as the Ad Astra nominees for Best Use of Visual Effects at the CFCA ceremony on December 14, 2019.",
+  "topic_id": "S12700",
+  "question": "At the Chicago Film Critics Association ceremony that took place on December 14, 2019, who were the four craftspeople sharing the Best Use of Visual Effects nomination ballot with Ad Astra's effects team?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b1a4be1e6f616fef36192c49": {
+  "answer": "Subtugs",
+  "confidence": 95,
+  "reason": "P2 states subtugs were underwater craft acting as cargo tugs, stationed during Operation Death-Hunter.",
+  "topic_id": "S12731",
+  "question": "What type of undersea vehicle, explicitly non-combatant in purpose, functioned as freight carriers in the mission designated Operation Death-Hunter?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a4b4945b8b358362ef507fe6": {
+  "answer": "James Reed; 2015",
+  "confidence": 95,
+  "reason": "P1 states Jago: A Life Underwater was filmed in 2015 and directed by James Reed, about Rohani, a Bajau Laut 'man of the sea'.",
+  "topic_id": "S12736",
+  "question": "Who helmed the documentary portrait of a sea nomad from the Bajau Laut people, celebrated as an embodiment of life on the ocean, and in which year did filming take place?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d5f947eb09ffacf7a08a6a0e": {
+  "answer": "Witnessing the destruction of Metropolis (news report of the devastation caused by Superman's battle)",
+  "confidence": 85,
+  "reason": "P4/P5 state Bruce Wayne views the news report of the destruction and becomes ever more intent on killing Superman.",
+  "topic_id": "S12786",
+  "question": "During the 2016 film's story, what drives Bruce Wayne to become increasingly determined to kill Superman after witnessing events in Metropolis?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6e16e6c40f29da6b7ab95e9d": {
+  "answer": "2015",
+  "confidence": 85,
+  "reason": "P9 states Goyer announced at Comic-Con that Batman and Superman would share the screen, set for release in 2015.",
+  "topic_id": "S12795",
+  "question": "What was the intended release year announced for the film that would bring Batman and Superman together on screen, as mentioned when the project was first described at Comic-Con?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:976d35586ae4adcf48462eb9": {
+  "answer": "Bob Simmons",
+  "confidence": 85,
+  "reason": "P1/P2 state Simmons choreographed the fight between Bond and Oddjob in the vault of Fort Knox alongside production designer Ken Adam.",
+  "topic_id": "S12905",
+  "question": "Which action arranger or fight coordinator partnered with the set designer Ken Adam to stage the interior brawl at the American gold reserve facility depicted in Goldfinger?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:cac0fe1ff74d2c5259b86c07": {
+  "answer": "Kara Milovy",
+  "confidence": 85,
+  "reason": "P17 identifies Maryam d'Abo as Bond girl Kara Milovy in The Living Daylights (1987); she later married Beatles drummer-era figure per the question's premise, and the passage supports the character name.",
+  "topic_id": "S12922",
+  "question": "The woman who later became the spouse of a Fab Four percussionist appeared in a Cold War–era Bond picture — what was the name of the intelligence operative she embodied?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8e98b3043f8198c5ab3b0916": {
+  "answer": "Natalya Simonova and Boris Grishenko",
+  "confidence": 100,
+  "reason": "P1 and P2 explicitly state the two survivors were programmers Natalya Simonova and Boris Grishenko.",
+  "topic_id": "S12945",
+  "question": "Which two programmers were the sole survivors after the GoldenEye weapon destroyed the Severnaya complex with an electromagnetic pulse?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:dac2a529372c7f924266c60f": {
+  "answer": "Smirnoff",
+  "confidence": 85,
+  "reason": "P6 lists Smirnoff among Casino Royale 2006 marketing partners, while Eva Green (the leading lady) starred in adverts for Heineken, the rival fermented-grain drink sponsor.",
+  "topic_id": "S12971",
+  "question": "Which whisky or vodka marque secured a marketing tie-in with Casino Royale (2006), given that the same film's leading lady was simultaneously the face of a rival fermented-grain drink sponsoring the production?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:5d157035d174702912d8777a": {
+  "answer": "Bernie Casey",
+  "confidence": 95,
+  "reason": "P14 and P24 state Bernie Casey played Felix Leiter (Bond's CIA contact) in Never Say Never Again, which was not produced by Eon.",
+  "topic_id": "S12977",
+  "question": "Who holds the distinction of being the inaugural African-American performer cast as the recurring CIA ally in the Bond franchise, achieving this in a film produced outside the official Eon canon?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:855d0d5dc7f26d208f068fc5": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S12980",
+  "question": "The track accompanying the 2006 007 reboot earned a nomination from the Recording Academy, but what listener-voted or editorially chosen honour from a British public broadcasting radio service did it also receive?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e99ec942f4d98e7a5e572d37": {
+  "answer": "Robert Altman",
+  "confidence": 100,
+  "reason": "P1 states Nashville (1975) was directed and produced by Robert Altman and follows people in the country and gospel music industry.",
+  "topic_id": "S13107",
+  "question": "Who directed and produced the 1975 American satirical musical comedy drama film set in the country and gospel music industry?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:5b87166d58b51bda6ee012af": {
+  "answer": "ABC",
+  "confidence": 95,
+  "reason": "P1 and P2 state that after critical acclaim, ABC expressed interest in a proposal for a 10-hour version of Nashville.",
+  "topic_id": "S13122",
+  "question": "Which television network expressed interest in a proposal for a 10-hour version of the 1975 Altman film after its critical acclaim?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:56e977a94c167314cc860a9c": {
+  "answer": "Peter Shaffer",
+  "confidence": 98,
+  "reason": "P2/P3 state Shaffer wrote Equus and Amadeus, the latter adapted for screen and winning Best Picture.",
+  "topic_id": "S13187",
+  "question": "The scribe behind the unsettling equine-worship drama Equus is the same individual whose subsequent theatrical composition was translated to celluloid and claimed the Best Picture honor — who is this writer?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:26f963dbdf47db34cceddd64": {
+  "answer": "Moving the story from stage to screen is to reconstruct its fine material into nothing short of a cinema masterpiece",
+  "confidence": 95,
+  "reason": "P1 and P2 directly quote the New York Times review about the stage-to-screen transition.",
+  "topic_id": "S13260",
+  "question": "What did The New York Times critic write about the transition of West Side Story's material from stage to screen?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d320469522cd4e5ffb4cd40a": {
+  "answer": "It became the year's highest-grossing film",
+  "confidence": 90,
+  "reason": "P1 states West Side Story (1961, directed by Robert Wise) became the year's highest-grossing film.",
+  "topic_id": "S13284",
+  "question": "What distinction did the 1961 Robert Wise musical achieve in terms of box office performance during its release year?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c650e23fa65ab9332db03445": {
+  "answer": "Josh Andrés Rivera",
+  "confidence": 98,
+  "reason": "P2 states Josh Andrés Rivera starred as Chino in Spielberg's 2021 West Side Story remake.",
+  "topic_id": "S13297",
+  "question": "In Steven Spielberg's reimagining of the rival-gangs musical released six decades after the original film, which performer took on the role of María's would-be suitor Chino?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:3b64a27d38fd7b843faa72cb": {
+  "answer": "book",
+  "confidence": 85,
+  "reason": "P2 states Mamma Mia! (2008) was written by Catherine Johnson based on her book from the 1999 musical.",
+  "topic_id": "S13356",
+  "question": "The original 1999 stage musical on which the 2008 film was based shares its screenplay writer with the film — what was the source material's format before it became a movie?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a0af0bfe25d463299925663c": {
+  "answer": "Al Pacino",
+  "confidence": 98,
+  "reason": "P8 shows Pacino and Penelope Allen in Dog Day Afternoon (1975), which P1 confirms is a 1975 crime drama directed by Sidney Lumet.",
+  "topic_id": "S1336",
+  "question": "Which actor appeared alongside Penelope Allen in a 1975 crime drama film directed by Sidney Lumet?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1af2392600bbc670f01222ae": {
+  "answer": "Fred",
+  "confidence": 95,
+  "reason": "P1 states Woods purchased a Mirror and named it Fred after joining Galway Bay Sailing Club.",
+  "topic_id": "S13398",
+  "question": "What was the name of the Mirror dinghy purchased by a sailor who learned to sail at Galway Bay Sailing Club?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b0e55fcfedd6ca1dfc6f66a8": {
+  "answer": "biographical drama",
+  "confidence": 95,
+  "reason": "P1 describes The Iron Lady (2011), about Margaret Thatcher the longest-serving 20th-century UK PM, as a biographical drama film.",
+  "topic_id": "S13604",
+  "question": "How would one genre-classify the 2011 screen narrative built around the life of the Conservative leader who surpassed all twentieth-century rivals in duration of service as the United Kingdom's head of government?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:cdc97387c4193a439aec7c3a": {
+  "answer": "longest-serving Prime Minister of the United Kingdom of the 20th century",
+  "confidence": 90,
+  "reason": "P1 describes Margaret Thatcher as the longest-serving Prime Minister of the United Kingdom.",
+  "topic_id": "S13605",
+  "question": "The corpus passage about a 2011 biographical drama describes its subject as holding what specific political distinction within the United Kingdom?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:444df8513bf8d256b1b24764": {
+  "answer": "John Lithgow",
+  "confidence": 30,
+  "reason": "P50 mentions Nancy Carroll appearing alongside John Lithgow; however, the passages do not explicitly state Lithgow played Churchill in The Crown, so support is weak.",
+  "topic_id": "S13652",
+  "question": "Which actor from the group that has collectively embodied Churchill across various productions brought the wartime leader to life specifically within a streaming-era drama chronicling the British royal family?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b334eb59d39d74b9fb9263cd": {
+  "answer": "Simon Duggan",
+  "confidence": 98,
+  "reason": "P1 states Simon Duggan won the AACTA Award for Best Cinematography for The Great Gatsby (2013) and Hacksaw Ridge (2016).",
+  "topic_id": "S13700",
+  "question": "Which director of photography claimed the AACTA's highest cinematography distinction for a lavish F. Scott Fitzgerald screen adaptation as well as for Gibson's 2016 account of a Medal of Honor recipient?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a2e8901ec4d7edc62b26d0e4": {
+  "answer": "Tara Ochs",
+  "confidence": 95,
+  "reason": "P1 states Tara Ochs was born in 1976 in Portsmouth, Virginia, and P2 lists her in Selma (2014, directed by Ava DuVernay).",
+  "topic_id": "S13745",
+  "question": "What performer, a native of Portsmouth, Virginia, who came into the world in 1976, counted DuVernay's 2014 civil rights drama among her film appearances?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:805da844aff1aafaf5e82c7b": {
+  "answer": "photo-negative flashback",
+  "confidence": 95,
+  "reason": "P1 and P2 state Pratidwandi helped pioneer photo-negative flashback (and X-ray digression) techniques.",
+  "topic_id": "S13809",
+  "question": "What photo-negative technique did Satyajit Ray help pioneer, first demonstrated in the film Pratidwandi?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:95174f66c5f89854fc41c40f": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not identify a late-1990s Disney farce about a bumbling space traveler; only Rocketman (2019) is clearly identified, so a comparison cannot be made from the passages",
+  "topic_id": "S13868",
+  "question": "Between the late-1990s Disney farce about a bumbling space traveler and the critically acclaimed Elton John origin story released in the following decade, which arrived in cinemas earlier?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6e34512aefb7b6cc06a7bb75": {
+  "answer": "Academy Award for Best Supporting Actress",
+  "confidence": 60,
+  "reason": "P1 states Shire was nominated for an Academy Award (text truncated as 'Best Act virgin'), consistent with a Best Supporting Actress nomination for Rocky.",
+  "topic_id": "S1387",
+  "question": "What award nomination did the actress who played Adrian receive for her performance in the Rocky series?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a683b1d9bdddc05c8a27159a": {
+  "answer": "International Hotel",
+  "confidence": 70,
+  "reason": "P1 mentions the residency in Las Vegas from 1969, and P2 references the International Hotel in connection with Elvis's resumed concert residency.",
+  "topic_id": "S13936",
+  "question": "Baz Luhrmann's 2025 documentary draws on previously unseen recordings made during Elvis Presley's long-running engagement at which particular Las Vegas performance hall?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:08aa3ef9cb24baad5b8f1213": {
+  "answer": "Jesus Keeps Takin' Me Higher & Higher",
+  "confidence": 90,
+  "reason": "P3/P8 list this song from the soundtrack, and 'Higher' references spiritual elevation.",
+  "topic_id": "S14019",
+  "question": "Which song from The Eyes of Tammy Faye Original Motion Picture Soundtrack references spiritual elevation in its title?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:cb8c0a5c606927e621ae41ab": {
+  "answer": "Toronto International Film Festival",
+  "confidence": 90,
+  "reason": "P1 states Janney discussed LaVona at the premiere at the Toronto International Film Festival.",
+  "topic_id": "S14042",
+  "question": "During which film industry gathering did Allison Janney first discuss her depiction of LaVona alongside the movie's world premiere?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:812126c549904a4e03061bcd": {
+  "answer": "1968",
+  "confidence": 95,
+  "reason": "P1/P2 state that in 1968, after shooting Once Upon a Time in the West, Leone made many efforts to talk to Grey (the pseudonym for Harry Goldberg).",
+  "topic_id": "S14148",
+  "question": "In what year did Sergio Leone shoot the film that preceded his many attempts to contact the former gangster-turned-informant known by the pseudonym referencing Harry Goldberg?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:243c3d52c379ac5b2993d6f3": {
+  "answer": "Once Upon a Time ... the Revolution",
+  "confidence": 95,
+  "reason": "P13 states Duck, You Sucker! (1971, Leone) is also known as Once Upon a Time ... the Revolution, referencing Leone's 1968 Once Upon a Time in the West.",
+  "topic_id": "S14163",
+  "question": "What alternate title was given to Sergio Leone's 1971 Zapata Western film, directly referencing the naming convention established by his 1968 western?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:925b9b503491758bbaffd7c9": {
+  "answer": "Once Upon a Time in the West",
+  "confidence": 90,
+  "reason": "P1 states the title of 'Once Upon a Time in Anatolia' references Sergio Leone's 'Once Upon a Time in the West', which was something one of the drivers uttered during the actual events.",
+  "topic_id": "S14166",
+  "question": "Which film title did one of the real-life drivers utter during actual events, inspiring the title of the co-writer's film about that period?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2a2f8db2ddc7aff8ac0391d1": {
+  "answer": "Elmo Williams",
+  "confidence": 95,
+  "reason": "P1 states James Elmo Williams won the Academy Award for his work on High Noon (1952), which P5 confirms is the Fred Zinnemann western.",
+  "topic_id": "S14202",
+  "question": "Which film editor won an Academy Award for his work on the 1952 Fred Zinnemann western?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:4bb84c44fe689d1400e17942": {
+  "answer": "supplies",
+  "confidence": 95,
+  "reason": "P1 states Shane goes to town alone to buy supplies at Grafton's.",
+  "topic_id": "S14232",
+  "question": "What does Shane go to town alone to purchase in the 1953 western?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:90eb82ac25753b9a53b93c6c": {
+  "answer": "16th",
+  "confidence": 95,
+  "reason": "P1/P2 state McCabe & Mrs. Miller (1971 Altman Western) was voted the 16th greatest American film in a BBC poll.",
+  "topic_id": "S14250",
+  "question": "In the BBC poll referenced alongside the BFI Sight & Sound surveys, what numerical ranking did the 1971 Altman Western achieve among American films?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7ed80db48e0ee55956ac51e8": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages mention Peckinpah's Pat Garrett and Billy the Kid but do not identify a 1958 debut Western about the same Garrett-Billy the Kid rivalry.",
+  "topic_id": "S14320",
+  "question": "Which filmmaker made his inaugural feature-length directorial effort in 1958 with a Western narrative centered on the same legendary lawman-outlaw rivalry later revisited by Peckinpah?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e8df08d3ac19d51f5fffad91": {
+  "answer": "Hailee Steinfeld",
+  "confidence": 98,
+  "reason": "P1 states Steinfeld had her breakthrough with True Grit (2010), earning her various accolades including an Oscar nomination.",
+  "topic_id": "S14325",
+  "question": "Which actress had her breakthrough with the 2010 western film that earned her various accolades including an Oscar nomination?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:441f3384b826446842b6ddf8": {
+  "answer": "The Chant of Jimmie Blacksmith",
+  "confidence": 95,
+  "reason": "P40 explicitly compares the depiction of indigenous cultures in The Proposition to the 1978 landmark film The Chant of Jimmie Blacksmith.",
+  "topic_id": "S14361",
+  "question": "Which 1978 Australian film is compared to the 2005 John Hillcoat film in terms of its depiction of indigenous cultures?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0582f4888bfcb45ff5556119": {
+  "answer": "Kevin Jarre",
+  "confidence": 100,
+  "reason": "P1 states Tombstone was written by Kevin Jarre, who was also the original director but was replaced early in production.",
+  "topic_id": "S14409",
+  "question": "Who was the screenwriter of the 1993 Tombstone film who was also originally set to direct before being replaced during production?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9e572e392b4b5c2a3ed23242": {
+  "answer": "Deputy Marshal",
+  "confidence": 30,
+  "reason": "The passages identify the 1993 film as Tombstone with Kurt Russell but do not explicitly state Doc Holliday's legally appointed capacity when confronting the Cowboys.",
+  "topic_id": "S14414",
+  "question": "In the 1993 Arizona frontier drama, under what legally appointed capacity did the tubercular card sharp portrayed alongside Kurt Russell operate when confronting the Cowboys?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:5197c504cdde6b37435e5b71": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages identify Joshua Oppenheimer as director of The Act of Killing and The Look of Silence but do not state where he lives",
+  "topic_id": "S14656",
+  "question": "In which Scandinavian capital has the director of the film about Indonesian mass-killing perpetrators made his home?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:716c40d4b1d036b4ef499618": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S14660",
+  "question": "Between the nonfiction film centered on those who carried out Indonesia's massacres and its companion piece focusing on the victims' families, which reached audiences first?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:f62bf7b42137979d654f6b03": {
+  "answer": "Grandreams",
+  "confidence": 35,
+  "reason": "P5 mentions Grandreams published UK hardcover (casebound) collections reprinting Marvel Star Wars comics including The Empire Strikes Back, but passage is truncated and doesn't explicitly confirm a single volume containing both Episode V and VI adaptations.",
+  "topic_id": "S1467",
+  "question": "Which UK-published casebound collection compiled under one cover the Marvel comic adaptations of the second and third films in the original trilogy?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:35b5b73f673249c1754e8e42": {
+  "answer": "People's Choice Documentary award",
+  "confidence": 95,
+  "reason": "P1 states Free Solo (2018 documentary profiling free solo climber Alex Honnold) won the People's Choice Documentary award at Toronto International Film Festival in 2018.",
+  "topic_id": "S14766",
+  "question": "At the Toronto International Film Festival, what award did the 2018 documentary profiling a ropeless rock climber receive?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d7a8b780faf1a590b37155b0": {
+  "answer": "Crime and Punishment",
+  "confidence": 95,
+  "reason": "P2 and P6 state that after The Deer Hunter, Cimino attempted to write an adaptation of Fyodor Dostoevsky's Crime and Punishment.",
+  "topic_id": "S14913",
+  "question": "What Dostoevsky novel did Cimino attempt to adapt after completing his 1978 Vietnam War epic?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:108ba8a355ec5f8a75bab401": {
+  "answer": "Coming Home",
+  "confidence": 85,
+  "reason": "P3 says Jerome Hellman's creative team (which produced Midnight Cowboy, winner of Best Picture, Director, and Adapted Screenplay) continued through The Day of the Locust and the early production of Coming Home, a late-1970s war drama.",
+  "topic_id": "S14942",
+  "question": "Which late-1970s war drama shares creative personnel with a film that swept the Academy's prizes for picture, director, and original or adapted script?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:35bc0ed73e72952bde957bbc": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S15119",
+  "question": "At what edition of the César Awards, and under what craft-related category, was the visual photography of the 2002 Polanski Holocaust film given official recognition?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:56697a5b71ed3627e5992956": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not mention The Hurt Locker or its Academy Awards wins",
+  "topic_id": "S15223",
+  "question": "In total, across how many categories did the 2009 Iraq-set war film triumph at the ceremony where it claimed Hollywood's highest honor?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ff999e673c0f45e491640f45": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S15270",
+  "question": "In the BAFTA nominations listed alongside the war film '1917', which actor was nominated for Best Actor?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8e02afc86a073db5d6f994a3": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages mention All Quiet on the Western Front (2022) but do not list the Best Actor BAFTA nominees on its slate.",
+  "topic_id": "S15272",
+  "question": "Who competed for the top male performance honor on the same BAFTA nominations slate as the unbroken-shot Western Front drama?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:36723fbc6c9a33e5978fabff": {
+  "answer": "1917",
+  "confidence": 85,
+  "reason": "P1/P4 list Jonathan Pryce (Best Actor) for The Two Popes alongside Jayne-Ann Tenggren (Best Picture) for 1917 among the British winners/nominees.",
+  "topic_id": "S15279",
+  "question": "Which production received a Best Picture nomination alongside Jonathan Pryce's Best Actor nomination for The Two Popes?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:4b05811a1489cfe8eff3e699": {
+  "answer": "Nolan considered improvising the entire film instead of writing a script; he ultimately wrote a 76-page screenplay.",
+  "confidence": 98,
+  "reason": "P1 and P2 state Nolan considered improvising the entire film and wrote a 76-page screenplay.",
+  "topic_id": "S15315",
+  "question": "Christopher Nolan initially considered not writing a script for his Dunkirk film — what approach did he contemplate instead, and approximately how many pages was the screenplay he ultimately produced?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:03491c1c811d7142805f9c2e": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S15325",
+  "question": "What name was given at birth to the mid-twentieth-century physique competitor turned motion picture performer celebrated for portraying Greco-Roman heroes on screen, whose natal day falls on the sixth of June in the year 1928?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:62e07d48c1dc6debeb3f8191": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S15379",
+  "question": "Among the pair of 2019 productions dramatizing the same mid-Pacific naval battle, what preliminary title had been assigned to the one not helmed by Roland Emmerich?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:74f912dc1793c9ae2d29467c": {
+  "answer": "Stanley R. Jaffe",
+  "confidence": 95,
+  "reason": "P1 states Jaffe produced Fatal Attraction, The Accused, and Kramer vs. Kramer (1979), which won an Academy Award.",
+  "topic_id": "S1600",
+  "question": "The film producer whose credits included Fatal Attraction and The Accused also produced a 1979 film that won an Academy Award — who was that producer?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:76cbb35d0e25d52f63f8562e": {
+  "answer": "Indiana Jones and the Temple of Doom",
+  "confidence": 70,
+  "reason": "The question describes a performer in a sun-and-surf NBC series; however, Kate Capshaw (P2) is best known for playing Willie Scott in Spielberg's Indiana Jones and the Temple of Doom, which was her screen debut—though the sun-and-surf NBC clue is ambiguous in the passages.",
+  "topic_id": "S1644",
+  "question": "Which Spielberg film served as the first screen appearance of the performer who subsequently gained widespread recognition playing a recurring character in a sun-and-surf NBC series throughout the late 1980s and 1990s?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8169656e61aaa7407eb93436": {
+  "answer": "That audiences cared more about 'the roller-coaster ride' than story or character",
+  "confidence": 85,
+  "reason": "P2 and P4 state Kurtz said Raiders marked the turning point where Lucas became convinced audiences cared more about the roller-coaster ride.",
+  "topic_id": "S1665",
+  "question": "What conclusion did George Lucas draw about evolving viewer preferences, as recounted by Gary Kurtz, following the overwhelming success of the 1981 Indy adventure?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:f51d7b11a411a283e820c459": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S1674",
+  "question": "How much did the Spielberg 1981 adventure earn at the domestic box office on the weekend it recaptured first place after previously being displaced from that ranking in its ninth week?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1aaf951aa52bb6de7e3fc5bb": {
+  "answer": "Willard Huyck and Gloria Katz",
+  "confidence": 95,
+  "reason": "P1 states the film was directed by Spielberg from a script by Willard Huyck and Gloria Katz, based on a story by George Lucas.",
+  "topic_id": "S1680",
+  "question": "The scripting of Temple of Doom involved two writers who converted Lucas's narrative premise into dialogue and scenes — who were they?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:4df247acae04902b5fd737b7": {
+  "answer": "the mine scene",
+  "confidence": 55,
+  "reason": "Passages P2/P3 reference a mining car prop used in the 'mine scene' in Temple of Doom, but do not specify a more detailed action sequence type.",
+  "topic_id": "S1681",
+  "question": "In what specific type of action sequence does a mine car appear as a notable set piece in Indiana Jones and the Temple of Doom?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a9c2ba0116d7ceceba536a67": {
+  "answer": "A Good Day to Die Hard",
+  "confidence": 95,
+  "reason": "P2 states A Good Day to Die Hard was the only film in the series to come from an original screenplay and not be based upon any prior works.",
+  "topic_id": "S1837",
+  "question": "Which of the five Die Hard films was the only one derived from a completely original screenplay rather than a pre-existing work?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:662adb35f079bec60829fe9e": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S1938",
+  "question": "The custodial staff member who reads the detained students' letter in a landmark 1985 teen film was portrayed by which actor?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:bab864875b314dad6b27aff0": {
+  "answer": "montage technique",
+  "confidence": 95,
+  "reason": "P1 states Blue Velvet Revisited uses a montage technique to document the making of Lynch's Blue Velvet.",
+  "topic_id": "S2068",
+  "question": "In the 2016 documentary about the production of Lynch's neo-noir masterpiece, what editing technique does director Peter Braatz employ?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7e78c5c049b950ca05965f68": {
+  "answer": "wheeler-dealer",
+  "confidence": 85,
+  "reason": "P1 describes Charlie Babbitt as an 'abrasive and selfish wheeler-dealer,' a two-word pejorative capturing his self-serving nature.",
+  "topic_id": "S2198",
+  "question": "The passage employs a particular two-word pejorative to capture Charlie Babbitt's morally questionable, self-serving nature — what is that phrase?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:4f40abc22cbd80bbf0c01704": {
+  "answer": "seven",
+  "confidence": 95,
+  "reason": "P8/P21 describe a When Harry Met Sally DVD with audio commentary by Reiner, a 35-minute Making Of documentary, and seven deleted scenes.",
+  "topic_id": "S2203",
+  "question": "How many deleted scenes are included in the DVD release that also contains a 35-minute documentary and an audio commentary by the director?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:de292c5042cb86c53e529004": {
+  "answer": "Edward Neumeier and Michael Miner",
+  "confidence": 90,
+  "reason": "P1 states RoboCop (1987), directed by Paul Verhoeven, was written by Edward Neumeier and Michael Miner.",
+  "topic_id": "S2255",
+  "question": "Which writer crafted the shooting script for the 1987 Paul Verhoeven-directed feature about a mechanically augmented police officer?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a709922e4a75d19ff359d0f2": {
+  "answer": "five",
+  "confidence": 95,
+  "reason": "P2 states the original Predator series consists of five films.",
+  "topic_id": "S2302",
+  "question": "How many films make up the original series of the franchise that began with the 1987 Dutch Schaefer movie, according to the passages?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:df3ce243d106666df2388704": {
+  "answer": "John Landis",
+  "confidence": 95,
+  "reason": "P3 states Coming to America (1988), about an African prince seeking a bride, was directed by John Landis, who collaborated with Eddie Murphy.",
+  "topic_id": "S2337",
+  "question": "Which filmmaker, known for his collaborations with Eddie Murphy in the 1980s, was responsible for bringing a story about African royalty's matrimonial quest to American screens in 1988?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6c89459c95e651f7397d8307": {
+  "answer": "The Scottsboro Boys",
+  "confidence": 60,
+  "reason": "P1/P7 show Brandon Victor Dixon won Grammy for Best Musical Theater Album (Motown) and was nominated for Tony Best Revival relating to The Scottsboro Boys, a Kander and Ebb musical.",
+  "topic_id": "S2378",
+  "question": "The individual who took home a Grammy for Best Musical Theater Album for the stage version of this story also received Broadway's highest honor for a revival of which Kander and Ebb musical?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ba3f77d4605ead138caa0367": {
+  "answer": "Roger Vadim",
+  "confidence": 60,
+  "reason": "P1 says the 1959 French film Les Liaisons Dangereuses was directed by 'Rog...' (truncated), which matches the 1988 Frears film based on the same Laclos novel per P19; the truncation most plausibly indicates Roger Vadim.",
+  "topic_id": "S2413",
+  "question": "The 1959 French film loosely based on the same source novel as the 1988 Frears drama was directed by whom?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:94916e78a8843ba496c46774": {
+  "answer": "The character was 'the girl in the red coat' portrayed by Oliwia Dabrowska",
+  "confidence": 75,
+  "reason": "P10 identifies Oliwia Dabrowska as the Polish actress who played the 'girl in the red coat' in Schindler's List, though the passage does not give the character a proper name beyond that descriptor.",
+  "topic_id": "S2463",
+  "question": "What was the name of the child character whose red-colored garment served as one of the few instances of color in an otherwise black-and-white 1993 Holocaust film directed by Spielberg, and who was the young Polish actress behind the portrayal?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b2fca19630f871377f4a5451": {
+  "answer": "Miles Chadwick and Nima Cruz",
+  "confidence": 98,
+  "reason": "P1 and P2 state that in Jurassic Park: The Game, set immediately after the first film, Miles Chadwick and Nima Cruz discover Nedry's body.",
+  "topic_id": "S2527",
+  "question": "In the video game set immediately after the events of the first dinosaur park film, which two characters discover the body of the saboteur Dennis Nedry?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:20b0a9d79a42d3bfc8ed0629": {
+  "answer": "Super 35",
+  "confidence": 98,
+  "reason": "P1 and P2 state Fincher used the Super 35 format to film Fight Club since it gave him maximum flexibility to compose shots.",
+  "topic_id": "S2878",
+  "question": "What filming format did Fincher choose for his 1999 thriller to maximize flexibility in composing shots?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c7947d777427683ee4ef3e90": {
+  "answer": "Armageddon",
+  "confidence": 98,
+  "reason": "P1, P4, and P5 explicitly state Armageddon was the highest-grossing film of 1998 worldwide.",
+  "topic_id": "S3136",
+  "question": "Between Armageddon and Saving Private Ryan, which film was the highest-grossing worldwide in 1998?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ca5f3e0e8209bf3c4d58685a": {
+  "answer": "ACE Eddie Award",
+  "confidence": 95,
+  "reason": "P1 states Zumbrunnen won the ACE Eddie Award for Being John Malkovich, the film about a portal into John Malkovich's consciousness.",
+  "topic_id": "S3180",
+  "question": "Eric Zumbrunnen's post-production contribution to the film about a portal into a celebrity's consciousness earned him what accolade from the guild that recognizes excellence in film editing?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:03659b70d299ea57c6919af0": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages mention Central Station (Salles's 1998 Brazilian film) and its screenwriters Carneiro and Bernstein, but do not mention any Sundance (Utah-based) screenplay award for them.",
+  "topic_id": "S3356",
+  "question": "At the Utah-based independent film showcase, what screenplay accolade did the co-authors of Salles's 1998 Brazilian feature take home?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d0182bf630507570fe021589": {
+  "answer": "blue, pink and red",
+  "confidence": 85,
+  "reason": "P1 describes three vertical neon signs in blue, pink and red, matching the trilogy's color scheme reference context.",
+  "topic_id": "S3412",
+  "question": "Three Colors: Red belongs to a trilogy; which colors appear in the neon signs described alongside references to that trilogy's color scheme?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9f005f05851b6900febdbca8": {
+  "answer": "Matthew Vaughn",
+  "confidence": 95,
+  "reason": "P1 identifies Matthew Vaughn (born 7 March 1971) as the English filmmaker who produced Lock, Stock and Two Smoking Barrels and Snatch.",
+  "topic_id": "S3499",
+  "question": "Which English filmmaker born on 7 March 1971 produced both Lock, Stock and Two Smoking Barrels and Snatch?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b989adedf8e98df38b957a0b": {
+  "answer": "Footage from Earth Girls Are Easy",
+  "confidence": 95,
+  "reason": "P1/P4 show the 1990 row lists Geena Davis with 'Walk On' using footage from Earth Girls Are Easy.",
+  "topic_id": "S3583",
+  "question": "What footage was used in the music video accompanying Geena Davis's appearance listed in the 1990 row of the table?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6afd43c1a68089ce9a15f85c": {
+  "answer": "John Ford's 1956 The Searchers",
+  "confidence": 98,
+  "reason": "P1 and P2 state Jack Methews of the LA Times called Unforgiven 'the finest classical Western to come along since perhaps John Ford's 1956 The Searchers.'",
+  "topic_id": "S3598",
+  "question": "Which film did a Los Angeles Times critic compare the 1992 Clint Eastwood western to, calling it the finest classical Western since that earlier film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:3b40e623437c014473423abb": {
+  "answer": "Howard Franklin",
+  "confidence": 70,
+  "reason": "Dean Keaton and Hockney are from The Usual Suspects (Byrne/Pollak); X-Men director Bryan Singer directed that. But the question asks about a neo-noir thriller helmed by the director of X-Men featuring those actors—P41 shows Someone to Watch Over Me directed by Ridley Scott, written by Howard Franklin; however matching X-Men director to those actors points to Singer's film. Based only on passages, P41 is the closest neo-noir match with writer credit Howard Franklin.",
+  "topic_id": "S3674",
+  "question": "Who is credited with penning the script for the neo-noir thriller helmed by the director of X-Men that features the actors known for playing Dean Keaton and Hockney?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a3f0fdfad6897d28d6ce5cb6": {
+  "answer": "The taping system",
+  "confidence": 95,
+  "reason": "P1 states Nixon starts the taping system, which triggers memories forming the flashbacks.",
+  "topic_id": "S3754",
+  "question": "In the 1995 Stone film, what device does the protagonist activate that triggers a series of flashback memories forming the backbone of the narrative?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1b8c1b5dbb06247d63fe4b15": {
+  "answer": "thirty-two separate lies and fabrications",
+  "confidence": 95,
+  "reason": "P1 and P2 state Bugliosi lists thirty-two separate 'lies and fabrications' in Stone's film.",
+  "topic_id": "S3803",
+  "question": "In Bugliosi's written critique of Stone's film, what specific tally of alleged falsehoods and invented details did he enumerate against the production?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:adf97655040d2041f7189b64": {
+  "answer": "1990s",
+  "confidence": 40,
+  "reason": "Hoop Dreams (1994) is the basketball documentary by Steve James, but passages don't explicitly state Ebert designated it best film of a specific decade.",
+  "topic_id": "S3904",
+  "question": "Which decade's best film did Ebert ultimately designate the basketball documentary directed by Steve James?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7940497cb7cc0546409c5767": {
+  "answer": "He turned down a contract with the CBA's Connecticut Pride so that he could take a role in the film Passing Glory",
+  "confidence": 90,
+  "reason": "P1 states Agee declined the Connecticut Pride contract to take a role in Passing Glory.",
+  "topic_id": "S3907",
+  "question": "What contract did Arthur Agee turn down in 1996, and what was the reason he declined it?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:3c500b024f7377a7c979762d": {
+  "answer": "Jared Leto",
+  "confidence": 95,
+  "reason": "P1 states Requiem for a Dream (2000, Aronofsky) starred Ellen Burstyn, Jared Leto, Jennifer Connelly, Christopher McDonald, and Marlon Wayans.",
+  "topic_id": "S3952",
+  "question": "Which actor played a role in the 2000 Darren Aronofsky psychological drama that earned Ellen Burstyn an Academy Award nomination, alongside Jennifer Connelly and Christopher McDonald?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b3c5df4d47cb2b59eb3e8fe2": {
+  "answer": "Gael García Bernal",
+  "confidence": 98,
+  "reason": "P2 states Gael García Bernal was born 30 November 1978 and starred in Amores perros (2000); P6 confirms Amores perros is a 2000 Mexican film starring Gael García Bernal and Vanessa Bauche.",
+  "topic_id": "S3976",
+  "question": "Which actor, born on 30 November 1978, appeared in the 2000 Mexican film that also starred Vanessa Bauche?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9d30feaa0c68d04bfa3a4e5b": {
+  "answer": "Álvaro Guerrero",
+  "confidence": 95,
+  "reason": "P1 states Álvaro Guerrero was born 26 March 1949 in Mexico City, appeared as a Jesuit in a 1986 Warner Bros. drama, and is known for Amores Perros (2000).",
+  "topic_id": "S4000",
+  "question": "A Mexican actor born on 26 March 1949 in Mexico City previously appeared as a Jesuit in a 1986 Warner Bros. drama before gaining wider recognition in a 2000 psychological drama — who is this actor?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:457a5bb964fc116de603ae95": {
+  "answer": "$7 million",
+  "confidence": 95,
+  "reason": "P1 and P2 state that with $7 million from the French production company, Lynch turned the shelved Mulholland Drive pilot into the film.",
+  "topic_id": "S4045",
+  "question": "How much money from a French production company enabled David Lynch to turn a shelved TV pilot into the 2001 mystery film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a0622c1c87d1f3ec0b88924f": {
+  "answer": "A two-hour television pilot",
+  "confidence": 95,
+  "reason": "P1 states Lynch was given the go-ahead to shoot a two-hour pilot for the series Mulholland Drive before it was shelved.",
+  "topic_id": "S4051",
+  "question": "What type of screen project was David Lynch originally given the go-ahead to produce before it was shelved and later became his 2001 mystery film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:f872af49c1eb46a3b125a8c0": {
+  "answer": "Amelie Arbel",
+  "confidence": 95,
+  "reason": "P1 shows The Bookseller Gave Up Bathing (1969) directed by Jarl Kulle, with Margaretha Krook as Amelie Arbel and Kulle also acting as Krakow.",
+  "topic_id": "S4171",
+  "question": "In a Swedish 1969 drama, which character did Margaretha Krook portray alongside director Jarl Kulle who also acted in the film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9302128a0ebda632177d9bdd": {
+  "answer": "seven",
+  "confidence": 95,
+  "reason": "P2 states Paulo Lins, author of the 1997 novel adapted by Meirelles (City of God per P1), moved to the City of God favela at age seven.",
+  "topic_id": "S4336",
+  "question": "The author who wrote the 1997 novel on which the Fernando Meirelles film is based — at what age did he move to the favela depicted in the story?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ee9197c65baca02faecdfe72": {
+  "answer": "impressive production design and Day-Lewis's electrifying performance",
+  "confidence": 98,
+  "reason": "P1 and P2 directly state the critics consensus.",
+  "topic_id": "S4360",
+  "question": "Critics noted that despite its flaws, what two elements redeemed the sprawling 2002 Scorsese film about New York gangs according to a summary of reviews?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:876ec94661cb7f8d085bb3f4": {
+  "answer": "The Hours",
+  "confidence": 95,
+  "reason": "P1 states Julianne Moore received nominations for Far from Heaven and The Hours.",
+  "topic_id": "S4426",
+  "question": "Julianne Moore received an Academy Award nomination for Far from Heaven, but which other 2002 film also earned her a nomination that same year?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:3c45ad304904fb154bd3707f": {
+  "answer": "Edward Hopper's paintings, particularly New York Movie (1939)",
+  "confidence": 95,
+  "reason": "P1 and P2 state Mendes drew from Edward Hopper's paintings, particularly New York Movie (1939).",
+  "topic_id": "S4444",
+  "question": "Which paintings by which American artist did Sam Mendes draw from as inspiration for the lighting of scenes in Road to Perdition?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c3441cdc2a8a1f1e08a01dad": {
+  "answer": "1987",
+  "confidence": 99,
+  "reason": "P1 states Tyler Hoechlin, born September 11, 1987, played Michael Sullivan Jr. in the 2002 film Road to Perdition.",
+  "topic_id": "S4447",
+  "question": "The actor who played Michael Sullivan Jr. in a 2002 crime drama later became known for a television role — what is his birth year?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b1dc2ee5a5f9dd199a595405": {
+  "answer": "pizza restaurant",
+  "confidence": 15,
+  "reason": "The question mentions a 2003 Clint Eastwood film, but P3 describes Mystic Pizza (1988) at 70 Water St, Stonington Borough, where the building was a converted home used as a pizza restaurant; the question appears to conflate Mystic River (2003) with Mystic Pizza, but based on the passage about 70 Water St, the establishment is a pizza restaurant.",
+  "topic_id": "S4471",
+  "question": "What type of establishment had its real-world counterpart affected after a 2003 Clint Eastwood film was released, due to the building used for filming being located at 70 Water St in Stonington Borough?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fec6c92b79eade44e59c75e2": {
+  "answer": "An early release date was chosen based on the film's quality, early marketing campaign, and a lack of competition from other films.",
+  "confidence": 85,
+  "reason": "Passages P1 and P3 state Focus chose an early release date based on the film's quality, early marketing campaign, and lack of competition from other films.",
+  "topic_id": "S4513",
+  "question": "What release strategy was employed for the 2003 Sofia Coppola film, and what competitive factor contributed to the choice of its early release date?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7f19ba4ae32dc021885c6780": {
+  "answer": "a third Kill Bill",
+  "confidence": 90,
+  "reason": "P1/P2 state that in July 2014 Tarantino said if any of his movies would spring a sequel, it would be a third Kill Bill.",
+  "topic_id": "S4575",
+  "question": "In mid-2014, Tarantino indicated that a sequel rooted in his existing output would most likely extend one specific Kill Bill chapter — which installment did he name as that source?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7f80e63cb90fddc939a96b93": {
+  "answer": "Valdís Óskarsdóttir",
+  "confidence": 98,
+  "reason": "P1 identifies her as an Icelandic film editor born 6 May 1949 who worked on Eternal Sunshine of the Spotless Mind, which P2 confirms is the 2004 surrealist romantic drama written by Charlie Kaufman.",
+  "topic_id": "S4579",
+  "question": "Which Icelandic film editor, born on 6 May 1949, worked on the 2004 surrealist romantic drama written by Charlie Kaufman?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:54b7137f9a4f556dc70b7aff": {
+  "answer": "Mickey Mack",
+  "confidence": 98,
+  "reason": "P1 states Bruce MacVittie died May 7, 2022 and played Mickey Mack in Million Dollar Baby.",
+  "topic_id": "S4613",
+  "question": "What role was portrayed in 'Million Dollar Baby' by the performer who passed away in the spring of 2022, specifically on the seventh day of May?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e66dc46264bbd1693e2230da": {
+  "answer": "Mount Lougheed",
+  "confidence": 95,
+  "reason": "P1 and P2 state the mountain is a composite of Mount Lougheed south of Canmore, plus Fortress and Moose Mountain.",
+  "topic_id": "S4723",
+  "question": "The mountain depicted in the 2005 Ang Lee film was not a single real location — what real mountain south of Canmore was part of the composite used?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c562c864f387adfa03f3eb16": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The question refers to a film retelling of a news division's standoff with a Senate demagogue (likely about Murrow vs. McCarthy), but no passage identifies the composer of such a film's soundtrack.",
+  "topic_id": "S4742",
+  "question": "Who was responsible for composing the soundtrack accompanying the cinematic retelling of a broadcast news division's televised standoff against a Senate demagogue?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0fd3686c3f889c609b41c186": {
+  "answer": "Writers Guild of America",
+  "confidence": 15,
+  "reason": "P2 mentions WGA Best Original Screenplay but for a different film; passages don't clearly state who nominated Good Night, and Good Luck's screenplay for best original screenplay.",
+  "topic_id": "S4756",
+  "question": "Which organization nominated the screenplay of the 2005 Clooney-directed McCarthy-era drama for best original screenplay?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:86a3961d4e6a8ee2cce17339": {
+  "answer": "Cathy Konrad",
+  "confidence": 85,
+  "reason": "P1 states Cathy Konrad was born June 29, 1963 and produced Golden Globe-winner Walk the Line, the Johnny Cash biographical picture.",
+  "topic_id": "S4784",
+  "question": "Which entertainment entrepreneur, celebrating his birthday on the final day of June in 1963, is listed among the key producers of the Golden Globe-honored Cash biographical picture?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:41c63a4d86128e595dc1457b": {
+  "answer": "Steven Spielberg",
+  "confidence": 95,
+  "reason": "P1/P2 show Spielberg nominated for Best Director at Critics' Choice Awards for Munich, which depicts Mossad agents retaliating for the 1972 Munich Olympics killings.",
+  "topic_id": "S4790",
+  "question": "Which helmer earned a Best Director nod at the Critics' Choice ceremony for his depiction of Mossad agents retaliating after the 1972 Olympic Village killings?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9f05e8de81ad0821ac9da19a": {
+  "answer": "It was their directorial debut.",
+  "confidence": 98,
+  "reason": "P1 explicitly states Little Miss Sunshine was directed by Jonathan Dayton and Valerie Faris 'in their directorial debut'.",
+  "topic_id": "S4924",
+  "question": "Jonathan Dayton and Valerie Faris directed Little Miss Sunshine — was it their directorial debut or had they previously directed a feature film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0b51ed326a2095e15578457d": {
+  "answer": "5",
+  "confidence": 90,
+  "reason": "Passages explicitly name Little Miss Sunshine, Toy Story 3, The Hunger Games: Catching Fire, Star Wars: The Force Awakens, and The Hunger Games: The Ballad of Songbirds & Snakes as written by Michael Arndt.",
+  "topic_id": "S4936",
+  "question": "How many films written by Michael Arndt are explicitly listed in the passages — count only the titles mentioned by name?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8d910b992022573f20933bc9": {
+  "answer": "Jonathan Nolan",
+  "confidence": 100,
+  "reason": "P1 states The Dark Knight Rises (2012) was directed by Christopher Nolan who co-wrote the screenplay with his brother Jonathan Nolan.",
+  "topic_id": "S4969",
+  "question": "Who co-wrote the screenplay of the 2012 Christopher Nolan Batman film with Nolan himself?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d3a057188e7c51232ae72aaf": {
+  "answer": "a bomb",
+  "confidence": 95,
+  "reason": "P1 states that after Michael Clayton paid off his restaurant debt, operatives rigged his car with a bomb.",
+  "topic_id": "S5077",
+  "question": "In the 2007 legal thriller featuring George Clooney, what device did operatives use to target the protagonist's vehicle after he settled his restaurant debt?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ce59551d9479610801a488d1": {
+  "answer": "No Country for Old Men received nearly universal critical praise, but the passages do not describe the reception of the earlier Homeric adaptation (O Brother, Where Art Thou?)",
+  "confidence": 15,
+  "reason": "P1 states No Country received nearly universal critical praise, but passages contain no reception details for O Brother, Where Art Thou? to allow comparison.",
+  "topic_id": "S5157",
+  "question": "The Coen brothers once reimagined a Homeric epic in the American South — how does the critical or awards reception of their 2007 thriller differ from that earlier literary adaptation?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6e3483757f56795779d1f572": {
+  "answer": "Sodonna",
+  "confidence": 95,
+  "reason": "P1 states Sodonna was the gateway to the Inner River District on Teyr.",
+  "topic_id": "S5274",
+  "question": "Accessing Teyr's Inner River District required passing through which specific threshold or portal location?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2c8601525c0b476dabe5a5ae": {
+  "answer": "The passages do not identify a real historical figure portrayed in Inglourious Basterds",
+  "confidence": 0,
+  "reason": "passages mention fictional characters (Hans Landa, Fredrick Zoller) but do not clearly name a real historical figure portrayed in the 2009 film",
+  "topic_id": "S5317",
+  "question": "In the 2009 Tarantino film set during the Nazi occupation of France, which real historical figure was portrayed as a character, and which actor played that role?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:3c936ca4168a6c2636399a62": {
+  "answer": "November 6, 2009",
+  "confidence": 98,
+  "reason": "P1 and P2 state Precious (Lee Daniels 2009 drama) was given a limited-theatrical release on November 6, 2009.",
+  "topic_id": "S5374",
+  "question": "On what specific date was the Lee Daniels 2009 drama given its limited-theatrical release?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:75df7dcc86d17f22ba0b8c67": {
+  "answer": "1967",
+  "confidence": 95,
+  "reason": "A Serious Man (2009) stars a Minnesotan physics professor; P15 states it is set in 1967, roughly four decades before its 2009 release.",
+  "topic_id": "S5405",
+  "question": "Subtracting roughly four decades from the film's release date, in what era is the Coen Brothers' account of a beleaguered Minnesotan physics professor actually situated?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:948996df1b1c61c3fcf8caee": {
+  "answer": "a new form of narrative that revels in 'continuous exposition'",
+  "confidence": 95,
+  "reason": "P1 and P2 describe Inception (2010 Nolan film) as highlighted for its structure and novel method of storytelling as a new form of narrative revelling in 'continuous exposition'.",
+  "topic_id": "S5509",
+  "question": "What narrative quality do some critics highlight about the 2010 Nolan film's storytelling, describing it as reveling in 'continuous exposition'?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0a3d6a334f73fd498df4fd9a": {
+  "answer": "Kaui Hart Hemmings",
+  "confidence": 98,
+  "reason": "P1 states The Descendants (2011, directed by Alexander Payne) is based on the 2007 novel by Kaui Hart Hemmings.",
+  "topic_id": "S5758",
+  "question": "Who wrote the novel that was adapted into the 2011 Alexander Payne drama about Hawaiian land heirs?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:782a89dee59da07c164a959d": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The 2011 Almodóvar thriller is 'The Skin I Live In'; no 2012 documentary with a similar-sounding English title appears in the passages.",
+  "topic_id": "S5866",
+  "question": "The 2011 Almodóvar thriller is a psychological thriller, but a 2012 documentary film has a very similar-sounding English title. What is the correct genre of that other similarly titled film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9b88d2cba2bb963f0c25a9db": {
+  "answer": "Horizons prize (Best Picture, Orizzonti)",
+  "confidence": 95,
+  "reason": "P1 states that Melancholia, the 2008 Philippine film by Lav Diaz (sharing its name with von Trier's apocalyptic Melancholia), won the Horizons prize (Best Picture, Orizzonti) at the 65th Venice International Film Festival.",
+  "topic_id": "S5898",
+  "question": "Which distinction was conferred upon the Philippine entry sharing its name with a von Trier apocalyptic work at the 65th Venice International Film Festival?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fd4188c40b32d17e81a5e17c": {
+  "answer": "Kirsten Dunst",
+  "confidence": 85,
+  "reason": "P2 confirms Melancholia (2011) starred Kirsten Dunst alongside Alexander Skarsgård, and P3 shows an AACTA Awards entry related to the film.",
+  "topic_id": "S5900",
+  "question": "The Swedish actor Alexander Skarsgård featured in von Trier's 2011 end-of-world picture alongside which female lead who received a nod connected to the Australian film academy's awards?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e2b3ea99f179af3b19e3ea01": {
+  "answer": "more than 50",
+  "confidence": 90,
+  "reason": "P1 states Life of Pi (source for Ang Lee's 2012 film) was published in more than 50 territories.",
+  "topic_id": "S6020",
+  "question": "Across how many international territories was the Booker Prize-winning literary work disseminated that later served as the source material for Ang Lee's 2012 visual effects-laden drama?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fe2b16650667d6b09e0b7cb9": {
+  "answer": "Best Picture, Best Supporting Actress, Best Adapted Screenplay",
+  "confidence": 95,
+  "reason": "P2 and P6 state that at the 19th Critics' Choice Awards, 12 Years a Slave won Best Picture, Best Supporting Actress, and Best Adapted Screenplay.",
+  "topic_id": "S6151",
+  "question": "At the 19th Critics' Choice Awards, which three categories did the Steve McQueen historical drama win?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:61284ce497247490660b0557": {
+  "answer": "early November 2014",
+  "confidence": 95,
+  "reason": "P1 and P2 state that by the time the merchandise shortage was resolved in early November 2014, Disney had sold over three million Frozen costumes in North America.",
+  "topic_id": "S6289",
+  "question": "By what point in time had Disney sold over three million costumes of the Arendelle-themed characters in North America?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8f458a60413bdcdb836a6ac4": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S6314",
+  "question": "When Phillips penned what he feared might be his final words to his family, which of his captors snatched the note away from him?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:6b2dd707e35ad49298a7a51b": {
+  "answer": "Alice Terry",
+  "confidence": 75,
+  "reason": "P16 states Alice Terry was married to Rex Ingram, a prominent director, and she was a silent film actress; though the specific film isn't named, she fits the description.",
+  "topic_id": "S6395",
+  "question": "In a silent-era melodrama from the early twentieth century, which actress appeared opposite her real-life spouse who also served as the film's director?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1a5bfba6ba54e13c1604b671": {
+  "answer": "Dallas, Texas",
+  "confidence": 95,
+  "reason": "P1 states Lee Daniel, cinematographer of Boyhood and Dazed and Confused (both directed by Richard Linklater), was born in Dallas, Texas.",
+  "topic_id": "S6457",
+  "question": "The cinematographer best known for both Boyhood and Dazed and Confused — two films by the same director — was born in which city?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:bd4a7bd0b2ea6a1dbf938fbe": {
+  "answer": "Saoirse Ronan",
+  "confidence": 98,
+  "reason": "P1 and P2 state Ronan joined The Grand Budapest Hotel in November 2012 and feared the deadpan, theatrical acting style would be too difficult to master.",
+  "topic_id": "S6493",
+  "question": "Which actress, who joined the production in November 2012, feared that the deadpan theatrical acting style would be too difficult to master?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8a7d1247e2247f516b3f6998": {
+  "answer": "Larry \"Doc\" Sportello",
+  "confidence": 100,
+  "reason": "P6 lists Phoenix's 2014 role in Inherent Vice as Larry 'Doc' Sportello, and P1/P8 confirm the film is Anderson's adaptation of Pynchon's novel.",
+  "topic_id": "S6553",
+  "question": "What character did Joaquin Phoenix portray in the 2014 Paul Thomas Anderson film adapted from a Pynchon novel?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9bb063ceb60f133afbd73e6a": {
+  "answer": "It would be the first major feature film in theaters that has anything to do with King's essential character",
+  "confidence": 90,
+  "reason": "P1/P2 state a university scholar said Selma would be the first major feature film in theaters dealing with King's essential character, making it a historical landmark in biopics.",
+  "topic_id": "S6688",
+  "question": "According to a university scholar, what distinction did the 2014 DuVernay film hold in the history of biopics regarding its central historical figure?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:502ff400d7a7310c6595eafe": {
+  "answer": "2015",
+  "confidence": 90,
+  "reason": "P6 lists Critics' Choice Movie Award Best Ensemble nomination for Selma (the film about the Alabama/Selma suffrage marches) in 2015.",
+  "topic_id": "S6702",
+  "question": "The Critics' Choice Movie Award ensemble nomination for the film depicting the Alabama suffrage marches took place in what year?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e56c463ebd65c7df4f006e4d": {
+  "answer": "Working Title Films",
+  "confidence": 95,
+  "reason": "P1 states The Theory of Everything (2014, directed by James Marsh) was produced by Working Title Films.",
+  "topic_id": "S6713",
+  "question": "Which studio was behind the 2014 James Marsh-directed feature chronicling the life of a renowned theoretical physicist who studied at one of England's most prestigious academic institutions?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:4f4858b36ac7498d4808561f": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S6769",
+  "question": "What was the total worldwide gross of the 2014 Marvel film released on March 26, 2014, and what was its production budget?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0b6e303d86e0b95625200316": {
+  "answer": "biographical drama",
+  "confidence": 98,
+  "reason": "P1 states Spotlight (2015) directed by Tom McCarthy is a biographical drama film.",
+  "topic_id": "S6877",
+  "question": "In the 2015 biographical drama directed by Tom McCarthy, what type of film is it classified as — documentary, biographical drama, or historical comedy?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:4af7701ea50faa0190586707": {
+  "answer": "2 Hungarian films had been nominated before; yes, Son of Saul was the first Hungarian winner",
+  "confidence": 90,
+  "reason": "P1 states Son of Saul is the third Hungarian film nominated for a Golden Globe and the first Hungarian winner, so two prior nominations preceded its win.",
+  "topic_id": "S7012",
+  "question": "How many Hungarian films had been nominated for a Golden Globe before Son of Saul won, and was Son of Saul the first Hungarian winner?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:fedd76a61a77529b6136dc9d": {
+  "answer": "Disney Infinity 3.0",
+  "confidence": 60,
+  "reason": "P35 identifies Disney Infinity 3.0 as a 2015 toys-to-life title, matching the toy figure/collectible description, though the passage doesn't explicitly mention Inside Out emotions or a side-scrolling adventure mode.",
+  "topic_id": "S7070",
+  "question": "In which interactive entertainment title was a side-scrolling adventure mode introduced that allowed players to control all five anthropomorphized psychological states from the 2015 Pixar production as collectible toy figures?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9a914e2cbbc0f6dd7aace1e0": {
+  "answer": "Henry Gibson",
+  "confidence": 15,
+  "reason": "P47 says Henry Gibson was in 1970s sketch show Rowan & Martin's Laugh-In, but passages don't confirm his cameo in a 2015 shrinking superhero film; no passage clearly matches a 2015 film about a shrinking superhero.",
+  "topic_id": "S7081",
+  "question": "Which comedian from a 1970s sketch comedy television program makes a cameo appearance in the 2015 film about a shrinking superhero?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:54b03ea6bbd191ff5f2e74b3": {
+  "answer": "Robbie Collin",
+  "confidence": 98,
+  "reason": "Passages P1 and P2 directly attribute the quote to Telegraph critic Robbie Collin.",
+  "topic_id": "S7114",
+  "question": "A Telegraph critic described Tarantino's 2015 western as 'a parlour-room epic, an entire nation in a single room' — which critic wrote this?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2a195042eaf2e194101c17c3": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S7135",
+  "question": "In what year did Star Wars: Episode VII The Force Awakens release in Australia?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8ff7e92076dda177eed37914": {
+  "answer": "Lando Calrissian's original name 'Lando Kadar'",
+  "confidence": 95,
+  "reason": "P1 states Kadara's name references Lando's original name 'Lando Kadar' in Leigh Brackett's script for The Empire Strikes Back.",
+  "topic_id": "S7204",
+  "question": "The villain name Kadara in a Star Wars novel was said to reference which character's original name from Leigh Brackett's script for The Empire Strikes Back, and what was that original name?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:97b4c4bdf052dc221e375f84": {
+  "answer": "Moonlight Serenade",
+  "confidence": 95,
+  "reason": "P2 describes Moonlight Serenade as a musical romance film, while P1 and P3 describe Moonlight in Hawaii and Moonlight Follies as comedy films.",
+  "topic_id": "S7288",
+  "question": "Among the films titled 'Moonlight Serenade,' 'Moonlight in Hawaii,' and 'Moonlight Follies,' which one was NOT a comedy film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b50d14fa421c1cf8a720cecc": {
+  "answer": "La La Land, which skewers Hollywood",
+  "confidence": 90,
+  "reason": "P1 states Manson-Smith and Wootton, who directed Spirits with Shirley Ghostman, created the entertainment industry satire La La Land for Showtime.",
+  "topic_id": "S7322",
+  "question": "What Showtime satirical series lampooning Hollywood was developed by the creative minds responsible for 'Spirits with Shirley Ghostman,' and which entertainment hub does it skewer?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:75277b24c90c3384f8b98c11": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "The passages identify the 2016 film as Manchester by the Sea but do not name its cinematographer.",
+  "topic_id": "S7333",
+  "question": "Who was the cinematographer on the 2016 film starring Casey Affleck as a grief-stricken janitor caring for his nephew?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0bc992bd2070953bab87369a": {
+  "answer": "Raymond Witch",
+  "confidence": 85,
+  "reason": "P2 states Raymond Herbert Witch was born 6 October 1927, and 'Witch' is a surname associated with dark magic practitioners.",
+  "topic_id": "S7477",
+  "question": "Which actor born on 6 October 1927 shares a surname commonly associated with dark magic practitioners?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0520fac2f9ea2c1c07cb02e4": {
+  "answer": "Raymond Witch",
+  "confidence": 85,
+  "reason": "P1 identifies Raymond Herbert Witch, an English actor born 6 October 1927; 'witch' is the common English word for a female practitioner of dark magic.",
+  "topic_id": "S7479",
+  "question": "What is the name of the male actor born on October 6, 1927, whose last name is the common English word for a female practitioner of dark magic?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7ad411ad251714cda299f973": {
+  "answer": "James Coco",
+  "confidence": 98,
+  "reason": "P1 states James Emil Coco (March 21, 1930) was an American actor who received a Primetime Emmy, Drama Desk, Cable ACE, and three Obie Awards.",
+  "topic_id": "S7549",
+  "question": "Which American actor born on March 21, 1930 received a Primetime Emmy Award, a Drama Desk Award, a Cable ACE Award, and three Obie Awards?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7db8ece69d7e9ba35902c667": {
+  "answer": "Alex Coco",
+  "confidence": 90,
+  "reason": "P1 states Alex Coco won the Academy Award for Best Picture for producing Anora.",
+  "topic_id": "S7556",
+  "question": "Who among the producers of Sean Baker's Anora took home the Academy's top prize for Best Picture?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:be426bc74e409882f948882a": {
+  "answer": "animated fantasy comedy-drama film",
+  "confidence": 95,
+  "reason": "P3 describes Coco (2017 Pixar, Día de los Muertos) as an 'animated fantasy comedy-drama film'.",
+  "topic_id": "S7563",
+  "question": "What is the full genre designation — beyond simply 'animated' — used in the passage to categorize the 2017 Pixar film set during Día de los Muertos?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:04499a5645ac5b5f8e79eee6": {
+  "answer": "Walt Disney Pictures",
+  "confidence": 100,
+  "reason": "P1 states Coco (2017), co-directed by Adrian Molina, was released by Walt Disney Pictures.",
+  "topic_id": "S7569",
+  "question": "What major studio put the Adrian Molina co-directed Pixar animated film of 2017 into theatrical release?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d1dd66872d8e311d24c2d318": {
+  "answer": "has the copy killed",
+  "confidence": 95,
+  "reason": "P1 and P2 state that after Deckard declines to reveal the location, Wallace has the copy killed.",
+  "topic_id": "S7755",
+  "question": "In the 2017 sequel's plot, what does the villain Wallace do with the copy of Rachael after Deckard refuses to reveal the location of those who helped hide his daughter?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b7ee592079cef8a61499b65e": {
+  "answer": "Replicants, Orphans, Women, Slaves",
+  "confidence": 95,
+  "reason": "P1 and P2 quote Moviepilot: 'The movie is about secondary citizens. Replicants. Orphans. Women. Slaves.'",
+  "topic_id": "S7761",
+  "question": "According to a critic's rebuttal to gender-politics criticism, the 2017 sequel is described as being about secondary citizens — which four groups are explicitly named as examples?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d312d211e1c4462814b0e56c": {
+  "answer": "Warner Bros.",
+  "confidence": 95,
+  "reason": "P2 states the film was released by Warner Bros. in North America.",
+  "topic_id": "S7765",
+  "question": "Which major Hollywood company held the rights to release the Villeneuve-directed 2049-set sequel across the North American theatrical market?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2515aedb73c80ba99753f942": {
+  "answer": "Best Costume Design",
+  "confidence": 95,
+  "reason": "P1 and P2 list Best Production Design and Best Visual Effects for Thor: Ragnarok alongside Best Costume Design for Mayes C. Rubeo at the same awards.",
+  "topic_id": "S7797",
+  "question": "Which category did Mayes C. Rubeo win at the awards ceremony that also recognized Thor: Ragnarok for Best Production Design and Best Visual Effects?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d1da5ba0b1325c94cb07d055": {
+  "answer": "48 Hrs. (1982)",
+  "confidence": 90,
+  "reason": "P1 and P2 state that inspiration for the road-trip aspect of Ragnarok included the film 48 Hrs. (1982).",
+  "topic_id": "S7811",
+  "question": "Which previously released movie was directly named as a reference point for the loose, road-trip-style storytelling that underpins Thor: Ragnarok's plot structure?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b52969fcf8d78f7ab54895cd": {
+  "answer": "Charlotte Bruus Christensen",
+  "confidence": 95,
+  "reason": "P1 and P2 list the cinematographer for A Quiet Place (2018) as Charlotte Bruus Christensen.",
+  "topic_id": "S7851",
+  "question": "Which cinematographer shot the original 2018 installment of the Quiet Place franchise?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:951be38a0dc00f183c496cce": {
+  "answer": "2017",
+  "confidence": 95,
+  "reason": "P1 states Millicent Simmonds, deaf actress in A Quiet Place (2018), had her breakout role in the 2017 drama Wonderstruck.",
+  "topic_id": "S7863",
+  "question": "The deaf actress who starred in a 2018 horror film about sound-hunting creatures had her breakout role in what year's drama film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1d7619a3d9819c8ec169ad7a": {
+  "answer": "A Quiet Place: Day One",
+  "confidence": 100,
+  "reason": "P1 and P4 confirm Michael Sarnoski wrote and directed both Pig (2021) and A Quiet Place: Day One (2024).",
+  "topic_id": "S7872",
+  "question": "Which 2024 Quiet Place prequel film was written and directed by the filmmaker also known for directing the 2021 film Pig?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2777c3af389abcdf9fe4b4b9": {
+  "answer": "military chaplain",
+  "confidence": 85,
+  "reason": "P1 states Toller told Michael he was a military chaplain before coming to First Reformed, though the specific branch isn't named in the passages.",
+  "topic_id": "S7912",
+  "question": "What branch of the armed forces had Ernst Toller served in before he took up his pastoral duties at the titular church, as he confides to the troubled young husband?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:b6b869413b820f78ea6b5d4f": {
+  "answer": "psychological thriller",
+  "confidence": 95,
+  "reason": "P1 explicitly describes First Reformed (2017, Schrader, Hawke as minister of small congregation) as a 'psychological thriller film'.",
+  "topic_id": "S7923",
+  "question": "What genre classification is explicitly used to describe Paul Schrader's 2017 film starring Ethan Hawke as a small-congregation minister?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:520a1421f3d11b3217e29f0d": {
+  "answer": "Best Actor",
+  "confidence": 95,
+  "reason": "P5/P6 show Lily Franky won Best Actor at the 73rd Mainichi Film Awards for Shoplifters.",
+  "topic_id": "S7998",
+  "question": "Which award did the lead male performer of the 2018 shoplifting-themed Japanese drama win at the 73rd Mainichi Film Awards?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c31bef9904bdd3236ef420f1": {
+  "answer": "Adam Driver",
+  "confidence": 20,
+  "reason": "P2 identifies BlacKkKlansman as Spike Lee's 2018 biographical crime film, but the passages do not explicitly list John David Washington's co-stars; cannot confirm from passages alone.",
+  "topic_id": "S8013",
+  "question": "Which actor co-starred alongside John David Washington in the 2018 Spike Lee biographical crime film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e07ce7fcc0d3b57f4f304fe9": {
+  "answer": "School's Out",
+  "confidence": 90,
+  "reason": "P1 states Luàna Bajrami (born 14 March 2001) is known for Portrait of a Lady on Fire (2019) and School's Out (2018), the preceding year.",
+  "topic_id": "S8324",
+  "question": "An actress born on the fourteenth day of the third month in 2001 shared screen time in 'Portrait of a Lady on Fire' and which other film released the preceding year?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:aa2001c31af08db4286b4143": {
+  "answer": "Bill Finger, Bob Kane, and Jerry Robinson",
+  "confidence": 100,
+  "reason": "P1 explicitly states the Joker was created by Bill Finger, Bob Kane, and Jerry Robinson.",
+  "topic_id": "S8343",
+  "question": "Who are the three creators credited with creating the Joker character for DC Comics?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:10fec3a47a7283679373ee15": {
+  "answer": "4",
+  "confidence": 95,
+  "reason": "P1 states Louise Ford edited Eggers' films The Witch, The Lighthouse, The Northman, and Nosferatu, all of which appear in the corpus.",
+  "topic_id": "S8481",
+  "question": "How many films edited by Louise Ford and directed by Robert Eggers are mentioned in the corpus?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:cb29581db3f270b41aa088f7": {
+  "answer": "English",
+  "confidence": 95,
+  "reason": "P1 describes Ken Miles as 'a hot-tempered English racing driver and mechanical engineer.'",
+  "topic_id": "S8516",
+  "question": "What is the national origin of the veteran racer Ken Miles, the driver Shelby recruits to wheel the Ford GT40 in the film's depiction of the 1966 race?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:69fe7fa314fd3d120f6d7d03": {
+  "answer": "Spider-Ham: Caught in a Ham",
+  "confidence": 98,
+  "reason": "P1 and P2 state that Spider-Ham: Caught in a Ham was released in tandem with Into the Spider-Verse digital launch on February 26.",
+  "topic_id": "S8547",
+  "question": "What short film was released in tandem with the digital launch of Into the Spider-Verse on February 26?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:d3b48a86f2ff6f282fd8610a": {
+  "answer": "Lee Isaac Chung",
+  "confidence": 20,
+  "reason": "P1 says Lachlan Milne shot Hunt for the Wilderpeople and Minari (2020); passages don't name Minari's director, but the question requires naming the director — passages do not explicitly state it.",
+  "topic_id": "S8613",
+  "question": "The cinematographer best known for Hunt for the Wilderpeople also shot a 2020 semi-autobiographical drama — what is that film's director?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7daaaa9e3bb0289a5723691c": {
+  "answer": "April 23, 2012",
+  "confidence": 98,
+  "reason": "P1 states Alan Sun Kim, nominated for a BAFTA for Minari, was born April 23, 2012.",
+  "topic_id": "S8619",
+  "question": "The child actor nominated for a BAFTA Award for Best Actor for his role in Minari — what is his date of birth?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c4936d70edbb29c01161538b": {
+  "answer": "Jane Campion",
+  "confidence": 60,
+  "reason": "P1 states Sciberras was nominated for editing The Power of the Dog; the director is not named in the passages, so this relies on external knowledge.",
+  "topic_id": "S8713",
+  "question": "Who sat in the director's chair on the project that brought Peter Sciberras his first Academy Award nomination?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e081ac53cab0c9c82063d638": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S8826",
+  "question": "The special effects team credited on the 2021 Ducournau body horror — Flore Masson, Olivier Afonso, and Antoine Mancini — worked under which production company banner?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:baf83490b8e2fce8a746876a": {
+  "answer": "Homosexuality",
+  "confidence": 90,
+  "reason": "P1 states the painter was in a cell for his homosexuality, for which Howitzer bailed him out and offered him a job at the Dispatch.",
+  "topic_id": "S8874",
+  "question": "What crime had the incarcerated painter been jailed for before the editor Howitzer bailed him out and gave him a staff position?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9ba661a96997349505191c38": {
+  "answer": "Sherman's March (1986)",
+  "confidence": 95,
+  "reason": "P3 states Kwan was exposed to modal realism in the Ross McElwee documentary Sherman's March (1986).",
+  "topic_id": "S8976",
+  "question": "The concept of modal realism, which influenced the multiverse narrative of a 2022 Daniels film, was encountered by Daniel Kwan through which documentary film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:89000014bf2ff2f85e357190": {
+  "answer": "Sound of Metal",
+  "confidence": 95,
+  "reason": "P1 states Mikkel E. G. Nielsen won an Academy Award for Sound of Metal and was nominated for The Banshees of Inisherin.",
+  "topic_id": "S8991",
+  "question": "The editor who received an Academy Award nomination for cutting The Banshees of Inisherin previously won an Oscar for editing which film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a7d4ee07beca7c9aaa0b814d": {
+  "answer": "fourth",
+  "confidence": 95,
+  "reason": "P1 and P2 state that in April 2023, Screen Rant ranked The Banshees of Inisherin fourth on 'The 10 Best Movies of the 2020s (So Far)'.",
+  "topic_id": "S9001",
+  "question": "When Screen Rant compiled its early-decade cinematic ranking in the spring of 2023, at which position did The Banshees of Inisherin appear on that list?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:513aa181e4a07ca1af125b00": {
+  "answer": "",
+  "confidence": 0,
+  "reason": "passages do not support an answer",
+  "topic_id": "S9090",
+  "question": "According to a passage about the 2022 dark knight film's production design, what was the filmmakers' intention regarding references to earlier versions of the same character across media?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:0a213d1a81e10bc034a7a0de": {
+  "answer": "Rear Admiral Solomon \"Warlock\" Bates",
+  "confidence": 95,
+  "reason": "P1 states Charles Parnell is best known for the role of Rear Admiral Solomon 'Warlock' Bates in Top Gun: Maverick (2022), a Tom Cruise action film.",
+  "topic_id": "S9117",
+  "question": "What is the name of the character played by Charles Parnell in the 2022 Tom Cruise action film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:1b62882b3da340b5233fe72f": {
+  "answer": "He promised Goose's dying mother that Rooster would not become a pilot",
+  "confidence": 90,
+  "reason": "P2 states Maverick promised Goose's dying mother that Rooster would not become a pilot.",
+  "topic_id": "S9122",
+  "question": "In the 2022 sequel, what deathbed commitment to Goose's mother does Maverick admit to having made, which explains his efforts to hold Rooster back from combat?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:e8c4b9baadcb0139715d6ee4": {
+  "answer": "Coyote",
+  "confidence": 98,
+  "reason": "P1 states Greg Tarzan Davis played Javy \"Coyote\" Machado in Top Gun: Maverick (2022).",
+  "topic_id": "S9129",
+  "question": "What is the call sign of the character portrayed by Greg Tarzan Davis in the 2022 Top Gun sequel?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:2eba533ba59ef8c34876ba0e": {
+  "answer": "Cinematic and Box Office Achievement",
+  "confidence": 95,
+  "reason": "P1 states Barbie received the inaugural Golden Globe Award for Cinematic and Box Office Achievement, and P2 confirms this category was first awarded in 2024.",
+  "topic_id": "S9203",
+  "question": "At the Golden Globes, what previously uncreated category or distinction did the 2023 Barbie production become the first to win?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:49f29a67c3109fe7a000f2b5": {
+  "answer": "Border Collie",
+  "confidence": 95,
+  "reason": "P1 states Messi, who played Snoop in Anatomy of a Fall, is a French Border Collie.",
+  "topic_id": "S9263",
+  "question": "The dog celebrated for inhabiting the role of Snoop alongside a grieving family in Justine Triet's award-winning feature belongs to which purebred variety?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:70678a7f404a3e2b79b99bf8": {
+  "answer": "Mica Levi",
+  "confidence": 20,
+  "reason": "P1 identifies the 2023 film as The Zone of Interest about Rudolf Höss, but the passages do not explicitly name the composer of its score.",
+  "topic_id": "S9339",
+  "question": "Who composed the original score for the 2023 film focused on the life of a German Auschwitz commandant?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ccc4c17de749364ae0f4d73d": {
+  "answer": "They are used to draw images from the audience's minds, testing your 'zone of interest' and paradoxically questioning the present's fading memory of the Holocaust.",
+  "confidence": 90,
+  "reason": "P1/P2 quote Jonathan Romney of Screen International describing this dual effect of the film's techniques.",
+  "topic_id": "S9357",
+  "question": "According to a film critic quoted in the corpus, what dual effect do the film's techniques of showing and 'not showing anything at all' achieve in the 2023 Glazer drama?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:7b39d89aca2dbc795ed2fcb4": {
+  "answer": "Netflix; December 2023",
+  "confidence": 90,
+  "reason": "P3/P4 state Bayona directed Society of the Snow for Netflix and it was released theatrically to Spanish-speaking audiences in December.",
+  "topic_id": "S9444",
+  "question": "For which streaming platform did J.A. Bayona direct the 2023 Spanish-language Andes survival film, and when was it released theatrically to Spanish-speaking audiences?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:f58858bc766acf3359f72125": {
+  "answer": "Mi camino",
+  "confidence": 95,
+  "reason": "P1 states Jessi rekindles her relationship with Gustavo in the song 'Mi camino' in Audiard's 2024 film Emilia Pérez.",
+  "topic_id": "S9574",
+  "question": "What is the name of the musical number that plays during the sequence depicting Jessi's romantic reunion with Gustavo in Audiard's 2024 film?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:98cb4b692603cb0383303369": {
+  "answer": "Grand Prix",
+  "confidence": 20,
+  "reason": "The passages identify Oldboy (2003) as Park Chan-wook's 2003 film but do not explicitly state its Cannes award; no passage directly supports a specific Cannes award for Oldboy.",
+  "topic_id": "S9642",
+  "question": "What award did the 2003 Park Chan-wook film receive at the Cannes Film Festival, aside from being nominated for the Palme d'Or?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:c24392e9ec629fc7036548a9": {
+  "answer": "Sun-kyu",
+  "confidence": 95,
+  "reason": "P1 and P5 state 'Woo Ki-hong as Sun-kyu (Eun-joo's brother)'.",
+  "topic_id": "S9705",
+  "question": "What is the name of the character played by a supporting actor in A Tale of Two Sisters (2003) who is described as Eun-joo's brother?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:9017ab75a3e91890460a497e": {
+  "answer": "Kamen Rider and Super Sentai",
+  "confidence": 85,
+  "reason": "P1 states Toei Hero Next gave the cast of recently aired Toei Tokusatsu shows (Kamen Rider and Su[per Sentai]).",
+  "topic_id": "S9822",
+  "question": "What tokusatsu franchises provided cast members for Toei Hero Next productions?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:208f3fbbe5390d834fd7905b": {
+  "answer": "Carlos Cuarón",
+  "confidence": 98,
+  "reason": "P1 states Y tu mamá también (2001 Mexican road film) was directed by Alfonso Cuarón who co-wrote with his brother Carlos; P2 confirms Alfonso Cuarón directed Children of Men.",
+  "topic_id": "S9892",
+  "question": "The sibling of the director of 'Children of Men' co-authored the script for that director's 2001 Mexican road movie — what is his name?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:8377085903163cf38ca5f078": {
+  "answer": "A collaboration between multiple countries (Argentine-Spanish co-production)",
+  "confidence": 95,
+  "reason": "P1 states Wild Tales is an Argentine-Spanish co-production.",
+  "topic_id": "S9960",
+  "question": "Was Damián Szifron's 2014 anthology film a solo national production or a collaboration between multiple countries?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:a8d82beea3c861301f10e715": {
+  "answer": "Nader and Simin, A Separation",
+  "confidence": 98,
+  "reason": "P1 states the 2011 Farhadi film A Separation was also titled 'Nader and Simin, A Separation', incorporating the two main characters' names.",
+  "topic_id": "S9975",
+  "question": "What is the alternate title under which Asghar Farhadi's 2011 Iranian drama was also released, incorporating the names of two of its characters?",
+  "n_passages_seen": 50
+ },
+ "claude-opus-4-7:ace5bd8cc4ac046f5e166622": {
+  "answer": "Peyman Moaadi",
+  "confidence": 90,
+  "reason": "P1/P2 list A Separation's Asian Film Awards nominations on 19 March 2012, with Peyman Moaadi nominated for Best Performance by an Actor.",
+  "topic_id": "S9987",
+  "question": "Which actor received a Best Performance nomination at the Asian Film Awards on 19 March 2012 for his role in the 2011 Iranian drama directed by Farhadi?",
+  "n_passages_seen": 50
+ }
+}

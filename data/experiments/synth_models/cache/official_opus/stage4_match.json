@@ -1,0 +1,30 @@
+{
+ "aed94d7bf0489288b6ee545b": {
+  "match_score": 2,
+  "reason": "Both identify Bor Gullet, a Mairan, as the torturing device."
+ },
+ "bbe4fb37f16a0a0ab17b3a86": {
+  "match_score": 0,
+  "reason": "The numerical values 5 and 6 are different."
+ },
+ "269c5c5f3a5a926314e890d4": {
+  "match_score": 1,
+  "reason": "Answer B includes liver, which Answer A omits; both share fava beans and Chianti but differ in completeness."
+ },
+ "bbd8e5f9f1403659eed8a168": {
+  "match_score": 2,
+  "reason": "Both identify the poster of Raquel Welch as the object concealing the escape route."
+ },
+ "49a2c17de67429f67bb652e6": {
+  "match_score": 1,
+  "reason": "A rounds to 10 years while B specifies ~9 years 4 months, so they are related but not exactly equivalent."
+ },
+ "d2e6c038bbd7b720103b839b": {
+  "match_score": 2,
+  "reason": "Both refer to the same film with identical alternate title, differing only in phrasing."
+ },
+ "74f3ab227c920a90a0e46069": {
+  "match_score": 2,
+  "reason": "Both identify death troopers as killers, with Chirrut dying in an explosion and Baze by a C-25 fragmentation grenade."
+ }
+}

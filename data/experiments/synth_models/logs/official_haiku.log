@@ -1,0 +1,18 @@
+Refined 63/65 topics (rest passed-through due to Stage 1 refusal)
+Wrote refined pool to data/experiments/synth_models/pool_refined_official_haiku.json
+  Topics with 0 nuggets (despite non-refusal): 0
+  New API calls: 63
+
+Full output: data/experiments/synth_models/stage3_official_haiku.json
+
+Full output: data/experiments/synth_models/stage4_official_haiku.json
+
+Full output: data/experiments/synth_models/stage5_official_haiku.json
+    - 0025: empty answer string
+    - 0025: zero nuggets returned (precision will be 0)
+  Accuracy:               0.8923
+  R_O (overconfidence):   0.8071
+  R_U (underconfidence):  0.9019
+  HMR:                    0.8519
+  N questions:            65
+DONE official_haiku

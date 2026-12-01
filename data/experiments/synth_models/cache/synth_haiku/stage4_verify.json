@@ -1,0 +1,957 @@
+{
+ "ea6825650b05784cf8120615": {
+  "verifier_answer": "12",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that I.A.L. Diamond and Billy Wilder wrote scripts for twelve films together, and nuggets [2] and [3] confirm that I.A.L. Diamond was the Some Like It Hot co-scenarist, establishing he is the relevant co-writer."
+ },
+ "bd2cc402e0fd0294e867951c": {
+  "verifier_answer": "2001: A Space Odyssey",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states the critic compared special effects unfavorably to 2001: A Space Odyssey, which is the earlier film referenced in the question."
+ },
+ "08d128d4b15b978d010eb5a9": {
+  "verifier_answer": "D. M. Marshman (Donald McGill Marshman Jr.)",
+  "verifier_confidence": 75,
+  "reason": "Nuggets confirm D. M. Marshman was born December 21, 1922, is credited under initials, and contributed to Sunset Boulevard (1950), but don't explicitly state it's 'famous' or that he's 'the' answer to this specific question."
+ },
+ "61820024326e31e8214859fd": {
+  "verifier_answer": "Crassus becomes worried about Spartacus' potential to live in legend",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states that the incident of Spartacus killing Antoninus leaves Crassus worried about Spartacus' potential to live in legend."
+ },
+ "250d64809ff528225dde0ef2": {
+  "verifier_answer": "Spartacus",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] establish that Freda's 1953 'Sins of Rome' was based on Spartacus, and nuggets [3] and [4] identify the 1960 American epic 'Spartacus' as sharing the same subject."
+ },
+ "0fa83980a1df76fce9871988": {
+  "verifier_answer": "meticulous account",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [2] and [3] directly confirm that Publishers Weekly used 'meticulous account' to describe Rebello's book about On the Waterfront (1954), which traces its bumpy path to the silver screen."
+ },
+ "3f52281bc7a29a31bb779f92": {
+  "verifier_answer": "Best Written Dramatic Material",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states the Emmy award category for Twelve Angry Men was Best Written Dramatic Material."
+ },
+ "4bd9372311147ce8783885f0": {
+  "verifier_answer": "La bella confusione",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [4] directly state that Ennio Flaiano suggested 'La bella confusione' as a title for the film 8½."
+ },
+ "e0d06701afe967fc73a1e436": {
+  "verifier_answer": "Tombstone Rashomon",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [1] and [2] identify Tombstone Rashomon as a 2017 Western film about the Gunfight at the O.K. Corral in Arizona, and nugget [3] establishes that Rashomon uses a multiple-viewpoint narrative structure, though the nuggets don't explicitly state that Tombstone Rashomon adopts Kurosawa's 1950 Rashomon structure."
+ },
+ "2e454d78dd8acb08f0a5e64a": {
+  "verifier_answer": "Bicycle Thieves",
+  "verifier_confidence": 50,
+  "reason": "Nugget [1] confirms the critic's praise of Bicycle Thieves as 'the most humanistic and political film in history,' but the nuggets do not confirm it was his absolute favourite or that it was released in 1948."
+ },
+ "84af2f9fdccb3a2ff145b2ed": {
+  "verifier_answer": "Dark Horse Comics",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] directly states that Jedi Academy: Leviathan 4 was published by Dark Horse Comics, and nuggets [1] and [2] confirm that issue 4 was the final chapter."
+ },
+ "87d076bb61506245ffc71688": {
+  "verifier_answer": "Interdictor-class cruiser",
+  "verifier_confidence": 85,
+  "reason": "Nugget [1] directly states The Leviathan was an Interdictor-class cruiser, and nuggets [2] and [4] establish it as the supreme commander's flagship during the Jedi Civil War."
+ },
+ "95d3b81529b40a1fb4cf6eab": {
+  "verifier_answer": "the Room",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] directly states that after emerging from the 'meat grinder' tunnel, the characters arrive at the entrance of their destination, which is identified as 'the room'"
+ },
+ "19d1ce170a39646b88919fe9": {
+  "verifier_answer": "global concerns",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states these films represent a shift from local history focus to global concerns, and nuggets [1] and [2] together confirm Monsieur Lazhar is part of this group."
+ },
+ "0c5b6f1f27e903fc16e219ca": {
+  "verifier_answer": "Princess Mononoke won a Special Award at the 40th Blue Ribbon Awards",
+  "verifier_confidence": 95,
+  "reason": "Nuggets directly state that Princess Mononoke (1997 Hayao Miyazaki film) won a Special Award at the 40th Blue Ribbon Awards."
+ },
+ "9130893da0b3359ad2d803fe": {
+  "verifier_answer": "arthouse animation",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that Grave of the Fireflies is classified as arthouse animation, and nuggets [3-4] establish that it's situated alongside Otomo's 1988 Akira in a specialized cinematic context."
+ },
+ "6c563a162c76c43035157e99": {
+  "verifier_answer": "The Fossil, directed by Masaki Kobayashi",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1], [2], and [3] directly establish that The Fossil was a Japanese-language entry on the same 47th Academy Awards ballot as Amarcord, and that it was directed by Masaki Kobayashi."
+ },
+ "2bde3120f60ee1797e99945f": {
+  "verifier_answer": "Flynn Rider's story is continued in the short film called Tangled Ever After",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [2] and [4] directly confirm Tangled Ever After is the 2012 short sequel, and nuggets [3] and [4] establish Flynn Rider appears in it, though the nuggets don't explicitly state his story is the main focus."
+ },
+ "5d9c0c40eab1e66fe90942ba": {
+  "verifier_answer": "Kingdom Hearts III",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly establish that Wreck-It Ralph (from 2012 Disney film) appears in Kingdom Hearts III (2019 video game) and places/destroys explosive blocks when summoned."
+ },
+ "d68b19dea9e9b31518669316": {
+  "verifier_answer": "El Capitan Theatre",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly identify Lightyear as Pixar's 2022 Space Ranger film that premiered at the El Capitan Theatre in Hollywood."
+ },
+ "64f5e06ecee8b861c43f11e3": {
+  "verifier_answer": "Gromit subdues Victor's dog Philip in a dogfight using aeroplanes from a fairground ride",
+  "verifier_confidence": 85,
+  "reason": "Nugget [2] directly describes how Gromit defeats Philip in the climax, though it doesn't explicitly confirm this is the final climactic moment despite context from nugget [1]."
+ },
+ "187b0f34bbd4635391a6d4f9": {
+  "verifier_answer": "8",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states God inflicted eight more plagues onto Egypt after the Nile turning to blood."
+ },
+ "4acd9e11adf0c9ec6645b216": {
+  "verifier_answer": "Fox Animation Studios",
+  "verifier_confidence": 50,
+  "reason": "Nugget [2] confirms Fox Animation Studios provided outsourced animation for The Prince of Egypt (1998), but the nuggets do not mention a Russian princess and bat companion to verify the studio's own output from that era."
+ },
+ "e432c9cba64c5c453f5689f8": {
+  "verifier_answer": "Animafest Zagreb",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states Waltz with Bashir won the Grand Prize at Animafest Zagreb, and nugget [2] confirms it received Annie Award nominations, satisfying both conditions in the question."
+ },
+ "af890ff650af3ce1cc578af1": {
+  "verifier_answer": "Animafest Zagreb",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] states Waltz with Bashir won the Grand Prize at Animafest Zagreb, and nugget [2] confirms it competed in the Annie Awards, directly answering which festival's Grand Prize went to this film."
+ },
+ "c30efca2d3bd5f5ad8e13783": {
+  "verifier_answer": "Fax Bahr and George Hickenlooper",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], [3], [4], and [5] directly establish that Hearts of Darkness (1991 documentary about Apocalypse Now's production) was directed by Fax Bahr and George Hickenlooper."
+ },
+ "05afe9a8d6a3c482256a9a0c": {
+  "verifier_answer": "A mesmerizing Celtic-inspired adventure",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states the critical consensus on Rotten Tomatoes uses this exact description for Wolfwalkers, a 2020 Cartoon Saloon film."
+ },
+ "0b99008e0361de60dea0ff0c": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets confirm Daniel Lloyd played Danny Torrance in The Shining (1980) and that G. Gordon Liddy was released in 1982, but do not establish that Lloyd appeared in that film or any subsequent production before retiring."
+ },
+ "b7d6d8d99807fa7b6bdd9c9a": {
+  "verifier_answer": "New Line Cinema",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states that New Line Cinema decided to develop the third installment following the critical failure of the second film."
+ },
+ "ac5094a0a30bd809d0971763": {
+  "verifier_answer": "The Wicker Man: The Official Story of the Film was published 50 years after the 1973 film, marking the film's 50th anniversary.",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], [3], and [4] directly state the 1973 film date, 2023 publication date, the 50-year separation, and that it marked the 50th anniversary."
+ },
+ "441578fa43d4b6d19aaabc2a": {
+  "verifier_answer": "Se7en Below",
+  "verifier_confidence": 75,
+  "reason": "Nuggets confirm Se7en Below stars Val Kilmer and Ving Rhames and uses stylized title format with number replacing letter, though the nuggets don't explicitly confirm the 1995 thriller comparison."
+ },
+ "4f6b00e8a68c562fbda4af49": {
+  "verifier_answer": "Gone Girl",
+  "verifier_confidence": 75,
+  "reason": "Essie Davis (Amelia in The Babadook) was nominated alongside an actress playing Amy Elliott-Dunne, and nugget [3] establishes that Amy Elliott-Dunne is a character in Gone Girl, though the nuggets don't explicitly confirm the nomination detail."
+ },
+ "0e8db2c5fdbfbcb669717efc": {
+  "verifier_answer": "$370.9 million",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] directly states the combined domestic and international gross for Gone Girl, which is confirmed as the 2014 Fincher thriller with Affleck and Pike by nugget [1]."
+ },
+ "806a739c6e682a2c57d3d935": {
+  "verifier_answer": "Jake Gyllenhaal",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [1] and [2] confirm Nightcrawler is Gilroy's 2014 directorial debut starring Jake Gyllenhaal, and nugget [3] describes the character's crime scene behavior, though nuggets don't explicitly state his 'physical transformation' anchors the story."
+ },
+ "0f153ec223ee30b957951f05": {
+  "verifier_answer": "Roddy McDowall",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly state that Roddy McDowall played Cornelius in Planet of the Apes and appeared in three sequels and a TV spin-off."
+ },
+ "4af378a1eac56f6d6b93f53f": {
+  "verifier_answer": "Mordecai Lawner",
+  "verifier_confidence": 95,
+  "reason": "Nuggets confirm Mordecai Lawner appeared in Annie Hall (1977 Woody Allen romantic comedy), Raw Deal (1986 Arnold Schwarzenegger action film), and Ghostbusters II (1989 paranormal comedy sequel)."
+ },
+ "9836d1b6d8307a586f941016": {
+  "verifier_answer": "Alien",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] both explicitly state that Alien raised the bar for horrific spectacle and directly influenced The Thing (Carpenter's 1982 Antarctic thriller)."
+ },
+ "8e1d3e6ebae7eae683a51875": {
+  "verifier_answer": "the far right",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states Brazil is apparently a favourite film of the far right in America, and nugget [1] confirms Brazil is a 1985 Terry Gilliam film, satisfying all question criteria."
+ },
+ "8c3f834be5ae654e71ad341e": {
+  "verifier_answer": "Ingmar Bergman",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states the murder occurred after Annie and Alvy miss an Ingmar Bergman film in the early version."
+ },
+ "64abb6baee46d05b9224f659": {
+  "verifier_answer": "Christopher 'Kick' Gurry",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1-5] directly establish that Christopher 'Kick' Gurry is an Australian actor born in 1978 known for Looking for Alibrandi and Speed Racer who appeared in Edge of Tomorrow."
+ },
+ "65c70e8134f172fe6dcb9414": {
+  "verifier_answer": "Allen Maris, Jedediah Smith, Guillaume Rocheron, and Scott R. Fisher",
+  "verifier_confidence": 100,
+  "reason": "All four nuggets directly list individuals nominated for Best Use of Visual Effects for Ad Astra at the December 2019 Chicago Film Critics Association Awards."
+ },
+ "7b22a347ce5905282878300e": {
+  "verifier_answer": "Allen Maris, Jedediah Smith, Guillaume Rocheron, and Scott R. Fisher",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [3-6] explicitly name four visual effects craftspeople nominated for Ad Astra at the December 14, 2019 Chicago Film Critics Association Awards ceremony."
+ },
+ "ea3240691d8c5ba869abc781": {
+  "verifier_answer": "Subtugs",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [1] and [2] together confirm that Subtugs were cargo-carrying underwater vessels that functioned during Operation Death-Hunter, matching the description of non-combatant freight carriers."
+ },
+ "9e6e1572e434c0e4b0d2457f": {
+  "verifier_answer": "James Reed helmed the documentary in 2015",
+  "verifier_confidence": 95,
+  "reason": "Nuggets directly state James Reed directed Jago: A Life Underwater, filming occurred in 2015, and it chronicles a Bajau Laut fisherman described as a 'man of the sea.'"
+ },
+ "0fb95a999ae558f3e1fcd786": {
+  "verifier_answer": "Bruce Wayne holds Superman accountable for the consequences and destruction caused in Metropolis, which drives his determination to kill Superman.",
+  "verifier_confidence": 75,
+  "reason": "Nuggets [2] and [3] directly establish that destruction in Metropolis and accountability for its consequences motivate Bruce Wayne, though the nuggets don't explicitly state this causes his determination to kill Superman."
+ },
+ "9760a00363cea76633c363d7": {
+  "verifier_answer": "2015",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states that at Comic-Con, Goyer announced Batman and Superman's film was set for release in 2015, which was the intended release year when the project was first described."
+ },
+ "bdc95568e800ea5b4aebed5e": {
+  "verifier_answer": "Simmons",
+  "verifier_confidence": 75,
+  "reason": "Nugget [2] identifies Simmons as the fight choreographer for the Fort Knox vault fight sequence in Goldfinger, and nugget [1] confirms Ken Adam was the production designer, but the nuggets don't explicitly state they partnered together."
+ },
+ "e9e6a96cbe43917a94d74d7e": {
+  "verifier_answer": "Natalya Simonova and Boris Grishenko",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] directly states these two programmers were the survivors of the GoldenEye attack on Severnaya complex, confirmed by nuggets [1] and [2]."
+ },
+ "bfa0010a601f6b8fc4958542": {
+  "verifier_answer": "Smirnoff",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [4] establish that both Smirnoff (whisky/vodka) and Heineken (fermented-grain drink) were sponsors of Casino Royale (2006), and nuggets [2] and [3] confirm Eva Green was both the film's leading lady and the face of Heineken, making Smirnoff the rival spirits brand with the marketing tie-in."
+ },
+ "3cc117ed3634ded1d5dbef7a": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "Nugget only confirms Bernie Casey played Felix Leiter but does not specify if he was the inaugural African-American performer, if the role was recurring, or if the film was outside official Eon canon."
+ },
+ "2f6dd790a0dfe188410e3ce1": {
+  "verifier_answer": "Robert Altman directed and produced Nashville",
+  "verifier_confidence": 100,
+  "reason": "Nuggets 2 and 3 directly state Robert Altman directed and produced Nashville, which nuggets 1 and 4 confirm is the 1975 American satirical musical comedy drama film set in the country and gospel music industry."
+ },
+ "c051bd7837f367fe074a69a7": {
+  "verifier_answer": "ABC",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] directly states that ABC expressed interest in a proposal for a 10-hour version of Nashville after critical acclaim."
+ },
+ "3ac56804d50db065d52d63b2": {
+  "verifier_answer": "Peter Shaffer",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [3] establish Shaffer wrote both Equus and Amadeus, [4] and [5] confirm Amadeus was adapted to screen and won Best Picture, satisfying all question criteria."
+ },
+ "78ddb0ca2e6b46f217554ef2": {
+  "verifier_answer": "The New York Times wrote that moving West Side Story from stage to screen is to reconstruct its fine material into nothing short of a cinema masterpiece.",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states the exact criticism from The New York Times about the stage-to-screen transition of West Side Story's material."
+ },
+ "742b7e01a669198dd5ebeed3": {
+  "verifier_answer": "West Side Story became the year's highest-grossing film of 1961.",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1], [2], and [3] directly establish that the 1961 Robert Wise musical achieved the distinction of being the highest-grossing film of its release year."
+ },
+ "c91e4cd6bec3a2b93a224b9e": {
+  "verifier_answer": "Josh Andrés Rivera",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] directly states that Josh Andrés Rivera starred as Chino in Spielberg's 2021 remake of West Side Story, which is confirmed as a reimagining of the 1957 stage musical (six decades later per nugget [2])."
+ },
+ "b719f44e23c458c077d74974": {
+  "verifier_answer": "stage musical",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] explicitly states that the 2008 film is based on Catherine Johnson's 1999 stage musical, directly answering what format the source material was before becoming a movie."
+ },
+ "319c6fef93875dd56c8b8525": {
+  "verifier_answer": "Al Pacino",
+  "verifier_confidence": 100,
+  "reason": "Nugget [4] directly states Al Pacino and Penelope Allen appeared together in Dog Day Afternoon (1975), a 1975 crime drama directed by Sidney Lumet per nugget [1]."
+ },
+ "474beda30e75d9e2bbb5bdea": {
+  "verifier_answer": "Fred",
+  "verifier_confidence": 100,
+  "reason": "Nuggets 1 and 2 establish Stuart Woods learned to sail at Galway Bay Sailing Club and purchased a Mirror dinghy, and nugget 3 directly states he named it Fred."
+ },
+ "44310f568aec1e117ec4e792": {
+  "verifier_answer": "biographical drama",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1], [2], and [3] directly identify The Iron Lady as a 2011 biographical drama film about Margaret Thatcher, matching all criteria in the question."
+ },
+ "9fcd8b79d74191b991795e06": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify The Iron Lady as a 2011 biographical drama about Margaret Thatcher, but do not specify any political distinction she held within the United Kingdom."
+ },
+ "b32a5c67393639d2aa180f71": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets only establish that Brian Cox played Churchill in a historical war drama, but do not confirm he appeared in a streaming-era royal family drama, nor do they identify a 'group' of actors who have collectively embodied Churchill."
+ },
+ "34321c86aefd766127e36194": {
+  "verifier_answer": "Simon Duggan",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 2 and 3 confirm Simon Duggan won AACTA Best Cinematography for The Great Gatsby (F. Scott Fitzgerald adaptation) and Hacksaw Ridge (Gibson's 2016 Medal of Honor film), and nugget 1 identifies him as a cinematographer."
+ },
+ "bd41d4d8ae495ff084dc2529": {
+  "verifier_answer": "Tara Ochs",
+  "verifier_confidence": 100,
+  "reason": "Nuggets directly establish that Tara Ochs was born in Portsmouth, Virginia in 1976, is an actress, and appeared in Selma, which is DuVernay's 2014 civil rights drama."
+ },
+ "5997044946e96232a97d33a0": {
+  "verifier_answer": "photo-negative flashback technique",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 1 and 4 directly state that Pratidwandi pioneered/first demonstrated photo-negative flashback technique, and nugget 2 confirms Satyajit Ray directed it."
+ },
+ "d525b2e0037aa326d4fdc373": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify Adrian as a character and Talia Shire as the actress, but contain no information about award nominations."
+ },
+ "5821e5f62f000c940ad78b25": {
+  "verifier_answer": "Jesus Keeps Takin' Me Higher & Higher",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 1-3 directly establish that this song is from the soundtrack and its title contains both 'Higher' (elevation) and 'Jesus' (spiritual reference)."
+ },
+ "dc677f727aba1bc21f20152f": {
+  "verifier_answer": "Toronto International Film Festival",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [1] and [2] together indicate Allison Janney discussed LaVona at the Toronto International Film Festival where a film had its world premiere, though the nuggets don't explicitly confirm these events occurred simultaneously."
+ },
+ "da6deb7503dd11c95dbe4a26": {
+  "verifier_answer": "1968",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] states Once Upon a Time in the West is a 1968 film directed by Sergio Leone, and nuggets [2] and [4] confirm this film preceded Leone's attempts to contact Grey (the pseudonym for Harry Goldberg)."
+ },
+ "420999c6e34ef93f82efe3fe": {
+  "verifier_answer": "Once Upon a Time in the West",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] explicitly states that the title references Sergio Leone's film 'Once Upon a Time in the West' and that this was something one of the drivers uttered during actual events."
+ },
+ "1ca765b24906715092da093b": {
+  "verifier_answer": "James Elmo Williams",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [2] and [3] directly state that James Elmo Williams won the Academy Award for High Noon (1952), which is the Fred Zinnemann western mentioned in the question."
+ },
+ "7b60e6733233a5a4cb82f7d5": {
+  "verifier_answer": "supplies",
+  "verifier_confidence": 85,
+  "reason": "Nugget [1] directly states Shane goes to town alone to buy supplies, though the specific nature of the supplies is not detailed."
+ },
+ "a26aae26326c4125ab3f7ac9": {
+  "verifier_answer": "16th",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states McCabe & Mrs. Miller (the 1971 Altman Western) was voted 16th greatest American film in a BBC poll, confirmed by nugget [2] as the referenced BBC poll."
+ },
+ "39dde56dcdafbab880cf6975": {
+  "verifier_answer": "Hailee Steinfeld",
+  "verifier_confidence": 50,
+  "reason": "Nuggets confirm Hailee Steinfeld had her breakthrough with True Grit (2010), but do not explicitly state she received an Oscar nomination or other accolades."
+ },
+ "7b7bf2276c0e7d832e33cf4f": {
+  "verifier_answer": "The Chant of Jimmie Blacksmith",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] directly states critics compared the depiction of indigenous cultures in The Proposition (2005, directed by John Hillcoat per nugget [2]) to The Chant of Jimmie Blacksmith (1978, per nugget [1])."
+ },
+ "e514b27eeb99e3d26e763c7f": {
+  "verifier_answer": "Kevin Jarre",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly establish that Kevin Jarre wrote Tombstone (1993), was the original director, and was replaced during production."
+ },
+ "b444f052673eaae3daea49ba": {
+  "verifier_answer": "People's Choice Documentary Award",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] directly states that Free Solo received the People's Choice Documentary Award at Toronto International Film Festival in 2018, and nuggets [1-2] confirm it is a 2018 documentary profiling a rock climber."
+ },
+ "ed21528a13763cfa83555bc5": {
+  "verifier_answer": "Crime and Punishment",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] identifies The Deer Hunter as Cimino's 1978 Vietnam War epic, and nugget [2] directly states he attempted to adapt Crime and Punishment by Dostoevsky after it."
+ },
+ "ea906bca23d0851edf6725fe": {
+  "verifier_answer": "Coming Home",
+  "verifier_confidence": 85,
+  "reason": "Coming Home (late-1970s war drama) shares producer Jerome Hellman with Midnight Cowboy (which won Best Picture, Director, and Screenplay), and nugget [3] confirms their creative continuity."
+ },
+ "8a9b32e5e33b61473c1d7ea2": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget confirms Pryce's nomination but does not specify which production received a Best Picture nomination alongside it."
+ },
+ "f8a68f05b5568b3d59fd1293": {
+  "verifier_answer": "Christopher Nolan contemplated improvising the entire film instead of writing a script for Dunkirk. The screenplay he ultimately produced was approximately 76 pages.",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 1 and 3 directly answer both parts of the question: the alternative approach considered (improvisation) and the final screenplay length (76 pages)."
+ },
+ "4ce774e756e8686fad284ecd": {
+  "verifier_answer": "Stanley Richard Jaffe",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] identifies Jaffe as producer of Fatal Attraction and The Accused, and nugget [2] states he produced Kramer vs. Kramer which won an Academy Award in 1979."
+ },
+ "139eedcaea719fc321e34871": {
+  "verifier_answer": "George Lucas concluded that audiences cared more about 'the roller-coaster ride' following the overwhelming success of Raiders of the Lost Ark in 1981.",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Lucas's conclusion about viewer preferences as recounted by Gary Kurtz following Raiders of the Lost Ark's success, with only minor inference about what 'the 1981 Indy adventure' refers to."
+ },
+ "792fb754b0de4c778feb9a5d": {
+  "verifier_answer": "Willard Huyck and Gloria Katz",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states these two writers wrote the script, and nugget [3] confirms it was based on Lucas's story, matching the question's description of converting Lucas's narrative into dialogue and scenes."
+ },
+ "511955795255945706ae1906": {
+  "verifier_answer": "A Good Day to Die Hard",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that A Good Day to Die Hard was the only film in the Die Hard series derived from an original screenplay, not based on prior works."
+ },
+ "be33746eca573bc945a23954": {
+  "verifier_answer": "montage technique",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states that Peter Braatz documents Blue Velvet using a montage technique as the editing approach."
+ },
+ "f1047c99d859efc7afe85ecd": {
+  "verifier_answer": "wheeler-dealer",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly identify 'wheeler-dealer' as the two-word pejorative used to characterize Charlie Babbitt's morally questionable, self-serving nature."
+ },
+ "1da2b8129d22bc52fd181ebd": {
+  "verifier_answer": "7",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] identifies a DVD with a 35-minute documentary and director commentary, and nugget [2] states that same DVD includes seven deleted scenes."
+ },
+ "6bb3649c5c88ef1f1dfb6d3f": {
+  "verifier_answer": "Edward Neumeier and Michael Miner",
+  "verifier_confidence": 85,
+  "reason": "Nuggets 1-3 confirm RoboCop is a 1987 Paul Verhoeven film about a mechanically augmented police officer written by Neumeier and Miner, though the nuggets don't explicitly specify 'shooting script' versus other writing credits."
+ },
+ "584701ac3b1e34c4c778a9cc": {
+  "verifier_answer": "five films",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states the original Predator series consists of five films, and nugget [2] confirms it began with Predator (1987), matching the user's reference to the Dutch Schaefer movie."
+ },
+ "76b37cf7c8b7e5cece7adeba": {
+  "verifier_answer": "John Landis",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [3] directly establish that John Landis directed Coming to America (1988) and collaborated with Eddie Murphy on it, and nugget [2] confirms it's about African royalty, fully answering the question."
+ },
+ "5849665b7d293155c271c0d8": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets confirm Chicago is by Kander and Ebb and that someone won a Grammy and Tony, but do not specify which Kander and Ebb musical revival won the Tony, so the answer cannot be derived."
+ },
+ "7de85140fde3ed5af32c68a9": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify the 1959 film and its source novel, but do not specify who directed the 1959 film."
+ },
+ "8c9ed7eb9f875f9d8bdde64b": {
+  "verifier_answer": "The child character was the 'girl in the red coat' (name not provided in nuggets), portrayed by Polish actress Oliwia Dabrowska.",
+  "verifier_confidence": 75,
+  "reason": "Nuggets confirm Dabrowska played the red coat character in Schindler's List, but the character's actual name is not provided in the available nuggets."
+ },
+ "a0890d7100171a13a0a50333": {
+  "verifier_answer": "Miles Chadwick and Nima Cruz",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly state that Jurassic Park: The Game is set immediately after the first film's events and that Miles Chadwick and Nima Cruz discover Nedry's body in that game."
+ },
+ "f7b6bd448903181059ee9b91": {
+  "verifier_answer": "Super 35 format",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly state that Fincher used Super 35 format for Fight Club (1999 thriller) and that this format gave him maximum flexibility to compose shots."
+ },
+ "05a5b6b393f9d4c440e835ce": {
+  "verifier_answer": "Armageddon",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Armageddon was the highest-grossing film of 1998 worldwide, which answers the comparison question."
+ },
+ "387a840341f9900db48de1e4": {
+  "verifier_answer": "ACE Eddie Award for Best Edited Feature Film – Comedy or Musical",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states Zumbrunnen won this specific ACE Eddie Award for Being John Malkovich, which nugget [1] confirms is about a portal into a celebrity's consciousness."
+ },
+ "46e8b49a93f508b70871b076": {
+  "verifier_answer": "Matthew Vaughn",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [2] establish Matthew Vaughn as an English filmmaker born 7 March 1971, and nuggets [3] and [4] confirm he produced both films."
+ },
+ "adb6bf47127800581eceb538": {
+  "verifier_answer": "Footage from ''Earth Girl Are Easy''",
+  "verifier_confidence": 85,
+  "reason": "Nugget [1] directly states the music video for 'Walk On' featuring Geena Davis used footage from ''Earth Girl Are Easy'', though the nugget does not explicitly confirm this appearance is from the 1990 row."
+ },
+ "84598003645851bee0399d20": {
+  "verifier_answer": "The Searchers",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Jack Matthews of the LA Times compared Unforgiven (the 1992 Clint Eastwood western from nugget [2]) to John Ford's The Searchers, calling it the finest classical Western since that film."
+ },
+ "488de76060dc82a8af0205f6": {
+  "verifier_answer": "the taping system",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] directly states Nixon starts the taping system, which triggers memories that begin a series of flashbacks, matching the question's description of the device that triggers the flashback narrative."
+ },
+ "39bb13b020e462d4a7467b52": {
+  "verifier_answer": "Bugliosi enumerated thirty-two separate 'lies and fabrications' in Stone's film",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states the specific tally of thirty-two alleged falsehoods and invented details that Bugliosi listed against the production."
+ },
+ "e2e5dd8964c465e3dfce62f2": {
+  "verifier_answer": "Arthur Agee turned down a contract with the CBA's Connecticut Pride in 1996 because he wanted to take a role in the film Passing Glory.",
+  "verifier_confidence": 95,
+  "reason": "Both nuggets directly state the contract declined and the reason for declining it."
+ },
+ "95eab3590f404b65a2c1af5e": {
+  "verifier_answer": "Jared Leto and Marlon Wayans",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly confirm the film, its director, Ellen Burstyn's nomination, and that alongside Jennifer Connelly and Christopher McDonald, Jared Leto and Marlon Wayans also starred in it."
+ },
+ "ea1c002b0381e184dcb643fd": {
+  "verifier_answer": "Gael García Bernal",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [3] establish Gael García Bernal was born 30 November 1978 and appeared in Amores perros (2000), nuggets [4] and [5] confirm it's a 2000 Mexican film where Vanessa Bauche also appeared."
+ },
+ "501baef95dc67cfaf0dd897e": {
+  "verifier_answer": "Álvaro Guerrero",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 1-2 establish birth date/place and nationality, nugget 3 confirms the 1986 Warner Bros. drama role as a Jesuit, and nugget 4 confirms the 2000 psychological drama (Amores Perros), matching all question criteria."
+ },
+ "667354eb642914e55df04554": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets confirm Mulholland Drive is a 2001 mystery film by Lynch that began as a shelved TV pilot, but contain no information about French production company funding."
+ },
+ "f6e50978f2d78ecc9ef2c6b6": {
+  "verifier_answer": "a two-hour pilot for a series",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Lynch was given go-ahead to shoot a two-hour pilot for the series Mulholland Drive, nuggets [2] and [3] confirm it was shelved then became the 2001 film."
+ },
+ "8b8068151a15e4e94a063b61": {
+  "verifier_answer": "Amelie",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1-4] directly confirm that Margaretha Krook portrayed Amelie in the 1969 Swedish drama directed by and co-starring Jarl Kulle."
+ },
+ "aa5a701aa81643b51add9edc": {
+  "verifier_answer": "seven",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] identifies Paulo Lins as the author of the 1997 novel on which the Fernando Meirelles film is based, and nugget [2] directly states he moved to the City of God favela at age seven."
+ },
+ "552c838026c8814f01f8d59c": {
+  "verifier_answer": "impressive production design and Day-Lewis's electrifying performance",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states these two elements redeemed the film despite its flaws."
+ },
+ "5d2e256872d0e0abc8571ecd": {
+  "verifier_answer": "The Hours",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Julianne Moore received nominations for both Far from Heaven and The Hours, and nuggets [2] and [3] confirm Far from Heaven is 2002 and The Hours earned her a nomination."
+ },
+ "e34f08f4104eebb3d3bbf1e3": {
+  "verifier_answer": "Sam Mendes drew from the paintings of American artist Edward Hopper, particularly his painting New York Movie (1939), as inspiration for the lighting of scenes in Road to Perdition.",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly state that Mendes drew from Hopper's paintings for lighting inspiration, with specific mention of New York Movie."
+ },
+ "a09a0ded89477067b7777824": {
+  "verifier_answer": "1987",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] identifies Tyler Lee Hoechlin as the actor who played Michael Sullivan Jr. in the 2002 film Road to Perdition, and nugget [1] states his birth year as 1987."
+ },
+ "aa6b1343a36abe8d4f5a94c1": {
+  "verifier_answer": "pizza restaurant",
+  "verifier_confidence": 85,
+  "reason": "Nuggets 1-3 establish that a 2003 Clint Eastwood film (Mystic River) used a building at 70 Water St in Stonington Borough for a pizza restaurant, but do not explicitly state how the real-world counterpart was affected."
+ },
+ "a01c237a5c56fb338a84c276": {
+  "verifier_answer": "Lost in Translation employed an early release strategy based on the film's quality and early marketing campaign, with the competitive factor being a lack of competition from other films.",
+  "verifier_confidence": 85,
+  "reason": "Nuggets 1, 2, and 3 directly address the release strategy (early release), the film identity (2003 Sofia Coppola), and both the quality-based rationale and competitive factor (lack of competition)."
+ },
+ "ea814c35bac5ab6f394eb921": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "Nugget [1] confirms a sequel would extend a Kill Bill installment but does not specify which chapter/installment Tarantino named."
+ },
+ "5592b44cf5c1f676ff55e6e5": {
+  "verifier_answer": "Valdís Óskarsdóttir",
+  "verifier_confidence": 100,
+  "reason": "Nuggets directly state she is an Icelandic film editor born 6 May 1949 who worked on Eternal Sunshine of the Spotless Mind, a 2004 surrealist romantic drama written by Charlie Kaufman."
+ },
+ "2506d6acd319ff78ec771058": {
+  "verifier_answer": "Mickey Mack",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [3] directly establish that Bruce James MacVittie passed away on May 7, 2022, and played Mickey Mack in Million Dollar Baby."
+ },
+ "eb5508b586cda7258f6a4e56": {
+  "verifier_answer": "Mount Lougheed",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [2] and [3] directly state that Mount Lougheed is located south of Canmore and was part of the composite mountain in the 2005 Ang Lee film Brokeback Mountain."
+ },
+ "075914a19eaceda833358abc": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify the film and director but contain no information about the soundtrack composer."
+ },
+ "d8ac6f9d74b933dd090b7f53": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify the film and its screenplay writers, but contain no information about which organization nominated it for best original screenplay."
+ },
+ "94a909a51dfdb33119f46834": {
+  "verifier_answer": "Cathy Konrad",
+  "verifier_confidence": 95,
+  "reason": "Nuggets confirm Cathy Konrad was born June 29, 1963 (final day of June), is an entertainment producer, and produced the Golden Globe-winning Cash biographical film Walk the Line."
+ },
+ "2d06587002c3d3017e548991": {
+  "verifier_answer": "Steven Spielberg",
+  "verifier_confidence": 75,
+  "reason": "Nuggets [1] and [2] establish that Spielberg directed the film about Mossad retaliation after 1972 and received a Best Director Critics' Choice nomination, but do not explicitly confirm both occurred for the same film."
+ },
+ "dab6116d088866f6d7171177": {
+  "verifier_answer": "Little Miss Sunshine was Jonathan Dayton and Valerie Faris's directorial debut.",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states this was their directorial debut."
+ },
+ "1a65aa2d43bcea614f4ea609": {
+  "verifier_answer": "5",
+  "verifier_confidence": 100,
+  "reason": "All five nuggets explicitly name films written or co-written by Michael Arndt: Little Miss Sunshine, Toy Story 3, The Hunger Games: Catching Fire, Star Wars: The Force Awakens, and The Hunger Games: The Ballad of Songbirds & Snakes."
+ },
+ "ca81ba3a26538caa0cc6c8e6": {
+  "verifier_answer": "Jonathan Nolan",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states that Christopher Nolan co-wrote the screenplay of The Dark Knight Rises with his brother Jonathan Nolan, and nugget [1] confirms it is the 2012 Christopher Nolan Batman film."
+ },
+ "d3d4d385f7127276483ba9be": {
+  "verifier_answer": "a bomb",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states that operatives rigged Michael's car with a bomb after he settled his restaurant debt, matching the question's scenario."
+ },
+ "349a453b9963571a329aeaa6": {
+  "verifier_answer": "Sodonna",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that Sodonna was the gateway to the Inner River District on Teyr, which is the specific threshold/portal location required to access it."
+ },
+ "12f3616cfbff92d19b8c4854": {
+  "verifier_answer": "November 6, 2009",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] identifies Precious as a 2009 Lee Daniels drama, and nugget [2] directly states its limited-theatrical release date."
+ },
+ "2c7fe5fecc6b279137b7c409": {
+  "verifier_answer": "the 1960s",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] states the film was released in 2009; subtracting roughly four decades (40 years) gives ~1969; nugget [1] confirms the film is set in 1967, placing it in the 1960s era."
+ },
+ "23e7d882ae7e1ecab98f2339": {
+  "verifier_answer": "Critics highlighted Inception's storytelling as a new form of narrative that revels in 'continuous exposition'",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states the narrative quality critics highlighted, and nuggets [2] and [3] confirm it refers to the 2010 Nolan film Inception."
+ },
+ "801e36779ab5ae1cabd25c7f": {
+  "verifier_answer": "Kaui Hart Hemmings",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that The Descendants (a 2011 Alexander Payne drama about Hawaiian land heirs) is based on a 2007 novel by Kaui Hart Hemmings."
+ },
+ "24533d57866b07cc19f9147b": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget confirms a Philippine film named Melancholia directed by Lav Diaz, but provides no information about any distinction conferred at the 65th Venice International Film Festival."
+ },
+ "49620829ff3de67f4e994cc6": {
+  "verifier_answer": "Kirsten Dunst",
+  "verifier_confidence": 60,
+  "reason": "Nuggets confirm Skarsgård and Dunst both appear in von Trier's 2011 Melancholia, but do not mention any Australian film academy award nomination."
+ },
+ "8bce16c634865ac32244d94d": {
+  "verifier_answer": "Best Picture, Best Supporting Actress, and Best Adapted Screenplay",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [2], [3], and [4] directly state the three categories won by 12 Years a Slave (the Steve McQueen historical drama per nugget [5]) at the 19th Critics' Choice Awards."
+ },
+ "1e38c4e96831e8b832ce3063": {
+  "verifier_answer": "early November 2014",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Disney had sold over three million Frozen costumes (Arendelle-themed characters) in North America by early November 2014."
+ },
+ "67083b8c37938cf9d1a3532c": {
+  "verifier_answer": "Alice Terry",
+  "verifier_confidence": 75,
+  "reason": "Nuggets establish Alice Terry was a silent-era actress married to director Rex Ingram, but don't explicitly confirm they appeared together in a film."
+ },
+ "85ad2e32af8eb15ec717614f": {
+  "verifier_answer": "Dallas, Texas",
+  "verifier_confidence": 100,
+  "reason": "Nuggets 1-5 establish that Lee Daniel is the cinematographer for both Boyhood and Dazed and Confused (directed by the same director, Richard Linklater), and was born in Dallas, Texas."
+ },
+ "f6a2525011d2ab186efe97b1": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify 'Ronan' as fearing the deadpan theatrical style, but do not confirm she joined production in November 2012, so the connection to the specific timeframe cannot be verified from the provided nuggets alone."
+ },
+ "237b033817409f29b4dfbeef": {
+  "verifier_answer": "Larry 'Doc' Sportello",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states Joaquin Phoenix portrayed Larry 'Doc' Sportello in Inherent Vice, and nugget [1] confirms it's a 2014 Paul Thomas Anderson film."
+ },
+ "b235145b194ea282deac5d1a": {
+  "verifier_answer": "According to a university scholar, Selma (2014, directed by Ava DuVernay) would be the first major feature film in theaters that has anything to do with King's essential character, making it a historical landmark in the history of biopics.",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 1-3 directly establish that the scholar made this claim about Selma being the first film addressing King's essential character and that this distinction made it a historical landmark in biopic history."
+ },
+ "a8a18970c79cbfb0d11ad044": {
+  "verifier_answer": "Working Title Films",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly identify the 2014 James Marsh-directed film about Stephen Hawking, and nugget [2] explicitly states it was produced by Working Title Films."
+ },
+ "1a68c03c3ef9d8e50521fd30": {
+  "verifier_answer": "biographical drama",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] confirms the 2015 film directed by Tom McCarthy is Spotlight, and nugget [2] directly states it is classified as a biographical drama film."
+ },
+ "e02179a96282a00a7492ab57": {
+  "verifier_answer": "Two Hungarian films had been nominated for a Golden Globe before Son of Saul won, and yes, Son of Saul was the first Hungarian winner.",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] states Son of Saul was the third Hungarian nomination, implying two prior nominations, and nugget [3] directly confirms it was the first Hungarian winner."
+ },
+ "70a627f17693aa2f0cf12bf7": {
+  "verifier_answer": "Robbie Collin",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Telegraph critic Robbie Collin wrote this exact quote about The Hateful Eight, Tarantino's 2015 western."
+ },
+ "a0485acc19cb498e9c9447d8": {
+  "verifier_answer": "Lando Calrissian; Lando Kadar",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [1] and [2] directly state that Kadara referenced Lando's original name 'Lando Kadar' from Leigh Brackett's script, though nugget [1] says 'Lando' without specifying the full original name, which nugget [2] clarifies."
+ },
+ "813511354ccd1a04366535bb": {
+  "verifier_answer": "Moonlight Serenade",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] identifies Moonlight Serenade as a musical romance film (not comedy), while nuggets [1] and [2] explicitly label the other two films as comedy films."
+ },
+ "0ce4d9021aee11e307815e81": {
+  "verifier_answer": "La La Land; the entertainment industry",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [2] and [3] establish that Manson-Smith and Wootton (creators connected to 'Spirits with Shirley Ghostman' via nugget [1]) developed the Showtime satire 'La La Land' that skewers the entertainment industry, though the nuggets don't explicitly state Wootton's connection to the original show."
+ },
+ "7636c51a153f81a87a5f7dbd": {
+  "verifier_answer": "Raymond Herbert Witch",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] establishes Raymond Herbert Witch was born on 6 October 1927, and his surname 'Witch' is commonly associated with dark magic practitioners; nugget [2] confirms he was an actor."
+ },
+ "76004a15117002686af51c56": {
+  "verifier_answer": "Raymond Herbert Witch",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly confirm Raymond Herbert Witch is a male actor born October 6, 1927, and 'Witch' is the common English word for a female practitioner of dark magic."
+ },
+ "b0eb8233342daf36c8fa0f25": {
+  "verifier_answer": "James Emil Coco",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [2] establish James Emil Coco as an American actor born March 21, 1930, and nuggets [3-6] confirm he received all four specified awards."
+ },
+ "90bbeb2f75cc8fc36eb4d34b": {
+  "verifier_answer": "Alex Coco",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that Alex Coco won the Academy Award for Best Picture as a producer of Anora, and nuggets [2] and [3] confirm Sean Baker's role and the film's Best Picture win."
+ },
+ "a82d9ab1649fc978ff0c2496": {
+  "verifier_answer": "animated fantasy comedy-drama",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] directly provides the full genre designation for Coco, which combines all the specified elements beyond simply 'animated'."
+ },
+ "2b3fb158dd1db1018109eb40": {
+  "verifier_answer": "Walt Disney Pictures",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] identifies Coco as the Adrian Molina co-directed Pixar film of 2017, and nugget [2] directly states it was released by Walt Disney Pictures."
+ },
+ "e7db7f5261c59f77c27038a6": {
+  "verifier_answer": "Wallace has the copy killed",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that after Deckard declines to reveal the location, Wallace has the copy killed, which directly answers what Wallace does with the copy of Rachael."
+ },
+ "2d35afc79877d931d7df8d8c": {
+  "verifier_answer": "Replicants, Orphans, Women, and Slaves",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly and explicitly names all four groups as secondary citizens in Blade Runner 2049 according to Moviepilot's rebuttal."
+ },
+ "0c9e1fb716b972d8adf451a2": {
+  "verifier_answer": "Warner Bros.",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states that Warner Bros. released Blade Runner 2049 in North America, and nugget [1] confirms it is a Villeneuve-directed 2049-set film."
+ },
+ "bee702642bc7ac7809e93253": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify an awards ceremony where Thor: Ragnarok won two awards, but contain no information about Mayes C. Rubeo or what category they won."
+ },
+ "e4d9166c2448075a53fa7c13": {
+  "verifier_answer": "48 Hrs. (1982)",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that 48 Hrs. (1982) was an inspiration for the road-trip aspect of Thor: Ragnarok, and nugget [2] confirms the film has a loose, road-trip-style structure."
+ },
+ "a0b768eb2796abed01cf4339": {
+  "verifier_answer": "Charlotte Bruus Christensen",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states that Charlotte Bruus Christensen was the cinematographer for A Quiet Place, which nugget [1] confirms is the 2018 film."
+ },
+ "9a48d41a2a893245bd68d200": {
+  "verifier_answer": "2017",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] identifies Millicent Simmonds as the deaf actress in the 2018 horror film A Quiet Place, and nugget [2] directly states her breakout role was in the 2017 drama film Wonderstruck."
+ },
+ "1b8a289bec98253aec64161a": {
+  "verifier_answer": "A Quiet Place: Day One",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [2] directly establish that Michael Sarnoski both wrote/directed A Quiet Place: Day One (2024) and directed Pig (2021), matching the question's criteria."
+ },
+ "8ce9217b571e0861e94055f8": {
+  "verifier_answer": "psychological thriller",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] together identify the film as First Reformed (2017, directed by Paul Schrader, starring Ethan Hawke as a minister), and nugget [2] explicitly states it is classified as a psychological thriller."
+ },
+ "3c5d545cb7378648ff3b2237": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify the film and its theme but contain no information about the lead male performer or any awards at the 73rd Mainichi Film Awards."
+ },
+ "15a4557ef7e4776f7d7f99a7": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify the film and that John David Washington starred in it, but do not name any co-stars."
+ },
+ "261823e7461283dd7c82943a": {
+  "verifier_answer": "School's Out",
+  "verifier_confidence": 85,
+  "reason": "Nuggets [1] and [2] confirm Luàna Bajrami-Rahmani was born 14 March 2001 and appeared in Portrait of a Lady on Fire; nuggets [3] and [4] confirm she appeared in School's Out, which was released in 2018, the year preceding 2019."
+ },
+ "8443071ecb12d8f54748a19e": {
+  "verifier_answer": "Bill Finger, Bob Kane, and Jerry Robinson",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states these three creators are credited with creating the Joker character for DC Comics."
+ },
+ "25ac07863fa69a470c09f546": {
+  "verifier_answer": "4",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [2], [3], [4], and [5] each explicitly state a film edited by Louise Ford and directed by Robert Eggers."
+ },
+ "df36dd7753b79b00a3cab659": {
+  "verifier_answer": "English",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states that Ken Miles is English, which establishes his national origin."
+ },
+ "1daa4bf510f70354e4ce34d2": {
+  "verifier_answer": "Spider-Ham: Caught in a Ham",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states this short film was released in tandem with Into the Spider-Verse digital launch, and nugget [1] confirms it is a short film."
+ },
+ "2aa02564d7396d4e13a5366c": {
+  "verifier_answer": "April 23, 2012",
+  "verifier_confidence": 85,
+  "reason": "Nugget [2] identifies Alan Sun Kim as the child actor in Minari, and nugget [1] provides his date of birth, though the nuggets don't explicitly confirm a BAFTA nomination."
+ },
+ "609e702a543540a128850416": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget identifies the film (The Power of the Dog) but does not provide information about who directed it."
+ },
+ "daf2c244b44047c9836a5eed": {
+  "verifier_answer": "homosexuality",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states the painter was jailed for homosexuality, and nugget [2] confirms Howitzer bailed him out and gave him a job, establishing the causal sequence."
+ },
+ "65e5d5a20c1be64bdb6964b7": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets confirm modal realism influenced Everything Everywhere All at Once, but contain no information about which documentary film Daniel Kwan encountered it through."
+ },
+ "58615310a59c9add29f146a0": {
+  "verifier_answer": "Sound of Metal",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] identifies Mikkel E. G. Nielsen as the editor nominated for The Banshees of Inisherin, and nugget [1] states he won an Oscar for editing Sound of Metal."
+ },
+ "a1c092e5bd008c06704c900d": {
+  "verifier_answer": "fourth",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Screen Rant ranked The Banshees of Inisherin fourth on its best movies of the 2020s list in April 2023, which matches the spring 2023 timeframe in the question."
+ },
+ "3973319301c19b0ac17ce2e1": {
+  "verifier_answer": "Rear Admiral Solomon \"Warlock\" Bates",
+  "verifier_confidence": 95,
+  "reason": "Nuggets 2, 3, and 4 directly establish that Charles Parnell played this character in the 2022 Tom Cruise film Top Gun: Maverick."
+ },
+ "fdb29e73b0472a47f9637296": {
+  "verifier_answer": "Coyote",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states Greg Tarzan Davis played Javy 'Coyote' Machado in Top Gun: Maverick, making 'Coyote' his call sign."
+ },
+ "c2b5a2ed2f1f5c91eeefa980": {
+  "verifier_answer": "Cinematic and Box Office Achievement",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Barbie received the inaugural Golden Globe Award for Cinematic and Box Office Achievement, and nugget [2] confirms this was first awarded in 2024, establishing it as a previously uncreated category."
+ },
+ "2e90e920d8799c3a3309d2dd": {
+  "verifier_answer": "Border Collie",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states Messi is a Border Collie dog actor, and nuggets [2-4] confirm Messi played Snoop in Justine Triet's award-winning Anatomy of a Fall."
+ },
+ "1f4708558ae0d8f7220651d2": {
+  "verifier_answer": "The techniques of showing and not showing anything at all draw images from the audience's minds and, by rendering extreme inhumanity ordinary, reawaken audiences to its true horror.",
+  "verifier_confidence": 85,
+  "reason": "Nuggets 2 and 3 directly describe the dual effects attributed to these techniques in the film, with nugget 1 establishing Romney as the quoted critic."
+ },
+ "a7451ecac93e05915b542537": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget does not specify the streaming platform or theatrical release date."
+ },
+ "5230635bd029d4f7475cbc02": {
+  "verifier_answer": "Mi camino",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [2] and [3] directly confirm that 'Mi camino' is the musical number during Jessi's romantic reunion sequence with Gustavo in Audiard's 2024 film."
+ },
+ "86c31e5b0292739c0fceda3e": {
+  "verifier_answer": "Sun-kyu",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [2], [3], and [4] directly establish that Woo Ki-hong (a supporting actor) plays Sun-kyu, who is described as Eun-joo's brother."
+ },
+ "2491b01d0376eb53c39b94bc": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget only identifies Toei Hero Next as a series starting in 2012, but contains no information about which tokusatsu franchises provided cast members."
+ },
+ "652fa20c1a9c3872f4905e77": {
+  "verifier_answer": "Carlos",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [3], and [4] directly establish that Carlos is Alfonso Cuarón's brother and co-authored Y tu mamá también, a 2001 Mexican road movie directed by Alfonso Cuarón."
+ },
+ "0c70248abe6d9e50ade8b63d": {
+  "verifier_answer": "Wild Tales was a collaboration between multiple countries, specifically an Argentine-Spanish co-production.",
+  "verifier_confidence": 100,
+  "reason": "Nugget [2] directly states that Wild Tales is an Argentine-Spanish co-production, explicitly indicating it was a collaboration between two countries rather than a solo national production."
+ },
+ "9e5032989e028de3251e33c8": {
+  "verifier_answer": "Nader and Simin, A Separation",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states the alternate title incorporating the character names from nuggets [1] and [3]."
+ },
+ "afe61ed8d7fe1d757f6ab83b": {
+  "verifier_answer": "Peyman Moaadi",
+  "verifier_confidence": 95,
+  "reason": "Nuggets directly state Peyman Moaadi received a Best Performance by an Actor nomination at the Asian Film Awards on 19 March 2012 for A Separation, the 2011 Iranian drama directed by Asghar Farhadi."
+ }
+}

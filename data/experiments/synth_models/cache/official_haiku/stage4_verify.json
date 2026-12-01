@@ -1,0 +1,317 @@
+{
+ "3d3babf8eaa6160b3ac2d406": {
+  "verifier_answer": "Bor Gullet",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly state that Saw Gerrera used Bor Gullet as a torture device in the 2016 Star Wars film Rogue One: A Star Wars Story."
+ },
+ "810c6a1248857b6bbec2f4c8": {
+  "verifier_answer": "Black Widow",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [5] directly establish that Scarlett Johansson portrayed Natasha Romanoff whose superhero alias is Black Widow in the MCU."
+ },
+ "4bb6c3dd5d82472dba97bdee": {
+  "verifier_answer": "A robot may not harm humanity, or, by inaction, allow humanity to come to harm.",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Asimov's Zeroth Law of Robotics verbatim."
+ },
+ "7e273efb19a5e1b8b3374466": {
+  "verifier_answer": "Roger Moore",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] identifies Moonraker as the Bond film with outer space climax, and nugget [2] directly states Roger Moore starred as James Bond in Moonraker."
+ },
+ "46ea81335ae36218be63c1cb": {
+  "verifier_answer": "1",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states Lazenby appeared in only one Bond film, confirmed by nugget [1] naming that film."
+ },
+ "c0eb6d544212b15e283c10ec": {
+  "verifier_answer": "Soul Stone",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that Romanoff sacrificed herself to acquire the Soul Stone, which is unambiguously confirmed by nuggets [2] and [3]."
+ },
+ "e4c63803eb0d45693ae4a3ff": {
+  "verifier_answer": "Love Is All Around",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states the original song title is 'Love Is All Around' by The Troggs from 1967, and nugget [2] confirms it was adapted into 'Christmas Is All Around' for the film."
+ },
+ "781be32c27642592b1384e53": {
+  "verifier_answer": "Ryan Reynolds",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] establishes Ryan Reynolds played Green Lantern in 2011, and nuggets [3] and [5] establish he played Deadpool in the MCU, directly answering the question."
+ },
+ "ae7fcb3e87decb846f763aca": {
+  "verifier_answer": "the National Gallery in London",
+  "verifier_confidence": 100,
+  "reason": "Nugget 1 explicitly states Mr. Bean works as a security guard at the National Gallery in London."
+ },
+ "29368730d438c2309cd400f8": {
+  "verifier_answer": "Jeff Goldblum",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states that Goldblum recently played the Wizard of Oz in Wicked (2024)."
+ },
+ "237746b3de075c10e489ee46": {
+  "verifier_answer": "Zeniba",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] establish that Zeniba is Yubaba's twin sister who looks exactly like her, and nugget [3] confirms Zeniba appears in Spirited Away."
+ },
+ "25bdafef6d572527a2f012f4": {
+  "verifier_answer": "Gareth",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that Gareth suffers a fatal heart attack during Hamish's speech at the wedding of Carrie and Hamish, and nugget [2] confirms Gareth is a character in the film."
+ },
+ "e84edb1164364ddfc319060f": {
+  "verifier_answer": "Michael J. Fox",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [3] both directly state that Michael J. Fox portrays Marlene McFly in Back to the Future Part II."
+ },
+ "7d6f95eed4ee5abee4cf00d7": {
+  "verifier_answer": "The Last Jedi",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] establish that The Last Jedi was directed by Rian Johnson and is part of the sequel trilogy, while nuggets [3] and [4] confirm J.J. Abrams directed the other two films."
+ },
+ "196ef564315157807ba9d531": {
+  "verifier_answer": "Donnie Yen",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [2] directly state Donnie Yen plays blind characters in both Rogue One and John Wick: Chapter 4, and nugget [4] confirms Rogue One is a Star Wars spinoff."
+ },
+ "2834ba327e1660f6b2432715": {
+  "verifier_answer": "Avengers: Infinity War was released earlier",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] states Avengers: Infinity War was released April 27, 2018, and nugget [2] states 1917 was released December 25, 2019, making Infinity War clearly earlier."
+ },
+ "c89da150aeaf478773cbc654": {
+  "verifier_answer": "Avatar had a higher initial gross",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] states Avatar grossed over $2.74 billion during its initial theatrical run, while nugget [3] only specifies Zootopia's opening weekend of $75.1 million, which is insufficient to determine total initial gross for comparison."
+ },
+ "2d6931fc985869df92281166": {
+  "verifier_answer": "5",
+  "verifier_confidence": 45,
+  "reason": "Nuggets list 5 films by Nolan between 2000-2010, but don't explicitly state they are 'long films' so cannot confirm all meet length criteria."
+ },
+ "33ee33a590b071149da90005": {
+  "verifier_answer": "5",
+  "verifier_confidence": 85,
+  "reason": "Five movies are explicitly mentioned with release dates between 2000 and 2010: Pikanchi (2002), Ao no Honō (2003), Letters from Iwo Jima (2006), Kiiroi Namida (2007), and Ōoku (2010)."
+ },
+ "452aa0371ea82909ac19b104": {
+  "verifier_answer": "Natalie Portman was born earlier",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] states Natalie Portman was born June 9, 1981, and nugget [2] states Leelee Sobieski was born June 10, 1983, making Portman nearly 2 years older."
+ },
+ "5554555b17e40fbd89df3332": {
+  "verifier_answer": "Katharine Hepburn won the Academy Award for Best Actress more times than Audrey Hepburn",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] states Katharine Hepburn won four Academy Awards for Best Actress, and nugget [2] states Audrey Hepburn won one, making the comparison direct and unambiguous."
+ },
+ "2f4796dd4f24e67a68b00af0": {
+  "verifier_answer": "Ingrid Bergman won the Academy Award for Best Actress more times than Grace Kelly (2 times vs. 1 time)",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] states Ingrid Bergman won twice and nugget [2] states Grace Kelly won once, making the comparison direct and unambiguous."
+ },
+ "d00786c6e9ee6094bc02ea73": {
+  "verifier_answer": "3",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1], [2], and [3] show three films released between 2000-2010 (2003, 2006, 2007), while [4] and [5] are outside this range."
+ },
+ "e5e0933f71586cac1c7a4590": {
+  "verifier_answer": "Joaquin Phoenix",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Joaquin Phoenix plays Commodus in Gladiator (2000), which is confirmed by nuggets [3] and [4]."
+ },
+ "f8d22d3537d191cefd9bbe22": {
+  "verifier_answer": "liver with fava beans and Chianti",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states Hannibal Lecter ate a census taker's liver with fava beans and Chianti."
+ },
+ "a5cfb5112b932469210855be": {
+  "verifier_answer": "Dory is a regal blue tang fish",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Dory is a regal blue tang fish, and nugget [2] confirms Dory appears in Finding Nemo (2003)."
+ },
+ "bce168ffcbe39afdf2ffc8b0": {
+  "verifier_answer": "a tunnel",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [2] and [4] directly state Andy escaped through a tunnel behind a poster in his cell wall."
+ },
+ "db0aeb1759c873061270a86e": {
+  "verifier_answer": "Ian McKellen",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [2] directly state that Ian McKellen played Magneto in X-Men films and Gandalf in The Lord of the Rings trilogy."
+ },
+ "34473ec927296c4e452839eb": {
+  "verifier_answer": "Humphrey Bogart",
+  "verifier_confidence": 95,
+  "reason": "Nugget [3] directly states that Bogart portrayed Rick Blaine in Casablanca (1942), and nuggets [1-2] confirm Rick Blaine is the nightclub owner."
+ },
+ "9274b2f7165adda477abddd6": {
+  "verifier_answer": "8",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [3] both directly state that Slumdog Millionaire won eight Academy Awards."
+ },
+ "b08cc1461ad81e0da71a9ecf": {
+  "verifier_answer": "Titanic",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [2] directly state that Bill Paxton appeared in the 1997 film Titanic and played the character Brock Lovett in that film."
+ },
+ "0874487f4a351603160edc3a": {
+  "verifier_answer": "14 total players",
+  "verifier_confidence": 100,
+  "reason": "Nugget [3] directly states there are 14 total players on the field when two teams of seven players each start a Quidditch match."
+ },
+ "2e299fd96970189e1291a473": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets only provide Avatar's release date (December 18, 2009) but contain no information about Avengers: Endgame's release date, making the calculation impossible."
+ },
+ "2ee317a3740c62f97b7b97a1": {
+  "verifier_answer": "Lotso",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Lots-o'-Huggin' Bear is often shortened to Lotso."
+ },
+ "af17f77a8d37547737b389ca": {
+  "verifier_answer": "We Scare Because We Care",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states the original slogan of Monsters, Inc."
+ },
+ "5d9ff7c6843f6595ff1bc62e": {
+  "verifier_answer": "3",
+  "verifier_confidence": 95,
+  "reason": "Nuggets directly state that Toy Story, A Bug's Life, and Toy Story 2 were directed by John Lasseter, while Monsters Inc. and Finding Nemo (the 4th and 5th Pixar films) were not."
+ },
+ "5c85a9ac990f30b45bd8f68b": {
+  "verifier_answer": "8738 days",
+  "verifier_confidence": 95,
+  "reason": "Nuggets provide both premiere dates (Nov 19, 1995 to June 11, 2019), allowing direct calculation of the interval."
+ },
+ "f8b5887cfdc59f0f1c114302": {
+  "verifier_answer": "A113",
+  "verifier_confidence": 95,
+  "reason": "Nugget [2] directly states the secret no-return directive is designated as A113, which is confirmed by nuggets [1] and [4] as the directive prohibiting Earth's return."
+ },
+ "3490e941dd69b853b81b7535": {
+  "verifier_answer": "Rakan Rushaidat",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Rakan Rushaidat voiced Fillmore in Cars 2."
+ },
+ "cee9bd629f75e03843be5e19": {
+  "verifier_answer": "Castle in the Sky",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Castle in the Sky was the first film to be animated by Studio Ghibli, which establishes it as the first movie produced by the studio."
+ },
+ "211fe25245589d129a166525": {
+  "verifier_answer": "Totoro",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly state that Totoro, a Studio Ghibli character, made a cameo appearance in Toy Story 3."
+ },
+ "7c13f92c016cf048a63c8a9c": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget only defines what the Golden Bear is, not which animated movie won it first."
+ },
+ "771f5fddde0610dc98cbdb6e": {
+  "verifier_answer": "5",
+  "verifier_confidence": 50,
+  "reason": "Five films directed by Hayao Miyazaki since 2000 are listed, but nuggets don't confirm all were produced by Studio Ghibli or that this is the complete list."
+ },
+ "4266fd40ae944e2e350c9850": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nugget states there are four Avengers movies by August 2025 but doesn't explicitly list them or provide the total count directly."
+ },
+ "095d2862f9e30560e6c8cccc": {
+  "verifier_answer": "Three helicopters",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that three helicopters were sent to rescue the British royal family from Balmoral Castle."
+ },
+ "0c0563c95e892f4b80bbd548": {
+  "verifier_answer": "Furious 7",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states that God's Eye is a hacking program that appears in Furious 7, and nugget [4] confirms this is the seventh installment in the franchise."
+ },
+ "5168787a2ae30a36ba0e6695": {
+  "verifier_answer": "2",
+  "verifier_confidence": 95,
+  "reason": "The nuggets explicitly state Justin Lin co-wrote screenplays for 2 mainline Fast & Furious films: F9 (2021) and Fast X (2023)."
+ },
+ "b960df14cfa4d7204fe8e561": {
+  "verifier_answer": "F9",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1], [2], and [3] directly state that F9 grossed $726.2 million worldwide, Fast X grossed $714.4 million worldwide, and that $726.2 million is higher than $714.4 million."
+ },
+ "92cd32f562b45d493414a7da": {
+  "verifier_answer": "Murphy Cooper",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] establishes her full name as Murphy Cooper, with 'Murph' as a nickname."
+ },
+ "1ce5815824261e89ebf82d02": {
+  "verifier_answer": "Murph",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Joseph Cooper's daughter is named Murphy with the nickname Murph."
+ },
+ "0a9ec6d4cc0dddbc67344edf": {
+  "verifier_answer": "10 years old",
+  "verifier_confidence": 100,
+  "reason": "Nugget [4] directly states that Murph is 10 years old when Cooper leaves to begin his mission."
+ },
+ "a132d724aa22906ad78d03f4": {
+  "verifier_answer": "Oppenheimer",
+  "verifier_confidence": 85,
+  "reason": "Nuggets establish Christopher Nolan directed both Interstellar and Oppenheimer (2023), making Oppenheimer the most recent by the specified date, though we cannot verify if other films exist between 2023 and August 2025."
+ },
+ "18c6472cc0ea557f3121198f": {
+  "verifier_answer": "Tomorrowland",
+  "verifier_confidence": 100,
+  "reason": "Nugget [1] directly states that Tomorrowland was the first film to be released in Dolby Vision format in Dolby Cinema."
+ },
+ "6d5200737b5b2ccc850b01a4": {
+  "verifier_answer": "Hoth",
+  "verifier_confidence": 95,
+  "reason": "Nugget [1] directly states Echo Base was established by the Rebel Alliance on the planet Hoth, which is their base in The Empire Strikes Back."
+ },
+ "5e9d4ed30ef81c7b1e20ccc5": {
+  "verifier_answer": "Plo Koon",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1], [2], and [3] directly establish that Plo Koon discovered Ahsoka Tano (who wields two white lightsabers) and brought her to the Jedi Temple."
+ },
+ "14c77f1fb475acc93f3e6f04": {
+  "verifier_answer": "I am one with the Force, and the Force is with me",
+  "verifier_confidence": 85,
+  "reason": "Nugget [2] identifies the Guardian's Mantra as that phrase, and nugget [1] indicates Îmwe heard this mantra repeated before dying, though it describes Malbus repeating it rather than Îmwe himself."
+ },
+ "2970f1391120ddf13d2f34a5": {
+  "verifier_answer": "Samuel L. Jackson",
+  "verifier_confidence": 100,
+  "reason": "Nuggets [1] and [3] directly establish that Samuel L. Jackson played a Jedi in Episode III and appeared in Avengers MCU as Nick Fury."
+ },
+ "c67743b8c3a22aaada20916e": {
+  "verifier_answer": "Starkiller Base",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1], [2], and [3] all consistently identify Starkiller Base as the location where Han Solo died."
+ },
+ "44f1384705d34428c5be92fa": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "Nuggets identify 'Home' in two of three movies but do not provide the subtitle of Spider-Man: Far From Home, so the common word across all three cannot be verified."
+ },
+ "3cdbd75699871ef5468ecd88": {
+  "verifier_answer": "Stardust",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly state that Jyn Erso's father affectionately called her 'Stardust', establishing this as her nickname."
+ },
+ "e77444ada9c1b2257f992100": {
+  "verifier_answer": "AT-AT walkers (All Terrain Armored Transport)",
+  "verifier_confidence": 95,
+  "reason": "Nugget 1 directly states AT-AT walkers were used by the Empire to attack the Rebel base on Hoth in The Empire Strikes Back, with nugget 2 providing the full acronym meaning."
+ },
+ "05e535577a33e9c98da6ad02": {
+  "verifier_answer": "Rogue One is more successful, grossing $1.059 billion worldwide compared to Solo's $393.2 million.",
+  "verifier_confidence": 95,
+  "reason": "Nuggets [1] and [2] directly provide box office grosses showing Rogue One earned significantly more than Solo."
+ },
+ "2b975b5aaa7ec2c1044fc755": {
+  "verifier_answer": "",
+  "verifier_confidence": 0,
+  "reason": "The nuggets identify Rogue One as a Star Wars spinoff and that Donnie Yen played Chirrut Îmwe, but do not specify whether Rogue One is the most successful spinoff, do not identify other Chinese actors, and do not state who killed any characters."
+ }
+}

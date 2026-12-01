@@ -1,0 +1,1494 @@
+{
+ "claude-sonnet-4-6:af25d476383c5c1fd1cde026": {
+  "nuggets": [
+   {
+    "text": "Bor Gullet is a Mairan creature with the ability to read thoughts",
+    "cite": "P1",
+    "reason": "P1 directly states Bor Gullet was a purple-skinned Mairan with the ability to read thoughts"
+   },
+   {
+    "text": "Saw Gerrera used Bor Gullet to torture Bodhi Rook",
+    "cite": "P1",
+    "reason": "P1 explicitly states Saw Gerrera used it to torture Bodhi Rook on Jedha"
+   },
+   {
+    "text": "Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story",
+    "cite": "P2",
+    "reason": "P2 directly states Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:ac5bade823f147ccad1c6e1e": {
+  "nuggets": [
+   {
+    "text": "Scarlett Johansson portrayed Natasha Romanoff / Black Widow in the Marvel Cinematic Universe.",
+    "cite": "P2",
+    "reason": "P2 directly states Johansson primarily portrays Natasha Romanoff in the MCU, adopting the alias Black Widow"
+   },
+   {
+    "text": "Natasha Romanoff adopted the alias 'Black Widow' after being recruited by Clint Barton to join S.H.I.E.L.D.",
+    "cite": "P2",
+    "reason": "P2 explicitly states Romanoff adopted the alias Black Widow upon joining S.H.I.E.L.D."
+   },
+   {
+    "text": "Scarlett Johansson played Black Widow in the MCU superhero film Iron Man 2 (2010).",
+    "cite": "P3",
+    "reason": "P3 directly states Johansson played Black Widow in Iron Man 2"
+   },
+   {
+    "text": "Johansson's character's superhero name in the MCU is Black Widow.",
+    "cite": "P6",
+    "reason": "P6 explicitly identifies Johansson's character as 'Natasha Romanoff / Black Widow'"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:6fb95d2804547262fb61e5be": {
+  "nuggets": [
+   {
+    "text": "Asimov's Zeroth Law of Robotics states: 'A robot may not harm humanity, or, by inaction, allow humanity to come to harm.'",
+    "cite": "P2",
+    "reason": "P2 directly quotes the Zeroth Law verbatim"
+   },
+   {
+    "text": "The Zeroth Law of Robotics was further developed by Asimov in his Robot series as an extension of the first law generalized to refer to humankind as a whole.",
+    "cite": "P2",
+    "reason": "P2 explains the origin and generalization of the Zeroth Law"
+   },
+   {
+    "text": "R. Daneel Olivaw hypothesised the Zeroth Law of Robotics as a preface to the Three Laws of Robotics.",
+    "cite": "P5",
+    "reason": "P5 describes Daneel's role in developing the Zeroth Law"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:012233bd788170cd24fedec1": {
+  "nuggets": [
+   {
+    "text": "Moonraker (1979) is the James Bond film whose climax takes place in outer space",
+    "cite": "P1",
+    "reason": "P1 describes Bond following the mystery 'finally into outer space' as the film's climax"
+   },
+   {
+    "text": "Roger Moore starred as James Bond in Moonraker (1979)",
+    "cite": "P1",
+    "reason": "P1 explicitly states Moonraker was 'the fourth to star Roger Moore as the fictional MI6 agent James Bond'"
+   },
+   {
+    "text": "Roger Moore played James Bond in seven Eon Productions films, including Moonraker",
+    "cite": "P2",
+    "reason": "P2 lists all seven films Moore appeared in as Bond, including Moonraker (1979)"
+   },
+   {
+    "text": "In Moonraker, Bond investigates a vanishing Space Shuttle and prevents a plot aboard a space station",
+    "cite": "P1",
+    "reason": "P1 describes the outer space climax of the film directly"
+   },
+   {
+    "text": "Roger Moore is listed as Commander James Bond '007' in the Moonraker cast",
+    "cite": "P10",
+    "reason": "P10 directly lists Roger Moore as James Bond in Moonraker's cast"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:130ddb28dd68ec511ced3670": {
+  "nuggets": [
+   {
+    "text": "George Lazenby played James Bond in only one film: On Her Majesty's Secret Service (1969).",
+    "cite": "P1",
+    "reason": "P1 explicitly states he is 'the only actor to play the character just once'"
+   },
+   {
+    "text": "Lazenby declined to return for subsequent Bond films after On Her Majesty's Secret Service.",
+    "cite": "P2",
+    "reason": "P2 states 'he appeared in only one film' and 'declined to return for subsequent Bond films'"
+   },
+   {
+    "text": "Lazenby's tenure as Bond is the shortest among the actors in the series.",
+    "cite": "P2",
+    "reason": "P2 directly states this fact about his single-film tenure"
+   },
+   {
+    "text": "Rotten Tomatoes describes On Her Majesty's Secret Service as 'George Lazenby's only appearance as 007'.",
+    "cite": "P24",
+    "reason": "P24 quotes the critical consensus explicitly calling it his only appearance"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:7443f9d530ea15527de4552c": {
+  "nuggets": [
+   {
+    "text": "Scarlett Johansson plays Natasha Romanoff / Black Widow in Avengers: Endgame",
+    "cite": "P1",
+    "reason": "directly identifies Johansson's character"
+   },
+   {
+    "text": "Romanoff sacrifices herself so that Barton can acquire the Soul Stone",
+    "cite": "P1",
+    "reason": "directly states the sacrifice was to obtain the Soul Stone"
+   },
+   {
+    "text": "Romanoff jumps over a cliff at Vormir, allowing Barton to obtain the Soul Stone",
+    "cite": "P8",
+    "reason": "describes the specific act of sacrifice to get the Soul Stone"
+   },
+   {
+    "text": "The Soul Stone can only be acquired by sacrificing a loved one",
+    "cite": "P10",
+    "reason": "explains why a sacrifice was needed to obtain the Soul Stone"
+   },
+   {
+    "text": "Romanoff sacrifices herself to obtain the Soul Stone, successfully helping the team restore everyone",
+    "cite": "P3",
+    "reason": "directly links Romanoff's sacrifice to obtaining the Soul Stone"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:5810718c0eab6d3ba7fc3eb0": {
+  "nuggets": [
+   {
+    "text": "\"Christmas Is All Around\" is a cover version of The Troggs' \"Love Is All Around\"",
+    "cite": "P2",
+    "reason": "P2 directly states Billy Mack records a Christmas version of the Troggs' 1967 song \"Love Is All Around\", titling it \"Christmas Is All Around\""
+   },
+   {
+    "text": "The original song \"Love Is All Around\" was performed by The Troggs",
+    "cite": "P1",
+    "reason": "P1 explicitly names The Troggs as the original artists of \"Love Is All Around\""
+   },
+   {
+    "text": "\"Christmas Is All Around\" is sung by the character Billy Mack in Love Actually",
+    "cite": "P2",
+    "reason": "P2 describes Billy Mack recording the Christmas version titled \"Christmas Is All Around\""
+   },
+   {
+    "text": "\"Love Is All Around\" was later adapted into \"Christmas Is All Around\" for the 2003 film Love Actually",
+    "cite": "P1",
+    "reason": "P1 directly states the song was adapted into \"Christmas Is All Around\" for Love Actually"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:e1d5fadf5afd7e136ef2e49f": {
+  "nuggets": [
+   {
+    "text": "Ryan Reynolds starred as Hal Jordan / Green Lantern in the 2011 film Green Lantern.",
+    "cite": "P6",
+    "reason": "P6 directly states Ryan Reynolds stars as Hal Jordan / Green Lantern"
+   },
+   {
+    "text": "Ryan Reynolds portrays Wade Wilson / Deadpool in the Marvel Cinematic Universe.",
+    "cite": "P5",
+    "reason": "P5 states Reynolds portrays Deadpool in the MCU media franchise"
+   },
+   {
+    "text": "The 2011 Green Lantern film was a DC Comics film, not part of the MCU.",
+    "cite": "P6",
+    "reason": "P6 identifies Green Lantern as a DC Comics film released by Warner Bros."
+   },
+   {
+    "text": "Ryan Reynolds reprised his role as Deadpool in Deadpool & Wolverine (2024), integrating the character into the MCU.",
+    "cite": "P16",
+    "reason": "P16 confirms Reynolds stars as Deadpool in the MCU film Deadpool & Wolverine"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:d1dad90bc06dd9697f73124e": {
+  "nuggets": [
+   {
+    "text": "In the film Bean, Mr. Bean works as a security guard at the National Gallery in London.",
+    "cite": "P1",
+    "reason": "P1 directly states Bean works as a security guard at the National Gallery in London"
+   },
+   {
+    "text": "Mr. Bean is a security guard at the National Gallery in London.",
+    "cite": "P2",
+    "reason": "P2 explicitly describes Mr. Bean as a security guard at the National Gallery in London"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:e23392bf1196d6e41ef65049": {
+  "nuggets": [
+   {
+    "text": "Jeff Goldblum plays the Wonderful Wizard of Oz in Wicked (2024).",
+    "cite": "P5",
+    "reason": "P5 directly lists 'Jeff Goldblum as the Wonderful Wizard of Oz' in the cast of Wicked"
+   },
+   {
+    "text": "Jeff Goldblum was in final talks to star as the Wizard in the Wicked film adaptation in October 2022.",
+    "cite": "P4",
+    "reason": "P4 states 'In October 2022, it was announced that Jeff Goldblum was in final talks to star as the Wizard'"
+   },
+   {
+    "text": "Jeff Goldblum plays the Wizard of Oz in Wicked (2024) and Wicked: For Good (2025).",
+    "cite": "P2",
+    "reason": "P2 explicitly names Goldblum's role as the Wizard of Oz in both Wicked films"
+   },
+   {
+    "text": "Jeff Goldblum's filmography lists his role as 'The Wonderful Wizard of Oz' in Wicked (2024).",
+    "cite": "P20",
+    "reason": "P20 lists Goldblum's 2024 role as 'The Wonderful Wizard of Oz' in Wicked"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:b0b1664beb6951a18f70cc3f": {
+  "nuggets": [
+   {
+    "text": "Zeniba is Yubaba's twin sister",
+    "cite": "P10",
+    "reason": "P10 explicitly states the shikigami shapeshifts into 'Yubaba's twin sister Zeniba'"
+   },
+   {
+    "text": "Sen travels to meet Zeniba at her home across the sea",
+    "cite": "P4",
+    "reason": "P4 describes Sen using train tickets to visit Zeniba, who lives in a land across the sea"
+   },
+   {
+    "text": "Mari Natsuki voiced both Yubaba and Zeniba in Spirited Away",
+    "cite": "P2",
+    "reason": "P2 states Natsuki reprised 'her famous roles of Yubaba/Zeniba' in the stage production, confirming she voiced both characters"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:f63b234261d4cc6cce06e7d9": {
+  "nuggets": [
+   {
+    "text": "During Hamish's speech at the wedding, Gareth suffers a fatal heart attack.",
+    "cite": "P1",
+    "reason": "Directly states Gareth dies of heart attack at Hamish and Carrie's wedding"
+   },
+   {
+    "text": "Gareth is a character played by Simon Callow in Four Weddings and a Funeral.",
+    "cite": "P7",
+    "reason": "Cast list confirms Gareth is a character in the film"
+   },
+   {
+    "text": "The wedding attended where the death occurs is Carrie and Hamish's wedding.",
+    "cite": "P1",
+    "reason": "Establishes the specific wedding event where Gareth dies"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:0bb67f0cbd5083baa01de65f": {
+  "nuggets": [
+   {
+    "text": "Marlene McFly is portrayed by Michael J. Fox in Back to the Future Part II",
+    "cite": "P1",
+    "reason": "directly states both Marty Jr. and Marlene McFly are portrayed by Michael J. Fox"
+   },
+   {
+    "text": "Michael J. Fox played three separate characters in Part II: Marty Sr., Marty Jr., and Marlene",
+    "cite": "P23",
+    "reason": "explicitly names all three characters Fox played including Marlene"
+   },
+   {
+    "text": "In the Back to the Future Part II cast list, Michael J. Fox is listed as playing Marty McFly, Marty McFly Jr., and Marlene McFly",
+    "cite": "P5",
+    "reason": "cast list directly attributes Marlene McFly to Michael J. Fox"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:6e0e94cf0fe0c48e478467fb": {
+  "nuggets": [
+   {
+    "text": "Star Wars: The Last Jedi was written and directed by Rian Johnson",
+    "cite": "P1",
+    "reason": "P1 directly states the film was written and directed by Rian Johnson"
+   },
+   {
+    "text": "The Last Jedi is the second part of the Star Wars sequel trilogy",
+    "cite": "P1",
+    "reason": "P1 explicitly identifies it as the second part of the sequel trilogy"
+   },
+   {
+    "text": "J.J. Abrams directed Star Wars: The Force Awakens (Episode VII)",
+    "cite": "P5",
+    "reason": "P5 directly states the film was directed by J.J. Abrams"
+   },
+   {
+    "text": "J.J. Abrams directed Star Wars: The Rise of Skywalker (Episode IX)",
+    "cite": "P2",
+    "reason": "P2 directly states the film was directed by J.J. Abrams"
+   },
+   {
+    "text": "J.J. Abrams served only as executive producer on The Last Jedi, not as director",
+    "cite": "P14",
+    "reason": "P14 explicitly distinguishes Abrams's role on The Last Jedi as executive producer rather than director"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:1f55eecb4e940bd1107fb759": {
+  "nuggets": [
+   {
+    "text": "Donnie Yen plays Caine, a blind High Table assassin, in John Wick: Chapter 4.",
+    "cite": "P2",
+    "reason": "P2 directly states Donnie Yen plays Caine, described as a blind High Table assassin"
+   },
+   {
+    "text": "Donnie Yen plays Chirrut Îmwe, a blind warrior, in Rogue One: A Star Wars Story.",
+    "cite": "P13",
+    "reason": "P13 directly states Donnie Yen plays Chirrut Îmwe, described as a blind warrior"
+   },
+   {
+    "text": "Rogue One: A Star Wars Story is a Star Wars anthology (spinoff) film.",
+    "cite": "P5",
+    "reason": "P5 describes Rogue One as the first Star Wars anthology film"
+   },
+   {
+    "text": "Donnie Yen is in the cast of John Wick: Chapter 4.",
+    "cite": "P8",
+    "reason": "P8 lists Donnie Yen as a cast member of John Wick: Chapter 4"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:3dde2d0f1929a59bb67f1436": {
+  "nuggets": [
+   {
+    "text": "Avengers: Infinity War was released on April 27, 2018.",
+    "cite": "P4",
+    "reason": "directly states release date of Infinity War"
+   },
+   {
+    "text": "1917 premiered in the UK on 4 December 2019 and was released theatrically in the United States on 25 December 2019.",
+    "cite": "P14",
+    "reason": "directly states release date of 1917"
+   },
+   {
+    "text": "Avengers: Infinity War is a 2018 film.",
+    "cite": "P1",
+    "reason": "identifies Infinity War as a 2018 film"
+   },
+   {
+    "text": "1917 is a 2019 British war film.",
+    "cite": "P14",
+    "reason": "identifies 1917 as a 2019 film"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:08c6e0685da48d69166950b9": {
+  "nuggets": [
+   {
+    "text": "Avatar's opening weekend gross was $77,025,481 in North America.",
+    "cite": "P7",
+    "reason": "P7 directly states Avatar's opening weekend gross"
+   },
+   {
+    "text": "Zootopia's opening weekend gross was $75.1 million in the United States and Canada.",
+    "cite": "P20",
+    "reason": "P20 directly states Zootopia's opening weekend gross"
+   },
+   {
+    "text": "Avatar's opening weekend gross ($77 million) was higher than Zootopia's opening weekend gross, as Zootopia's opening was the fourth-biggest for an original film behind Avatar.",
+    "cite": "P20",
+    "reason": "P20 explicitly ranks Zootopia's opening behind Avatar's among original films"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:a0c96503fdc48e5941d15964": {
+  "nuggets": [
+   {
+    "text": "Christopher Nolan directed Memento in 2000",
+    "cite": "P10",
+    "reason": "P10 directly states Memento is a 2000 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Christopher Nolan directed Insomnia in 2002",
+    "cite": "P16",
+    "reason": "P16 directly states Insomnia is a 2002 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Christopher Nolan directed Batman Begins in 2005",
+    "cite": "P22",
+    "reason": "P22 directly states Batman Begins is a 2005 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Christopher Nolan directed The Prestige in 2006",
+    "cite": "P11",
+    "reason": "P11 directly states The Prestige is a 2006 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Christopher Nolan directed The Dark Knight in 2008",
+    "cite": "P18",
+    "reason": "P18 directly states The Dark Knight is a 2008 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Christopher Nolan directed Inception in 2010",
+    "cite": "P2",
+    "reason": "P2 directly states Inception is a 2010 film written and directed by Christopher Nolan"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:3aa15b23a8295f87b3230cb6": {
+  "nuggets": [
+   {
+    "text": "Kazunari Ninomiya made his motion picture debut in 2002 in Pikanchi Life Is Hard Dakedo Happy",
+    "cite": "P4",
+    "reason": "P4 explicitly states his motion picture debut was in 2002 in Pikanchi Life Is Hard Dakedo Happy"
+   },
+   {
+    "text": "Ao no Honō (The Blue Light) is a 2003 Japanese film starring Kazunari Ninomiya",
+    "cite": "P8",
+    "reason": "P8 directly states the film is from 2003 and stars Ninomiya"
+   },
+   {
+    "text": "Ninomiya appeared in Letters from Iwo Jima, a 2006 film directed by Clint Eastwood",
+    "cite": "P29",
+    "reason": "P29 directly states it is a 2006 film starring Kazunari Ninomiya"
+   },
+   {
+    "text": "Ninomiya lent his voice to main character Black in the animated film Tekkon Kinkreet, debuting as a voice actor on October 24, 2006",
+    "cite": "P4",
+    "reason": "P4 directly states Ninomiya debuted as a voice actor in Tekkon Kinkreet in 2006"
+   },
+   {
+    "text": "In 2007, all members of Arashi co-starred in Kiiroi Namida, with Ninomiya playing the main role",
+    "cite": "P4",
+    "reason": "P4 directly states this was a 2007 film with Ninomiya in the main role"
+   },
+   {
+    "text": "On October 1, 2010, the live-action adaptation of Ōoku: The Inner Chambers starring Ninomiya was released into theaters in Japan",
+    "cite": "P4",
+    "reason": "P4 directly states the 2010 release of Ōoku starring Ninomiya"
+   },
+   {
+    "text": "Pikanchi Life Is Hard Dakedo Happy is a 2002 Japanese movie with Kazunari Ninomiya as one of the five main characters",
+    "cite": "P27",
+    "reason": "P27 directly confirms the 2002 movie and Ninomiya's role as Takuma"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:92c7bb59cf95d3e947cfde3b": {
+  "nuggets": [
+   {
+    "text": "Natalie Portman was born on June 9, 1981.",
+    "cite": "P1",
+    "reason": "directly states Portman's birth date"
+   },
+   {
+    "text": "Leelee Sobieski was born on June 10, 1983.",
+    "cite": "P2",
+    "reason": "directly states Sobieski's birth date"
+   },
+   {
+    "text": "Natalie Portman was born in 1981, two years before Leelee Sobieski who was born in 1983.",
+    "cite": "P3",
+    "reason": "P3 confirms Portman's 1981 birth; combined with P2's 1983 for Sobieski shows Portman is older"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:5164c0bfc8638ce33859520c": {
+  "nuggets": [
+   {
+    "text": "Katharine Hepburn won four Academy Awards for Best Actress, a record for any performer.",
+    "cite": "P6",
+    "reason": "directly states she won four Academy Awards for Best Actress"
+   },
+   {
+    "text": "The record for most wins in the Best Actress category is four, held by Katharine Hepburn.",
+    "cite": "P2",
+    "reason": "explicitly states Katharine Hepburn holds the record with four wins"
+   },
+   {
+    "text": "Audrey Hepburn won one Academy Award for Best Actress, for her performance in Roman Holiday.",
+    "cite": "P3",
+    "reason": "states she was awarded the 1953 Academy Award for Best Actress for Roman Holiday"
+   },
+   {
+    "text": "Katharine Hepburn won Best Actress awards in 1933, 1967, 1968, and 1981.",
+    "cite": "P16",
+    "reason": "lists the four specific years Katharine Hepburn won Best Actress"
+   },
+   {
+    "text": "Katharine Hepburn holds the record for most Academy Awards for Best Actress with 4 awards from 12 nominations.",
+    "cite": "P14",
+    "reason": "directly states Katharine Hepburn's record of 4 awards"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:c9820ccd5a359409f1c6b3d1": {
+  "nuggets": [
+   {
+    "text": "Ingrid Bergman won the Academy Award for Best Actress for Gaslight (1944) and Anastasia (1956), giving her two wins in that category.",
+    "cite": "P3",
+    "reason": "P3 explicitly states she won Best Actress for both Gaslight and Anastasia"
+   },
+   {
+    "text": "Grace Kelly won the Academy Award for Best Actress only once, for The Country Girl (1954).",
+    "cite": "P14",
+    "reason": "P14 states she received 'an Academy Award' (singular) and identifies it as for The Country Girl"
+   },
+   {
+    "text": "Grace Kelly has a total of 2 acting nominations and 1 win in the Best Actress category.",
+    "cite": "P29",
+    "reason": "P29 lists Grace Kelly with Total: 2, Wins: 1 in acting nominations"
+   },
+   {
+    "text": "Ingrid Bergman won the Academy Award for Best Actress twice (1944 and 1956).",
+    "cite": "P27",
+    "reason": "P27 lists Bergman with 2 Best Actress wins in years 1944 and 1956"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:daf7f18a768e65d055c01889": {
+  "nuggets": [
+   {
+    "text": "Pirates of the Caribbean: The Curse of the Black Pearl was released in 2003.",
+    "cite": "P9",
+    "reason": "directly states the first film's release year"
+   },
+   {
+    "text": "Pirates of the Caribbean: Dead Man's Chest was released on July 7, 2006.",
+    "cite": "P1",
+    "reason": "directly states the second film's release date"
+   },
+   {
+    "text": "Pirates of the Caribbean: At World's End was released worldwide on May 25, 2007.",
+    "cite": "P1",
+    "reason": "directly states the third film's release date"
+   },
+   {
+    "text": "Pirates of the Caribbean: On Stranger Tides was released in 2011.",
+    "cite": "P1",
+    "reason": "confirms the fourth film was released after 2010"
+   },
+   {
+    "text": "Pirates of the Caribbean: Dead Men Tell No Tales was released in 2017.",
+    "cite": "P1",
+    "reason": "confirms the fifth film was released after 2010"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:cf38e4ba51c76d870737bfe2": {
+  "nuggets": [
+   {
+    "text": "Joaquin Phoenix plays Commodus in Gladiator (2000)",
+    "cite": "P3",
+    "reason": "directly states Phoenix plays Commodus in the cast list"
+   },
+   {
+    "text": "Commodus is the amoral and power-hungry son of Marcus Aurelius in Gladiator (2000)",
+    "cite": "P3",
+    "reason": "describes the character Commodus played by Phoenix"
+   },
+   {
+    "text": "Phoenix earned a nomination for the Academy Award for Best Supporting Actor for his portrayal of Commodus in Gladiator (2000)",
+    "cite": "P8",
+    "reason": "confirms Phoenix's role as Commodus with award nomination"
+   },
+   {
+    "text": "In Gladiator (2000), Phoenix portrayed a fictionalized version of Roman Emperor Commodus",
+    "cite": "P2",
+    "reason": "explicitly states Phoenix portrayed Commodus in Gladiator"
+   },
+   {
+    "text": "Gladiator (2000) is a historical epic film directed by Ridley Scott that stars Joaquin Phoenix",
+    "cite": "P1",
+    "reason": "confirms Phoenix starred in the 2000 film Gladiator"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:3b29bdea7bf1c27d1508dbc5": {
+  "nuggets": [
+   {
+    "text": "Hannibal Lecter famously admits to eating a census taker's liver with some fava beans and a nice Chianti",
+    "cite": "P7",
+    "reason": "AFI quote directly states the exact wording of the census taker admission"
+   },
+   {
+    "text": "In the film adaptation, the drink Lecter mentions is 'a nice Chianti' (whereas in the novel it is 'a big Amarone')",
+    "cite": "P1",
+    "reason": "P1 contrasts the film's Chianti with the novel's Amarone"
+   },
+   {
+    "text": "Lecter's admission about eating a census taker's liver with fava beans and Chianti is one of his most famous quotes, ranked No. 21 on AFI's 100 Years...100 Movie Quotes",
+    "cite": "P7",
+    "reason": "P7 directly lists the quote and its AFI ranking"
+   },
+   {
+    "text": "Lecter is frequently depicted preparing gourmet meals from his victims' flesh",
+    "cite": "P1",
+    "reason": "P1 establishes Lecter's cannibalistic culinary habits as a recurring motif"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:9dd5e9d3c9a33d4a730ff559": {
+  "nuggets": [
+   {
+    "text": "Dory is a regal blue tang fish in Finding Nemo.",
+    "cite": "P2",
+    "reason": "P2 directly describes Dory as 'a forgetful regal blue tang named Dory'"
+   },
+   {
+    "text": "Dory is voiced by Ellen DeGeneres and is described as a regal blue tang with short-term memory loss.",
+    "cite": "P4",
+    "reason": "P4 explicitly lists 'Ellen DeGeneres as Dory, a regal blue tang with short-term memory loss'"
+   },
+   {
+    "text": "Dory's species is the Pacific regal blue tang.",
+    "cite": "P12",
+    "reason": "P12 lists Dory's type as 'Pacific regal blue tang' in Finding Nemo"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:b77cf576c3f0b59780a06b42": {
+  "nuggets": [
+   {
+    "text": "Andy Dufresne had dug a tunnel in his cell wall over 19 years using a rock hammer",
+    "cite": "P2",
+    "reason": "P2 directly states Andy dug the tunnel with his rock hammer over 19 years"
+   },
+   {
+    "text": "The tunnel was concealed behind a poster of Raquel Welch hanging on the cell wall",
+    "cite": "P2",
+    "reason": "P2 states Norton threw a rock at the Raquel Welch poster, revealing the tunnel"
+   },
+   {
+    "text": "Andy escaped from Shawshank through the tunnel and then through a prison sewage pipe",
+    "cite": "P2",
+    "reason": "P2 describes Andy escaping through the tunnel and sewage pipe"
+   },
+   {
+    "text": "The poster in Andy Dufresne's cell that hid his escape tunnel was the famous pinup image of Raquel Welch in One Million Years B.C.",
+    "cite": "P16",
+    "reason": "P16 explicitly identifies the poster as Welch's pinup from One Million Years B.C."
+   },
+   {
+    "text": "In the 1994 film The Shawshank Redemption, a large poster of Welch is used by Andy Dufresne to conceal his tunnel digging",
+    "cite": "P3",
+    "reason": "P3 directly states the poster of Welch concealed Andy's tunnel digging"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:d9e41b5eee77bf842ef4b394": {
+  "nuggets": [
+   {
+    "text": "Ian McKellen played Magneto in the X-Men films (X-Men, X2, and X-Men: The Last Stand)",
+    "cite": "P1",
+    "reason": "P1 directly states McKellen was cast as Magneto in the 2000 film X-Men and its sequels"
+   },
+   {
+    "text": "Ian McKellen played Gandalf in Peter Jackson's The Lord of the Rings film trilogy",
+    "cite": "P1",
+    "reason": "P1 directly states McKellen was cast as Gandalf in Peter Jackson's Lord of the Rings trilogy"
+   },
+   {
+    "text": "Ian McKellen achieved worldwide fame for playing both Magneto in the X-Men films and Gandalf in The Lord of the Rings",
+    "cite": "P3",
+    "reason": "P3 explicitly lists both roles as notable film roles of McKellen"
+   },
+   {
+    "text": "Ian McKellen portrayed Gandalf in The Lord of the Rings: The Two Towers",
+    "cite": "P16",
+    "reason": "P16 lists Ian McKellen as Gandalf the White in The Two Towers cast"
+   },
+   {
+    "text": "Ian McKellen portrayed Erik Lehnsherr / Magneto in the original X-Men trilogy",
+    "cite": "P13",
+    "reason": "P13 explicitly lists Ian McKellen as Erik Lehnsherr / Magneto in the first three X-Men films"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:f5be88bd459176abad7e909a": {
+  "nuggets": [
+   {
+    "text": "Humphrey Bogart played Rick Blaine, an expatriate nightclub owner, in Casablanca (1942).",
+    "cite": "P1",
+    "reason": "directly states Bogart played Rick Blaine the nightclub owner in Casablanca"
+   },
+   {
+    "text": "Casablanca (1942) stars Humphrey Bogart.",
+    "cite": "P3",
+    "reason": "directly names Bogart as the star of Casablanca"
+   },
+   {
+    "text": "Humphrey Bogart is listed as Rick Blaine in the top-billed cast of Casablanca.",
+    "cite": "P11",
+    "reason": "explicitly lists Humphrey Bogart as Rick Blaine"
+   },
+   {
+    "text": "Humphrey Bogart's first romantic lead role was as Rick Blaine in Casablanca (1942).",
+    "cite": "P8",
+    "reason": "directly identifies Bogart as Rick Blaine in Casablanca"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:74d1f96851f613c9357e2b3b": {
+  "nuggets": [
+   {
+    "text": "Slumdog Millionaire won eight Academy Awards",
+    "cite": "P2",
+    "reason": "P2 directly states 'the film won eight out of ten Academy Awards'"
+   },
+   {
+    "text": "Slumdog Millionaire was nominated for ten Academy Awards and won eight",
+    "cite": "P14",
+    "reason": "P14 explicitly states 'nominated for 10 Academy Awards in 2009 and won 8'"
+   },
+   {
+    "text": "Slumdog Millionaire won eight Academy Awards including Best Picture and Best Director",
+    "cite": "P16",
+    "reason": "P16 states 'the film won eight Academy Awards' including Best Picture and Best Director"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:8b33919bdccff7ccd6473cf4": {
+  "nuggets": [
+   {
+    "text": "Bill Paxton played the character Brock Lovett in Titanic (1997).",
+    "cite": "P8",
+    "reason": "P8 directly states 'Bill Paxton as Brock Lovett, a treasure hunter' in the context of Titanic"
+   },
+   {
+    "text": "Brock Lovett is a treasure hunter looking for the Heart of the Ocean in the wreck of the Titanic.",
+    "cite": "P8",
+    "reason": "P8 describes Brock Lovett's role as a treasure hunter in Titanic"
+   },
+   {
+    "text": "Bill Paxton appeared in James Cameron's Titanic (1997).",
+    "cite": "P2",
+    "reason": "P2 lists Titanic among Paxton's collaborations with Cameron"
+   },
+   {
+    "text": "Bill Paxton also appeared in Aliens (1986) as Private William Hudson.",
+    "cite": "P7",
+    "reason": "P7 confirms Paxton played Hudson in Aliens"
+   },
+   {
+    "text": "In Titanic, Brock Lovett's expedition is exploring the wreck of RMS Titanic in 1996.",
+    "cite": "P21",
+    "reason": "P21 describes Brock Lovett as a treasure hunter exploring the Titanic wreck"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:1324c7aec0789defc84849a6": {
+  "nuggets": [
+   {
+    "text": "Each Quidditch team has seven players.",
+    "cite": "P1",
+    "reason": "P1 states 'two opposing teams of seven players each'"
+   },
+   {
+    "text": "A Quidditch match is played between two opposing teams.",
+    "cite": "P1",
+    "reason": "P1 states 'two opposing teams of seven players each'"
+   },
+   {
+    "text": "Each team consists of three Chasers, two Beaters, one Keeper, and one Seeker.",
+    "cite": "P2",
+    "reason": "P2 explicitly lists all seven player roles per team"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:b15110f3b7f7339e2e4663b3": {
+  "nuggets": [
+   {
+    "text": "Avatar was released in the United States on December 18, 2009.",
+    "cite": "P3",
+    "reason": "states Avatar's US release date"
+   },
+   {
+    "text": "Avengers: Endgame was released in the United States on April 26, 2019.",
+    "cite": "P4",
+    "reason": "states Endgame's US release date"
+   },
+   {
+    "text": "Avatar (2009) was surpassed by Avengers: Endgame as the highest-grossing film of all time in July 2019.",
+    "cite": "P5",
+    "reason": "confirms both films' release years implicitly via box office timeline"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:e8c020c2bb7e85222dc65331": {
+  "nuggets": [
+   {
+    "text": "Lots-o'-Huggin' Bear is often shortened to Lotso",
+    "cite": "P1",
+    "reason": "P1 explicitly states the character is 'often shortened to Lotso'"
+   },
+   {
+    "text": "Lotso is the main antagonist of Toy Story 3",
+    "cite": "P1",
+    "reason": "P1 identifies Lotso as the main antagonist of the third film"
+   },
+   {
+    "text": "Andy's toys are welcomed at Sunnyside Daycare by Lots-o'-Huggin' Bear, referred to as 'Lotso'",
+    "cite": "P6",
+    "reason": "P6 uses 'Lotso' in parentheses as the nickname for Lots-o'-Huggin' Bear"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:a4ba06c19deaeb2a43e7a5d0": {
+  "nuggets": [
+   {
+    "text": "The slogan of Monsters, Inc. in the film is 'We Scare Because We Care'",
+    "cite": "P1",
+    "reason": "P1 directly states the factory's original slogan was 'We Scare Because We Care'"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:c44067e61059df00ab69addb": {
+  "nuggets": [
+   {
+    "text": "Toy Story (1995) was directed by John Lasseter",
+    "cite": "P5",
+    "reason": "P5 explicitly states the film was directed by John Lasseter"
+   },
+   {
+    "text": "A Bug's Life (1998) was directed by John Lasseter",
+    "cite": "P10",
+    "reason": "P10 explicitly states the film was directed by John Lasseter"
+   },
+   {
+    "text": "Toy Story 2 (1999) was directed by John Lasseter",
+    "cite": "P8",
+    "reason": "P8 explicitly states the film was directed by John Lasseter"
+   },
+   {
+    "text": "Monsters, Inc. (2001) was directed by Pete Docter, not John Lasseter",
+    "cite": "P24",
+    "reason": "P24 states the film was directed by Pete Docter"
+   },
+   {
+    "text": "Finding Nemo (2003) was the fifth Pixar feature film",
+    "cite": "P13",
+    "reason": "P13 explicitly states Finding Nemo was the fifth Pixar film"
+   },
+   {
+    "text": "Finding Nemo (2003) was directed by Andrew Stanton, not John Lasseter",
+    "cite": "P30",
+    "reason": "P30 states the film was directed by Andrew Stanton"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:8474d54dda50e433ee963866": {
+  "nuggets": [
+   {
+    "text": "Toy Story premiered at the El Capitan Theatre in Los Angeles on November 19, 1995",
+    "cite": "P8",
+    "reason": "establishes US premiere date of Toy Story"
+   },
+   {
+    "text": "Toy Story 4 premiered in Hollywood, Los Angeles, on June 11, 2019",
+    "cite": "P13",
+    "reason": "establishes US premiere date of Toy Story 4"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:fdb332fae823dac5a2d0ee61": {
+  "nuggets": [
+   {
+    "text": "AUTO's secret no-return directive is named A113",
+    "cite": "P1",
+    "reason": "P1 explicitly names the directive A113"
+   },
+   {
+    "text": "Directive A113 prohibits returning to Earth due to toxicity levels making Earth unlivable",
+    "cite": "P1",
+    "reason": "P1 states the directive orders them not to return to Earth on account of toxicity levels"
+   },
+   {
+    "text": "Directive A113 was issued by Buy n Large CEO Shelby Forthright after discovering Earth had become too toxic to support life",
+    "cite": "P12",
+    "reason": "P12 directly states Forthright issued directive A113 preventing anyone from returning to Earth"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:a7486fb1dc7719a566e65ecf": {
+  "nuggets": [
+   {
+    "text": "Lloyd Sherr voiced Fillmore in Cars 2",
+    "cite": "P2",
+    "reason": "P2 explicitly lists Lloyd Sherr as the voice of Fillmore in Cars 2 cast"
+   },
+   {
+    "text": "Lloyd Sherr voiced Fillmore in all media after the first film due to George Carlin's death",
+    "cite": "P1",
+    "reason": "P1 states Lloyd Sherr voiced Fillmore in all other media after the first film"
+   },
+   {
+    "text": "George Carlin originally voiced Fillmore in Cars but died, leading to a replacement voice actor",
+    "cite": "P1",
+    "reason": "P1 explains Carlin voiced Fillmore in Cars but archival recordings were used after his death"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:d867a51244ed3cbff57f39c9": {
+  "nuggets": [
+   {
+    "text": "Castle in the Sky was the first film to be animated by Studio Ghibli.",
+    "cite": "P1",
+    "reason": "Direct statement that it was the first film animated by Studio Ghibli"
+   },
+   {
+    "text": "Castle in the Sky is also known as Laputa: Castle in the Sky.",
+    "cite": "P1",
+    "reason": "Passage explicitly states the film is 'also known as Laputa: Castle in the Sky'"
+   },
+   {
+    "text": "Castle in the Sky was released in 1986.",
+    "cite": "P1",
+    "reason": "Passage identifies it as a 1986 film"
+   },
+   {
+    "text": "Castle in the Sky was written and directed by Hayao Miyazaki.",
+    "cite": "P1",
+    "reason": "Passage states it was 'written and directed by Hayao Miyazaki'"
+   },
+   {
+    "text": "Laputa: Castle in the Sky was the first film by Studio Ghibli.",
+    "cite": "P2",
+    "reason": "Passage explicitly calls it 'the first by Studio Ghibli'"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:fc8302bb35ba7931cd98424a": {
+  "nuggets": [
+   {
+    "text": "Totoro makes a cameo appearance in the Pixar film Toy Story 3 (2010)",
+    "cite": "P1",
+    "reason": "directly states Totoro's cameo in Toy Story 3"
+   },
+   {
+    "text": "Totoro is a character from My Neighbor Totoro, a Studio Ghibli film",
+    "cite": "P3",
+    "reason": "identifies Totoro as the titular character of a Studio Ghibli film"
+   },
+   {
+    "text": "Totoro serves as the mascot for Studio Ghibli",
+    "cite": "P1",
+    "reason": "confirms Totoro is a Ghibli character used as their logo"
+   },
+   {
+    "text": "Totoro does not appear in Toy Story 4 due to licensing problems",
+    "cite": "P1",
+    "reason": "confirms Totoro appeared in Toy Story 3 but not 4"
+   },
+   {
+    "text": "Disney's role in dubbing Studio Ghibli films contributed to Totoro's appearance in Toy Story 3",
+    "cite": "P2",
+    "reason": "explains the connection between Disney/Pixar and Totoro's cameo"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:5ab944c3751eac2788ecf5c1": {
+  "nuggets": [
+   {
+    "text": "Spirited Away was the first animated film to win the Golden Bear at the Berlin International Film Festival.",
+    "cite": "P2",
+    "reason": "P2 explicitly states it was 'the first animated film to win the Golden Bear at the Berlin International Film Festival'"
+   },
+   {
+    "text": "Spirited Away won the Golden Bear at the 2002 Berlin International Film Festival, tied with Bloody Sunday.",
+    "cite": "P1",
+    "reason": "P1 states Spirited Away was 'a co-recipient of the Golden Bear at the 2002 Berlin International Film Festival'"
+   },
+   {
+    "text": "The Golden Bear (Goldener Bär) is the highest prize awarded for the best film at the Berlin International Film Festival.",
+    "cite": "P5",
+    "reason": "P5 directly defines the Golden Bear as the highest prize at the Berlin International Film Festival"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:fabc3e114415467d42304caf": {
+  "nuggets": [
+   {
+    "text": "Spirited Away (2001) was written and directed by Hayao Miyazaki and animated by Studio Ghibli.",
+    "cite": "P3",
+    "reason": "P3 directly states the film is a 2001 Japanese animated film written and directed by Hayao Miyazaki, produced/animated by Studio Ghibli"
+   },
+   {
+    "text": "Howl's Moving Castle was released on November 20, 2004, and was directed by Miyazaki for Studio Ghibli.",
+    "cite": "P4",
+    "reason": "P4 directly states Miyazaki directed the film and it was released on November 20, 2004"
+   },
+   {
+    "text": "Ponyo (2008) is a Japanese animated film written and directed by Hayao Miyazaki, animated by Studio Ghibli.",
+    "cite": "P11",
+    "reason": "P11 directly states it is a 2008 film written and directed by Hayao Miyazaki, animated by Studio Ghibli"
+   },
+   {
+    "text": "The Wind Rises (2013) is a Japanese animated film written and directed by Hayao Miyazaki, produced by Studio Ghibli.",
+    "cite": "P23",
+    "reason": "P23 directly states it is a 2013 film written and directed by Hayao Miyazaki, produced by Studio Ghibli"
+   },
+   {
+    "text": "The Boy and the Heron (2023) is a Japanese animated film written and directed by Hayao Miyazaki, produced by Studio Ghibli.",
+    "cite": "P17",
+    "reason": "P17 directly states it is a 2023 film written and directed by Hayao Miyazaki, produced by Studio Ghibli"
+   },
+   {
+    "text": "Miyazaki's Studio Ghibli films since 2000 include Spirited Away (2001), Howl's Moving Castle (2004), Ponyo (2008), The Wind Rises (2013), and The Boy and the Heron (2023).",
+    "cite": "P5",
+    "reason": "P5 lists all five films with their years as Miyazaki's works at Studio Ghibli from 2001 onward"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:b5bf3c99ece9bb98a8aa4463": {
+  "nuggets": [
+   {
+    "text": "The Avengers series has four films on the list of movies that sold at least 50 million tickets.",
+    "cite": "P3",
+    "reason": "P3 explicitly states 'The Avengers series is next, with four films on the list'"
+   },
+   {
+    "text": "The four Avengers series films are: The Avengers (2012), Avengers: Age of Ultron (2015), Avengers: Infinity War (2018), and Avengers: Endgame (2019).",
+    "cite": "P12",
+    "reason": "P12 lists exactly these four films under 'The Avengers series'"
+   },
+   {
+    "text": "Avengers: Endgame was released in 2019.",
+    "cite": "P13",
+    "reason": "P13 identifies Endgame as a 2019 film and the 22nd MCU film"
+   },
+   {
+    "text": "Avengers: Doomsday is scheduled for release in 2026, after August 2025.",
+    "cite": "P4",
+    "reason": "P4 states filming wrapped in September 2025 and release is scheduled for December 18, 2026"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:5da4fd9c721d4930f32a65a8": {
+  "nuggets": [
+   {
+    "text": "Three helicopters were sent to rescue the British royal family from Balmoral Castle in Scotland.",
+    "cite": "P9",
+    "reason": "P9 directly states 'Three helicopters sent to rescue the British royal family from Balmoral Castle'"
+   },
+   {
+    "text": "The helicopters crashed after flying into a superstorm's eye.",
+    "cite": "P9",
+    "reason": "P9 states the helicopters 'crash in Scotland after they flew into a superstorm's eye'"
+   },
+   {
+    "text": "The helicopter crash was caused by siphoned air from the upper troposphere flash freezing the fuel on board.",
+    "cite": "P18",
+    "reason": "P18 explains the mechanism: 'caused the helicopter crash by freezing the fuel on board'"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:039439fdfefca813ecb63b51": {
+  "nuggets": [
+   {
+    "text": "God's Eye is a hacking program that appears in Furious 7.",
+    "cite": "P1",
+    "reason": "P1 explicitly names God's Eye as a hacking program central to Furious 7's plot"
+   },
+   {
+    "text": "Furious 7 is the seventh installment in the Fast & Furious franchise.",
+    "cite": "P1",
+    "reason": "P1 states it is 'the seventh installment in the Fast & Furious franchise'"
+   },
+   {
+    "text": "In Furious 7, Dom's team is recruited to prevent Mose Jakande from obtaining God's Eye.",
+    "cite": "P1",
+    "reason": "P1 directly states the plot of Furious 7 involves preventing Jakande from obtaining God's Eye"
+   },
+   {
+    "text": "Ramsey is the creator of God's Eye, a program capable of tracking a specific person through digital services.",
+    "cite": "P24",
+    "reason": "P24 identifies Ramsey as God's Eye's creator and describes its capabilities"
+   },
+   {
+    "text": "In Furious 7, Mr. Nobody offers Dom a way to hunt Shaw through a software named 'God's Eye'.",
+    "cite": "P3",
+    "reason": "P3 directly describes God's Eye being introduced as a tool in Furious 7"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:ad5eefd4027fafc342c7299e": {
+  "nuggets": [
+   {
+    "text": "F9 (2021) is the ninth mainline installment in the Fast & Furious franchise.",
+    "cite": "P1",
+    "reason": "establishes F9 as a mainline film"
+   },
+   {
+    "text": "Justin Lin co-wrote the screenplay for F9 with Daniel Casey.",
+    "cite": "P1",
+    "reason": "confirms Lin as screenwriter on F9"
+   },
+   {
+    "text": "Fast X (2023) is the tenth main installment in the Fast & Furious franchise.",
+    "cite": "P2",
+    "reason": "establishes Fast X as a mainline film"
+   },
+   {
+    "text": "Fast X was written by Dan Mazeau and Justin Lin.",
+    "cite": "P2",
+    "reason": "confirms Lin as screenwriter on Fast X"
+   },
+   {
+    "text": "For F9, Justin Lin is credited with the story (co-written with Daniel Casey and Alfredo Botello), while Daniel Casey is the sole screenplay screenwriter credit.",
+    "cite": "P11",
+    "reason": "clarifies Lin's writing credit on F9 as story, not screenplay"
+   },
+   {
+    "text": "For Fast X, Justin Lin is credited as a screenwriter alongside Dan Mazeau.",
+    "cite": "P11",
+    "reason": "confirms Lin's screenplay credit on Fast X"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:95ad88ea58941f3f24ea9a56": {
+  "nuggets": [
+   {
+    "text": "F9 grossed $726.2 million worldwide.",
+    "cite": "P3",
+    "reason": "Direct statement of F9's worldwide total gross"
+   },
+   {
+    "text": "Fast X grossed $714.4 million worldwide.",
+    "cite": "P5",
+    "reason": "Direct statement of Fast X's worldwide total gross"
+   },
+   {
+    "text": "F9's worldwide gross ($726,229,501) exceeded Fast X's worldwide gross ($704,875,015).",
+    "cite": "P7",
+    "reason": "Table lists both films' worldwide grosses, showing F9 higher than Fast X"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:7136af9fc2d0e662e550c376": {
+  "nuggets": [
+   {
+    "text": "Joseph Cooper's daughter is named Murphy 'Murph' Cooper",
+    "cite": "P1",
+    "reason": "P1 explicitly states Jessica Chastain plays Murphy 'Murph' Cooper, Joseph's daughter"
+   },
+   {
+    "text": "The character Murphy Cooper goes by the nickname 'Murph'",
+    "cite": "P9",
+    "reason": "P9 lists the character as Murphy 'Murph' Cooper in the Interstellar entry"
+   },
+   {
+    "text": "Murphy Cooper is referred to as 'Murph' throughout the film",
+    "cite": "P2",
+    "reason": "P2 refers to Cooper's daughter as 'Murph' in the plot description"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:ff5e255dca2648ebc0243aed": {
+  "nuggets": [
+   {
+    "text": "Joseph Cooper's daughter is named Murphy 'Murph' Cooper",
+    "cite": "P1",
+    "reason": "P1 directly states Murphy 'Murph' Cooper is Joseph's daughter"
+   },
+   {
+    "text": "Murphy Cooper's nickname is 'Murph'",
+    "cite": "P2",
+    "reason": "P2 states Cooper raises his children, Murph and Tom, confirming 'Murph' is the nickname"
+   },
+   {
+    "text": "Mackenzie Foy portrays young Murph in Interstellar",
+    "cite": "P10",
+    "reason": "P10 lists Murphy 'Murph' Cooper (young) played by Mackenzie Foy in Interstellar"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:a0508f2665d018b9d8b118d6": {
+  "nuggets": [
+   {
+    "text": "Mackenzie Foy plays 10-year-old Murph in Interstellar",
+    "cite": "P1",
+    "reason": "P1 explicitly states 'Mackenzie Foy as 10-year-old Murph'"
+   },
+   {
+    "text": "Murph Cooper is Joseph Cooper's daughter",
+    "cite": "P1",
+    "reason": "P1 states 'Murphy \"Murph\" Cooper, Joseph's daughter'"
+   },
+   {
+    "text": "Cooper raises his children Murph and Tom before joining the mission",
+    "cite": "P2",
+    "reason": "P2 describes Cooper as a farmer raising his children before the NASA mission"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:bd4ba398fa0fb829158adcbf": {
+  "nuggets": [
+   {
+    "text": "Interstellar (2014) was directed by Christopher Nolan.",
+    "cite": "P5",
+    "reason": "P5 directly states Interstellar is a 2014 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Oppenheimer (2023) was written, co-produced, and directed by Christopher Nolan.",
+    "cite": "P1",
+    "reason": "P1 directly states Oppenheimer is a 2023 film directed by Christopher Nolan"
+   },
+   {
+    "text": "Christopher Nolan's filmography through August 2025 includes Oppenheimer (2023) as his most recent released film, with The Odyssey (2026) scheduled for the future.",
+    "cite": "P12",
+    "reason": "P12 lists Nolan's films chronologically, showing Oppenheimer (2023) before The Odyssey (2026)"
+   },
+   {
+    "text": "The Odyssey is scheduled to be released in July 2026.",
+    "cite": "P3",
+    "reason": "P3 states The Odyssey is scheduled for release in July 2026, confirming it had not been released by August 2025"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:1f600fa0c63dadf346149766": {
+  "nuggets": [
+   {
+    "text": "Tomorrowland was the first film to be released in Dolby Vision format in Dolby Cinema.",
+    "cite": "P1",
+    "reason": "P1 directly states Tomorrowland 'was the first film to be released in Dolby Vision format in Dolby Cinema'"
+   },
+   {
+    "text": "Tomorrowland held its world premiere on May 9, 2015.",
+    "cite": "P1",
+    "reason": "P1 provides the premiere date, establishing the film's timeline relative to other Dolby Vision releases"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:ae6c9c22fd89b981fa302a5e": {
+  "nuggets": [
+   {
+    "text": "The Rebel Alliance established Echo Base on the planet Hoth.",
+    "cite": "P1",
+    "reason": "P1 directly states Echo Base was established by the Rebel Alliance on the frigid planet of Hoth"
+   },
+   {
+    "text": "Echo Base was the Rebel Alliance's secret headquarters during the Galactic Civil War following the Battle of Yavin.",
+    "cite": "P5",
+    "reason": "P5 states the Rebel Alliance established its secret headquarters on Hoth after the Battle of Yavin"
+   },
+   {
+    "text": "The Rebel Alliance base on Hoth appeared in Star Wars: Episode V The Empire Strikes Back.",
+    "cite": "P10",
+    "reason": "P10 directly connects Hoth to The Empire Strikes Back (1980)"
+   },
+   {
+    "text": "The Imperial fleet discovered the rebel base on the ice planet Hoth and launched an attack.",
+    "cite": "P17",
+    "reason": "P17 describes the plot of The Empire Strikes Back, confirming the rebel base was on Hoth"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:14bfbe8f6f674d4f4d067425": {
+  "nuggets": [
+   {
+    "text": "Ahsoka Tano was discovered by Jedi Master Plo Koon on her homeworld of Shili.",
+    "cite": "P1",
+    "reason": "P1 directly states Tano was discovered on Shili by Plo Koon"
+   },
+   {
+    "text": "Plo Koon brought Ahsoka Tano to the Jedi Temple on Coruscant to receive Jedi training.",
+    "cite": "P1",
+    "reason": "P1 directly states Koon brought her to the Jedi Temple"
+   },
+   {
+    "text": "Ahsoka Tano wields two white lightsabers.",
+    "cite": "P2",
+    "reason": "P2 directly states Tano used two white lightsabers as her personal weapons"
+   },
+   {
+    "text": "Plo Koon found a Force-sensitive infant Togruta named Ahsoka Tano during a mission to Shili and took her to the Temple for training.",
+    "cite": "P26",
+    "reason": "P26 explicitly describes Koon finding Tano on Shili and taking her to the Temple"
+   },
+   {
+    "text": "Ahsoka Tano herself stated it was Master Plo Koon who found her and brought her to the Temple.",
+    "cite": "P16",
+    "reason": "P16 contains a direct quote from Tano crediting Plo Koon"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:3b8dda7e3e696570d3617e97": {
+  "nuggets": [
+   {
+    "text": "Chirrut Îmwe repeated the mantra 'I am one with the Force, and the Force is with me' as he walked toward the master switch during the Battle of Scarif.",
+    "cite": "P10",
+    "reason": "P10 directly states he began repeating his mantra 'I am one with the Force, and the Force is with me' as he stepped out of the bunker"
+   },
+   {
+    "text": "Chirrut Îmwe continued repeating his mantra as he strode towards the console and activated the master switch.",
+    "cite": "P23",
+    "reason": "P23 describes him 'repeating his mantra' as he approached and activated the console"
+   },
+   {
+    "text": "Both Chirrut Îmwe and Baze Malbus spoke the Guardian's Mantra in their final moments during the Battle of Scarif.",
+    "cite": "P7",
+    "reason": "P7 explicitly states both spoke the Mantra in their final moments"
+   },
+   {
+    "text": "The Guardian's Mantra includes the phrase 'The Force is with me, and I am one with the Force'.",
+    "cite": "P7",
+    "reason": "P7 quotes the Guardian's Mantra which contains this phrase"
+   },
+   {
+    "text": "Chirrut Îmwe died during the Battle of Scarif after activating the master switch.",
+    "cite": "P5",
+    "reason": "P5 states Îmwe died during the Battle of Scarif after assisting in breaking into the Imperial archives"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:0b07bb52b38fffaf9a5602f1": {
+  "nuggets": [
+   {
+    "text": "Samuel L. Jackson played Mace Windu, a Jedi Master, in Star Wars: Episode III – Revenge of the Sith.",
+    "cite": "P10",
+    "reason": "directly states Jackson as Mace Windu, Jedi Master, in the film"
+   },
+   {
+    "text": "Samuel L. Jackson portrayed Nick Fury in the Marvel Cinematic Universe, including The Avengers.",
+    "cite": "P23",
+    "reason": "directly states Jackson portrays Nick Fury in twelve MCU films including The Avengers"
+   },
+   {
+    "text": "Samuel L. Jackson gained widespread recognition as the Jedi Mace Windu in the Star Wars prequel trilogy and as Nick Fury in 11 Marvel Cinematic Universe films.",
+    "cite": "P24",
+    "reason": "directly links Jackson to both Jedi role in Star Wars and MCU Nick Fury role"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:68d8783ad7036511d03d6ed0": {
+  "nuggets": [
+   {
+    "text": "Han Solo died on Starkiller Base",
+    "cite": "P2",
+    "reason": "P2 directly states Han Solo died at Starkiller Base after being impaled by Kylo Ren"
+   },
+   {
+    "text": "Starkiller Base was built into the ice planet Ilum",
+    "cite": "P4",
+    "reason": "P4 explicitly states Starkiller Base was built into the ice planet Ilum"
+   },
+   {
+    "text": "Han Solo was killed by Kylo Ren, who impaled him with a lightsaber on Starkiller Base",
+    "cite": "P8",
+    "reason": "P8 describes Ren igniting his lightsaber and impaling his father on Starkiller Base"
+   },
+   {
+    "text": "After its destruction, Starkiller Base (Ilum) collapsed into a star later nicknamed 'Solo' after Han Solo",
+    "cite": "P2",
+    "reason": "P2 states the planet imploded and exploded into a dwarf star nicknamed 'Solo'"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:060dfe08e4c099e3ebe2ad77": {
+  "nuggets": [
+   {
+    "text": "The first MCU Spider-Man film is titled 'Spider-Man: Homecoming' (2017)",
+    "cite": "P20",
+    "reason": "directly states the film title"
+   },
+   {
+    "text": "The second MCU Spider-Man film is titled 'Spider-Man: Far From Home' (2019)",
+    "cite": "P7",
+    "reason": "directly states the film title"
+   },
+   {
+    "text": "The third MCU Spider-Man film is titled 'Spider-Man: No Way Home' (2021)",
+    "cite": "P1",
+    "reason": "directly states the film title"
+   },
+   {
+    "text": "The naming convention of the three MCU Spider-Man films features 'home' in each title",
+    "cite": "P22",
+    "reason": "explicitly states the naming convention of featuring 'home' in the title"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:eb2232cac2a6fde118335b3c": {
+  "nuggets": [
+   {
+    "text": "Galen Erso affectionately referred to his daughter Jyn as 'Stardust'",
+    "cite": "P1",
+    "reason": "P1 directly states Galen 'affectionately referred to his daughter as Stardust'"
+   },
+   {
+    "text": "Jyn Erso is nicknamed 'Stardust'",
+    "cite": "P2",
+    "reason": "P2 explicitly lists Jyn Erso as being nicknamed 'Stardust' by her father"
+   },
+   {
+    "text": "The Death Star plans were codenamed 'Stardust' by Galen Erso",
+    "cite": "P29",
+    "reason": "P29 states the plans were 'codenamed Stardust by Galen Erso'"
+   },
+   {
+    "text": "Jyn recognized the Death Star plans file labeled 'Stardust' as the same nickname her father gave her",
+    "cite": "P27",
+    "reason": "P27 states Jyn stopped at 'Stardust' and 'realized that they must be the plans' because it was 'the same nickname her father gave her'"
+   },
+   {
+    "text": "The name 'Project Stardust' derived from Galen Erso calling his daughter Jyn 'stardust'",
+    "cite": "P13",
+    "reason": "P13 directly states the name was 'a result of a key scientist, Doctor Galen Walton Erso, who called his daughter Jyn stardust'"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:7753b018b3e212508b561036": {
+  "nuggets": [
+   {
+    "text": "The AT-AT stands for All Terrain Armored Transport",
+    "cite": "P1",
+    "reason": "P1 directly defines the acronym AT-AT as All Terrain Armored Transport"
+   },
+   {
+    "text": "The AT-AT was a four-legged combat walker used by the Galactic Empire",
+    "cite": "P1",
+    "reason": "P1 describes it as a four-legged combat walker of the Galactic Empire"
+   },
+   {
+    "text": "The Empire used AT-AT walkers to attack the rebel base on Hoth in The Empire Strikes Back",
+    "cite": "P23",
+    "reason": "P23 explicitly states the Empire launches a large-scale attack using AT-AT walkers against the rebel base"
+   },
+   {
+    "text": "AT-AT walkers were used by the Empire to attack the Rebel base on Hoth in The Empire Strikes Back",
+    "cite": "P6",
+    "reason": "P6 directly states AT-AT walkers were used by the Empire to attack the rebel base in The Empire Strikes Back"
+   },
+   {
+    "text": "The AT-AT was among the most feared and effective land vehicles in the Imperial Army",
+    "cite": "P7",
+    "reason": "P7 describes the AT-AT as arguably the most feared and effective land vehicle in the Imperial Army"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:1175bed5c8aaccde26eb9da2": {
+  "nuggets": [
+   {
+    "text": "Rogue One grossed $1.059 billion worldwide.",
+    "cite": "P12",
+    "reason": "Direct box office total for Rogue One"
+   },
+   {
+    "text": "Solo grossed $393.2 million worldwide, making it the first Star Wars film to be a commercial failure.",
+    "cite": "P10",
+    "reason": "Direct box office total and commercial failure label for Solo"
+   },
+   {
+    "text": "Solo lost the studio $76.9 million when factoring together all expenses and revenues.",
+    "cite": "P15",
+    "reason": "Solo was financially unprofitable"
+   },
+   {
+    "text": "Rogue One became the second-highest-grossing film of 2016.",
+    "cite": "P7",
+    "reason": "Rogue One's commercial ranking confirms its success"
+   }
+  ]
+ },
+ "claude-sonnet-4-6:b9bd8399eeceb1032d44e1c5": {
+  "nuggets": [
+   {
+    "text": "Rogue One is the most successful Star Wars spinoff movie",
+    "cite": "P13",
+    "reason": "P13 shows Rogue One grossed $1,058,684,742 worldwide, making it the highest-grossing spinoff compared to Solo at $393,151,347"
+   },
+   {
+    "text": "Donnie Yen portrayed Chirrut Îmwe in Rogue One: A Star Wars Story",
+    "cite": "P11",
+    "reason": "P11 directly states Donnie Yen portrayed Chirrut Îmwe in Rogue One"
+   },
+   {
+    "text": "Jiang Wen portrayed Baze Malbus in Rogue One",
+    "cite": "P6",
+    "reason": "P6 directly states Jiang co-starred in Rogue One portraying Baze Malbus"
+   }
+  ]
+ }
+}

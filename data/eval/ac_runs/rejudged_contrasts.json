@@ -1,0 +1,60 @@
+{
+ "baseline": "bitem_only_refined_sonnet_A_recovered",
+ "baseline_hmr": 0.9218,
+ "contrasts": {
+  "Opus at Stage 1": {
+   "run": "bitem_only_opus_A",
+   "hmr": 0.7746,
+   "delta": -0.1472,
+   "ci95": [
+    -0.3978,
+    -0.0172
+   ]
+  },
+  "mostly Haiku (Stage 3 Sonnet)": {
+   "run": "bitem_only_all_haiku_A",
+   "hmr": 0.7842,
+   "delta": -0.1376,
+   "ci95": [
+    -0.3488,
+    -0.0311
+   ]
+  },
+  "Haiku at Stage 1": {
+   "run": "bitem_only_s1_haiku_A",
+   "hmr": 0.8996,
+   "delta": -0.0222,
+   "ci95": [
+    -0.0911,
+    0.0304
+   ]
+  },
+  "Haiku at Stage 2": {
+   "run": "bitem_only_s2_haiku_A",
+   "hmr": 0.8987,
+   "delta": -0.0231,
+   "ci95": [
+    -0.142,
+    0.0539
+   ]
+  },
+  "Haiku at Stage 4": {
+   "run": "bitem_only_s4_haiku_A",
+   "hmr": 0.9239,
+   "delta": 0.0021,
+   "ci95": [
+    -0.1354,
+    0.0895
+   ]
+  },
+  "wider pool (AC-4 candidate)": {
+   "run": "tier1plus2_refined_sonnet_A",
+   "hmr": 0.937,
+   "delta": 0.0152,
+   "ci95": [
+    -0.0639,
+    0.1154
+   ]
+  }
+ }
+}

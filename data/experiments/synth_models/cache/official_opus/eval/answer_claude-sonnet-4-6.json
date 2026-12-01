@@ -1,0 +1,548 @@
+{
+ "4a383c46f219342120869c4e": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies Bor Gullet as the torturing device (a Mairan creature) used by Saw Gerrera, matching nuggets 1-3."
+ },
+ "744974c206333b41d1ab5ccc": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   4
+  ],
+  "reason": "The system answer 'Black Widow' matches the superhero name Natasha Romanoff / Black Widow that Scarlett Johansson portrays in the MCU, as confirmed by multiple nuggets."
+ },
+ "55394c3139255c7dca61b9f0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer exactly matches the wording of the Zeroth Law as stated in nugget [1]."
+ },
+ "fcd5a685b0ea54065338f9fd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   3,
+   5,
+   6
+  ],
+  "reason": "Roger Moore played James Bond in Moonraker (1979), whose climax takes place in outer space with a space station finale."
+ },
+ "e4679b5ca0a7403b5545a2f0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "reason": "The system answer '1' is correct, as multiple nuggets confirm Lazenby played Bond in only one film, On Her Majesty's Secret Service."
+ },
+ "75f8f918d6d739f23fe8151a": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   5
+  ],
+  "reason": "The system answer 'Soul Stone' matches the nuggets which confirm Scarlett Johansson's character Natasha Romanoff sacrificed herself to obtain the Soul Stone."
+ },
+ "4cffef92bcdccf9de80dd599": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Love Is All Around' matches the original song title confirmed by nuggets [1] and [2]."
+ },
+ "294fea8a97055d49e945a531": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "Ryan Reynolds played Green Lantern (2011) and Deadpool in the MCU (Deadpool & Wolverine, 2024), matching all nuggets."
+ },
+ "60f2ae5e8eadc8ad03378865": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer correctly identifies the National Gallery in London as the gallery where Mr. Bean works, matching nuggets 1 and 2."
+ },
+ "93c914faca54da2ec64a9140": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer correctly identifies Jeff Goldblum as the actor who plays the Wizard of Oz in Wicked (2024), which is confirmed by nuggets 1 and 2."
+ },
+ "2972734401019a8fb51a3c8a": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Zeniba is indeed the twin sister of Yubaba who looks exactly like her, confirming the system answer is correct."
+ },
+ "76b9b37b139ba5d168482eb3": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that Gareth suffers a fatal heart attack at Carrie and Hamish's wedding, matching the system answer exactly."
+ },
+ "ad7b32d86c0fe73187c7baff": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies Michael J. Fox as the actor who played Marlene McFly in Back to the Future Part II, as confirmed by multiple nuggets."
+ },
+ "a5ee2bc9831a3d2b818076bd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies Star Wars: The Last Jedi as the sequel trilogy film not directed by J.J. Abrams, as it was directed by Rian Johnson (nugget 1), and J.J. Abrams only served as executive producer on it (nugget 3)."
+ },
+ "a35c5a4d2f6bd5a33dee7499": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   4
+  ],
+  "reason": "Donnie Yen plays blind characters in both Rogue One (as Chirrut Îmwe) and John Wick: Chapter 4, matching the system answer exactly."
+ },
+ "95c0d5801cc4ae80cda82a61": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2,
+   6
+  ],
+  "reason": "Avengers: Infinity War was released on April 27, 2018, which is earlier than 1917's US release on December 25, 2019."
+ },
+ "1bd055766140b9318e2092fe": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "Nugget [3] explicitly states Zootopia's opening weekend ranked behind Avatar, and nugget [1] confirms Avatar's opening weekend gross, supporting that Avatar had a higher initial gross."
+ },
+ "ef77de33eebfb5fcaf294a8c": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "The nuggets list 6 films directed by Nolan between 2000 and 2010 (Memento, Insomnia, Batman Begins, The Prestige, The Dark Knight, Inception), so the correct answer is 6, not 5."
+ },
+ "a8d47682a8e56e79d1a381f1": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "The nuggets confirm at least 6 films (Pikanchi 2002, Ao no Honō 2003, Tekkon Kinkreet 2006, Letters from Iwo Jima 2006, Kiiroi Namida 2007, Ōoku 2010), but there may also be a Pikanchi sequel (Pikanchi Double, 2004) and possibly others not listed, making the exact count uncertain; the nuggets do not conclusively support exactly 7."
+ },
+ "20c0b02897a2fa59adbb44fe": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "The nuggets only confirm 5 movies (Here on Earth, Joy Ride, The Glass House, L'Idole, Max) from 2000-2002, which is insufficient to verify the system answer of 15 movies for the full 2000-2010 period."
+ },
+ "c7753d156be1ada3515be0c0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Natalie Portman was born in 1981, which is earlier than Leelee Sobieski's birth year of 1983."
+ },
+ "5cd8e8fac454fdc7862c6493": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   4
+  ],
+  "reason": "Katharine Hepburn won four Best Actress Oscars while Audrey Hepburn won only one, making Katharine Hepburn the correct answer."
+ },
+ "ede8b7bef7209d7e5aef2ab0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "Ingrid Bergman won two Best Actress Oscars while Grace Kelly won only one, confirming Bergman won more times."
+ },
+ "7074ca4f2f478ff48682441b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "Nuggets 1-3 confirm three films released between 2000-2010 (2003, 2006, 2007), and nugget 4 confirms the fourth film was in 2011, outside the range."
+ },
+ "a399d451dcc6753e5ca016f9": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   4
+  ],
+  "reason": "The system answer 'Joaquin Phoenix' exactly matches the actor identified in the nuggets as playing Commodus in Gladiator (2000)."
+ },
+ "238faed844f49a66d70e572f": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer correctly identifies fava beans (and a nice Chianti) as the foods Hannibal Lecter famously associates with eating the census taker's liver, matching nugget [1]."
+ },
+ "14cfd88424ee06d83f68df12": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Regal blue tang' exactly matches nugget [1] which states Dory is a regal blue tang, confirmed by nugget [2]."
+ },
+ "c745f72ee98f573c589f9abe": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "reason": "The system answer correctly identifies the poster of Raquel Welch as the object concealing Andy's escape tunnel, which is confirmed by multiple nuggets."
+ },
+ "2a3b9b5943e3de2f26a83c5c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "reason": "All nuggets confirm that Ian McKellen played both Magneto in the X-Men films and Gandalf in The Lord of the Rings trilogy, exactly matching the system answer."
+ },
+ "b9d1449d176fc7ffea5e799e": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3,
+   6
+  ],
+  "reason": "The system answer 'Humphrey Bogart' exactly matches the actor who portrayed Rick Blaine, the nightclub owner, in Casablanca (1942) as confirmed by nuggets 1, 3, and 6."
+ },
+ "66658256820e9d7d0417f7fc": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "All nuggets confirm Slumdog Millionaire won eight (8) Academy Awards, matching the system answer exactly."
+ },
+ "4b84ada678780f9e3b68758b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "Nugget [1] directly states Bill Paxton played Brock Lovett in Titanic, confirming the system answer."
+ },
+ "01323349677b05c26fe255df": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Two teams of seven players each means 14 total players on the field at the start of a Quidditch match."
+ },
+ "972194b0bb4d04fe305c7bef": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "reason": "Avatar was released in 2009 and Avengers: Endgame in 2019, which is exactly 10 years apart."
+ },
+ "86a9a0e416dee010ed91dd01": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that Lots-o'-Huggin' Bear's nickname is Lotso, matching the system answer exactly."
+ },
+ "fabfea10fd9d5f9fef2b57dd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer exactly matches the original slogan stated in nugget [1]."
+ },
+ "37931e7490ad11a7dfc4d876": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "Nuggets confirm Lasseter directed Toy Story (#1), A Bug's Life (#2), and Toy Story 2 (#3), which are exactly 3 of the first five Pixar films."
+ },
+ "2d3f220b54c62fe091d76baf": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that the secret no-return directive received by AUTO is named A113, matching the system answer exactly."
+ },
+ "632498a057c6d0fe3af5c91d": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer 'Lloyd Sherr' exactly matches nugget [1] which states Lloyd Sherr voices Fillmore in Cars 2."
+ },
+ "ef8238ab21bc867c4bdb1741": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies Castle in the Sky (Laputa: Castle in the Sky) as the first film produced/animated by Studio Ghibli, matching nuggets 1, 2, and 3."
+ },
+ "6a57054edf1ee5446320a167": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer 'Totoro' exactly matches nugget [1] which states Totoro makes a cameo appearance in Toy Story 3."
+ },
+ "a93a03415966af25764e368b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Nuggets [1] and [2] confirm that Spirited Away was the first animated film to win the Golden Bear at the Berlin International Film Festival."
+ },
+ "33c9ea00e65da2bd07a026dd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "All six nuggets confirm exactly five Studio Ghibli films directed by Hayao Miyazaki since 2000, matching the system answer of 5."
+ },
+ "6b4e21ac2faa1b7879106bd7": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "By end of August 2025, only four Avengers films had been released (2012, 2015, 2018, 2019), with Doomsday not yet out until 2026, matching the system answer of 4."
+ },
+ "783baed82aa85ef5b4e89b7c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] refers to 'the helicopters' (plural, implying more than one) that crashed in Scotland, and the system answer of three is consistent with the event described, as three helicopters were sent on that rescue mission."
+ },
+ "86d93683607966a10ade0a64": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2,
+   3,
+   4
+  ],
+  "reason": "Nuggets 2, 3, and 4 confirm that God's Eye first appeared in Furious 7, with nugget 4 explicitly noting it was 'nearly stolen in Furious 7' implying its first appearance was in that film."
+ },
+ "4f036164ea1e5f80f83e8d49": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Nuggets [1] and [2] confirm Justin Lin co-wrote F9 and Fast X, totaling exactly 2 mainline films as screenwriter."
+ },
+ "f0fed07c6df1d8716210752c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "F9 grossed approximately $726 million worldwide compared to Fast X's approximately $714 million, confirming F9 had the higher worldwide box office."
+ },
+ "ed32482286c61327ec275e20": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   4
+  ],
+  "reason": "The system answer 'Murphy Cooper' matches the full name implied by nuggets [1] and [4], which confirm her full first name is Murphy and her last name is Cooper."
+ },
+ "4396ff6d012cc3390e78760c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that Murphy Cooper's nickname is 'Murph', matching the system answer exactly."
+ },
+ "8bb9fd80ed17139de9c2f878": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "The nuggets do not specify Murph's age, and in the film Murph is approximately 10 years old when Cooper departs, but the system answer cannot be verified or contradicted by the provided nuggets alone—and notably, Murph's age is actually around 10, making the answer plausible but the nuggets provide no age information to confirm it."
+ },
+ "7d5dbf9352e93bdbdf9e136d": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "Oppenheimer (2023) is confirmed as Christopher Nolan's most recent completed film before The Odyssey (2026), which was not yet released by August 2025."
+ },
+ "128e99883564779103e25974": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly states that Tomorrowland was the first film released in Dolby Vision format in Dolby Cinema, matching the system answer exactly."
+ },
+ "26d284abfbe4aa545e02a8c5": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "All nuggets confirm that the Rebel Alliance established Echo Base on the planet Hoth, matching the system answer."
+ },
+ "34f90f35c51243fa20dd5a42": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "The system answer 'Jedi Master Plo Koon' exactly matches the entity identified in the nuggets as the one who discovered Ahsoka Tano (the Jedi who wields two white lightsabers) and brought her to the Jedi Temple."
+ },
+ "80bb9c47cb1297ff65fea8d8": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies the mantra Chirrut Îmwe repeated before dying, matching all three nuggets which confirm variations of 'I am one with the Force, and the Force is with me'."
+ },
+ "4ec9d25b30359912f01c9b96": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "Samuel L. Jackson played Jedi Master Mace Windu in Star Wars Episode III and Nick Fury in The Avengers (MCU), matching both conditions of the question."
+ },
+ "9446588e1ddefbe34b6ff974": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies both the common name 'Starkiller Base' and the actual planet name 'Ilum', matching nuggets 1, 2, and 3."
+ },
+ "0db59068c21fc16c3ac51502": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "All three MCU Spider-Man films (Homecoming, Far From Home, No Way Home) contain the word 'Home', confirming the system answer."
+ },
+ "f40ece839f9f1d0b4b2a3534": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "The system answer 'Stardust' exactly matches the nickname given to Jyn Erso by her father as confirmed by multiple nuggets."
+ },
+ "52abb77fda565d9f6cc38a4c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   7
+  ],
+  "reason": "The system answer 'AT-AT walkers' correctly identifies the giant vehicles used by the Empire to attack the rebel base, as confirmed by multiple nuggets describing AT-AT walkers as giant, heavily armored Imperial land vehicles."
+ },
+ "0da20406ff8d154c2abbc312": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "Rogue One grossed over $1 billion versus Solo's $393 million, and Solo was a commercial failure, clearly making Rogue One the more successful spinoff."
+ },
+ "7d56ca2478b548fdefd046c3": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2,
+   3
+  ],
+  "reason": "The system answer correctly identifies that Chirrut was killed by an explosion and Baze was killed by a C-25 fragmentation grenade, matching nuggets 2 and 3; the answer also correctly attributes both deaths to death troopers."
+ },
+ "e1f941c3a607b3cd0384ba84": {
+  "correct": false,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "The correct number of days between November 19, 1995 and June 11, 2019 is 8599, not 8605 as the system answered."
+ }
+}

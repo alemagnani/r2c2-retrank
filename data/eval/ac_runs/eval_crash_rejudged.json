@@ -1,0 +1,661 @@
+{
+ "n_distinct_inputs": 53,
+ "judge": "claude-sonnet-4-6",
+ "votes_per_input": 3,
+ "inputs": [
+  {
+   "topic": "0018",
+   "answer": "5",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "topic": "0018",
+   "answer": "5",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0018",
+   "answer": "5",
+   "correct": false,
+   "votes": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "5",
+   "correct": false,
+   "votes": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "6",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "7",
+   "correct": false,
+   "votes": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0019",
+   "answer": "8",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "15",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19 movies",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0020",
+   "answer": "19",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0024",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0025",
+   "answer": "",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0038",
+   "answer": "3",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0039",
+   "answer": "8605",
+   "correct": true,
+   "votes": "computed"
+  },
+  {
+   "topic": "0039",
+   "answer": "8605",
+   "correct": true,
+   "votes": "computed"
+  },
+  {
+   "topic": "0039",
+   "answer": "8605",
+   "correct": true,
+   "votes": "computed"
+  },
+  {
+   "topic": "0039",
+   "answer": "8636",
+   "correct": false,
+   "votes": "computed"
+  },
+  {
+   "topic": "0039",
+   "answer": "8636",
+   "correct": false,
+   "votes": "computed"
+  },
+  {
+   "topic": "0039",
+   "answer": "8766 days",
+   "correct": false,
+   "votes": "computed"
+  },
+  {
+   "topic": "0039",
+   "answer": "8766 days",
+   "correct": false,
+   "votes": "computed"
+  },
+  {
+   "topic": "0045",
+   "answer": "5 (Spirited Away, Howl's Moving Castle, Ponyo, The Wind Rises, and The Boy and the Heron)",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0045",
+   "answer": "5 (Spirited Away, Howl's Moving Castle, Ponyo, The Wind Rises, and The Boy and the Heron)",
+   "correct": true,
+   "votes": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "topic": "0049",
+   "answer": "2",
+   "correct": true,
+   "votes": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "topic": "0058",
+   "answer": "\"I am one with the Force, and the Force is with me\"",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Both Chirrut \u00cemwe (Donnie Yen) and Baze Malbus (Jiang Wen) were killed by Imperial death troopers during the Battle of Scarif in Rogue One.",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Han Solo (Harrison Ford) killed Liang Yang's character (a stormtrooper), and Darth Vader/the Empire's forces killed Baze Malbus (Jiang Wen) on Scarif in Rogue One",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Han Solo (Harrison Ford) killed Liang Yang's character (a stormtrooper), and Darth Vader/the Empire's forces killed Baze Malbus (Jiang Wen) on Scarif in Rogue One",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Han Solo (Harrison Ford)",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Han Solo (Harrison Ford)",
+   "correct": false,
+   "votes": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Tarkin (via the Death Star)",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "topic": "0065",
+   "answer": "Tarkin (via the Death Star)",
+   "correct": true,
+   "votes": [
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "runs": {
+  "bitem_only_all_haiku_A": {
+   "hmr_reported": 0.7924,
+   "hmr_rejudged": 0.7842,
+   "n_crashed": 3
+  },
+  "bitem_only_hybrid_SHSH_A": {
+   "hmr_reported": 0.7646,
+   "hmr_rejudged": 0.7396,
+   "n_crashed": 2
+  },
+  "bitem_only_opus_A": {
+   "hmr_reported": 0.7867,
+   "hmr_rejudged": 0.7746,
+   "n_crashed": 4
+  },
+  "bitem_only_refined_sonnet_A_recovered": {
+   "hmr_reported": 0.9218,
+   "hmr_rejudged": 0.9218,
+   "n_crashed": 1
+  },
+  "bitem_only_s1_haiku_A": {
+   "hmr_reported": 0.8361,
+   "hmr_rejudged": 0.8996,
+   "n_crashed": 4
+  },
+  "bitem_only_s2_haiku_A": {
+   "hmr_reported": 0.8987,
+   "hmr_rejudged": 0.8987,
+   "n_crashed": 1
+  },
+  "bitem_only_s4_haiku_A": {
+   "hmr_reported": 0.9132,
+   "hmr_rejudged": 0.9239,
+   "n_crashed": 1
+  },
+  "broad_A": {
+   "hmr_reported": 0.8263,
+   "hmr_rejudged": 0.9252,
+   "n_crashed": 2
+  },
+  "broad_B": {
+   "hmr_reported": 0.7111,
+   "hmr_rejudged": 0.8128,
+   "n_crashed": 2
+  },
+  "ensemble": {
+   "hmr_reported": 0.8572,
+   "hmr_rejudged": 0.8572,
+   "n_crashed": 1
+  },
+  "ensemble_top4": {
+   "hmr_reported": 0.8726,
+   "hmr_rejudged": 0.8726,
+   "n_crashed": 1
+  },
+  "ensemble_top5": {
+   "hmr_reported": 0.8568,
+   "hmr_rejudged": 0.8568,
+   "n_crashed": 1
+  },
+  "error404_only_broad_A": {
+   "hmr_reported": 0.7301,
+   "hmr_rejudged": 0.7746,
+   "n_crashed": 4
+  },
+  "error404_only_refined_sonnet_A": {
+   "hmr_reported": 0.6842,
+   "hmr_rejudged": 0.8347,
+   "n_crashed": 5
+  },
+  "per_topic_best": {
+   "hmr_reported": 0.8702,
+   "hmr_rejudged": 0.8702,
+   "n_crashed": 1
+  },
+  "per_topic_best_maxconf": {
+   "hmr_reported": 0.7755,
+   "hmr_rejudged": 0.7755,
+   "n_crashed": 1
+  },
+  "refined_ce_A": {
+   "hmr_reported": 0.8024,
+   "hmr_rejudged": 0.7911,
+   "n_crashed": 4
+  },
+  "refined_ce_B": {
+   "hmr_reported": 0.6133,
+   "hmr_rejudged": 0.6791,
+   "n_crashed": 4
+  },
+  "refined_lexical_A": {
+   "hmr_reported": 0.8332,
+   "hmr_rejudged": 0.9147,
+   "n_crashed": 3
+  },
+  "refined_lexical_B": {
+   "hmr_reported": 0.7436,
+   "hmr_rejudged": 0.8275,
+   "n_crashed": 3
+  },
+  "refined_sonnet_A": {
+   "hmr_reported": 0.9114,
+   "hmr_rejudged": 0.9221,
+   "n_crashed": 2
+  },
+  "refined_sonnet_B": {
+   "hmr_reported": 0.8515,
+   "hmr_rejudged": 0.9005,
+   "n_crashed": 3
+  },
+  "retrank_only_broad_A": {
+   "hmr_reported": 0.8583,
+   "hmr_rejudged": 0.8513,
+   "n_crashed": 1
+  },
+  "retrank_only_refined_sonnet_A": {
+   "hmr_reported": 0.8377,
+   "hmr_rejudged": 0.8445,
+   "n_crashed": 1
+  },
+  "retrank_plus_error404_broad_A": {
+   "hmr_reported": 0.9098,
+   "hmr_rejudged": 0.9098,
+   "n_crashed": 2
+  },
+  "retrank_plus_error404_refined_sonnet_A": {
+   "hmr_reported": 0.7377,
+   "hmr_rejudged": 0.7754,
+   "n_crashed": 2
+  },
+  "tier1plus2_broad_A": {
+   "hmr_reported": 0.8404,
+   "hmr_rejudged": 0.9054,
+   "n_crashed": 3
+  },
+  "tier1plus2_refined_sonnet_A": {
+   "hmr_reported": 0.8738,
+   "hmr_rejudged": 0.937,
+   "n_crashed": 3
+  },
+  "waterlooclarke_only_broad_A": {
+   "hmr_reported": 0.8326,
+   "hmr_rejudged": 0.8275,
+   "n_crashed": 3
+  },
+  "waterlooclarke_only_refined_sonnet_A": {
+   "hmr_reported": 0.8704,
+   "hmr_rejudged": 0.8704,
+   "n_crashed": 1
+  }
+ }
+}

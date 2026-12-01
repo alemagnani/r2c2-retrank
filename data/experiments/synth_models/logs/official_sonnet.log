@@ -1,0 +1,18 @@
+Refined 63/65 topics (rest passed-through due to Stage 1 refusal)
+Wrote refined pool to data/experiments/synth_models/pool_refined_official_sonnet.json
+  Topics with 0 nuggets (despite non-refusal): 0
+  New API calls: 63
+
+Full output: data/experiments/synth_models/stage3_official_sonnet.json
+
+Full output: data/experiments/synth_models/stage4_official_sonnet.json
+
+Full output: data/experiments/synth_models/stage5_official_sonnet.json
+    - 0025: empty answer string
+    - 0025: zero nuggets returned (precision will be 0)
+  Accuracy:               0.9385
+  R_O (overconfidence):   0.8500
+  R_U (underconfidence):  0.9549
+  HMR:                    0.8994
+  N questions:            65
+DONE official_sonnet

@@ -1,0 +1,42 @@
+{
+ "bae49cae01eb6d993602a513": {
+  "match_score": 2,
+  "reason": "Both answers identify the same entity, Bor Gullet (a Mairan creature), with Answer B simply adding detail about its thought-reading ability."
+ },
+ "641b8a79faed163ed9e5f003": {
+  "match_score": 0,
+  "reason": "Answer A counts 8 movies while Answer B counts 5, which are different numerical values."
+ },
+ "fda2c179cf7769903b0af826": {
+  "match_score": 2,
+  "reason": "Both answers reference the same foods (fava beans and Chianti) paired with the census taker's liver, with only minor phrasing differences."
+ },
+ "0af2b678c20512bdb5d9de8b": {
+  "match_score": 2,
+  "reason": "Both answers describe the same escape method: a tunnel hidden behind a poster of Raquel Welch, with only minor phrasing differences."
+ },
+ "8935c58f12434a6e449c2ac7": {
+  "match_score": 0,
+  "reason": "The two answers give different numerical values (8636 vs 8604 days), so they are not equivalent."
+ },
+ "2d1b1436d5f908d0fbc14943": {
+  "match_score": 2,
+  "reason": "Both answers refer to the same movie, Castle in the Sky (Laputa: Castle in the Sky), with only minor formatting differences."
+ },
+ "d55973ff781257acbc30f67a": {
+  "match_score": 0,
+  "reason": "Answer A says 2 films (F9 and Fast X), while Answer B says 1 film."
+ },
+ "80acd65ac809b6db24a4b27e": {
+  "match_score": 2,
+  "reason": "Both answers refer to the same character, Murphy Cooper; Answer A just adds the nickname 'Murph' as additional detail."
+ },
+ "09ebc8cf3b01cc736e05b50d": {
+  "match_score": 2,
+  "reason": "Both answers refer to the same location (Starkiller Base/Ilum), just with the two names in different order."
+ },
+ "07f84cb0e1d3d23941c660a5": {
+  "match_score": 2,
+  "reason": "Both answers identify the same vehicle, AT-AT walkers (All Terrain Armored Transport/Transports), with Answer B simply adding a descriptive detail about them being four-legged."
+ }
+}

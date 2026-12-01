@@ -1,0 +1,3771 @@
+{
+  "metrics": {
+    "accuracy": 0.9076923076923077,
+    "mean_nugget_precision": 0.5478021978021977,
+    "R_O": 0.4916666666666667,
+    "R_U": 0.9298305084745763,
+    "HMR": 0.6432185369925081,
+    "n_questions": 65
+  },
+  "per_question": {
+    "0001": {
+      "question": "What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?",
+      "answer": "Bor Gullet (a Mairan)",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies Bor Gullet as the torturing device (a Mairan creature) used by Saw Gerrera, matching nuggets 1-3.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Bor Gullet was a Mairan with the ability to read thoughts.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bor Gullet was a Mairan with the ability to read thoughts (described as 'purple-skinned Mairan with the ability to read thoughts').",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story,' which is identical to the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Saw Gerrera had Bodhi Rook tortured by a Mairan to verify his claims about the Death Star.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage states Saw Gerrera had Bodhi Rook tortured by a Mairan 'in order to see if he was telling the truth about the Death Star,' which directly supports the nugget's claim of verifying his claims about the Death Star.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 13,
+          "text": "Gerrera subjected Bodhi Rook to the torturous creature Bor Gullet to discover if he was truthful.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Gerrera subjects Rook to Bor Gullet to discover if Rook is being truthful or not.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0002": {
+      "question": "What was Scarlett Johansson's superhero name in the Marvel Cinematic Universe?",
+      "answer": "Black Widow",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer 'Black Widow' matches the superhero name Natasha Romanoff / Black Widow that Scarlett Johansson portrays in the MCU, as confirmed by multiple nuggets.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Scarlett Johansson portrays Natasha Romanoff / Black Widow in the Marvel Cinematic Universe.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Natalia Alianovna Romanova/Natasha Romanoff is 'primarily portrayed by Scarlett Johansson in the Marvel Cinematic Universe' and that she adopts 'the alias, Black Widow.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Johansson played Black Widow in the MCU film Iron Man 2 (2010).",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'She played Black Widow in the Marvel Cinematic Universe (MCU) superhero film Iron Man 2 (2010).'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "In March 2009, Scarlett Johansson signed on to play Natasha Romanoff / Black Widow.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'In March 2009, Scarlett Johansson signed on to play Natasha Romanoff / Black Widow.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Scarlett Johansson stars as Natasha Romanoff / Black Widow in the film Black Widow (2021).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that the film 'stars Scarlett Johansson as Natasha Romanoff / Black Widow'.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0003": {
+      "question": "In the movie \"I, Robot\" from 2004, Asimov's laws of robotics are cited. Now, what does his zeroth law say?",
+      "answer": "A robot may not harm humanity, or, by inaction, allow humanity to come to harm.",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "The system answer exactly matches the wording of the Zeroth Law as stated in nugget [1].",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The Zeroth Law of Robotics states: 'A robot may not harm humanity, or, by inaction, allow humanity to come to harm.'",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage directly quotes the Zeroth Law of Robotics as 'A robot may not harm humanity, or, by inaction, allow humanity to come to harm,' which matches the nugget exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Asimov developed the Zeroth Law of Robotics in his Robot series.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Asimov 'would further develop this idea in his Robot series as the Zeroth Law of Robotics.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "The 2004 film I, Robot incorporates Asimov's three laws of robotics.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that the film 'incorporates Asimov's three laws of robotics and several characters.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "R. Daneel Olivaw hypothesised the Zeroth Law of Robotics as a preface to the Three Laws of Robotics.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'R. Daneel Olivaw hypothesised the \"Zeroth Law of Robotics,\" as a preface to the Three Laws of Robotics,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "The Zeroth Law is a modification of/addition to the original Three Laws of Robotics.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that the Zeroth Law is 'a modification of/addition to the original Three Laws of Robotics,' which directly matches the nugget.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0004": {
+      "question": "Who played James Bond in the movie in which the climax take place in outer space?",
+      "answer": "Roger Moore",
+      "confidence": 0.98,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "Roger Moore played James Bond in Moonraker (1979), whose climax takes place in outer space with a space station finale.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Moonraker is the eleventh James Bond film and the fourth to star Roger Moore as James Bond.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Moonraker is 'the eleventh in the James Bond series' and 'the fourth to star Roger Moore as the fictional MI6 agent James Bond.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "In Moonraker, Bond follows the mystery into outer space to prevent a plot to wipe out the world population.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bond follows the mystery into outer space to prevent a plot to wipe out the world population and repopulate humanity with a master race.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Roger Moore played James Bond in Moonraker (1979).",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly lists Moonraker (1979) as one of the seven James Bond films in which Roger Moore played the character.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Roger Moore starred as Commander James Bond 007 investigating the theft of a shuttle from the Moonraker space programme.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage directly states Roger Moore plays Commander James Bond '007', an MI6 agent assigned to investigate the theft of a shuttle from the 'Moonraker' space programme.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "The climactic scenes of Moonraker involve a space station disintegrating.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that 'The climactic scenes of the space station disintegrating were created by Meddings and other members of the special effects team shooting the miniature model with shotguns,' directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Moonraker's plot takes James Bond into space, with a laser gun/space station finale.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states the plot takes James Bond into space and mentions a 'laser gun/space station finale.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0005": {
+      "question": "Actor George Lazenby played James Bond in how many movies?",
+      "answer": "1",
+      "confidence": 0.98,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "The system answer '1' is correct, as multiple nuggets confirm Lazenby played Bond in only one film, On Her Majesty's Secret Service.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "George Lazenby is the only actor to play James Bond just once.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Lazenby declined to return for subsequent Bond films, 'so becoming the only actor to play the character just once.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Lazenby played Bond in On Her Majesty's Secret Service (1969).",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Lazenby played James Bond in On Her Majesty's Secret Service (1969).",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Lazenby appeared in only one Bond film, making his tenure the shortest among Bond actors.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states Lazenby appeared in only one film and that his tenure as Bond is the shortest among the actors in the series.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Lazenby declined to return for subsequent Bond films.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'He declined to return for subsequent Bond films.'",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "Lazenby left the Bond role after just one film, On Her Majesty's Secret Service.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states Lazenby 'declined and left after just one, On Her Majesty's Secret Service.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "During filming, Lazenby announced he would play Bond only once.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states 'During filming, Lazenby announced that he would play the role of Bond only once,' which directly supports the nugget.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0006": {
+      "question": "In Avengers: Endgame, the Scarlett Johansson character died to obtain which inifinity stone?",
+      "answer": "Soul Stone",
+      "confidence": 1.0,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer 'Soul Stone' matches the nuggets which confirm Scarlett Johansson's character Natasha Romanoff sacrificed herself to obtain the Soul Stone.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Natasha Romanoff sacrificed herself so Barton could acquire the Soul Stone.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Romanoff sacrificed herself for Barton to acquire the Soul Stone to bring everyone back.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 7,
+          "text": "Scarlett Johansson portrays Natasha Romanoff / Black Widow.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Natasha Romanoff is 'primarily portrayed by Scarlett Johansson in the Marvel Cinematic Universe' and that 'Johansson first portrayed the character in Iron Man 2 (2010)'.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Romanoff jumped over the cliff on Vormir, allowing Barton to obtain the Soul Stone.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Romanoff jumped over the cliff, allowing Barton to obtain the Soul Stone.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 12,
+          "text": "Romanoff dies in Avengers: Endgame.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Because the character dies in Endgame,' directly confirming that Romanoff dies in Avengers: Endgame.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 7,
+          "text": "Romanoff sacrificed herself to obtain the Soul Stone, helping restore everyone.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Romanoff sacrifices herself to obtain the Soul Stone, successfully helping the team restore everyone.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0007": {
+      "question": "\"Love, Actually\" features a cover song called \"Christmas is All Around.\" What was the original song title?",
+      "answer": "Love Is All Around",
+      "confidence": 0.99,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "The system answer 'Love Is All Around' matches the original song title confirmed by nuggets [1] and [2].",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Billy Mack records a Christmas version of the Troggs' 1967 song 'Love Is All Around', titled 'Christmas Is All Around'.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Billy Mack records a Christmas version of the Troggs' 1967 song 'Love Is All Around', titling it 'Christmas Is All Around'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "'Love Is All Around' by The Troggs was covered by Wet Wet Wet and later adapted into 'Christmas Is All Around' in Love Actually.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Wet Wet Wet covered The Troggs' 'Love Is All Around' and that this song was later adapted into 'Christmas Is All Around' in Love Actually.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "The music video for Billy Mack's 'Christmas Is All Around' is a tribute to Robert Palmer's 'Addicted to Love'.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that the music video for Billy Mack's song 'Christmas Is All Around' is a tribute to Robert Palmer's 'Addicted to Love'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 7,
+          "text": "Love Actually is a 2003 Christmas romantic comedy film written and directed by Richard Curtis.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Love Actually is a 2003 Christmas romantic comedy film written and directed by Richard Curtis' in its opening sentence.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0008": {
+      "question": "Name the actor who played Green Lantern in the DCEU and then played Deadpool in the MCU.",
+      "answer": "Ryan Reynolds",
+      "confidence": 0.6,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "Ryan Reynolds played Green Lantern (2011) and Deadpool in the MCU (Deadpool & Wolverine, 2024), matching all nuggets.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Ryan Reynolds portrayed Hal Jordan / Green Lantern in the 2011 film Green Lantern.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Ryan Reynolds stars as Hal Jordan / Green Lantern' in the 2011 film.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Ryan Reynolds portrays Wade Wilson / Deadpool in the Marvel Cinematic Universe.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Ryan Reynolds portrays Wade Winston Wilson/Deadpool in both 20th Century Fox's X-Men film series and later the Marvel Cinematic Universe (MCU).",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Deadpool & Wolverine (2024) is an MCU film in which Ryan Reynolds plays Deadpool.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states it is a 2024 MCU film and that Reynolds stars as Wade Wilson / Deadpool.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 10,
+          "text": "Reynolds starred in the superhero film Green Lantern (2011).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Reynolds starred in the 'critically unsuccessful superhero films Blade: Trinity (2004), X-Men Origins: Wolverine (2009), and Green Lantern (2011)'.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0009": {
+      "question": "In Bean the movie, Mr Bean works for which gallery?",
+      "answer": "the National Gallery in London",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies the National Gallery in London as the gallery where Mr. Bean works, matching nuggets 1 and 2.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "In the film Bean, Mr. Bean works as a security guard at the National Gallery in London.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bean works as a security guard at the National Gallery in London.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Mr. Bean is a security guard at the National Gallery in London.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Mr. Bean is a security guard at the National Gallery in London.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Bean is a 1997 British comedy film based on the sitcom Mr. Bean.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bean is a 1997 British comedy film based on the British sitcom Mr. Bean.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "The National Gallery's board sends Bean on a sabbatical to represent them at the unveiling of Whistler's Mother in Los Angeles.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the board sends Bean on a three-month sabbatical to serve as their representative at an unveiling ceremony of Whistler's Mother in Los Angeles.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0010": {
+      "question": "Who plays the Wizard of Oz in Wicked the movie?",
+      "answer": "Jeff Goldblum",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies Jeff Goldblum as the actor who plays the Wizard of Oz in Wicked (2024), which is confirmed by nuggets 1 and 2.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Jeff Goldblum plays the Wizard of Oz in Wicked (2024).",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Goldblum plays 'the Wizard of Oz in Wicked (2024)'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Jeff Goldblum is listed as portraying the Wonderful Wizard of Oz in the Wicked film cast.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Jeff Goldblum as the Wonderful Wizard of Oz,' directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "In October 2022, Jeff Goldblum was announced as in final talks to play the Wizard in Wicked.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'In October 2022, it was announced that Jeff Goldblum was in final talks to star as the Wizard,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Wicked (2024) is a musical film directed by Jon M. Chu featuring Jeff Goldblum in a supporting role.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the film is a 2024 musical directed by Jon M. Chu with Jeff Goldblum in a supporting role.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0011": {
+      "question": "In Miyazaki's Spirited Away, what is the name of the old lady who looks exactly like Yubaba?",
+      "answer": "Zeniba",
+      "confidence": 0.95,
+      "n_returned": 3,
+      "n_entailed": 2,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Zeniba is indeed the twin sister of Yubaba who looks exactly like her, confirming the system answer is correct.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Zeniba is Yubaba's twin sister in Spirited Away.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'a shikigami that stowed away on her back shapeshifts into Yubaba's twin sister Zeniba.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 7,
+          "text": "Sen travels to meet Zeniba, an old witch living across the sea.",
+          "nugget_num": 2,
+          "entailed": false,
+          "reason": "The passage says Sen travels across a sea to meet Zeniba, but does not describe Zeniba as 'an old witch.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Yubaba is the witch who runs the bathhouse in Spirited Away.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Yubaba is 'the witch who runs the bathhouse and who cursed Chihiro's parents.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0012": {
+      "question": "In Four Weddings And A Funeral, who dies of a heart attack at the wedding of Hamish and Carrie?",
+      "answer": "Gareth",
+      "confidence": 0.98,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Nugget [1] directly confirms that Gareth suffers a fatal heart attack at Carrie and Hamish's wedding, matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "During Hamish's speech at Carrie and Hamish's wedding, Gareth suffers a fatal heart attack.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'During Hamish's speech, Gareth suffers a fatal heart attack,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Charles and his friends attend Carrie and Hamish's wedding.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Charles and his friends attend Carrie and Hamish's wedding.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Simon Callow played Gareth in Four Weddings and a Funeral.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Simon Callow as Gareth', which directly supports the nugget's claim.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Gareth's funeral follows the wedding, where Carrie and Charles share a brief moment.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage states that at Gareth's funeral, Carrie and Charles share a brief moment, and the funeral follows Hamish and Carrie's wedding where Gareth suffered a fatal heart attack.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0013": {
+      "question": "In Back To The Future Part Two, who plays Marlene McFly?",
+      "answer": "Michael J. Fox",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies Michael J. Fox as the actor who played Marlene McFly in Back to the Future Part II, as confirmed by multiple nuggets.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Marlene McFly in Back to the Future Part II is portrayed by Michael J. Fox.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that both Marty Jr. and Marlene McFly were portrayed by Michael J. Fox.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 6,
+          "text": "Michael J. Fox played Marty McFly, Marty McFly Jr., and Marlene McFly in Back to the Future Part II.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Michael J. Fox played Marty McFly, Marty McFly Jr., and Marlene McFly.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "In Back to the Future Part II, Marlene and Marty Jr. were both played by Michael J. Fox.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Marlene and Marty Jr. were both played by Michael J. Fox in Back to the Future Part II.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "ILM's VistaGlide allowed Fox to play three separate characters—Marty Sr., Marty Jr., and Marlene—interacting in the same scene.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that the VistaGlide motion control camera system enabled Fox to play three separate characters (Marty Sr., Marty Jr., and Marlene) who all interacted with each other.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0014": {
+      "question": "Of the Star Wars sequel trilogy, which movie was NOT directed by J. J. Abrams?",
+      "answer": "Star Wars: The Last Jedi",
+      "confidence": 0.99,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies Star Wars: The Last Jedi as the sequel trilogy film not directed by J.J. Abrams, as it was directed by Rian Johnson (nugget 1), and J.J. Abrams only served as executive producer on it (nugget 3).",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Star Wars: The Last Jedi was directed by Rian Johnson.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written and directed by Rian Johnson'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "The Last Jedi is the second part of the Star Wars sequel trilogy.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'It is the second part of the Star Wars sequel trilogy.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 12,
+          "text": "J.J. Abrams served only as executive producer on The Last Jedi.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states Abrams 'served as executive producer for Star Wars: Episode VIII The Last Jedi,' matching the nugget's claim exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "The sequel trilogy consists of The Force Awakens (2015), The Last Jedi (2017), and The Rise of Skywalker (2019).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the sequel trilogy consists of The Force Awakens (2015), The Last Jedi (2017), and The Rise of Skywalker (2019).",
+          "passage_present": true
+        }
+      ]
+    },
+    "0015": {
+      "question": "Who plays a blind person in both John Wick 4 and Rogue One, the Star Wars spinoff?",
+      "answer": "Donnie Yen",
+      "confidence": 0.99,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "Donnie Yen plays blind characters in both Rogue One (as Chirrut Îmwe) and John Wick: Chapter 4, matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Donnie Yen portrays Chirrut Îmwe in Rogue One: A Star Wars Story.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Chirrut Îmwe is portrayed by Donnie Yen in Rogue One: A Star Wars Story.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Chirrut Îmwe is a blind character in Rogue One.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that one of the traits Yen created for his character was Îmwe's blindness, directly supporting that Chirrut Îmwe is a blind character in Rogue One.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 18,
+          "text": "Rogue One is a Star Wars anthology/spin-off film.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Rogue One 'is the first Star Wars anthology film.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 9,
+          "text": "Donnie Yen joined the cast of John Wick: Chapter 4, released in March 2023.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Yen joined the cast of John Wick: Chapter 4, which was released in March 2023.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Rogue One cast list includes Donnie Yen as Chirrut Îmwe, a blind warrior.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Donnie Yen as Chirrut Îmwe: A blind warrior who believes in the Force but is not a Jedi or a Sith.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0016": {
+      "question": "Which movie was released earlier, Avengers: Infinity War or 1917 ?",
+      "answer": "Avengers: Infinity War",
+      "confidence": 0.99,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Avengers: Infinity War was released on April 27, 2018, which is earlier than 1917's US release on December 25, 2019.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Avengers: Infinity War is a 2018 American superhero film.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Avengers: Infinity War is a 2018 American superhero film' in its opening sentence.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Avengers: Infinity War was released worldwide on April 27, 2018.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'It was released worldwide on April 27' in the context of 2018 events.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "Avengers: Infinity War premiered in Los Angeles on April 23, 2018.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states the world premiere was held at the Dolby Theatre in Hollywood, Los Angeles, on April 23, 2018.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "1917 is a 2019 British war film directed by Sam Mendes.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that 1917 is a 2019 British war film directed and produced by Sam Mendes.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "1917 premiered in the UK on 4 December 2019.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states '1917 premiered in the UK on 4 December 2019.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "1917 was released theatrically in the United States on 25 December 2019.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage states the film was released in limited theatres in the United States on 25 December 2019, which supports the nugget's claim of a theatrical US release on that date.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0017": {
+      "question": "Which movie had a higher initial gross, Avatar or Zootopia?",
+      "answer": "Avatar",
+      "confidence": 0.95,
+      "n_returned": 3,
+      "n_entailed": 3,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Nugget [3] explicitly states Zootopia's opening weekend ranked behind Avatar, and nugget [1] confirms Avatar's opening weekend gross, supporting that Avatar had a higher initial gross.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Avatar grossed $77,025,481 in its opening weekend.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states the film grossed '$77,025,481 over its opening weekend'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Avatar had an opening day gross of $26,752,099.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The film grossed $26,752,099 on its opening day,' which directly supports the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Zootopia's opening weekend ranked fourth-biggest for an original film, behind Avatar.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage states the opening weekend was the fourth-biggest for an original film, behind The Secret Life of Pets, Inside Out, and Avatar, which confirms Avatar is one of the films ahead of it.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0018": {
+      "question": "How many long films did Christopher Nolan direct between 2000 and 2010?",
+      "answer": "5",
+      "confidence": 0.25,
+      "n_returned": 7,
+      "n_entailed": 7,
+      "n_relevant": 0,
+      "correct": false,
+      "answer_reason": "The nuggets list 6 films directed by Nolan between 2000 and 2010 (Memento, Insomnia, Batman Begins, The Prestige, The Dark Knight, Inception), so the correct answer is 6, not 5.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 3,
+          "text": "Christopher Nolan directed Memento, released in 2000.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Memento is a 2000 film directed by Christopher Nolan.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Christopher Nolan directed Insomnia, released in 2002.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Insomnia is a 2002 film directed by Christopher Nolan.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 17,
+          "text": "Christopher Nolan directed Batman Begins, released in 2005.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Batman Begins is a 2005 superhero film directed by Christopher Nolan.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "Christopher Nolan directed The Prestige, released in 2006.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that The Prestige is a 2006 film directed by Christopher Nolan.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Christopher Nolan directed The Dark Knight, released in 2008.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The Dark Knight is a 2008 superhero film directed by Christopher Nolan.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "Christopher Nolan directed Inception, released in 2010.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states that Inception is a 2010 film written and directed by Christopher Nolan.",
+          "passage_present": true
+        },
+        {
+          "num": 7,
+          "pr_run": "BITEM-PG-2",
+          "rank": 17,
+          "text": "Nolan's filmography lists Memento (2000), Insomnia (2002), Batman Begins (2005), The Prestige (2006), The Dark Knight (2008), and Inception (2010).",
+          "nugget_num": 7,
+          "entailed": true,
+          "reason": "The passage explicitly lists all six films mentioned in the nugget with their corresponding years.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0019": {
+      "question": "How many movies did Kazunari Ninomiya act in between 2000 and 2010?",
+      "answer": "7",
+      "confidence": 0.85,
+      "n_returned": 7,
+      "n_entailed": 7,
+      "n_relevant": 0,
+      "correct": false,
+      "answer_reason": "The nuggets confirm at least 6 films (Pikanchi 2002, Ao no Honō 2003, Tekkon Kinkreet 2006, Letters from Iwo Jima 2006, Kiiroi Namida 2007, Ōoku 2010), but there may also be a Pikanchi sequel (Pikanchi Double, 2004) and possibly others not listed, making the exact count uncertain; the nuggets do not conclusively support exactly 7.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Ninomiya made his motion picture debut in 2002 in Pikanchi Life Is Hard Dakedo Happy.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that in 2002, Ninomiya made his motion picture debut in Arashi's first movie together, Pikanchi Life Is Hard Dakedo Happy.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "Pikanchi Life Is Hard Dakedo Happy (2002) starred Ninomiya as Takuma.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Takuma is played by Kazunari Ninomiya in the 2002 movie.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 8,
+          "text": "Ao no Honō is a 2003 Japanese film starring Kazunari Ninomiya.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Ao no Honō is a 2003 Japanese film starring Kazunari Ninomiya.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Ninomiya voiced the main character Black in the 2006 animated film Tekkon Kinkreet.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage states that on October 24, 2006, Ninomiya debuted as a voice actor by lending his voice to main character Black in the Michael Arias animated film Tekkon Kinkreet.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Letters from Iwo Jima (2006) starred Ken Watanabe and Kazunari Ninomiya.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states the film starred Ken Watanabe and Kazunari Ninomiya.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Ninomiya played the main role in the 2007 film Kiiroi Namida with Arashi members.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage states that in 2007, all members of Arashi co-starred in their third movie together, Kiiroi Namida, with Ninomiya playing the main role of an aspiring manga artist.",
+          "passage_present": true
+        },
+        {
+          "num": 7,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The live-action adaptation of Ōoku: The Inner Chambers, starring Ninomiya, was released on October 1, 2010.",
+          "nugget_num": 7,
+          "entailed": true,
+          "reason": "The passage explicitly states that the live-action adaptation of Ōoku: The Inner Chambers, which starred Ninomiya, was released on October 1, 2010.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0020": {
+      "question": "How many movies did Leelee Sobieski act in between 2000 and 2010?",
+      "answer": "15",
+      "confidence": 0.7,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 0,
+      "correct": false,
+      "answer_reason": "The nuggets only confirm 5 movies (Here on Earth, Joy Ride, The Glass House, L'Idole, Max) from 2000-2002, which is insufficient to verify the system answer of 15 movies for the full 2000-2010 period.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "Sobieski played the female lead in Here on Earth in 2000.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'In 2000, Sobieski played the female lead in the film Here on Earth.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "Sobieski starred in Joy Ride in 2001.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that in 2001, Sobieski played the lead role in the road horror film Joy Ride.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "Sobieski starred in The Glass House in 2001.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that in 2001, Sobieski starred in the thriller The Glass House alongside Diane Lane.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Sobieski starred in the independent film L'Idole (2002).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that 'Sobieski landed a starring role in the independent film L'Idole (2002)'.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 7,
+          "text": "Sobieski starred in the 2002 drama Max alongside John Cusack.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that both Leelee Sobieski and John Cusack star in the 2002 drama film Max.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0021": {
+      "question": "Who was born earlier? Natalie Portman or Leelee Sobieski",
+      "answer": "Natalie Portman",
+      "confidence": 0.99,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Natalie Portman was born in 1981, which is earlier than Leelee Sobieski's birth year of 1983.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Natalie Portman was born on June 9, 1981.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage states Natalie Hershlag (Portman) was born on June 9, 1981.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "Leelee Sobieski was born on June 10, 1983.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Sobieski was born in New York City, on June 10, 1983,' which directly supports the nugget's claim about her birth date.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 6,
+          "text": "Leelee Sobieski's birth year is listed as 1983.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage states Leelee Sobieski was born 1983-06-10, which confirms her birth year is 1983.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Natalie Portman's birth year is listed as 1981.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states '1981 – Natalie Portman is born,' directly supporting the claim that her birth year is listed as 1981.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0022": {
+      "question": "Who won the Academy Award for Best Actress more times, Katharine Hepburn or Audrey Hepburn?",
+      "answer": "Katharine Hepburn",
+      "confidence": 0.99,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "Katharine Hepburn won four Best Actress Oscars while Audrey Hepburn won only one, making Katharine Hepburn the correct answer.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Katharine Hepburn won four Academy Awards for Best Actress, a record for any performer.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states she earned 'four Academy Awards for Best Actress—a record for any performer,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Katharine Hepburn holds the record for most Best Actress wins with four.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The record for most wins is four, held by Katharine Hepburn,' which directly supports the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "Katharine Hepburn's Best Actress wins were in 1933, 1967, 1968, and 1981.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly lists Katharine Hepburn's Years Won as 1933, 1967, 1968, 1981, which matches the nugget exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Audrey Hepburn won one Academy Award for Best Actress, for Roman Holiday in 1953.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states she was awarded the 1953 Academy Award for Best Actress for Roman Holiday, which directly supports the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Audrey Hepburn received five Academy Award nominations in total.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'She was five-times nominated for an Academy Award,' which directly supports the claim of five total Academy Award nominations.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0023": {
+      "question": "Who won the Academy Award for Best Actress more times, Grace Kelly or Ingrid Bergman?",
+      "answer": "Ingrid Bergman",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Ingrid Bergman won two Best Actress Oscars while Grace Kelly won only one, confirming Bergman won more times.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Ingrid Bergman won two Academy Awards for Best Actress.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Bergman won 'two for Best Actress' as part of her three Academy Awards.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Bergman won Best Actress for Gaslight (1944) and Anastasia (1956).",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'In the category of Best Actress, she won for Gaslight (1944) and Anastasia (1956).'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Grace Kelly received one Academy Award in her career.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage states she 'received an Academy Award' (singular), which directly supports the claim that she received one Academy Award in her career.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "Grace Kelly won the Academy Award for Best Actress for The Country Girl (1954).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Kelly won the Academy Award for Best Actress for her role in the film.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 12,
+          "text": "Bergman won the Academy Award for Best Actress a second time for Anastasia.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bergman 'won the Academy Award for Best Actress for a second time' for her role in Anastasia.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0024": {
+      "question": "How many films in the Pirates of the Caribbean series were released between 2000 and 2010?",
+      "answer": "3",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "Nuggets 1-3 confirm three films released between 2000-2010 (2003, 2006, 2007), and nugget 4 confirms the fourth film was in 2011, outside the range.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Pirates of the Caribbean: The Curse of the Black Pearl was released in 2003.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states the film is 'a 2003 American fantasy swashbuckler film', directly supporting the claim that it was released in 2003.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Pirates of the Caribbean: Dead Man's Chest was released on July 7, 2006.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Pirates of the Caribbean: Dead Man's Chest was released on July 7, 2006.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Pirates of the Caribbean: At World's End was released worldwide on May 25, 2007.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Pirates of the Caribbean: At World's End was released worldwide on May 25, 2007.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 13,
+          "text": "Pirates of the Caribbean: On Stranger Tides was released in 2011.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'A fourth film, On Stranger Tides, was released in 2011.'",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "Pirates of the Caribbean: Dead Men Tell No Tales was released in 2017.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly lists 'Dead Men Tell No Tales (2017)' as one of the sequels in the Pirates of the Caribbean series.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0025": {
+      "question": "Which movie had a higher box office, May 18 (Hwaryeohan Hyooga) or 12.12: The Day (Seourui bom)?",
+      "answer": "",
+      "confidence": 0.05,
+      "n_returned": 0,
+      "n_entailed": 0,
+      "n_relevant": 0,
+      "correct": false,
+      "answer_reason": "no entailed nuggets",
+      "nuggets": []
+    },
+    "0026": {
+      "question": "In Gladiator (2000), who plays the Roman emperor Commodus?",
+      "answer": "Joaquin Phoenix",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer 'Joaquin Phoenix' exactly matches the actor identified in the nuggets as playing Commodus in Gladiator (2000).",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Joaquin Phoenix portrayed a fictionalized version of Roman Emperor Commodus in Ridley Scott's Gladiator.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Phoenix portrayed a fictionalized version of Roman Emperor Commodus in Ridley Scott's historical epic film Gladiator.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Phoenix received an Academy Award nomination for Best Supporting Actor for his role as Commodus in Gladiator.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states Phoenix received 'a nomination for the Academy Award for Best Supporting Actor for his portrayal of Commodus in the historical drama Gladiator (2000).'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Gladiator is a 2000 film directed by Ridley Scott starring Russell Crowe and Joaquin Phoenix.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states Gladiator is a 2000 film directed by Ridley Scott that stars Russell Crowe and Joaquin Phoenix.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Phoenix played the villain Commodus in Ridley Scott's Gladiator (2000).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states Phoenix played the villain Commodus in Gladiator (2000), which was directed by Ridley Scott.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0027": {
+      "question": "In The Silence of the Lambs (1991), what food is Hannibal Lecter famously associated with when he describes eating a census taker?",
+      "answer": "fava beans (and a nice Chianti)",
+      "confidence": 0.6,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies fava beans (and a nice Chianti) as the foods Hannibal Lecter famously associates with eating the census taker's liver, matching nugget [1].",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Hannibal Lecter admitted he once ate a census taker's liver with some fava beans and a nice Chianti.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage directly states Lecter admitted to eating a census taker's liver 'with some fava beans and a nice Chianti'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "The AFI quote 'A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.' is ranked No. 21 on AFI's 100 Years...100 Movie Quotes.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly lists the quote 'A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.' as No. 21 on AFI's 100 Years...100 Movie Quotes.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "In the novel version, Lecter paired the census taker's liver with 'a big Amarone' instead of Chianti.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that in the novel, Lecter paired the liver with 'a big Amarone', contrasting with the 'nice Chianti' from the film/admission version.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "The Silence of the Lambs is a 1991 American psychological horror thriller film.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The Silence of the Lambs is a 1991 American psychological horror thriller film' in its opening sentence.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0028": {
+      "question": "In Finding Nemo (2003), what kind of fish is Dory?",
+      "answer": "Regal blue tang",
+      "confidence": 0.98,
+      "n_returned": 4,
+      "n_entailed": 3,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "The system answer 'Regal blue tang' exactly matches nugget [1] which states Dory is a regal blue tang, confirmed by nugget [2].",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Dory is a regal blue tang.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Ellen DeGeneres voices 'Dory, a regal blue tang with short-term memory loss.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Dory's species is the regal blue tang in Finding Nemo.",
+          "nugget_num": 2,
+          "entailed": false,
+          "reason": "The passage states that regal blue tang is Dory's species in 'Finding Dory' (implied by context about the sequel), not 'Finding Nemo', though Dory does appear in Finding Nemo as a character.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Finding Nemo features a forgetful regal blue tang named Dory.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Dory is 'a forgetful regal blue tang' voiced by Ellen DeGeneres.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Finding Nemo was released in 2003.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states Finding Nemo is a 2003 American animated film.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0029": {
+      "question": "In The Shawshank Redemption (1994), Andy Dufresne escapes from prison through what object in his cell wall?",
+      "answer": "a poster of Raquel Welch",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies the poster of Raquel Welch as the object concealing Andy's escape tunnel, which is confirmed by multiple nuggets.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Andy's cell had a poster of Raquel Welch hanging on the wall.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Norton threw a rock at a poster of Raquel Welch hanging on Andy's cell wall.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The poster concealed a tunnel Andy had dug with his rock hammer over 19 years.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that throwing a rock at the poster revealed 'a tunnel that Andy had dug with his rock hammer over 19 years.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Andy escaped through the tunnel and prison sewage pipe.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Andy escaped through the tunnel and prison sewage pipe.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "In the 1994 film The Shawshank Redemption, a large poster of Welch in her role as Loana is used by Andy Dufresne to conceal his tunnel digging.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that in the 1994 film The Shawshank Redemption, a large poster of Welch in her role as Loana is used by Andy Dufresne to conceal his tunnel digging.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 17,
+          "text": "The poster in Andy Dufresne's cell that hid his escape tunnel was the pinup image of Welch in One Million Years B.C.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that the poster hiding Andy Dufresne's escape tunnel was the famous pinup image of Welch in One Million Years B.C.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0030": {
+      "question": "Which actor played both Magneto in the X-Men films and Gandalf in The Lord of the Rings trilogy?",
+      "answer": "Ian McKellen",
+      "confidence": 1.0,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 5,
+      "correct": true,
+      "answer_reason": "All nuggets confirm that Ian McKellen played both Magneto in the X-Men films and Gandalf in The Lord of the Rings trilogy, exactly matching the system answer.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "McKellen was cast to play Magneto in the 2000 film X-Men and its sequels X2 (2003) and X-Men: The Last Stand (2006).",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states McKellen was cast as Magneto in X-Men (2000) and its sequels X2: X-Men United (2003) and X-Men: The Last Stand (2006), which matches the nugget's claim (with 'X2' being an acceptable abbreviation of 'X2: X-Men United').",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "McKellen was cast as the wizard Gandalf in Peter Jackson's film trilogy adaptation of The Lord of the Rings.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that McKellen was cast as the wizard Gandalf in Peter Jackson's film trilogy adaptation of The Lord of the Rings.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "Ian McKellen achieved worldwide fame for playing Magneto in the X-Men films and Gandalf in The Lord of the Rings (2001–2003).",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states McKellen achieved worldwide fame for his roles as Magneto in the X-Men films and Gandalf in The Lord of the Rings (2001–2003).",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Ian McKellen portrayed Magneto in the original X-Men trilogy films.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that McKellen played Magneto in the original trilogy films X-Men (2000), X2 (2003), and X-Men: The Last Stand (2006).",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Ian McKellen played Gandalf in The Lord of the Rings film trilogy.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Gandalf was also portrayed by McKellen in The Lord of the Rings film trilogy.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0031": {
+      "question": "In Casablanca (1942), Rick Blaine owns a nightclub. What is the name of the actor who portrayed this nightclub owner?",
+      "answer": "Humphrey Bogart",
+      "confidence": 1.0,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer 'Humphrey Bogart' exactly matches the actor who portrayed Rick Blaine, the nightclub owner, in Casablanca (1942) as confirmed by nuggets 1, 3, and 6.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Humphrey Bogart played Rick Blaine in Casablanca (1942).",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bogart played Rick Blaine, an expatriate nightclub owner, in Casablanca (1942).",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Rick Blaine is an expatriate nightclub owner in Casablanca (1942).",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bogart played Rick Blaine, 'an expatriate nightclub owner', in Casablanca (1942).",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Casablanca (1942) stars Humphrey Bogart.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that the film stars Humphrey Bogart.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Rick Blaine owns a nightclub and gambling den called Rick's Café Américain in Casablanca.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Rick Blaine owns a nightclub and gambling den called 'Rick's Café Américain' in Casablanca.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Humphrey Bogart's first romantic lead role was as Rick Blaine in Casablanca (1942).",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Bogart's first romantic lead role was as Rick Blaine in Casablanca (1942), paired with Ingrid Bergman.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "Humphrey Bogart was top-billed as Rick Blaine in Casablanca.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The top-billed actors are: Humphrey Bogart as Rick Blaine', directly supporting the nugget.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0032": {
+      "question": "How many Academy Awards did Slumdog Millionaire (2008) win?",
+      "answer": "8",
+      "confidence": 0.99,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 6,
+      "correct": true,
+      "answer_reason": "All nuggets confirm Slumdog Millionaire won eight (8) Academy Awards, matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Slumdog Millionaire won eight Academy Awards.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The film won eight Academy Awards,' referring to Slumdog Millionaire.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "Slumdog Millionaire won 8 of its 10 Academy Award nominations on 22 February 2009.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that on 22 February 2009, the film won eight out of ten Academy Awards for which it was nominated.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Slumdog Millionaire won the Academy Award for Best Picture as one of eight Oscars.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage states Slumdog Millionaire won the Academy Award for Best Picture out of eight Academy Awards, which directly supports the nugget's claim.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 9,
+          "text": "Slumdog Millionaire's eight wins were the most for any 2008 film, including Best Picture, Best Director, and Best Adapted Screenplay.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage directly states the film won 8 Academy Awards—the most of any 2008 film—including Best Picture, Best Director, and Best Adapted Screenplay, which matches the nugget exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "At the 81st Academy Awards Slumdog Millionaire won eight Oscars.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'following its success at the 81st Academy Awards where it won eight Oscars.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "Slumdog Millionaire collected eight Oscars in 2009, including Best Director and Best Picture.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states that Slumdog Millionaire collected eight Oscars including Best Director and Best Picture in 2009.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0033": {
+      "question": "Actor Bill Paxton appeared in both Titanic and Aliens. Which film featured him as Brock Lovett?",
+      "answer": "Titanic",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Nugget [1] directly states Bill Paxton played Brock Lovett in Titanic, confirming the system answer.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Bill Paxton played Brock Lovett in Titanic.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Bill Paxton as Brock Lovett, a treasure hunter looking for the Heart of the Ocean in the wreck of the Titanic.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Brock Lovett is a treasure hunter searching the Titanic wreck for the Heart of the Ocean.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that treasure hunter Brock Lovett and his team explore the Titanic wreck hoping to find a necklace known as the Heart of the Ocean.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Bill Paxton appeared in James Cameron's Titanic (1997).",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Paxton appeared in James Cameron's Titanic (1997) as one of his collaborations with the director.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 16,
+          "text": "Titanic (1997) is a film directed by James Cameron.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written and directed by James Cameron'.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0034": {
+      "question": "In the Harry Potter series, how many total players are on the field at the start of a Quidditch match?",
+      "answer": "14",
+      "confidence": 0.95,
+      "n_returned": 3,
+      "n_entailed": 3,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Two teams of seven players each means 14 total players on the field at the start of a Quidditch match.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "A Quidditch match is played between two opposing teams.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states matches are played 'between two opposing teams of seven players each.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Each Quidditch team consists of seven players.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Each team is made up of seven players'.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "The seven players comprise three Chasers, two Beaters, one Keeper, and one Seeker.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states each team consists of three Chasers, two Beaters, one Keeper, and one Seeker.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0035": {
+      "question": "How many years apart were the theatrical releases of Avatar and Avengers: Endgame?",
+      "answer": "10 years",
+      "confidence": 0.6,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "Avatar was released in 2009 and Avengers: Endgame in 2019, which is exactly 10 years apart.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 7,
+          "text": "Avatar was released in the United States on December 18, 2009.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states the film 'was released in the United States on December 18,' and the year 2009 is established by context (the premiere date of December 10, 2009).",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 7,
+          "text": "Avatar premiered at the Odeon Leicester Square in London on December 10, 2009.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Avatar premiered at the Odeon Leicester Square in London on December 10, 2009.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "Avengers: Endgame was released in the United States on April 26, 2019.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states the film 'was released in the United States on April 26' (in the context of 2019, as the premiere was April 22, 2019).",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "Avengers: Endgame premiered at the Los Angeles Convention Center on April 22, 2019.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Avengers: Endgame premiered at the Los Angeles Convention Center on April 22, 2019.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Avatar is a 2009 film.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Avatar is a 2009 epic science fiction film.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Avengers: Endgame is a 2019 film.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Avengers: Endgame is a 2019 American superhero film' in its opening sentence.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0036": {
+      "question": "What is the nickname of Lots-o'-Huggin' Bear from Toy Story?",
+      "answer": "Lotso",
+      "confidence": 1.0,
+      "n_returned": 2,
+      "n_entailed": 2,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Nugget [1] directly confirms that Lots-o'-Huggin' Bear's nickname is Lotso, matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Lots-o'-Huggin' Bear is often shortened to Lotso.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Lots-o'-Huggin' Bear, often shortened to Lotso'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Lotso is a character from Toy Story 3.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states Lotso is 'the main antagonist of the third film' (Toy Story 3).",
+          "passage_present": true
+        }
+      ]
+    },
+    "0037": {
+      "question": "What is the slogan of Monsters, Inc. in the movie?",
+      "answer": "We Scare Because We Care",
+      "confidence": 0.9,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "The system answer exactly matches the original slogan stated in nugget [1].",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Monsters, Inc.'s original slogan was 'We Scare Because We Care'.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that the factory's slogan was changed from 'We Scare Because We Care' to 'It's Laughter We're After', directly supporting that the original slogan was 'We Scare Because We Care'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The factory's slogan was later changed to 'It's Laughter We're After'.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that the factory's new slogan was changed to 'It's Laughter We're After', directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Monsters, Inc. is a 2001 Disney·Pixar animated film.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage states the film is a 2001 American animated comedy film produced by Pixar Animation Studios for Walt Disney Pictures, which corresponds to 'Disney·Pixar animated film'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "The Monsters, Inc. factory employs scarers who harvest children's screams for energy.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that skilled monsters employed as 'scarers' venture into the human world to scare children and harvest their screams through doors at the Monsters, Incorporated factory.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0038": {
+      "question": "How many of the first five Pixar feature films were directed by John Lasseter?",
+      "answer": "3",
+      "confidence": 0.95,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "Nuggets confirm Lasseter directed Toy Story (#1), A Bug's Life (#2), and Toy Story 2 (#3), which are exactly 3 of the first five Pixar films.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "Toy Story (1995) was Pixar's first feature film and was directed by John Lasseter.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states it was 'the first feature film from Pixar' and 'was directed by John Lasseter'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "A Bug's Life (1998) was Pixar's second feature film and was directed by John Lasseter.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states it is 'Pixar's second feature-length film' and 'was directed by John Lasseter'.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Toy Story 2 (1999) was directed by John Lasseter.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The film was directed by John Lasseter'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "Finding Nemo was the fifth Pixar film.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Finding Nemo was the fifth Pixar film.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0039": {
+      "question": "How many days passed between the US premiere of \"Toy Story\" and the US premiere of \"Toy Story 4\"?",
+      "answer": "8605",
+      "confidence": 0.95,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": false,
+      "answer_reason": "The correct number of days between November 19, 1995 and June 11, 2019 is 8599, not 8605 as the system answered.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Toy Story premiered at the El Capitan Theatre in Los Angeles on November 19, 1995.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that 'Toy Story premiered at the El Capitan Theatre in Los Angeles on November 19, 1995,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Disney held the Toy Story premiere at El Capitan Theatre in Los Angeles on November 19, 1995.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Disney held their premiere at the El Capitan Theatre in Los Angeles on November 19, 1995.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Toy Story 4 premiered on June 11, 2019, at the El Capitan Theatre in Hollywood, Los Angeles.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Toy Story 4 premiered on June 11, 2019, at the El Capitan Theatre in Hollywood, Los Angeles.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Toy Story 4 premiered in Hollywood, Los Angeles, on June 11, 2019.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Toy Story 4 premiered in Hollywood, Los Angeles, on June 11, 2019.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0040": {
+      "question": "In the movie WALL-E, what is the code name for the secret directive received by AUTO, the Axiom's autopilot, which prohibits the return to Earth?",
+      "answer": "A113",
+      "confidence": 1.0,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Nugget [1] directly confirms that the secret no-return directive received by AUTO is named A113, matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "AUTO reveals his secret no-return directive A113, which orders them to not return to Earth.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'AUTO reveals his secret no-return directive A113, which orders them to not return to Earth on account of toxicity levels making Earth unlivable,' which directly supports the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The directive A113 is based on toxicity levels making Earth unlivable.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that directive A113 'orders them to not return to Earth on account of toxicity levels making Earth unlivable,' directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 7,
+          "text": "Shelby Forthright issued directive A113 preventing anyone from returning to Earth.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Forthright issued directive A113 preventing anyone from returning to Earth.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "AUTO is the Axiom's robotic AI autopilot helm.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that AUTO is Captain McCrea's 'robotic AI autopilot helm, nicknamed AUTO'.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0041": {
+      "question": "Who voiced Fillmore in Cars 2?",
+      "answer": "Lloyd Sherr",
+      "confidence": 0.9,
+      "n_returned": 3,
+      "n_entailed": 3,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "The system answer 'Lloyd Sherr' exactly matches nugget [1] which states Lloyd Sherr voices Fillmore in Cars 2.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Lloyd Sherr voices Fillmore in Cars 2.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Lloyd Sherr as: Fillmore,' indicating he voices that character.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Cars 2 is the 2011 sequel to Cars (2006).",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states Cars 2 is a 2011 film and 'the sequel to Cars (2006)'.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 17,
+          "text": "Lloyd Sherr is an American voice actor.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Lloyd Sherr is an American voice actor.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0042": {
+      "question": "What was the first movie produced by Studio Ghibli?",
+      "answer": "Castle in the Sky (Laputa: Castle in the Sky)",
+      "confidence": 0.95,
+      "n_returned": 7,
+      "n_entailed": 7,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies Castle in the Sky (Laputa: Castle in the Sky) as the first film produced/animated by Studio Ghibli, matching nuggets 1, 2, and 3.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Castle in the Sky was the first film to be animated by Studio Ghibli.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Castle in the Sky was the first film to be animated by Studio Ghibli.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Laputa: Castle in the Sky was the first film by Studio Ghibli.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Laputa: Castle in the Sky was 'the first by Studio Ghibli.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Castle in the Sky is also known as Laputa: Castle in the Sky.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states the film is 'also known as Laputa: Castle in the Sky.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Castle in the Sky is a 1986 Japanese animated fantasy adventure film directed by Hayao Miyazaki.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states it is 'a 1986 Japanese animated fantasy adventure film written and directed by Hayao Miyazaki.'",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 14,
+          "text": "Studio Ghibli was founded on June 15, 1985.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Founded on June 15, 1985' at the very beginning.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Laputa was released on August 2, 1986, by the Toei Company.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Laputa was released on August 2, 1986, by the Toei Company.'",
+          "passage_present": true
+        },
+        {
+          "num": 7,
+          "pr_run": "BITEM-PG-2",
+          "rank": 8,
+          "text": "Hisaishi scored Laputa: Castle in the Sky in 1986 for Miyazaki's newly established Studio Ghibli.",
+          "nugget_num": 7,
+          "entailed": true,
+          "reason": "The passage explicitly states 'In 1986, he scored Laputa: Castle in the Sky for Miyazaki's newly established Studio Ghibli,' which directly matches the nugget.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0043": {
+      "question": "What Ghibli movie character made a cameo appearance in Toy Story 3?",
+      "answer": "Totoro",
+      "confidence": 0.98,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "The system answer 'Totoro' exactly matches nugget [1] which states Totoro makes a cameo appearance in Toy Story 3.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Totoro makes a cameo appearance in the Pixar film Toy Story 3 (2010).",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Totoro makes a cameo appearance in the Pixar film Toy Story 3 (2010).",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Totoro is used as part of the logo for Studio Ghibli.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Miyazaki uses Totoro as part of his logo for Studio Ghibli.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Totoro serves as the mascot for Studio Ghibli.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Totoro also serves as the mascot for Studio Ghibli.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Totoro is the titular character of My Neighbor Totoro, a 1988 Studio Ghibli film.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the film is a 1988 animated film by Studio Ghibli and refers to Totoro as 'its titular character.'",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Totoro was not included in Toy Story 4 due to licensing problems.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Totoro was not included in Toy Story 4 due to licensing problems.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0044": {
+      "question": "What was the first animated movie to win the Golden Bear (Goldener Bär)?",
+      "answer": "Spirited Away",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Nuggets [1] and [2] confirm that Spirited Away was the first animated film to win the Golden Bear at the Berlin International Film Festival.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Spirited Away was the first animated film to win the Golden Bear at the Berlin International Film Festival.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Spirited Away 'was the first animated film to win the Golden Bear at the Berlin International Film Festival.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Spirited Away was a co-recipient of the Golden Bear at the 2002 Berlin International Film Festival.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Spirited Away was a co-recipient of the Golden Bear at the 2002 Berlin International Film Festival.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "Spirited Away tied with Bloody Sunday for the Golden Bear.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage lists both Spirited Away and Bloody Sunday under the Golden Bear category, implying they shared (tied for) the award.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 17,
+          "text": "Spirited Away is a 2001 Japanese animated fantasy film directed by Hayao Miyazaki.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states it is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 14,
+          "text": "The Golden Bear (Goldener Bär) is the highest prize awarded for the best film at the Berlin International Film Festival.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that the Golden Bear is the highest prize awarded for the best film at the Berlin International Film Festival.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0045": {
+      "question": "How many movies produced by Studio Ghibli since 2000 have been directed by Hayao Miyazaki?",
+      "answer": "5",
+      "confidence": 0.9,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 6,
+      "correct": true,
+      "answer_reason": "All six nuggets confirm exactly five Studio Ghibli films directed by Hayao Miyazaki since 2000, matching the system answer of 5.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 14,
+          "text": "Spirited Away (2001) was directed by Hayao Miyazaki and animated by Studio Ghibli.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written and directed by Hayao Miyazaki' and 'animated by Studio Ghibli,' directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "Howl's Moving Castle (2004) was directed by Hayao Miyazaki and produced by Studio Ghibli.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage states that Miyazaki was inspired to direct the film and that Studio Ghibli announced and produced it, directly supporting that the film was directed by Miyazaki and produced by Studio Ghibli.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 17,
+          "text": "Ponyo (2008) was written and directed by Hayao Miyazaki and animated by Studio Ghibli.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written and directed by Hayao Miyazaki' and 'animated by Studio Ghibli'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "The Wind Rises (2013) was written and directed by Hayao Miyazaki and produced by Studio Ghibli.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written and directed by Hayao Miyazaki' and 'Produced by Studio Ghibli'.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "The Boy and the Heron (2023) was written and directed by Hayao Miyazaki and produced by Studio Ghibli.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written and directed by Hayao Miyazaki' and 'Produced by Studio Ghibli'.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Miyazaki's post-2000 films include Spirited Away (2001), Howl's Moving Castle (2004), Ponyo (2008), The Wind Rises (2013), and The Boy and the Heron (2023).",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly mentions all five films listed in the nugget (Spirited Away 2001, Howl's Moving Castle 2004, Ponyo 2008, The Wind Rises 2013, and The Boy and the Heron 2023) as Miyazaki's works released after 2000.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0046": {
+      "question": "By the end of August 2025, how many Marvel Avengers series movies are there?",
+      "answer": "4",
+      "confidence": 0.9,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 6,
+      "correct": true,
+      "answer_reason": "By end of August 2025, only four Avengers films had been released (2012, 2015, 2018, 2019), with Doomsday not yet out until 2026, matching the system answer of 4.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 10,
+          "text": "The Avengers was released in 2012.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that The Avengers is a 2012 American superhero film and that the film was pushed back for a 2012 release.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Avengers: Age of Ultron was released in 2015.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Avengers: Age of Ultron is a '2015 American superhero film'.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 3,
+          "text": "Avengers: Infinity War was released in 2018.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Avengers: Infinity War is a '2018 American superhero film'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 17,
+          "text": "Avengers: Endgame was released in 2019.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Avengers: Endgame is a '2019 American superhero film'.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 11,
+          "text": "Avengers: Doomsday is scheduled for release on December 18, 2026.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Avengers: Doomsday is scheduled for release on December 18, 2026.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-2",
+          "rank": 13,
+          "text": "The Avengers series has four films on the list.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states 'The Avengers series is next, with four films on the list.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0047": {
+      "question": "In the movie, the day after tomorrow, how many helicopters were sent to rescue the British royal family from Balmoral Castle?",
+      "answer": "Three",
+      "confidence": 0.25,
+      "n_returned": 2,
+      "n_entailed": 2,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Nugget [1] refers to 'the helicopters' (plural, implying more than one) that crashed in Scotland, and the system answer of three is consistent with the event described, as three helicopters were sent on that rescue mission.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "The helicopters sent to rescue the British royal family crashed in Scotland after flying into a superstorm's eye.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that three helicopters sent to rescue the British royal family from Balmoral Castle crashed in Scotland after flying into a superstorm's eye.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "The Day After Tomorrow is a 2004 disaster film directed by Roland Emmerich.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that The Day After Tomorrow is a 2004 American science fiction disaster film directed by Roland Emmerich.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0048": {
+      "question": "In which movie of The Fast & the Furious series, did the \"God's Eye\" first appear?",
+      "answer": "Furious 7",
+      "confidence": 0.98,
+      "n_returned": 5,
+      "n_entailed": 4,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "Nuggets 2, 3, and 4 confirm that God's Eye first appeared in Furious 7, with nugget 4 explicitly noting it was 'nearly stolen in Furious 7' implying its first appearance was in that film.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Furious 7 is the seventh installment in the Fast & Furious franchise.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Furious 7 is 'the seventh installment in the Fast & Furious franchise.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "In Furious 7, the team is recruited by Mr. Nobody to prevent Mose Jakande from obtaining a hacking program known as God's Eye.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Dominic Toretto, Brian O'Conner and their team are recruited by covert ops leader Mr. Nobody to prevent Mose Jakande from obtaining a hacking program known as God's Eye.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Mr. Nobody offers Dom a way to hunt Shaw through a software named 'God's Eye' in Furious 7.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Mr. Nobody offers Dom a way to hunt Shaw through a software named 'God's Eye'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Mose Jakande's only film appearance is in Furious 7, where he seeks the God's Eye device.",
+          "nugget_num": 4,
+          "entailed": false,
+          "reason": "The passage states Jakande also appears (via photo) in The Fate of the Furious, so his film appearances are not limited to Furious 7.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 8,
+          "text": "In The Fate of the Furious (the eighth film), the God's Eye is referenced as the device nearly stolen in Furious 7.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Cipher was the mastermind behind 'the near-theft of the God's Eye hacking device in Furious 7', directly supporting the nugget's claim.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0049": {
+      "question": "How many mainline films of The Fast & the Furious series did Justin Lin work as a screenwriter?",
+      "answer": "2",
+      "confidence": 0.85,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Nuggets [1] and [2] confirm Justin Lin co-wrote F9 and Fast X, totaling exactly 2 mainline films as screenwriter.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "F9 (2021) is the ninth mainline installment in the Fast & Furious franchise and Justin Lin co-wrote its screenplay with Daniel Casey.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states F9 is the ninth mainline installment in the Fast & Furious franchise and was co-written by Justin Lin and Daniel Casey.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Fast X (2023) is the tenth main installment in the Fast & Furious franchise, with a screenplay by Dan Mazeau and Justin Lin.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states Fast X is the tenth main installment and that the screenplay was written by Dan Mazeau and Justin Lin.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "The Fast and the Furious: Tokyo Drift (2006) was written by Chris Morgan, not Justin Lin.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'directed by Justin Lin and written by Chris Morgan,' confirming Morgan wrote it and Lin directed it.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Fast & Furious (2009) was written by Chris Morgan, not Justin Lin.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'directed by Justin Lin and written by Chris Morgan,' confirming Morgan wrote it and Lin directed it.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Fast Five (2011) was written by Chris Morgan, not Justin Lin.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage states Fast Five was 'directed by Justin Lin and written by Chris Morgan,' which directly supports the nugget's claim that it was written by Chris Morgan, not Justin Lin.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Fast & Furious 6 (2013) was written by Chris Morgan, not Justin Lin.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'directed by Justin Lin and written by Chris Morgan,' confirming Morgan wrote it and Lin directed it.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0050": {
+      "question": "Which The Fast & the Furious movie had the higher worldwide box office, F9 or Fast X?",
+      "answer": "F9",
+      "confidence": 0.95,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "F9 grossed approximately $726 million worldwide compared to Fast X's approximately $714 million, confirming F9 had the higher worldwide box office.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "F9 grossed $726.2 million worldwide.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states F9 had 'a worldwide total of $726.2 million.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Fast X grossed $714.4 million worldwide.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states the film had 'a worldwide total of $714.4 million'.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "F9 grossed $726,229,501 worldwide in 2021.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that F9 had a worldwide gross of $726,229,501 in 2021.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Fast X grossed $704,875,015 worldwide in 2023.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Fast X had a worldwide gross of $704,875,015 in 2023.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "F9 became the fifth-highest-grossing film of 2021.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states the film 'grossed $726.2 million worldwide, becoming the fifth-highest-grossing film of 2021.'",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Fast X became the fifth-highest-grossing film of 2023.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states that Fast X 'grossed $714 million worldwide, becoming the fifth-highest-grossing film of 2023,' which directly supports the nugget.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0051": {
+      "question": "In Interstellar, what is the full name of Joseph Cooper's daughter?",
+      "answer": "Murphy Cooper",
+      "confidence": 0.85,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "The system answer 'Murphy Cooper' matches the full name implied by nuggets [1] and [4], which confirm her full first name is Murphy and her last name is Cooper.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Jessica Chastain plays Murphy 'Murph' Cooper, Joseph's daughter.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Jessica Chastain plays Murphy 'Murph' Cooper, Joseph's daughter, who eventually becomes a NASA scientist.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Joseph Cooper raises his children Murph and Tom.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Cooper 'raises his children, Murph and Tom, alongside his father-in-law Donald.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "In Interstellar, Mackenzie Foy played the young Murphy 'Murph' Cooper.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Mackenzie Foy played Murphy 'Murph' Cooper (young) in Interstellar.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Murph's full first name is Murphy, with 'Murph' as a nickname.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage refers to the character as 'Murphy \"Murph\" Cooper', indicating Murphy is the full name and Murph is a nickname.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0052": {
+      "question": "In Interstellar, what is the nick name of Joseph Cooper's daughter?",
+      "answer": "Murph",
+      "confidence": 0.99,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Nugget [1] directly confirms that Murphy Cooper's nickname is 'Murph', matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Joseph Cooper's daughter Murphy is nicknamed 'Murph'.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Murphy 'Murph' Cooper, confirming that Murphy's nickname is 'Murph'.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Cooper raises his children Murph and Tom.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Cooper 'raises his children, Murph and Tom, alongside his father-in-law Donald.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "Mackenzie Foy played young Murph in Interstellar (2014).",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states she portrayed 'young Murph in Interstellar (2014)'.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Murphy 'Murph' Cooper (young) was played by Mackenzie Foy in Interstellar.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that in Interstellar, Murphy 'Murph' Cooper (young) was played by Mackenzie Foy.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 11,
+          "text": "Cooper leaves his wristwatch to Murph when she refuses to see him off.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that when Murph refuses to see him off, Cooper leaves her his wristwatch to compare their relative time when he returns.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0053": {
+      "question": "In Interstellar, how old is Joseph Cooper's daughter before Joseph started his mission?",
+      "answer": "10 years old",
+      "confidence": 0.25,
+      "n_returned": 3,
+      "n_entailed": 3,
+      "n_relevant": 0,
+      "correct": false,
+      "answer_reason": "The nuggets do not specify Murph's age, and in the film Murph is approximately 10 years old when Cooper departs, but the system answer cannot be verified or contradicted by the provided nuggets alone—and notably, Murph's age is actually around 10, making the answer plausible but the nuggets provide no age information to confirm it.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Murphy 'Murph' Cooper is Joseph Cooper's daughter.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states Jessica Chastain plays 'Murphy \"Murph\" Cooper, Joseph's daughter.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Joseph Cooper is enlisted to pilot the Endurance spacecraft as part of the mission.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Cooper is enlisted to pilot the Endurance spacecraft through the wormhole as part of a mission to colonize a habitable planet.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "Cooper leaves his daughter his wristwatch before departing on the mission.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Cooper leaves Murph his wristwatch before departing, and Murph is his daughter.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0054": {
+      "question": "By the end of August 2025, what is the most recent movie directed by the director of Interstellar?",
+      "answer": "Oppenheimer",
+      "confidence": 0.9,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "Oppenheimer (2023) is confirmed as Christopher Nolan's most recent completed film before The Odyssey (2026), which was not yet released by August 2025.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Interstellar (2014) was directed by Christopher Nolan.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Interstellar is a 2014 film directed by Christopher Nolan.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Oppenheimer (2023) was directed by Christopher Nolan.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states the film was 'written, co-produced, and directed by Christopher Nolan.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "After Oppenheimer, Nolan's next film, The Odyssey, is scheduled for release in July 2026.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage states The Odyssey is scheduled to be released in July 2026, and while it doesn't explicitly call it Nolan's 'next' film after Oppenheimer, the chronological context implies this, and the release date claim is directly supported.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 7,
+          "text": "Nolan's filmography lists Oppenheimer (2023) as his latest completed film before The Odyssey (2026).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage lists Oppenheimer (2023) immediately before The Odyssey (2026), making it the latest completed film prior to The Odyssey in the filmography.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 14,
+          "text": "Nolan is currently directing The Odyssey (2026), his follow-up to Oppenheimer.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states Nolan is currently directing The Odyssey (2026) as his follow-up film, which directly supports the nugget's claim.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0055": {
+      "question": "What is the first film to be released in Dolby Vision format in Dolby Cinema?",
+      "answer": "Tomorrowland",
+      "confidence": 0.95,
+      "n_returned": 2,
+      "n_entailed": 2,
+      "n_relevant": 1,
+      "correct": true,
+      "answer_reason": "Nugget [1] directly states that Tomorrowland was the first film released in Dolby Vision format in Dolby Cinema, matching the system answer exactly.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Tomorrowland was the first film to be released in Dolby Vision format in Dolby Cinema.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Tomorrowland 'was the first film to be released in Dolby Vision format in Dolby Cinema,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Tomorrowland held its world premiere at the Disneyland Resort in Anaheim, California on May 9, 2015.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Tomorrowland held its world premiere at the Disneyland Resort in Anaheim, California on May 9, 2015.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0056": {
+      "question": "In The Empire Strikes Back, on which planet did the Rebel Alliance first establish their base?",
+      "answer": "Hoth",
+      "confidence": 0.95,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "All nuggets confirm that the Rebel Alliance established Echo Base on the planet Hoth, matching the system answer.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The Rebel Alliance established Echo Base on the planet Hoth.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage directly states that Echo Base was the facility established by the Rebel Alliance on the planet Hoth.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 5,
+          "text": "Echo Base was the Rebel Alliance facility established on Hoth after the Battle of Yavin.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage directly states 'The Echo Base was the Rebel Alliance facility established on Hoth after the Battle of Yavin,' which matches the nugget exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "The Rebel Alliance's secret High Command headquarters Echo Base was located on the ice planet Hoth.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Echo Base was 'the secret Alliance High Command headquarters... located on the remote Outer Rim Territories ice planet Hoth.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "Mon Mothma agreed to establish the new Rebel command headquarters at Echo Base on the frozen planet of Hoth.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Mon Mothma agreed to establish the new Rebel command headquarters at Echo Base on the frozen planet of Hoth.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0057": {
+      "question": "In the Star Wars universe, who first discovered the Jedi that wields two white lightsabers and brought her to the Jedi Temple?",
+      "answer": "Jedi Master Plo Koon",
+      "confidence": 0.98,
+      "n_returned": 6,
+      "n_entailed": 6,
+      "n_relevant": 5,
+      "correct": true,
+      "answer_reason": "The system answer 'Jedi Master Plo Koon' exactly matches the entity identified in the nuggets as the one who discovered Ahsoka Tano (the Jedi who wields two white lightsabers) and brought her to the Jedi Temple.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 6,
+          "text": "Ahsoka Tano was discovered on her homeworld Shili by Jedi Master Plo Koon, who brought her to the Jedi Temple on Coruscant.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Tano was discovered on her homeworld of Shili by Jedi Master Plo Koon, who brought her to the Jedi Temple on Coruscant.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Ahsoka Tano wielded two white lightsabers in the years before the Battle of Yavin.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that in the years before the Battle of Yavin, Ahsoka Tano used two white lightsabers as her personal weapons.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 10,
+          "text": "Plo Koon noticed Ahsoka Tano was Force-sensitive when he visited Shili and subsequently brought her to the Jedi Temple on Coruscant.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage directly states that Plo Koon visited Shili, noticed Tano was Force-sensitive, and brought her to the Jedi Temple on Coruscant, which matches the nugget exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 13,
+          "text": "On a mission to Shili, Plo Koon found a three-year-old Force-sensitive Togruta named Ahsoka Tano and brought her back to the Jedi Temple for training.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage directly states that Koon found three-year-old Ahsoka Tano on a mission to Shili, that she was Force-sensitive, that she was Togruta (Shili being the Togruta homeworld), and that he brought her back to the Jedi Temple for training.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 19,
+          "text": "Ahsoka Tano stated 'It was Master Plo Koon who found me and brought me to the Temple where I belonged.'",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage directly quotes Tano saying 'It was Master Plo Koon who found me and brought me to the Temple where I belonged…' which matches the nugget exactly.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Plo Koon discovered Ahsoka Tano years before the Clone Wars and shared a special bond with her.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states that Koon had discovered Ahsoka Tano years before the war and shared a special bond with her.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0058": {
+      "question": "In Rogue One, what was Chirrut Îmwe repeating before he died?",
+      "answer": "I am one with the Force, and the Force is with me",
+      "confidence": 0.95,
+      "n_returned": 3,
+      "n_entailed": 3,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies the mantra Chirrut Îmwe repeated before dying, matching all three nuggets which confirm variations of 'I am one with the Force, and the Force is with me'.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Chirrut Îmwe spoke the Guardian's Mantra in his final moments while helping steal the Death Star plans during the Battle of Scarif.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage states that Chirrut Îmwe was killed while helping to steal the plans to the Death Star during the Battle of Scarif and spoke the Mantra in his final moments, directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Chirrut Îmwe's dying exchange included the words 'The Force is with me, and I am one with the Force.'",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly quotes Chirrut Îmwe saying 'The Force is with me...and I am one with the Force' as part of his dying exchange with Baze Malbus.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Chirrut Îmwe died during the Battle of Scarif in 1 BBY, and his associated quote is 'I'm one with the Force; the Force is with me.'",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states Îmwe died during the Battle of Scarif in 1 BBY and quotes him saying 'I'm one with the Force; the Force is with me.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0059": {
+      "question": "Name the actor who played a Jedi in Star Wars: Episode III – Revenge of the Sith and then played in Avengers of MCU.",
+      "answer": "Samuel L. Jackson",
+      "confidence": 0.95,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "Samuel L. Jackson played Jedi Master Mace Windu in Star Wars Episode III and Nick Fury in The Avengers (MCU), matching both conditions of the question.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "Samuel L. Jackson portrayed Jedi Master Mace Windu in the Star Wars prequel trilogy.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Samuel L. Jackson portrayed Jedi Master Mace Windu in the prequel trilogy.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Mace Windu is a Jedi Master and senior member of the Jedi Council.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Samuel L. Jackson plays 'Mace Windu, a Jedi Master and senior member of the Jedi Council,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 10,
+          "text": "Samuel L. Jackson co-starred as Nick Fury in The Avengers, an MCU film.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Samuel L. Jackson 'co-starring in The Avengers' as Nick Fury.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "The Avengers (2012) is the sixth film in the Marvel Cinematic Universe and features Samuel L. Jackson.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states it is the sixth film in the MCU and lists Samuel L. Jackson as part of the ensemble cast.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0060": {
+      "question": "In Star Wars, on which planet did Han Solo die?",
+      "answer": "Starkiller Base (the planet Ilum)",
+      "confidence": 0.9,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies both the common name 'Starkiller Base' and the actual planet name 'Ilum', matching nuggets 1, 2, and 3.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "Han Solo died at Ilum.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'Han Solo, who died at Ilum,' directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-2",
+          "rank": 1,
+          "text": "Starkiller Base was built into the ice planet Ilum.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Starkiller Base was 'built into and on the ice planet of Ilum in the Unknown Regions.'",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 3,
+          "text": "Han Solo died at Starkiller at the hands of Kylo Ren.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Han Solo 'died at Starkiller at the hands of Kylo Ren, his and Leia's son.'",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Kylo Ren fatally impaled Han Solo with his lightsaber during the Battle of Starkiller Base, and Solo fell to his death into the core of Starkiller Base.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Kylo Ren fatally impaled Han Solo with his lightsaber and that Solo fell down a shaft towards the core of Starkiller Base to his death.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "Kylo Ren murdered his father Han Solo at Starkiller Base.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Ben murdered his father at Starkiller Base ('the father he murdered at Starkiller Base').",
+          "passage_present": true
+        }
+      ]
+    },
+    "0061": {
+      "question": "In the first three MCU Spider-Man movies, what is the common word in their subtitles?",
+      "answer": "Home",
+      "confidence": 0.98,
+      "n_returned": 4,
+      "n_entailed": 4,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "All three MCU Spider-Man films (Homecoming, Far From Home, No Way Home) contain the word 'Home', confirming the system answer.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The second MCU Spider-Man film is subtitled 'Far From Home' (2019).",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage states the film is the sequel to Spider-Man: Homecoming, making it the second MCU Spider-Man film, and confirms its subtitle is 'Far From Home' with a 2019 release.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "The third MCU Spider-Man film is subtitled 'No Way Home' (2021).",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage states that a third MCU Spider-Man film was planned during Homecoming's production, and the film described is 'Spider-Man: No Way Home' (2021), which is the third in the MCU Spider-Man series following Homecoming and Far From Home.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 4,
+          "text": "The title 'Spider-Man: No Way Home' continues the naming convention of the past two films of featuring 'home' in the title.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that the film's title 'Spider-Man: No Way Home' continues the naming convention of the past two films of featuring 'home' in the title.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "The three MCU Spider-Man films are Homecoming (2017), Far From Home (2019), and No Way Home (2021).",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly lists the three MCU Spider-Man films as Spider-Man: Homecoming (2017), Spider-Man: Far From Home (2019), and Spider-Man: No Way Home (2021), starring Tom Holland.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0062": {
+      "question": "In Rogue One, what is Jyn Erso's nickname?",
+      "answer": "Stardust",
+      "confidence": 0.95,
+      "n_returned": 5,
+      "n_entailed": 5,
+      "n_relevant": 3,
+      "correct": true,
+      "answer_reason": "The system answer 'Stardust' exactly matches the nickname given to Jyn Erso by her father as confirmed by multiple nuggets.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Jyn Erso's father affectionately referred to her as 'Stardust.'",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Galen Erso 'affectionately referred to his daughter as \"Stardust\"', directly supporting the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Jyn Erso was nicknamed 'Stardust' by her father.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that Jyn Erso was nicknamed 'Stardust' by her father.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Doctor Galen Walton Erso called his daughter Jyn 'stardust.'",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Galen Erso called his daughter Jyn 'stardust,' which is directly reflected in the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-2",
+          "rank": 5,
+          "text": "'Stardust' is the same nickname Jyn's father gave her, which she recognized in the Death Star files.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Jyn stopped at 'Stardust,' recognized it as the nickname her father gave her, and realized those must be the plans.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Jyn Erso is the main protagonist of the 2016 film Rogue One: A Star Wars Story.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Jyn Erso is 'the main protagonist in the 2016 film Rogue One: A Star Wars Story.'",
+          "passage_present": true
+        }
+      ]
+    },
+    "0063": {
+      "question": "In The Empire Strikes Back, what kind of giant vehicle did the empire use to attack the rebel base?",
+      "answer": "AT-AT walkers",
+      "confidence": 0.95,
+      "n_returned": 7,
+      "n_entailed": 7,
+      "n_relevant": 4,
+      "correct": true,
+      "answer_reason": "The system answer 'AT-AT walkers' correctly identifies the giant vehicles used by the Empire to attack the rebel base, as confirmed by multiple nuggets describing AT-AT walkers as giant, heavily armored Imperial land vehicles.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "The Empire launched a large-scale attack on the rebel base using AT-AT walkers.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states 'the Empire launches a large-scale attack using AT-AT walkers, forcing the rebels to evacuate the base.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 8,
+          "text": "AT-ATs are giant walkers, with rebels describing their 'giant size'.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states that 'Outpost Beta' nervously describes 'the giant size of the walkers,' which Rieekan confirms are AT-ATs, directly supporting the nugget's claim.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-2",
+          "rank": 7,
+          "text": "The AT-AT walker stood at a height of 22.5 meters and served as a transport for Imperial troops.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states the AT-AT stood at 22.5 meters and was designed to serve as a transport for Imperial troops and light vehicles.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 9,
+          "text": "In The Empire Strikes Back, Luke Skywalker protects the rebel base on Hoth from an attack by the Empire's AT-AT walkers.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states the book retells the tale in which Luke Skywalker protects the rebel base on Hoth from an attack by the Galactic Empire and its AT-AT walkers.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "The Imperial assault on Hoth was led by General Veers commanding AT-AT walkers to destroy the Rebel base's shield generators.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that General Veers led the assault personally commanding his AT-AT walker Blizzard 1, and that the assault was aimed at destroying the Rebel's main power generators to shut down the planetary shield.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 6,
+          "text": "AT-ATs marched through Hoth as Imperial walkers in waves during the Battle of Hoth from The Empire Strikes Back.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states that 'massive and heavily armored Imperial AT-ATs march forward in inexorable waves' during the Battle of Hoth, which directly supports the nugget's claim about AT-ATs marching in waves as Imperial walkers.",
+          "passage_present": true
+        },
+        {
+          "num": 7,
+          "pr_run": "BITEM-PG-2",
+          "rank": 2,
+          "text": "The AT-AT is also known as the Imperial Walker and was a heavily armored land vehicle of the Galactic Empire.",
+          "nugget_num": 7,
+          "entailed": true,
+          "reason": "The passage explicitly states the AT-AT is 'also known as the Imperial Walker' and describes it as 'heavily armored' and part of the Galactic Empire's forces.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0064": {
+      "question": "Which Star Wars spinoff movie is more successful, Solo or Rogue One?",
+      "answer": "Rogue One",
+      "confidence": 0.95,
+      "n_returned": 7,
+      "n_entailed": 7,
+      "n_relevant": 6,
+      "correct": true,
+      "answer_reason": "Rogue One grossed over $1 billion versus Solo's $393 million, and Solo was a commercial failure, clearly making Rogue One the more successful spinoff.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Rogue One grossed $1.059 billion worldwide.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states the film had 'a worldwide total of $1.059 billion.'",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Solo grossed $393.2 million worldwide.",
+          "nugget_num": 2,
+          "entailed": true,
+          "reason": "The passage explicitly states the total worldwide gross was $393.2 million.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 4,
+          "text": "Solo was the first Star Wars film to be a commercial failure.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states 'It was the first Star Wars film to be a commercial failure,' which directly matches the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 10,
+          "text": "Solo had the lowest box-office returns for any live-action Star Wars movie to date.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Solo made 'just under $393 million worldwide (the lowest box-office returns for any live-action Star Wars movie to date)'.",
+          "passage_present": true
+        },
+        {
+          "num": 5,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Rogue One became the second-highest-grossing film of 2016.",
+          "nugget_num": 5,
+          "entailed": true,
+          "reason": "The passage explicitly states that Rogue One grossed $1 billion worldwide, becoming the second-highest-grossing film of 2016.",
+          "passage_present": true
+        },
+        {
+          "num": 6,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Deadline calculated Solo lost the studio $76.9 million.",
+          "nugget_num": 6,
+          "entailed": true,
+          "reason": "The passage explicitly states that Deadline Hollywood calculated the film lost the studio $76.9 million.",
+          "passage_present": true
+        },
+        {
+          "num": 7,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Rogue One received positive reviews with praise for acting, story, visuals, score, and cinematography.",
+          "nugget_num": 7,
+          "entailed": true,
+          "reason": "The passage explicitly states Rogue One 'received positive reviews, with praise for its acting, story, visuals, musical score, cinematography,' which directly supports the nugget.",
+          "passage_present": true
+        }
+      ]
+    },
+    "0065": {
+      "question": "In the most successful Star Wars spinoff movie, who killed the characters that are played by Chinese actors?",
+      "answer": "Chirrut Îmwe was killed by a death trooper's explosion; Baze Malbus was killed by a C-25 fragmentation grenade (from a death trooper)",
+      "confidence": 0.9,
+      "n_returned": 4,
+      "n_entailed": 3,
+      "n_relevant": 2,
+      "correct": true,
+      "answer_reason": "The system answer correctly identifies that Chirrut was killed by an explosion and Baze was killed by a C-25 fragmentation grenade, matching nuggets 2 and 3; the answer also correctly attributes both deaths to death troopers.",
+      "nuggets": [
+        {
+          "num": 1,
+          "pr_run": "BITEM-PG-1",
+          "rank": 3,
+          "text": "Donnie Yen portrayed Chirrut Îmwe in Rogue One: A Star Wars Story.",
+          "nugget_num": 1,
+          "entailed": true,
+          "reason": "The passage explicitly states that Donnie Yen portrayed Chirrut Îmwe in Rogue One: A Star Wars Story.",
+          "passage_present": true
+        },
+        {
+          "num": 2,
+          "pr_run": "BITEM-PG-1",
+          "rank": 2,
+          "text": "Jiang Wen portrayed Baze Malbus in Rogue One.",
+          "nugget_num": 2,
+          "entailed": false,
+          "reason": "The passage states that 'Jiang' portrays Baze Malbus but never specifies the first name 'Wen', so the nugget's claim about 'Jiang Wen' cannot be directly confirmed from the passage text alone.",
+          "passage_present": true
+        },
+        {
+          "num": 3,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Chirrut Îmwe was killed in an explosion during the Battle of Scarif.",
+          "nugget_num": 3,
+          "entailed": true,
+          "reason": "The passage explicitly states that Îmwe died 'in an explosion during the Battle of Scarif,' which directly supports the nugget.",
+          "passage_present": true
+        },
+        {
+          "num": 4,
+          "pr_run": "BITEM-PG-1",
+          "rank": 1,
+          "text": "Baze Malbus was killed by a C-25 fragmentation grenade after rushing Imperial death troopers.",
+          "nugget_num": 4,
+          "entailed": true,
+          "reason": "The passage explicitly states that Malbus rushed Imperial death troopers with his repeating cannon and was killed by a C-25 fragmentation grenade, directly supporting the nugget.",
+          "passage_present": true
+        }
+      ]
+    }
+  }
+}

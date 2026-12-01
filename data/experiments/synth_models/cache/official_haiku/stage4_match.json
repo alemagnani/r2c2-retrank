@@ -1,0 +1,22 @@
+{
+ "010a2f63156f85d92b46cb82": {
+  "match_score": 0,
+  "reason": "The answers state different numerical values (6 vs 5) for the same factual question."
+ },
+ "3add0cd049b485c579ccadf8": {
+  "match_score": 1,
+  "reason": "Both mention fava beans and Chianti, but Answer B includes liver while Answer A omits it, making them related but not fully equivalent."
+ },
+ "319891920dd873f25cd276b9": {
+  "match_score": 0,
+  "reason": "Answer A identifies the poster as the object through which Andy escapes, while Answer B identifies the tunnel; these are different objects (the poster conceals the tunnel but is not the escape route itself)."
+ },
+ "7dd42f0bfb8fc339ec8713af": {
+  "match_score": 2,
+  "reason": "Both answers state the same factual information: 14 total players in a Quidditch match, with identical numerical values despite minor formatting differences."
+ },
+ "c6accd1e4f2b44b75368d41c": {
+  "match_score": 0,
+  "reason": "The answers differ by 28 days (8766 vs 8738), representing different calculations of the time between the two film premieres."
+ }
+}

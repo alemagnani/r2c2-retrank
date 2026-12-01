@@ -1,7 +1,7 @@
 %% retrank @ NTCIR-19 R2C2 --- oral presentation
 %% SLOT: Wed 9 Dec 2026, 13:20-14:20 session, Room 2. retrank is 4th of 4 teams (~14:03).
 %% BUDGET: 12 min total = 10 min talk + 2 min Q&A.
-%% 14 main slides. Pacing target below is ~10:00. Timings are in the \note{} on each slide.
+%% 15 main slides. Pacing target below is ~10:00. Timings are in the \note{} on each slide.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{default}
 \usepackage[utf8]{inputenc}
@@ -75,7 +75,7 @@ We are grateful the task was designed this way.
 \vspace{0.6em}
 {\small Everything that follows runs on another team's retrieval.\par}
 \end{frame}
-\note{1:00. Say it plainly and with a smile: our phase 1 was a disaster, partly self-inflicted. Thank BITEM and the organisers for the pooling rule. This sets the tone for the rest: modest.}
+\note{0:50. Say it plainly and with a smile: our phase 1 was a disaster, partly self-inflicted. Thank BITEM and the organisers for the pooling rule. This sets the tone for the rest: modest.}
 
 %% ---------------------------------------------------------------- 1:00 -- 1:50
 \begin{frame}{How AC is scored: \HMR}
@@ -102,7 +102,7 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \end{column}
 \end{columns}
 \end{frame}
-\note{1:50. R_O is one minus the average confidence on wrong answers; R_U is the average confidence on right answers. Read the two lines, not the symbols.}
+\note{1:30. R_O is one minus the average confidence on wrong answers; R_U is the average confidence on right answers. Read the two lines, not the symbols.}
 
 %% ---------------------------------------------------------------- 1:50 -- 2:45
 \begin{frame}{Phase 2 pipeline: answer first, then verify}
@@ -126,7 +126,7 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \vspace{0.5em}
 {\large The \hl{verifier} decides when to refuse or cap; otherwise the model's confidence stands.}
 \end{frame}
-\note{2:45. Sonnet 4.6 at stages 1-4; the verifier's answer comparison is a Haiku call. Fifty-five seconds.}
+\note{2:15. Sonnet 4.6 at stages 1-4; the verifier's answer comparison is a Haiku call. Forty-five seconds.}
 
 %% ---------------------------------------------------------------- 2:45 -- 3:25
 \begin{frame}{How we chose the runs, and what they scored}
@@ -150,7 +150,7 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \vspace{0.4em}
 \par{\small Official scores, 64 topics, LLM-judged. Best \MNP{} 0.840.\par}
 \end{frame}
-\note{3:25. Forty seconds. Say the correction about tuning plainly.}
+\note{2:45. Thirty seconds. Say the correction about tuning plainly.}
 
 %% ---------------------------------------------------------------- 3:25 -- 4:05
 \begin{frame}{After the results, check 1: is \HMR{} driven by $\RO$?}
@@ -166,7 +166,7 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 Lesson: suppress confident errors; don't make correct answers more confident.
 \end{block}
 \end{frame}
-\note{4:05. This is the main finding. Say the lesson slowly.}
+\note{3:15. Thirty seconds. This is the main finding. Say the lesson slowly.}
 
 %% ---------------------------------------------------------------- 4:05 -- 5:15
 \begin{frame}{Check 2: what did our confidence rule actually do?}
@@ -196,7 +196,7 @@ Refuse, answers at 100 (= AC-1) & 0.97\\
 \vspace{0.6em}
 {\small At this accuracy, \HMR{} is decided by a handful of topics.\par}
 \end{frame}
-\note{5:15. Seventy seconds. This is the most important slide: say it straight. "We found this auditing our own outputs after the paper."}
+\note{4:15. Sixty seconds. This is the most important slide: say it straight. "We found this auditing our own outputs after the paper."}
 
 %% ---------------------------------------------------------------- 5:15 -- 6:00
 \begin{frame}{Check 3: can we trust our own judge?}
@@ -212,35 +212,85 @@ Refuse, answers at 100 (= AC-1) & 0.97\\
 \vspace{0.6em}
 {\small We treat the judge as a diagnostic, not as validated.\par}
 \end{frame}
-\note{6:00. Forty-five seconds. Lead with the weakness, not the 0.0004.}
+\note{4:50. Thirty-five seconds. Lead with the weakness, not the 0.0004.}
 
-%% ---------------------------------------------------------------- 6:00 -- 7:00
-\begin{frame}{Check 4: swapping Claude models}
-\vspace{0.1em}{\small Prompts unchanged from Sonnet; 65 topics, our judge. Evaluator failures were scored as
-wrong; the range shows them counted right or excluded.\par}
+%% ---------------------------------------------------------------- 5:25 -- 6:25
+\begin{frame}{New experiment: one model for the whole pipeline}
+\vspace{0.1em}{\small Haiku 4.5, Sonnet 4.6 or Opus 4.7 at \emph{every} LLM stage, verifier included; same prompts.
+Two question sets: the 64 official ones (BITEM's passages, our judge) and 246 \textbf{synthetic} ones
+with a known gold answer (our own index).\par}
 \vspace{0.4em}
 \centering\small
-\begin{tabular}{lccccc}
+\begin{tabular}{l@{\hspace{1.2em}}ccc@{\hspace{1.6em}}ccc}
 \toprule
-Configuration & Acc & $\RO$ & $\RU$ & \HMR & with failures fixed\\
+ & \multicolumn{3}{c}{Synthetic (246)} & \multicolumn{3}{c}{Official (64)}\\
+\cmidrule(r{1.4em}){2-4}\cmidrule{5-7}
+Model & Acc & AUC & errors at $\ge$0.9 & Acc & wrong & \HMR{} (AC-2 rule)\\
 \midrule
-Sonnet (submitted pipeline) & 0.938 & 0.95 & 0.976 & 0.963 & ---\\
-Opus at the candidate stage & 0.892 & \hl{0.68} & 0.936 & 0.787 & 0.71--0.72\\
-Mostly Haiku (stage 3 Sonnet) & 0.877 & \hl{0.71} & 0.900 & 0.792 & 0.76--0.78\\
-Haiku at the candidate only & 0.892 & 0.75 & 0.944 & 0.836 & 0.93--0.95\\
+Haiku  & 0.72 & 0.85 & 3 & 0.92 & 4 & 0.95\\
+Sonnet & \gd{0.80} & \gd{0.89} & \gd{2} & \gd{0.95} & 2 & \gd{0.96}\\
+Opus   & 0.78 & 0.85 & \hl{6} & 0.94 & 4 & \hl{0.78}\\
 \bottomrule
 \end{tabular}
 \vspace{0.5em}
 \begin{itemize}\setlength\itemsep{0.25em}
-  \item Both swaps lose mostly in $\RO$; Opus answers almost as well but is confidently wrong more often
-  \item Haiku at the candidate stage only: the drop mostly disappears once evaluator failures are fixed
-  \item Naive substitution, not a capability ranking: we did not re-tune prompts
+  \item The biggest model is not the most modest: Opus has the most confident errors on synthetic topics and the lowest official \HMR
+  \item Opus's verifier \emph{agreed} with 2 of its own 4 official errors; Haiku's and Sonnet's caught all of theirs
+  \item AUC: how well self-confidence ranks right above wrong answers. Synthetic labels: a Sonnet judge against the gold answer
 \end{itemize}
 \end{frame}
-\note{7:00. Sixty seconds. Our paper called it "all-Opus"; it was Opus at the candidate stage only. Say so.}
+\note{5:50. Sixty seconds. One model end to end, so no mixing. Point at the Opus row: more capable is not more modest. Prompts were written for Sonnet; this is naive substitution, say so if asked.}
 
-%% ---------------------------------------------------------------- 7:00 -- 7:45
-\begin{frame}{Check 5: the same rule on GPT, and with no LLM}
+%% ---------------------------------------------------------------- 6:25 -- 7:15
+\begin{frame}{Synthetic questions: a harder, richer test}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}\setlength\itemsep{0.5em}
+  \item 246 questions generated by Claude from corpus passages, gold answer known
+  \item Accuracy 0.72--0.80, vs 0.92--0.95 on the official set
+  \item Mostly retrieval: the gold answer appears in our pool for only \textbf{136 of 246}
+  \item Synthetic sets have \textbf{10--18 wrong answers} per model; the official set has \textbf{2--4}
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{block}{Accuracy, by whether the gold string is in the pool}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Model & in pool (136) & not found (110)\\
+\midrule
+Haiku & 0.90 & 0.51\\
+Sonnet & 0.99 & 0.56\\
+Opus & 0.96 & 0.57\\
+\bottomrule
+\end{tabular}\\[0.4em]
+{\footnotesize ``Not found'' is string matching;\\ some are paraphrases.}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.4em}
+\begin{itemize}
+  \item The verifier flags only \textbf{43--50\%} of synthetic errors; officially, 8 of 10
+\end{itemize}
+\end{frame}
+\note{6:35. Forty-five seconds. The point: the official set has so few errors that it barely tests a confidence rule; synthetic topics give five times as many errors to learn from.}
+
+%% ---------------------------------------------------------------- 7:15 -- 8:15
+\begin{frame}{What if we had calibrated on synthetic questions only?}
+\centering
+\includegraphics[width=0.84\textwidth]{../figures/fig_refusal_tradeoff.pdf}\\[-0.2em]
+\raggedright\small
+Each point is one of 42 confidence rules (thresholds, refuse or cap on disagreement).
+\begin{itemize}\setlength\itemsep{0.15em}
+  \item The rule picked on synthetic topics is \gd{as good on the official ones} as the best rule picked on them, for all three models
+  \item But that rule wins by \hl{refusing}: accuracy falls 0.92$\to$0.77 (Haiku), 0.95$\to$0.91 (Sonnet). A refusal counts as a wrong answer at 0.05, which \HMR{} barely penalises
+  \item Answering everything on raw confidence: \HMR{} 0.30--0.56 officially, 0.82--0.87 on synthetic
+\end{itemize}
+\end{frame}
+\note{7:35. Sixty seconds. Two messages: (1) synthetic data alone would have found our rule; (2) the metric lets you buy HMR with accuracy, so report both. Synthetic points form a smooth curve; official points jump because each error is 1/2 to 1/4 of R_O.}
+
+%% ---------------------------------------------------------------- 7:35 -- 8:10
+\begin{frame}{Check 4: the same rule on GPT, and with no LLM}
 \begin{columns}[T]
 \begin{column}{0.50\textwidth}
 \begin{block}{Same rule on three GPT models}
@@ -270,43 +320,25 @@ gpt-4.1-mini & 0.40$\to$0.90 & $+$0.50$^\ast$\\
 \end{column}
 \end{columns}
 \end{frame}
-\note{7:45. Forty-five seconds. This is the cleanest evidence that the rule helps. GPT judge scoring GPT answers can share family bias; say so if asked.}
-
-%% ---------------------------------------------------------------- 7:45 -- 8:25
-\begin{frame}{What else we tested after the fact}
-\footnotesize
-\begin{tabular}{p{0.40\textwidth}p{0.50\textwidth}}
-\toprule
-Hypothesis & What we found\\
-\midrule
-Nuggets first, then the answer? & Withdrawn: correctness was scored by word overlap, not a judge\\
-More passages help? & Probably not: 0.922$\to$0.874 under the same rule (suggestive)\\
-Re-rank the pool for the candidate? & $+0.085$, CI crosses zero (suggestive)\\
-Pick the pool per topic by verifier agreement? & Lowered \HMR: favours confidently wrong candidates\\
-Our layer on other teams' answers? & Withdrawn: label and cap came from the same call\\
-Variance-based uncertainty (MC-dropout, ensembles)? & Near chance (AUC 0.51--0.53); the point estimate carries the signal\\
-Is calibration only right on average? & Can't tell: answers sit at $\sim$0.98, refusals at 0.05, middle bins empty\\
-Did synthetic topics help? & Used for retrieval and the no-LLM arm only; easier than real topics (always answerable), a rich calibrator overfit them\\
-\bottomrule
-\end{tabular}
-\end{frame}
-\note{8:25. Forty seconds. Pick two rows.}
+\note{8:10. Thirty-five seconds. This is the cleanest evidence that the rule helps. GPT judge scoring GPT answers can share family bias; say so if asked.}
 
 %% ---------------------------------------------------------------- 8:25 -- 9:00
 \begin{frame}{Corrections to our paper}
 \vspace{0.1em}{\small Found by auditing our own code and outputs after the camera-ready; a corrected version is available.\par}
 \vspace{0.5em}
-\begin{itemize}\setlength\itemsep{0.35em}
+\begin{itemize}\setlength\itemsep{0.15em}
   \item Runs were chosen on the official questions with our own judge, not on synthetic topics
   \item AC-1/AC-2 refuse on disagreement; the paper described the cap rule
   \item ``All-Opus'' was Opus at the candidate stage only
-  \item Evaluator failures were scored as wrong answers in our ablations
+  \item Evaluator failures were scored as wrong answers in our ablations. Cause: on date and counting
+        questions the judge reasoned before its JSON. Fixed, ``more passages hurt'' disappears (0.937 vs 0.922)
+  \item Model-swap and pool ablations were compared across two confidence rules; same-rule deltas are smaller
   \item The transfer and nugget-first experiments are withdrawn (design flaws)
   \item The reliability diagram shows separation, not per-bin calibration
   \item The \MNP{} lead is not significant against two teams, not one
 \end{itemize}
 \end{frame}
-\note{9:00. Thirty-five seconds. Read the list once, without apology theatre.}
+\note{8:45. Thirty-five seconds. Read the list once, without apology theatre.}
 
 %% ---------------------------------------------------------------- 9:00 -- 9:40
 \begin{frame}{Open questions, for discussion}
@@ -319,10 +351,10 @@ Did synthetic topics help? & Used for retrieval and the no-LLM arm only; easier 
   \item The verifier shares the generator's model family. Would a cross-family verifier
         make agreement more informative?
   \item How should \HMR{} be reported when a run has only 2--7 wrong answers?
-  \item Would per-model prompt tuning close the Opus and Haiku gaps?
+  \item With 2--4 errors per run, should confidence rules be chosen on larger synthetic sets, and \HMR{} always be reported next to accuracy?
 \end{itemize}
 \end{frame}
-\note{9:40. Invite the room in. These are genuine open questions, not rhetorical ones.}
+\note{9:30. Invite the room in. These are genuine open questions, not rhetorical ones.}
 
 %% ---------------------------------------------------------------- 9:40 -- 10:00
 \begin{frame}{Thank you}
@@ -335,7 +367,7 @@ At high accuracy, \HMR{} is decided by a handful of topics --- \textbf{check wha
 \centering
 Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are built on.
 \end{frame}
-\note{10:00. Stop here.}
+\note{9:50. Stop here; ten seconds spare.}
 
 %% ============================ BACKUP ============================
 \appendix
@@ -364,6 +396,48 @@ WaterlooClarke-AC-1 (randomised Tukey HSD, $B{=}5000$). \HMR{} and accuracy not 
 {\small Self-evaluated; main configuration (AC-2's answers, highlighted) plus three development
 configurations. For the main one only two bins are occupied: refusals at 0.05 (all wrong), answers
 at $\sim$0.98 (all correct). This shows separation, not per-bin reliability.}
+\end{frame}
+
+\begin{frame}{Backup: swapping one stage (submission-time ablations)}
+\vspace{0.1em}{\small Prompts unchanged from Sonnet; 65 topics, our judge, all under the cap rule. Evaluator failures
+re-judged (3 votes; 0039 by computation). 95\% paired bootstrap CI.\par}
+\vspace{0.4em}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Configuration (cap 25/60) & \HMR{} as reported & re-judged & $\Delta$ vs Sonnet [CI]\\
+\midrule
+Sonnet throughout & 0.922 & 0.922 & ---\\
+Opus at the candidate stage & 0.787 & 0.775 & \hl{$-$0.15} [$-$0.40, $-$0.02]\\
+Mostly Haiku (stage 3 Sonnet) & 0.792 & 0.784 & \hl{$-$0.14} [$-$0.35, $-$0.03]\\
+Haiku at the candidate only & 0.836 & 0.900 & $-$0.02 [$-$0.09, $+$0.03]\\
+Wider pool (AC-4 candidate) & 0.874 & 0.937 & $+$0.02 [$-$0.06, $+$0.12]\\
+\bottomrule
+\end{tabular}
+\vspace{0.5em}
+\begin{itemize}\setlength\itemsep{0.25em}
+  \item Our paper compared these with 0.963, the main run under the \emph{refusal} rule: two rules mixed
+  \item Opus and mostly-Haiku still lose, mostly in $\RO$; one Haiku stage alone: no detectable change
+  \item Naive substitution, not a capability ranking: we did not re-tune prompts
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: what else we tested after the fact}
+\footnotesize
+\begin{tabular}{p{0.40\textwidth}p{0.50\textwidth}}
+\toprule
+Hypothesis & What we found\\
+\midrule
+Nuggets first, then the answer? & Withdrawn: correctness was scored by word overlap, not a judge\\
+More passages help? & No difference: 0.937 vs 0.922 once evaluator failures are fixed (we had reported a drop)\\
+Re-rank the pool for the candidate? & $+0.085$, CI crosses zero (suggestive)\\
+Pick the pool per topic by verifier agreement? & Lowered \HMR: favours confidently wrong candidates\\
+Our layer on other teams' answers? & Withdrawn: label and cap came from the same call\\
+Variance-based uncertainty (MC-dropout, ensembles)? & Near chance (AUC 0.51--0.53); the point estimate carries the signal\\
+Is calibration only right on average? & Can't tell: answers sit at $\sim$0.98, refusals at 0.05, middle bins empty\\
+Did synthetic topics help? & At submission, used for retrieval and the no-LLM arm only; see the new experiment\\
+\bottomrule
+\end{tabular}
 \end{frame}
 
 \begin{frame}{Backup: the exact confidence rules}

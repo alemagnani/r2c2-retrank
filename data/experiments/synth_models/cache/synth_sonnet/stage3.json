@@ -1,0 +1,2631 @@
+{
+ "8e214a66538a595801f99f53": {
+  "entailed": true,
+  "reason": "The passage states Diamond collaborated with Wilder on twelve films and mentions 'Joe and Jerry in Some Like It Hot' as an example, implying Diamond co-wrote that screenplay with Wilder."
+ },
+ "3375a5af8159ff159e034a00": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In total, Diamond and Wilder wrote the scripts for twelve films.'"
+ },
+ "f926aac3c6370dfeb4f5bd9f": {
+  "entailed": false,
+  "reason": "The passage says a critic found 'Ice Station Zebra' (not a later film) disappointing in its special effects, comparing them unfavorably to '2001: A Space Odyssey'; the nugget incorrectly characterizes the criticized film as 'a later science fiction film' relative to 2001."
+ },
+ "351415b195510887949cf07e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the critic compared the special effects unfavorably to the effects in 2001: A Space Odyssey."
+ },
+ "956542b708db03cbf93a43fb": {
+  "entailed": true,
+  "reason": "The passage directly states the critic called it 'a dull, stupid movie', which matches the nugget's claim about Ice Station Zebra."
+ },
+ "d2cca479b0e4a903d1587e54": {
+  "entailed": true,
+  "reason": "The passage explicitly states Donald McGill Marshman Jr.'s birth date as December 21, 1922."
+ },
+ "d7c451dd891f697d1126e7c1": {
+  "entailed": true,
+  "reason": "The passage explicitly states he was 'credited as D. M. Marshman'."
+ },
+ "1cc67a5109b5456308a9fb9b": {
+  "entailed": true,
+  "reason": "The passage directly states that Donald McGill Marshman Jr. was an American screenwriter known mainly for his contribution to the film script for Sunset Boulevard."
+ },
+ "cb144efde4b63302a505bdd9": {
+  "entailed": true,
+  "reason": "The passage states that the survivor of a fight to the death is to be crucified, and that Spartacus kills Antoninus to spare him this terrible fate, directly supporting the nugget."
+ },
+ "d00e0e441efe57a1627b4cd6": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The incident leaves Crassus worried about Spartacus' potential to live in legend as a...' which directly supports the nugget."
+ },
+ "05f4bbce34c50457e30dcc01": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Sins of Rome' is a 1953 historical drama film directed by Riccardo Freda and loosely based on the life story of Spartacus."
+ },
+ "f1411315e619653c48392b12": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Spartacus is a 1960 American epic historical drama film directed by Stanley Kubrick."
+ },
+ "5e46c7de8f2496f61d36d23b": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film stars Kirk Douglas in the title role as 'a slave and gladiator who leads a rebellion against Rome.'"
+ },
+ "0eec353c20994b7a669ff84b": {
+  "entailed": true,
+  "reason": "The passage directly quotes Publishers Weekly calling Rebello's account 'a meticulous account of On the Waterfront's bumpy path to the silver screen.'"
+ },
+ "4ff7632f440ea419b02ede91": {
+  "entailed": true,
+  "reason": "The passage directly quotes Publishers Weekly describing Rebello's account as tracing 'On the Waterfront's bumpy path to the silver screen.'"
+ },
+ "e551b197a3a8b290553cbf62": {
+  "entailed": false,
+  "reason": "The passage mentions Rebello's account of On the Waterfront but does not state the film's release year of 1954."
+ },
+ "01c2dbd1efeefa5e3d83549e": {
+  "entailed": true,
+  "reason": "The passage directly quotes Publishers Weekly referring to 'Journalist Rebello' in the review of the On the Waterfront book."
+ },
+ "a0dfbb7db30be4a83169f387": {
+  "entailed": true,
+  "reason": "The passage lists 'Twelve Angry Men' under Emmy Awards with the category 'Best Written Dramatic Material', directly supporting the nugget."
+ },
+ "ad095a0b10af2da0d68e2849": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Rose received an Emmy for his teleplay Twelve Angry Men.'"
+ },
+ "0b5b726b0447afc917af32b0": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a remake and that Humphrey Bogart stars as a gangster."
+ },
+ "fa31e4fdcffcc580448155c7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the film was remade in 1938 as Crime School with Humphrey Bogart taking over James Cagney's role."
+ },
+ "4ad1636a96075189f1b2a123": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Flaiano suggested La bella confusione (literally The Beautiful Confusion) as' a title, directly supporting the nugget."
+ },
+ "6d2a06366b9806a6ddaa7635": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Flaiano suggested La bella confusione (literally The Beautiful Confusion)' confirming the translation."
+ },
+ "cd1ebf26557f8c806a70e816": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Tombstone Rashomon is a 2017 Western film directed by Alex Cox'."
+ },
+ "20ddbe2f05c40ebf3c9116e9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film tells the story of the Gunfight at the O.K. Corral in Tombstone, Arizona Territory (abbreviated as 'Arizona Territo' in the passage, clearly truncated from 'Arizona Territory')."
+ },
+ "1a7f9783bee17a54ff3d12da": {
+  "entailed": false,
+  "reason": "The passage mentions Kurosawa and multiple realities/conflicting accounts but does not explicitly state the film is from 1950 or that it is titled 'Rashomon' in a way that confirms all three claims together."
+ },
+ "e3b29c0e1c14d3de849550ec": {
+  "entailed": false,
+  "reason": "The passage does not mention Kurosawa's Rashomon or any narrative structure implying multiple perspectives; it only states the film's title without explaining its reference."
+ },
+ "4f99b36bd28452ba59f43f9b": {
+  "entailed": true,
+  "reason": "The passage directly quotes Andersson saying 'My absolute favourite is Bicycle Thieves, the most humanistic and political film in history,' and he is identified as a film director."
+ },
+ "4cfbe1fdf500dc70e0e69f59": {
+  "entailed": true,
+  "reason": "The passage directly quotes Andersson calling Bicycle Thieves 'the most humanistic and political film in history,' which matches the nugget exactly."
+ },
+ "f7d9f8616ac04d5575c8a972": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the fourth and final issue was published by Dark Horse Comics on January 27, 1999."
+ },
+ "59552d26c7d2792e583ef789": {
+  "entailed": true,
+  "reason": "The passage states it was 'a four-issue series of comics published... by Dark Horse,' which directly supports the nugget's claim about Dark Horse Comics."
+ },
+ "eaed26e05e52dfc42fc39bac": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Leviathan was an Interdictor-class cruiser' in its opening sentence."
+ },
+ "6002191d2f9a15c34ea6641a": {
+  "entailed": true,
+  "reason": "The passage states that by the outbreak of the Jedi Civil War, the Leviathan 'had become the flagship,' directly supporting the nugget."
+ },
+ "22f5b89f3064cf9982c0bf2a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Darth Revan commanded the military forces of the Sith Empire from his flagship during the Jedi Civil War."
+ },
+ "a29bb18223a166615fd0eff0": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Leviathan - Dark Lord o[f the Sith Darth Revan's flagship / Flagship of the Sith Empire]', directly supporting the nugget's claim."
+ },
+ "18ef01884ac96895dedf0096": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Emerging from the tunnel called the \"meat grinder\" by the Stalker, they arrive at the entrance of their destination, the room,' which directly supports the nugget."
+ },
+ "6051206dae185f4b442efe77": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Emerging from the tunnel called the \"meat grinder\" by the Stalker', directly supporting the nugget."
+ },
+ "8d5ca3d2e5783e93c49c42b8": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'the Room's ability to grant one's deepest desire serves as a mirror into the soul,' directly supporting the nugget."
+ },
+ "aafb64ea72b28fb49c444b28": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Stalker is a 1979 Soviet science fiction film directed by Andrei Tarkovsky' in its opening sentence."
+ },
+ "f67c59dbeee2e550106c35e1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Inch'Allah, along with Incendies (2010), Monsieur Lazhar (2011) and War Witch (2012), represent a break in the Cinema of Quebec from focus on local history to global concerns."
+ },
+ "eff6d851e646b1ded6216501": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Inch'Allah (2012) among the four films representing a shift in Quebec cinema toward global concerns."
+ },
+ "5f622d583ab516b4c04df117": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Incendies (2010) as one of the four films representing the shift in Quebec cinema toward global concerns."
+ },
+ "6057c405ab4e30cf6f2a301a": {
+  "entailed": true,
+  "reason": "The passage explicitly lists War Witch (2012) among the four films cited as representing the shift from local to global concerns in Quebec cinema."
+ },
+ "a45091edb13b170c1f6be585": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Princess Mononoke' as the recipient of the Special Award at the 40th Blue Ribbon Awards."
+ },
+ "4ba44c26857c569013f46999": {
+  "entailed": true,
+  "reason": "The passage references '1997 anime films' and '1997 films' categories, and mentions Miyazaki in connection with Princess Mononoke, supporting that it is a 1997 film directed by Miyazaki."
+ },
+ "bbee42876ecc78bfbcf0caeb": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Grave of the Fireflies (1988)' as an example of an arthouse animated film in its examples section."
+ },
+ "3a11db18498cbf51bdc69176": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Arthouse animation is a combination of art film and animated film' as its opening sentence."
+ },
+ "4db993e9eabcabd28cd2861a": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a 1988 Japanese animated film directed by Katsuhiro Otomo, which directly supports the nugget."
+ },
+ "d16ba35cf1cd03ff5c912106": {
+  "entailed": false,
+  "reason": "The passage lists Grave of the Fireflies (1988) but does not list Akira (1988) as an arthouse animated film; it only mentions Akira in a reference to a Washington Post article about Japanese anime."
+ },
+ "3c224aa68640aafd5ff78cce": {
+  "entailed": true,
+  "reason": "The passage lists Amarcord as an Italian-language submission to the 47th Academy Awards for Best Foreign Language Film, directly supporting the nugget."
+ },
+ "934ac009af60409178165e24": {
+  "entailed": true,
+  "reason": "The passage lists both 'The Fossil' (化石) as a Japanese entry and 'Amarcord' as an Italian entry in the same list of submissions to the 47th Academy Awards for Best Foreign Language Film."
+ },
+ "3cd296e475f4e2493f5fc7e1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'The Fossil' (化石) is a Japanese film directed by Masaki Kobayashi."
+ },
+ "1894adfa4ac6eb950340238b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Tangled spawned a franchise consisting of 'a short film, Tangled Ever After, that was released in 2012'."
+ },
+ "7d5ca478772914dbc8e24543": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Short film Tangled Ever After is a short sequel released in 2012,' confirming it is a short sequel to Tangled."
+ },
+ "db5aa3bde78bd658e69fd2fa": {
+  "entailed": true,
+  "reason": "The passage mentions a '2012 short film' associated with Tangled featuring Eugene Fitzherbert/Flynn Rider, which corresponds to 'Tangled Ever After' as stated in the nugget."
+ },
+ "9acb4820e1cec6018177762d": {
+  "entailed": true,
+  "reason": "The passage explicitly states Tangled is a 2010 American animated musical adventure fantasy comedy film produced by Walt Disney Animation Studios."
+ },
+ "18c0eff5fd2334fd68015d28": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Wreck-It Ralph appears in the 2019 video game Kingdom Hearts III as a Link.'"
+ },
+ "66f4ea37cd25421340e9884d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that when summoned in Kingdom Hearts III, Ralph will place explosive blocks and destroy them."
+ },
+ "11a44d60aba1d3fc307d8e6f": {
+  "entailed": true,
+  "reason": "The passage references 'Wreck-It Ralph (2012)' as part of the Disney animated film franchise, implying the character originates from the 2012 Disney film of the same name."
+ },
+ "c4031ba81eb25f7a4b7c0d0b": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Kingdom Hearts III, a 2019 video game'."
+ },
+ "4aedea9577d34aedd5f2f9ad": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Lightyear is a 2022 American animated science-fiction film produced by Pixar Animation Studios."
+ },
+ "325299d6650b7063fc841d73": {
+  "entailed": true,
+  "reason": "The passage explicitly states Chris Evans voices Buzz Lightyear, and refers to the Space Ranger Corps which Buzz is part of, supporting his role as a Space Ranger."
+ },
+ "f34c0fd8033da92a504dde2f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Lightyear premiered at the El Capitan Theatre in Hollywood, Los Angeles, on June 8, 2022'."
+ },
+ "94aeb7e9659c28d029009c48": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Gromit subdues Victor's dog, Philip, in a dogfight using aeroplanes from a fairground ride,' which directly matches the nugget."
+ },
+ "887100d2194d678b5edc3f11": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a 2005 animated comedy film produced by Aardman Animations (along with DreamWorks Animation)."
+ },
+ "8253594e7c1a3ba6ffa70835": {
+  "entailed": true,
+  "reason": "The passage mentions 'his dog Philip' in reference to Victor, directly supporting that Victor has a dog named Philip."
+ },
+ "778e99e402842700dc0d4075": {
+  "entailed": true,
+  "reason": "The passage explicitly states that after changing the Nile to blood with Rameses remaining unmoved, God inflicts eight more plagues onto Egypt."
+ },
+ "2baaa2aa4b386a70a2a75b83": {
+  "entailed": false,
+  "reason": "The passage lists eight plagues after the first (blood) but the text is truncated after 'locusts, and pr', so the ninth plague is not identified in the passage; claiming it is 'darkness' adds information not supported by the passage."
+ },
+ "f380e29a4af6222d75f60a20": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'God changed the waters of the Nile into blood, but Rameses remains unmoved,' directly supporting the nugget."
+ },
+ "06e2da1acd63e7ca9e8026d1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Fox Animation Studios did 'sub-contract work for DreamWorks Animation's The Prince of Egypt (1998)'."
+ },
+ "7eab485a01ea85b807cb87e2": {
+  "entailed": false,
+  "reason": "The passage mentions Anastasia but does not describe it as featuring a Russian princess; that detail comes from external knowledge."
+ },
+ "740edbea1b5b357490e47405": {
+  "entailed": false,
+  "reason": "The passage mentions Bartok the Magnificent (1999) but does not state that Fox Animation Studios produced it, nor does it describe Bartok as Anastasia's comedic bat companion."
+ },
+ "6db242e7d6d9df610326beac": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Animafest Zagreb | Grand Prize' in the awards table for Waltz with Bashir."
+ },
+ "baa35a974d94b5bcd3071a11": {
+  "entailed": true,
+  "reason": "The passage lists Annie Awards nominations for Waltz with Bashir including Best Animated Feature among multiple other categories."
+ },
+ "7e9bee077e809406bb2a2091": {
+  "entailed": false,
+  "reason": "The passage mentions 'Animafest Zag' but is truncated and does not confirm that Waltz with Bashir won an award there."
+ },
+ "e4401a586307231668547050": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Animafest Zagreb | Grand Prize' in association with 'Waltz with Bashir'."
+ },
+ "bbcda28b48230e28560fb471": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Annie Awards | Best Animated Feature' in connection with 'Waltz with Bashir'."
+ },
+ "dcb6c0d876e87f800d8e4e13": {
+  "entailed": false,
+  "reason": "The passage mentions animation techniques and awards but does not explicitly state that Waltz with Bashir is about the Lebanese War."
+ },
+ "c0323123cde49e73ecf21b03": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Hearts of Darkness: A Filmmaker's Apocalypse is a 1991 American documentary film."
+ },
+ "93075eeff5bd271856badebb": {
+  "entailed": true,
+  "reason": "The passage explicitly states the documentary is 'by Fax Bahr and George Hickenlooper', indicating they directed it."
+ },
+ "dea039d6a01d3b4a96a71948": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Hearts of Darkness: A Filmmaker's Apocalypse is a documentary about the production of Apocalypse Now."
+ },
+ "10e5645f49139dcd3adc6d10": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a 1979 American psychological epic war film, and the content about Vietnam War elements (napalm strikes, PBR boat, jungle warfare) supports characterizing it as a Vietnam War epic."
+ },
+ "d6d4dbd86a5a4874859621a4": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'produced and directed by Francis Ford Coppola'."
+ },
+ "7e927937004e740661a00152": {
+  "entailed": true,
+  "reason": "The passage directly quotes the website's critical consensus as beginning with 'A mesmerizing Celtic-inspired adventure,' and the context identifies this website as Rotten Tomatoes through the broader film review context."
+ },
+ "e0dde14c6127f52f58e0ae5b": {
+  "entailed": false,
+  "reason": "The passage mentions Wolfwalkers and references awards from 2020-2021, but never identifies Cartoon Saloon as the production studio."
+ },
+ "34a43baf35352cb50ca0e01c": {
+  "entailed": false,
+  "reason": "The passage mentions 'The website's critical consensus reads' but does not specify which review aggregator website it is referring to."
+ },
+ "f569358fd03973aad9e3ed67": {
+  "entailed": true,
+  "reason": "The passage explicitly states Daniel Lloyd is 'best known as Danny Torrance in Stanley Kubrick's The Shining,' which directly matches the nugget."
+ },
+ "601d39566ed30fe46964c8f9": {
+  "entailed": true,
+  "reason": "The passage's filmography table lists 'The Shining' in the row marked 1980, directly supporting the claim that it was released in 1980."
+ },
+ "08c3f2a1b14b14718e371218": {
+  "entailed": true,
+  "reason": "The passage states Lloyd 'reti' (retired, truncated) after appearing in Will: G. Gordon Liddy, directly supporting the nugget."
+ },
+ "9989bfcca88d93fbddb77e78": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Will: G. Gordon Liddy' in a table row with the year 1982."
+ },
+ "262fcb94d087258d5b1f9e7a": {
+  "entailed": true,
+  "reason": "The passage states that following the critical failure of A Nightmare on Elm Street 2: Freddy's Revenge, New Line Cinema was [involved in developing the next film], directly supporting the nugget's claim."
+ },
+ "3aadf0a15d1e602d55bc82da": {
+  "entailed": true,
+  "reason": "The passage lists multiple A Nightmare on Elm Street films in what appears to be a filmography associated with Robert Shaye, founder of New Line Cinema, implying New Line Cinema's association with the franchise."
+ },
+ "d7f8325ca1f539c228cab18a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jack Sholder directed A Nightmare on Elm Street 2: Freddy's Revenge for New Line."
+ },
+ "923d2b2a232fc0160c08426b": {
+  "entailed": true,
+  "reason": "The passage explicitly states the book was 'published October 24, 2023'."
+ },
+ "a4b8c1bd0749adcff46347e8": {
+  "entailed": true,
+  "reason": "The passage explicitly states the book was 'published October 24, 2023, as part of the film's 50th anniversary.'"
+ },
+ "4b4bf9e041fd572cf899b8ce": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Wicker Man is a 1973 British folk horror film'."
+ },
+ "b645ec27e859de4fddeaf538": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Seven Below' is 'stylized as Se7en Below'."
+ },
+ "3df1f50ec069d0be31493415": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film stars Val Kilmer and Ving Rhames."
+ },
+ "1adcbb94db5f660f0eafe02e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Seven Below is a 2012 horror-thriller American film."
+ },
+ "533b30292f73f381123d7e6d": {
+  "entailed": true,
+  "reason": "The passage explicitly states The Babadook was 'written and directed by Jennifer Kent'."
+ },
+ "3a3fefb4d13007a94c1e95a1": {
+  "entailed": true,
+  "reason": "The passage states 'Starring Essie Davis, No as Amelia' which indicates Essie Davis played Amelia in The Babadook."
+ },
+ "89442cd0232f4480700e9e86": {
+  "entailed": true,
+  "reason": "The passage lists Essie Davis nominated for Best Actress for The Babadook as Amelia, and also lists a nominee for 'Gone Girl' as Amy Elliott-Dunne in the same Best Actress category."
+ },
+ "e19ee601a8fc2c43e9ffa6bc": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Gone Girl' as Amy Elliott-Dunne, directly linking the character to the film."
+ },
+ "f3f1f13a24e79b30bd6b9af3": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Gone Girl grossed $167.8 million in the United States and Canada,' which directly matches the nugget."
+ },
+ "b320b4ecf46d3d2775ad11ba": {
+  "entailed": true,
+  "reason": "The passage states Gone Girl grossed '$203.1 million' in an international context (outside the United States and Canada), directly supporting the nugget."
+ },
+ "a1960fcdafe68437144402c2": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Gone Girl is a 2014 American psychological thriller film directed by David Fincher."
+ },
+ "ad1f6c0eba94c5e58aefebbe": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'stars Ben Affleck, Rosamund Pike'."
+ },
+ "26b1b904406a2fe6266b5532": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Nightcrawler is a 2014 American neo-noir crime thriller film written and directed by Dan Gilroy in his directorial debut."
+ },
+ "5665b6f3d2714c2c0713eb6e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'stars Jake Gyllenhaal as an unhinged stringer.'"
+ },
+ "762e66b40387fdc606e2300a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Daniel Christopher Gilroy 'is best known for writing and directing Nightcrawler (2014)'."
+ },
+ "80baf31ad9bd69780642cd8f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'he was cast in Planet of the Apes as the ape Cornelius.'"
+ },
+ "7b2588d31d0e05dcc1a69686": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'He appeared in three sequels and a TV spin-off from the film' referring to Planet of the Apes."
+ },
+ "60fc2c430651c1581e955339": {
+  "entailed": true,
+  "reason": "The passage explicitly states McDowall 'appeared in three sequels and a TV spin-off from the film' referring to Planet of the Apes."
+ },
+ "51f2b783de40250cf641e056": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Roddy McDowall had a long-running relationship with the franchise, appearing in four of the original fiv[e]', which directly supports the nugget."
+ },
+ "c26af06f209ac60490d77d29": {
+  "entailed": true,
+  "reason": "The passage states that a story by associate producer Mort Abrahams and writer Paul Dehn became the basis for Beneath the Planet of the Apes."
+ },
+ "32c6a17086c4e16b5025e432": {
+  "entailed": true,
+  "reason": "The passage states 'The original film series had four sequels: Beneath the Planet of the Ape...' directly identifying Beneath the Planet of the Apes as a sequel in the original series."
+ },
+ "5fe8fb36750cd2cdc778352f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Lawner's film credits included Woody Allen's Annie Hall in 1977."
+ },
+ "eae5a676ce31fbafa25114bb": {
+  "entailed": true,
+  "reason": "The passage explicitly states Annie Hall is a 1977 American satirical romantic comedy-drama film directed by Woody Allen, which supports the nugget's claim that it is a 1977 romantic comedy directed by Woody Allen."
+ },
+ "38efddea3f528db60356bdc0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mordecai Lawner's film credits included Raw Deal in 1986."
+ },
+ "6c52f4d07c6e617a72be810e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mordecai Lawner's film credits included Ghostbusters II in 1989."
+ },
+ "64580f114cda720c025c2fb3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Clayton kills Logan's young friend Little Tod, who cannot swim, by drowning him in the Missouri River."
+ },
+ "f6cf065537cf9fd10e3c0e52": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Little Tod 'cannot swim,' which directly supports the nugget."
+ },
+ "a09ef010d60d039a11756bbd": {
+  "entailed": true,
+  "reason": "The passage states 'Arnold considered The Thing as the result of Alien raising the requirement for horrific spectacle,' directly supporting the nugget's claim."
+ },
+ "d6624baa2e88e66de3e967dd": {
+  "entailed": false,
+  "reason": "The passage mentions Carpenter and The Thing but never states the film is set in Antarctica or describes it as an Antarctic thriller."
+ },
+ "d63d46ccb81c711fc80fb8d5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Stephen Frankfort wrote the Alien tagline 'In space, no one can hear you scream'."
+ },
+ "7af135f58eea5008db4ba3fd": {
+  "entailed": true,
+  "reason": "The passage states that Brazil is 'apparently a favourite film of the far right in America,' directly supporting the nugget."
+ },
+ "effb4216318f2042083caa05": {
+  "entailed": true,
+  "reason": "The passage mentions 'programme Talking in the Library' in the context of Gilliam conducting private screenings, supporting that the fact was revealed on a programme called 'Talking in the Library'."
+ },
+ "42eec9583818b903d913d204": {
+  "entailed": true,
+  "reason": "The passage states that Brazil is 'to his surprise' apparently a favourite film of the far right, directly supporting the nugget that Gilliam expressed surprise about this."
+ },
+ "7348e890886e699cbeb188d8": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'a murder mystery with a comic and romantic subplot,' supporting the nugget's claim about an early version of Annie Hall."
+ },
+ "cd9232e5ab6bad2313badfd1": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'According to Allen, the murder occurred after a scene that remains in the film, the sequence in which Annie and Alvy miss the Ingmar Bergman film', which directly supports the nugget."
+ },
+ "b4f4bda2fa0edbdcfa54482d": {
+  "entailed": true,
+  "reason": "The passage states 'the murder occurred after a scene that remains in the film, the sequence in which Annie and Alvy miss the Ingmar Bergman film,' directly supporting that this scene remains in the final film."
+ },
+ "f62c1f7ce352adf62411efdb": {
+  "entailed": true,
+  "reason": "The passage explicitly states Christopher 'Kick' Gurry was born in 1978 with the notation '(b. 1978)'."
+ },
+ "b060f5633e0f84f9bcdfbf0c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Christopher 'Kick' Gurry is an Australian actor."
+ },
+ "68091efc5aefc75c061b544b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Christopher 'Kick' Gurry is known for his roles in films such as Looking for Alibrandi (1999)."
+ },
+ "9d942e896d84353d9c5aec1d": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Speed Racer (2008) as one of Christopher Gurry's notable films and confirms his role as Sparky in the filmography table."
+ },
+ "7df4cde84302ccc2b2c886fd": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Edge of Tomorrow (2014) as one of the films Christopher Gurry is known for."
+ },
+ "428e5af60f2cf6984223414f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Allen Maris was nominated for Best Use of Visual Effects for Ad Astra at the Chicago Film Critics Association Awards on December 14, 2019."
+ },
+ "72a2454ec1d1e10d1047d7fd": {
+  "entailed": true,
+  "reason": "The passage explicitly states that at the Chicago Film Critics Association Awards on December 14, 2019, Ad Astra was nominated for Best Use of Visual Effects with Jedediah Smith listed among the nominees."
+ },
+ "9acbef06d24a90a9e4a07331": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Guillaume Rocheron among the nominees for Best Use of Visual Effects at the Chicago Film Critics Association Awards on December 14, 2019, for Ad Astra."
+ },
+ "cfe9dbc05eeef6089186064b": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Scott R. Fisher among the nominees for Best Use of Visual Effects at the Chicago Film Critics Association Awards on December 14, 2019, for Ad Astra."
+ },
+ "3f8b62aca90bf5ecff09ebf7": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Chicago Film Critics Association Awards | December 14, 2019 | Best Use of Visual Effects'."
+ },
+ "0979d1d33e117fdeff2dcf12": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Chicago Film Critics Association Awards | December 14, 2019 | Best Use of Visual Effects | Ad Astra' which directly supports the nugget."
+ },
+ "7e8be6f454a3df119a51c504": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Allen Maris, Jedediah Smith, Guillaume Rocheron, and Scott R. Fisher as associated with the Chicago Film Critics Association Awards nomination for Best Use of Visual Effects for Ad Astra on December 14, 2019."
+ },
+ "f07c9056f12e4a900d61892c": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Subtugs were underwater craft that acted as cargo tugs for underwater materials,' which is identical to the nugget."
+ },
+ "550b56a3d0df0c2e72a799f8": {
+  "entailed": true,
+  "reason": "The passage explicitly states that during Operation Death-Hunter, several subtugs were stationed at the underwater base on the planet Zeta Zero Nine."
+ },
+ "6c3593a6b7250e54c7cd79e4": {
+  "entailed": false,
+  "reason": "The passage does not mention cargo craft or their non-combatant role in Operation Death-Hunter."
+ },
+ "e98ea3cdeb98eea2455b1d05": {
+  "entailed": true,
+  "reason": "The passage explicitly states the documentary was 'filmed in 2015', which directly supports the nugget's claim."
+ },
+ "3a61a3d05564c56f4af71e79": {
+  "entailed": true,
+  "reason": "The passage explicitly states the documentary was directed by James Reed."
+ },
+ "c16d8fc91e8612a386d6512c": {
+  "entailed": true,
+  "reason": "The passage explicitly states the documentary chronicles the life of Rohani, an elderly Bajau Laut fisherman."
+ },
+ "97782e1ed4d4194fbad5dba2": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Rohani is 'also known as a \"man of the sea\"', directly supporting the nugget."
+ },
+ "4bd208e5b23343e6388d5233": {
+  "entailed": true,
+  "reason": "The passage directly states that Bruce Wayne views the news report of the destruction, becoming ever more intent on killing Superman."
+ },
+ "d1f0f7914ef238785e7def73": {
+  "entailed": true,
+  "reason": "The passage references 'the destruction caused in Metropolis in the previous installment' and mentions 'Superman's actions against Zod', directly supporting that the destruction in Metropolis resulted from Superman's battle with Zod in the prior film."
+ },
+ "7ca38efa19d42a96ba31610d": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'During Comic Con 2013, Snyder announced that Batman and Superman would share the screen in Batman v Superman: Dawn of Justice,' which directly supports the nugget."
+ },
+ "95315c494601a7f175e1c260": {
+  "entailed": false,
+  "reason": "The passage mentions Goyer stated at the Superman 75th Anniversary Panel at Comic-Con that Batman and Superman would appear together, but it does not include the specific claim that they would appear 'together' — the passage is cut off after 'that Batman and Superm'."
+ },
+ "8d2c3b2448a6103ab22cfd51": {
+  "entailed": false,
+  "reason": "The passage states the film is from 2016 but makes no mention of an originally announced 2015 release date."
+ },
+ "5e53a9d906eccb8a2c4ac3e0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Simmons choreographed the fight sequence between Bond and Oddjob in the vault of Fort Knox."
+ },
+ "f92b36422babd690bb82f07b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that both Simmons and production designer Ken Adam played crucial roles in the development of Goldfinger."
+ },
+ "363c1f605fee00c6479fc257": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'the fight sequence between Bond and Oddjob in the vault of Fort Knox,' directly supporting the nugget's claim."
+ },
+ "1b4b7be3b24abebc90f660ba": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Maryam d'Abo is 'best known as Bond girl Kara Milovy in the 1987 James Bond film The Living Daylights.'"
+ },
+ "a8b2b863ac2e7422ea636d7b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that The Living Daylights is a '1987 James Bond film'."
+ },
+ "ba4d27dbaf2d15371e4cc008": {
+  "entailed": true,
+  "reason": "The passage explicitly states that GoldenEye was used to destroy the complex with an electromagnetic pulse."
+ },
+ "fcba79192000392cacf706ac": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'there are two survivors of the attack, the programmers Natalya Simonova and Boris Grishenko,' directly supporting the nugget."
+ },
+ "84354b9a1432428de5fa3df9": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'there are two survivors of the attack, the programmers Natalya Simonova and Boris Grishenko,' directly supporting the nugget."
+ },
+ "2ef49b12ee62ace7e326f4c0": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Smirnoff as one of the partners/marketing partners of Casino Royale."
+ },
+ "60190b7f4a177c7e5ef8305c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Heineken was a partner and that Eva Green starred in Heineken adverts, directly supporting the nugget."
+ },
+ "01ec880151297aa04b9f0fb1": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Ford, Heineken, Smirnoff, Omega SA, Virgin Atlantic and Sony Ericsson as partners for Casino Royale."
+ },
+ "230abfd6d744329576d4327e": {
+  "entailed": false,
+  "reason": "The passage identifies Bernie Casey as Felix Leiter but does not mention the film 'Never Say Never Again' in connection with him."
+ },
+ "80a3710b3555f5f99466bacd": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Never Say Never Again 'was not produced by Eon.'"
+ },
+ "5c5dde56e5729c4cf638b9cc": {
+  "entailed": true,
+  "reason": "The passage explicitly refers to 'black actor Bernie Casey' when mentioning the actor who played the role in Never Say Never Again."
+ },
+ "edc829e915047743307ad706": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jeffrey Wright 'is the first African-American man to play the character in an Eon-produced Bond film,' directly supporting the nugget."
+ },
+ "ad44dc1a8e1a5f79790be75a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Bernie Casey as Felix Leiter, Bond's CIA contact and friend.'"
+ },
+ "38b41be1dc9aac9f004dc619": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Nashville is a 1975 American satirical musical comedy drama film' in its opening sentence."
+ },
+ "689700c2e7dd07678102d4fa": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed and produced by Robert Altman'."
+ },
+ "aec6853f3b1215a2584c861d": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed and produced by Robert Altman'."
+ },
+ "86a6b95eeb7416a7dc7a9ffb": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film follows various people involved in the country and gospel music industry."
+ },
+ "e399e880e59fa241bb50b618": {
+  "entailed": true,
+  "reason": "The passage directly states 'After a rush of critical acclaim, ABC expressed interest in a proposal for a 10-h[our version]', which matches the nugget's claim."
+ },
+ "fa0d2a7b5612ec3a41890a27": {
+  "entailed": true,
+  "reason": "The passage references 'One Flew Over the Cuckoo's Nest (1975)' in context with the film's casting and calls it 'the best film of 1975,' and mentions 'Robert Altman's Nashville,' supporting that Nashville is a 1975 Robert Altman film."
+ },
+ "a2babb2cb139c08a2284b061": {
+  "entailed": true,
+  "reason": "The passage states 'After a rush of critical acclaim, ABC expressed interest in a proposal for a 10-h[our version]', directly supporting the nugget."
+ },
+ "d2e46745ef3b44f334e7f063": {
+  "entailed": true,
+  "reason": "The passage states the film is 'written by Peter Shaffer, based on his 1973 play of the same name,' directly indicating Peter Shaffer wrote the play Equus."
+ },
+ "7d1ffa97907fc0934ca0beb8": {
+  "entailed": false,
+  "reason": "The passage does not establish that Amadeus was the play immediately after Equus; it only mentions both plays without specifying their chronological order relative to each other."
+ },
+ "9ae07b9aba35f95238ffd724": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Amadeus (1984) 'won eight Academy Awards, including Best Picture.'"
+ },
+ "08c0d17276fc5e38776d3db7": {
+  "entailed": true,
+  "reason": "The passage states Shaffer won awards 'For writing the screenplay for E[quus]' and mentions 'Amadeus (1984), which won eight Academy Awards', and refers to him adapting the screenplay, supporting that he wrote the Amadeus screenplay."
+ },
+ "ce3da090004692e0035c7a26": {
+  "entailed": true,
+  "reason": "The passage directly states that the New York Times wrote that 'moving [the story] from stage to screen is to reconstruct its fine material into nothing short of a cinema masterpiece', which matches the nugget's claim."
+ },
+ "60e44e580dba9427abef1c0f": {
+  "entailed": true,
+  "reason": "The passage directly states that the New York Times wrote the quote about moving the story from stage to screen being 'nothing short of a cinema masterpiece'."
+ },
+ "c9c558414174883950ab5f23": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Robert Wise and Jerome Robbins'."
+ },
+ "fd123ac78646b904810f99a4": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'West Side Story is a 1961 American musical romantic drama film'."
+ },
+ "f5bb59e17403718a1794007c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that West Side Story 'becomes the year's highest-grossing' film."
+ },
+ "4316a3c03502f27fba5373af": {
+  "entailed": true,
+  "reason": "The passage explicitly states Rivera is best known for starring as Chino in Steven Spielberg's 2021 remake of West Side Story."
+ },
+ "5b54add649223711e0d2f794": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is 'The second feature-length adaptation of the 1957 stage,' directly supporting the nugget's claim."
+ },
+ "0751ad9c23315e4acf7379b0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Josh Andrés Rivera was born May 1, 1995, and is an American actor."
+ },
+ "57a7cbc43227a58ffafe2874": {
+  "entailed": true,
+  "reason": "The passage states the film was 'written by Catherine Johnson, based on her book from the 1999 mu[sical]', which directly supports the nugget's claim about the writer and source material."
+ },
+ "c4b846c541aaa7b1797f6cb6": {
+  "entailed": true,
+  "reason": "The passage states the film is 'based on her book from the 1999 mu[sical]', directly supporting that the source material was a 1999 stage musical."
+ },
+ "bbf6bc9f8f91393a2af77327": {
+  "entailed": true,
+  "reason": "The passage states the film was 'written by Catherine Johnson, based on her book from the 1999 mu[sical]', directly supporting that she wrote both the screenplay and the original stage musical's book."
+ },
+ "e6785a0eb41976da34102cbb": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Dog Day Afternoon is a 1975 American biographical crime drama film directed by Sidney Lumet."
+ },
+ "8ba8696e56b5f75b1abf54a7": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The film stars Al Pacino' in reference to Dog Day Afternoon."
+ },
+ "e4090fedc14753620423ed1b": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Pacino and Penelope Allen in Dog Day Afternoon (1975)' in a caption, directly supporting the claim."
+ },
+ "e4ba0831669e30c2c3e4f16a": {
+  "entailed": true,
+  "reason": "The passage states she is best known as the head bank teller being held hostage in the film 'Dog !' which is a truncated reference to 'Dog Day Afternoon', and the nugget accurately paraphrases this claim."
+ },
+ "6f9cd54bb0c54f2fbbd6cb9d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Woods joined Galway Bay Sailing Club and learned to sail in one of the club's Mirrors."
+ },
+ "6a50d12a3445f365cbba0e7c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Woods purchased a Mirror for himself and named it Fred."
+ },
+ "dd637143f3f990c904317972": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Woods purchased a Mirror for himself and named it Fred."
+ },
+ "ecd642bccb5376ae95bc2423": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Iron Lady is a 2011 biographical drama film'."
+ },
+ "8e47c57023dd00fe43058ff5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that The Iron Lady is 'a 2011 biographical drama film based on the life and career of Margaret Thatcher'."
+ },
+ "10cc3b2e4eaf4d4b0acf4670": {
+  "entailed": true,
+  "reason": "The passage explicitly states Margaret Thatcher 'was the longest-serving Prime Minister of the United Kingdom of the 20[th century]', directly supporting the nugget."
+ },
+ "1dba6ac11b51ff0d63d6259e": {
+  "entailed": true,
+  "reason": "The passage explicitly states Margaret Thatcher was 'the longest-serving Prime Minister of the United Kingdom of the 20[th century]'."
+ },
+ "47d22804e2a59e92656db45f": {
+  "entailed": true,
+  "reason": "The passage mentions Brian Cox as the star of the film playing Churchill, with no mention of John Lithgow."
+ },
+ "9a6c0c8d1948e89d42a5989d": {
+  "entailed": false,
+  "reason": "The passage states Cox played Winston Churchill in Churchill but does not mention the year 2017."
+ },
+ "9d674d8049ba174e3668a1c5": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Cox starred in the critically acclaimed historical war drama Churchill, playing the title role as Winston Churchill.'"
+ },
+ "3b95b82790ea12a22688e99a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Simon Duggan 'is a New Zealand-Australian cinematographer.'"
+ },
+ "b529c9de04beaf25f5aa2626": {
+  "entailed": true,
+  "reason": "The passage explicitly states Simon Duggan won the AACTA Award for Best Cinematography for The Great Gatsby (2013)."
+ },
+ "63d6daf54a8c5324f296205d": {
+  "entailed": true,
+  "reason": "The passage explicitly states Simon Duggan won the AACTA Award for Best Cinematography for Hacksaw Ridge (2016)."
+ },
+ "2cbd623a2d6ac2b716d0e66f": {
+  "entailed": true,
+  "reason": "The passage explicitly states it was 'the first film adaptation of the 1925 novel of the same name by F. Scott Fitzgerald.'"
+ },
+ "2dc932123c168d8a9764d20f": {
+  "entailed": true,
+  "reason": "The passage states Duggan won the AACTA Award for Best Cinematography for Hacksaw Ridge (2016), directly identifying it as a 2016 film."
+ },
+ "b84ba2a96d9efbc0120cb6f3": {
+  "entailed": true,
+  "reason": "The passage explicitly states Tara Ochs was 'born 1976'."
+ },
+ "bbcc1a8db557ea6403788c3d": {
+  "entailed": true,
+  "reason": "The passage explicitly states she was 'Born in Portsmouth, Virgi[nia]', directly supporting the nugget."
+ },
+ "b048f25437671c271bdd014c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Tara Ochs 'is an American actress.'"
+ },
+ "6366a69e48bf3b5337a8cd8a": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Selma among Tara Ochs's film credits."
+ },
+ "c87222e06c3cba0c78759c9a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Selma is a 2014 historical drama film directed by Ava DuVernay' in its opening sentence."
+ },
+ "b1f27a6e67e64030b8579f4e": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Tara Ochs as Viola Liuzzo' in the cast list."
+ },
+ "28ffe4c5ac528eac4b94968c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pratidwandi helped pioneer photo-negative flashback techniques."
+ },
+ "f5f162d1460e9231a219c23b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pratidwandi is 'written and directed by Satyajit Ray'."
+ },
+ "158dfe802a87db7a615bc41f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Pratidwandi helped pioneer photo-negative flashback and X-ray digression techniques,' which directly supports the nugget's claim."
+ },
+ "24218cb22d9e2dfb87cc6a38": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Adrian is 'played by Talia Shire'."
+ },
+ "542ade3989bf983255248251": {
+  "entailed": true,
+  "reason": "The passage states Shire was nominated for the Academy Award for Best Act (truncated but clearly referring to Best Actress), which directly supports the nugget."
+ },
+ "01fe5aae9522cc5c9465b755": {
+  "entailed": true,
+  "reason": "The passage explicitly states that EPiC: Elvis Presley in Concert is a 2025 documentary film directed by Baz Luhrmann."
+ },
+ "8bb435c77dec472a0ee4699c": {
+  "entailed": true,
+  "reason": "The passage explicitly states the documentary features 'never before seen footage from his epochal residency in Las Vegas from 1969', which directly supports the nugget."
+ },
+ "1adc506c5525154ae2f1cee1": {
+  "entailed": true,
+  "reason": "The passage mentions Elvis performing at the International Hotel, which supports the nugget's claim about Elvis performing at the International Hotel in Las Vegas."
+ },
+ "18ed1dea25b78a66929006c4": {
+  "entailed": false,
+  "reason": "The passage says EPiC will be structured around audio of Presley telling his life story, not around a two-year period of material, and while it mentions 'a two-year period' and 'Toronto' separately, it does not connect the two-year period to EPiC's structure."
+ },
+ "941d912ac4beb343db9b3378": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the initial Las Vegas booking of 57 shows in July–August 1969 attracted a total audience of 101,500, described as a Las Vegas attendance record."
+ },
+ "3b90f94667fb4e6b85caf15b": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Jesus Keeps Takin' Me Higher & Higher' as one of the songs on 'The Eyes of Tammy Faye (Original Motion Picture Soundtrack)'."
+ },
+ "e327bd64aaa1f772c65676b0": {
+  "entailed": false,
+  "reason": "The passage only lists the song title 'Jesus Keeps Takin' Me Higher & Higher' without providing any interpretation or explanation of what 'Higher & Higher' references."
+ },
+ "6a42b8b2c40ed5197f15ac0a": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Jesus Keeps Takin' Me Higher & Higher' as one of the songs in 'The Eyes of Tammy Faye (Original Motion Picture Soundtrack)'."
+ },
+ "866f9274e8de41b0862d8f7e": {
+  "entailed": false,
+  "reason": "The passage mentions someone speaking at the Toronto International Film Festival premiere about LaVona, but does not identify that person as Allison Janney."
+ },
+ "986212b726643ba15c23acb8": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions 'the premiere at the Toronto International Film Festival', directly supporting the claim that the film had its world premiere there."
+ },
+ "a35deb47dc075fd2931b4a95": {
+  "entailed": false,
+  "reason": "The passage states the pseudonym belonged to someone whose real name was Harry Goldberg, but the nugget incorrectly claims the pseudonym itself references 'Harry Goldberg' — the passage says the pseudonym was used by Harry Goldberg, not that it referenced his name."
+ },
+ "9c10dd9bf127ef5c067fdd1b": {
+  "entailed": true,
+  "reason": "The passage states that in 1968, after shooting Once Upon a Time in the West, Leone made many efforts to talk to Grey, and also identifies Grey as a pseudonym for the former gangster-turned-informant whose real name was Harry Goldberg."
+ },
+ "1b3b53339449f39ef039d01f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Once Upon a Time in the West is a 1968 epic spaghetti Western film directed by Sergio Leone' in its opening sentence."
+ },
+ "185eb3fb2ff32b2b07e31c87": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'also known as ... Once Upon a Time ... the Revolution'."
+ },
+ "f9bbcee304bf2bd9323bd571": {
+  "entailed": false,
+  "reason": "The passage states the film was 'directed and' but the director's name is cut off, so it does not explicitly name Sergio Leone as the director."
+ },
+ "ad0db5a24b71c015ef9eeb8a": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a 1968 epic spaghetti Western film directed by Sergio Leone."
+ },
+ "b2a51229b67dab5b4d71699c": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The title of the film references Sergio Leone's film Once Upon a Time in the West', which directly supports the nugget."
+ },
+ "fddbb21f64dc2704993f4f86": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'the title of the film references Sergio Leone's film Once Upon a Time in the West, and was something one of the drivers uttered during the actual events.'"
+ },
+ "49b8b6de7b065c88a5e8c265": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'based on the true experience of one of the film's writers,' directly supporting the nugget."
+ },
+ "e00231eade349e94cd056100": {
+  "entailed": true,
+  "reason": "The passage explicitly states that James Elmo Williams 'was an American film and television editor.'"
+ },
+ "1cf26852e5611d53553f5180": {
+  "entailed": true,
+  "reason": "The passage states Williams's work on High Noon (1952) received the Academy Award, which directly supports the nugget."
+ },
+ "4d4186ef0913d78e4764efcb": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Fred Zinnemann' and identifies it as a 1952 Western film."
+ },
+ "b626cfbb6fd3d2a3ae7c4bb0": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Shane goes to town alone to buy supplies at Grafton's, a general store with an adjacent saloon.'"
+ },
+ "24e6d7c0e96e3ae310b2b100": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Shane goes to town to buy supplies at Grafton's, a general store with an adjacent saloon."
+ },
+ "80388ce22a5e494fc2aed037": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Shane is a 1953 American Western film' in its opening sentence."
+ },
+ "4e2e245d74f6e7d88d11d512": {
+  "entailed": true,
+  "reason": "The passage explicitly states that in a BBC poll, the film was voted the 16th greatest American film."
+ },
+ "6c7db55a9dd295dc1d0c3d56": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'director Robert Altman about his 1971 film McCabe & Mrs. Miller', directly supporting the nugget."
+ },
+ "53d3be6561ea55dcc9a392ea": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'McCabe & Mrs. Miller received five votes in the British Film Institute's 2012 Sight & Sound polls'."
+ },
+ "f595d93ad6615f4884a675f3": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Hailee Puring Steinfeld (born December 11, 1996) is an American actress and singer.'"
+ },
+ "01696cc39e04cf04243f3171": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'She had her breakthrough with the western film True Grit (2010)', which directly supports the nugget."
+ },
+ "63d61fc8534da14a32d41fce": {
+  "entailed": true,
+  "reason": "The passage explicitly states that True Grit (2010) 'earned her various accolades,' which directly matches the nugget."
+ },
+ "1151ea3cba14fff7ecd99889": {
+  "entailed": false,
+  "reason": "The passage mentions 'nomin' (truncated) and accolades for True Grit but does not explicitly state an Oscar nomination."
+ },
+ "c961844210bdd68e07015af4": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Chant of Jimmie Blacksmith is a 1978 Australian drama film' in its opening sentence."
+ },
+ "cfcf674e17d607c0adc7501e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that The Proposition is a 2005 Australian Western film directed by John Hillcoat."
+ },
+ "0d668d1093172b383a98ed9c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the depiction of indigenous cultures in The Proposition was compared to the landmark film The Chant of Jimmie Blacksmith (1978)."
+ },
+ "5b178b391bd5b5fa5d4607df": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written by Kevin Jarre'."
+ },
+ "21da166e4cfe981cbbc590ff": {
+  "entailed": true,
+  "reason": "The passage explicitly states Kevin Jarre 'was also the original director, but was replaced early in production.'"
+ },
+ "70c3f620b081a4c57f738be3": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by George P. Cosmatos'."
+ },
+ "782d884306452e9057a1331b": {
+  "entailed": true,
+  "reason": "The passage explicitly states Tombstone is a 1993 American Western film starring Kurt Russell."
+ },
+ "6139a7567ab170e62a0ba9b9": {
+  "entailed": false,
+  "reason": "The passage does not mention Arizona, the Arizona frontier, or the setting of Tombstone, Arizona."
+ },
+ "818c488a8402dcc07199dc4d": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Tombstone – starring Kurt Russell as Wyatt Earp'."
+ },
+ "46f5f7b0e5feb95ab080050f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Free Solo is a 2018 American documentary film'."
+ },
+ "8bf24e0c1526e82e3d0fb542": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'profiles rock climber Alex Honnold on his quest to perform the first-ever free solo climb,' which directly matches the nugget."
+ },
+ "bed00f50b53c91b3ef34640a": {
+  "entailed": true,
+  "reason": "The passage explicitly states '2018: People's Choice Documentary award at Toronto International Film Fest for Free Solo'."
+ },
+ "59ef0d8024fa8885351ca2ec": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'After The Deer Hunter, Cimino attempted to write an adaptation of Fyodor Dostoevsky's Crime and Punishment.'"
+ },
+ "c995a64c9f8c94cfcab1b75e": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a 1978 American epic war drama film directed by Michael Cimino about the Vietnam War."
+ },
+ "77767b56109f8070983aacb8": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is based on the '1866 novel by Fyodor Dostoevsky,' directly supporting that Crime and Punishment is a novel by Dostoevsky."
+ },
+ "05d7cddbe7abf5b780477a8d": {
+  "entailed": true,
+  "reason": "The passage states Hellman won Academy Awards for Best Picture, Best Director, and Best Screenplay for Midnight Cowboy (1969), directly supporting the nugget."
+ },
+ "db175ba9da381218b901bc82": {
+  "entailed": false,
+  "reason": "The passage states the creative team lasted through 'the early production stages of Coming Home,' not through Coming Home itself."
+ },
+ "2afc769ab9a55bb0d787781b": {
+  "entailed": true,
+  "reason": "The passage states that the creative team would last through The Day of the Locust and the early production stages of Coming Home, implying shared creative personnel between Midnight Cowboy and Coming Home via Jerome Hellman."
+ },
+ "ff28195452aada7eb049e103": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Jonathan Pryce (Best Actor) – The Two Popes' among British winners/nominees, directly supporting the nugget about a Best Actor nomination for The Two Popes at the BAFTA Awards."
+ },
+ "d8dc92c77408bfecbd764f99": {
+  "entailed": false,
+  "reason": "The passage mentions Jonathan Pryce (Best Actor) and Jayne-Ann Tenggren (Best Picture) at what appears to be the same BAFTA ceremony, but does not explicitly state that 1917 received a Best Picture nomination at that ceremony."
+ },
+ "baa4253d54c30938c6d237ac": {
+  "entailed": true,
+  "reason": "The passage explicitly states Sam Mendes won Outstanding British Film and Best Director for 1917, and Jonathan Pryce was nominated for Best Actor for The Two Popes, all at what appears to be the BAFTA Awards."
+ },
+ "87b22efa75381499166f55ce": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Nolan considered improvising the entire film instead of writing a script, but Thomas convinced him otherwise.'"
+ },
+ "dbc7fcc6b2b15acab6bf8b78": {
+  "entailed": true,
+  "reason": "The passage states 'Nolan considered improvising the entire film instead of writing a script, but Thomas convinced him otherwise,' directly supporting that Thomas persuaded Nolan to write a script instead of improvising."
+ },
+ "2106b5dbdff1751f5d37168f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In 2015, Nolan wrote a 76-page screenplay,' directly supporting the nugget."
+ },
+ "009cd25c47bb03fc3822d9a3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Stanley Richard Jaffe 'was an American film producer.'"
+ },
+ "627b85e06fd7f68bdebc02f2": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jaffe's producing credits included Fatal Attraction."
+ },
+ "f73aad56b9b99e297147e58f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jaffe's producing credits included The Accused."
+ },
+ "c4bf3e2f170d00a6752a8499": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jaffe's producing credits included Kramer vs. Kramer, which won an Academy Award."
+ },
+ "9a366920e5df057982750822": {
+  "entailed": false,
+  "reason": "The passage mentions Kramer vs. Kramer as a producing credit but does not state the year it was produced."
+ },
+ "7b8f7edcc2811e0b1dccc5e4": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Gary Kurtz said Raiders of the Lost Ark marked the turning point where Lucas became convinced that audiences cared more about 'the roller-coaster ride'."
+ },
+ "ab5728fc2bc05693d6ba3bc6": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Lucas's frequent collaborator Gary Kurtz', directly supporting the nugget."
+ },
+ "036c687bdebdcffe38c273c0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Marion Ravenwood 'first appeared in the 1981 film Raiders of the Lost Ark.'"
+ },
+ "df72d01a614c92ea6968cbb9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Steven Spielberg from a script by Willard Huyck and Gloria Katz'."
+ },
+ "c9d504cd7d4a5e33cd716025": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'based on a story by George Lucas.'"
+ },
+ "607fc5c068ebc18dc43ada57": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'A small mining car near the truck is a movie prop as well, used in the mine scene in Indiana Jones and the Temple of Doom.'"
+ },
+ "bfaf80c4f12a5295b47408fd": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'the roller coaster cars, which are supposed to be mine cars,' directly supporting the nugget that the cars are designed to resemble mine cars."
+ },
+ "602f773a3b822e5107df14f5": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions 'the mine scene in Indiana Jones and the Temple of Doom' when describing a movie prop mining car."
+ },
+ "90db2f605f3a3c254ea0c5b6": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'A Good Day to Die Hard was the only film in the series to come from an original screenplay, and not be based upon any prior works.'"
+ },
+ "871914b6ebd79b9c8c96b2d2": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'A Good Day to Die Hard was the only film in the series to come from an original screenplay, and not be based upon any prior works.'"
+ },
+ "92f8f82b67094ba2494b3be8": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The original screenplay was penned by Skip Woods.'"
+ },
+ "a1a09546672335a08e7a8062": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Blue Velvet Revisited is a 2016 documentary film directed and edited by Peter Braatz.'"
+ },
+ "dbedd8569972475b77d17ba7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the documentary 'documents the making of David Lynch's critically acclaimed film, Blue Velvet.'"
+ },
+ "6b34264583971492a67e80c0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Blue Velvet Revisited uses 'a montage technique,' which directly supports the nugget's claim about Peter Braatz employing this technique."
+ },
+ "d2d24489ffa5063d16a1bbc1": {
+  "entailed": true,
+  "reason": "The passage explicitly describes Blue Velvet as 'David Lynch's critically acclaimed film.'"
+ },
+ "083d7e2198dca7ea1e900850": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Blue Velvet is a 1986 American neo-noir mystery thriller film written and directed by David Lynch' in its opening sentence."
+ },
+ "e1922126aa5b6a9c0f93e593": {
+  "entailed": true,
+  "reason": "The passage explicitly describes Charlie Babbitt as an 'abrasive and selfish wheeler-dealer'."
+ },
+ "78027a9b6b5242c440308437": {
+  "entailed": true,
+  "reason": "The passage directly describes Charlie Babbitt as an 'abrasive and selfish wheeler-dealer,' which matches the nugget's characterization."
+ },
+ "3a78bf63ee7299b0725d3deb": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Charlie directs an employee to lie to buyers while he stalls his creditor, which directly supports the nugget's claim about his self-serving behavior."
+ },
+ "98bbf5432cc30e7c7de8e279": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions 'seven deleted scenes' as part of the DVD content."
+ },
+ "7a14d492ceaf684a44825f65": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions 'a 35-minute \"Making Of\" documentary' as part of the DVD content."
+ },
+ "bf6e538b3bc22bb861152cb5": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions 'audio commentary by Reiner' as part of the DVD content."
+ },
+ "8a320e189fb57c0d7e421211": {
+  "entailed": true,
+  "reason": "The passage explicitly states RoboCop is a 1987 American science fiction action film directed by Paul Verhoeven."
+ },
+ "9945fc563d44edd5bdb9669e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written by Edward Neumeier and Michael Miner'."
+ },
+ "d166905c7bd2c91e6cdf6cad": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The original series consists of five films' listing Predator (1987), Predator 2 (1990), Predators (2010), The Predator (2018), and Preda[tor's Prey implied]."
+ },
+ "8786a2197904e02d3bb0f3b7": {
+  "entailed": true,
+  "reason": "The passage explicitly lists five films: Predator (1987), Predator 2 (1990), Predators (2010), The Predator (2018), and a fifth film indicated by 'Preda' (truncated), directly supporting the nugget."
+ },
+ "f2fbea083642f6f0716298ff": {
+  "entailed": true,
+  "reason": "The passage explicitly states Dutch is a fictional character in the Predator franchise, played by Arnold Schwarzenegger in the film Predator (1987)."
+ },
+ "c7388ca0f4167b5d295dd722": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Coming to America is a 1988 American romantic comedy film directed by John Landis.'"
+ },
+ "615e1efcb57e4a8eb98d2263": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'based on a story originally created by Eddie Murphy.'"
+ },
+ "d9eb2ced02160aec47099e26": {
+  "entailed": true,
+  "reason": "The passage states the film was 'based on a story originally created by Eddie Murphy' and lists him among the cast (implied by the truncated 'sta' which likely reads 'starring Eddie Murphy'), and the context of Eddie Murphy's roles described confirms he stars in the film."
+ },
+ "1e359c8f1dceae3964cabac9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Sanders earned a Grammy Award for Best Musical Theater Album as producer for The Color Purple in 2017."
+ },
+ "4c9cba2dbe426449732dd162": {
+  "entailed": true,
+  "reason": "The passage explicitly states Sanders won a Tony Award as a co-producer for Best Musical Revival winner Company in 2022."
+ },
+ "a072334c2492fcb1f2c5fbd6": {
+  "entailed": true,
+  "reason": "The passage explicitly states he directed the 2002 adaptation of the Kander and Ebb musical Chicago."
+ },
+ "fd7d9ee7077d74a51d9c89b4": {
+  "entailed": true,
+  "reason": "The passage lists 'Chicago' in a table of works associated with Kander and Ebb, implying it is one of their musicals."
+ },
+ "41871943c980b2111ca1eac1": {
+  "entailed": false,
+  "reason": "The passage states the film is based on Christopher Hampton's 1985 play, not directly on the 1782 novel by Pierre Choderlos de Laclos."
+ },
+ "30258c6965da15eb8ba9c952": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'loosely based on the 1782 novel by Pierre Choderlos de Laclos', directly supporting the nugget."
+ },
+ "ad8b7f2b6c88e4ae558af8b6": {
+  "entailed": false,
+  "reason": "The passage truncates the director's name as 'Rog' without completing it, so it does not confirm the director is Roger Vadim."
+ },
+ "eaef97b58e67dd264ce136df": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Dabrowska appeared in Schindler's List as the 'girl in the red coat'."
+ },
+ "3ca24505f14cb647913821c2": {
+  "entailed": true,
+  "reason": "The passage explicitly states the red coat was 'a symbolic colour in a film otherwise shot in b[lack and white]', which directly supports the nugget."
+ },
+ "f79dae72203e100faaf1a9a5": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Oliwia Dabrowska (born May 28, 1989) is a Polish former actress', which directly supports the nugget."
+ },
+ "0f2e3fe7db4e1831f2e3a5db": {
+  "entailed": true,
+  "reason": "The passage explicitly states she appeared in Schindler's List at age 3, which matches 'approximately 3 years old'."
+ },
+ "083669193a4f4fb2f81fb531": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Jurassic Park: The Game which is set immediately after the events of the first film'."
+ },
+ "30acd90d016d161cba048210": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'in Jurassic Park: The Game which is set immediately after the events of the first film, the characters Miles Chadwick and Nima Cruz discover Nedry's body.'"
+ },
+ "a43e2d3ef162cfc1b45eaa88": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Nedry is killed by a Dilophosaurus on his way to deliver stolen embryos, confirming he is the saboteur who met that fate."
+ },
+ "4bfc3583a432805eea17ec2c": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Fincher used the Super 35 format to film Fight Club since it gave him maximum flexibility to compose shots.'"
+ },
+ "c596b6ce949d5939769b4bdc": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Fincher used the Super 35 format because 'it gave him maximum flexibility to compose shots.'"
+ },
+ "798dd0fb66441637b01cc5dc": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Fight Club (1999) was directed by David Fincher."
+ },
+ "e048f3e577fc051bba7128ee": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'It was the highest-grossing film of 1998 worldwide.'"
+ },
+ "65a32f87557bc3883ced5a3c": {
+  "entailed": true,
+  "reason": "The passage states Armageddon was the highest-grossing film of 1998 worldwide, implying it finished ahead of Saving Private Ryan globally."
+ },
+ "96945a8a63b2cd0352f8e615": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'the highest-grossing film of 1998 at $553 million Armageddon,' directly supporting the nugget."
+ },
+ "03a3edfc15f4bf81124e8bce": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Armageddon became the more popular of the two and was also the highest-grossing film of 1998 worldwide,' which directly supports the nugget's claim."
+ },
+ "6cd7923ead28f312dabfa35f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Eric James Zumbrunnen was a film editor who won the ACE Eddie Award for Being John Malkovich."
+ },
+ "79382cb820bc6d67f432d77d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Eric James Zumbrunnen won the ACE Eddie Award for the film Being John Malkovich (1999)."
+ },
+ "d982336839f73d729cfd956a": {
+  "entailed": false,
+  "reason": "The passage mentions 'Being John Malkovich' only as a film Spike Jonze and the writer were making together, but provides no information about its plot or a portal into John Malkovich's consciousness."
+ },
+ "0b74426489117bc509383f98": {
+  "entailed": false,
+  "reason": "The passage associates Eric Zumbrunnen with 'Best Edited Feature Film – Comedy or Musical' but does not specify which film this award is for; the connection to 'Being John Malkovich' is not stated in the passage for this award entry."
+ },
+ "dfc8c80e6d6fcaff0bc72a71": {
+  "entailed": true,
+  "reason": "The passage explicitly refers to the film as 'the final installment' and mentions 'the entire trilogy,' directly supporting that Three Colors: Red is part of a trilogy."
+ },
+ "c3616ca46ddcddd65ce21e20": {
+  "entailed": false,
+  "reason": "The passage mentions the film is part of a trilogy and that red dominates as a color, but does not explicitly state that the trilogy's colors are blue, red, and white."
+ },
+ "e980ba664a9cbe0bf80d4551": {
+  "entailed": true,
+  "reason": "The passage explicitly states the location was on Coruscant and describes three vertical neon signs in blue, pink, and red colors."
+ },
+ "368c01b0cd710f1c70af00c9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the subject was 'born Matthew Allard Robert Vaughn, 7 March 1971'."
+ },
+ "be0b9aeb6a82fd5a4f7e80c1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Matthew Vaughn 'is an English filmmaker'."
+ },
+ "e42cf5c4c30b9b751ac78643": {
+  "entailed": true,
+  "reason": "The passage explicitly states that he produced films including Lock, Stock and Two Smoking Barrels (1998)."
+ },
+ "c7132b4f3f90f40f652d4c9b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Vaughn would later produce Ritchie's Snatch,' directly supporting the nugget."
+ },
+ "43fe1075174bc0f9ad62644c": {
+  "entailed": true,
+  "reason": "The passage explicitly states there was 'an audio commentary track with director Guy Ritchie and producer Matthew Vaughn,' directly crediting Vaughn as producer alongside Ritchie."
+ },
+ "558f1bdf20283fca806e31be": {
+  "entailed": false,
+  "reason": "The passage lists the 'Walk On' music video featuring Geena Davis with footage from 'Earth Girls Are Easy' but does not specify the year 1990; no year is associated with that entry in the passage."
+ },
+ "6ecf8ba2aadaa9549390352e": {
+  "entailed": true,
+  "reason": "The passage lists 'Walk On' in what appears to be a 1990 row with 'Geena Davis' as the subject/artist, with footage from 'Earth Girls Are Easy'."
+ },
+ "64eb31b4a5a0d533f3b2c57a": {
+  "entailed": true,
+  "reason": "check failed (assumed entailed): RuntimeError",
+  "_failed": true
+ },
+ "28daee477b5cba1d245c014a": {
+  "entailed": true,
+  "reason": "The passage directly states that 'Jack Methews of the Los Angeles Times described Unforgiven as \"the finest classical Western to come along since perhaps John Ford's 1956 The Searchers\"', which matches the nugget (with only a minor spelling variation in the name)."
+ },
+ "a1c8ae11eed3e2d6ea5168a9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'a Japanese-language remake of Clint Eastwood's 1992 western Unforgiven.'"
+ },
+ "1fc64df305492006b1ee2080": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'John Ford's 1956 The Searchers,' directly supporting the nugget."
+ },
+ "ad91d14b51bb076e0e0b1fe8": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Nixon is a 1995 American epic historical drama film directed by Oliver Stone.'"
+ },
+ "0264f45dcf55fd08b6f163d4": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Nixon starts the taping system, which triggers memories that begin a se[ries]...'"
+ },
+ "bf1a2eb00ab389b16e66e58d": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Nixon starts the taping system, which triggers memories that begin a se[ries of flashbacks],' directly supporting the nugget."
+ },
+ "d754cea14e8a77ea48837275": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'A majority of the movie is told through flashbacks of Nixon's tapes.'"
+ },
+ "26af10b68b80b6d4fcbc6973": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'lists thirty-two separate \"lies and fabrications\"' in Stone's film, directly supporting the nugget."
+ },
+ "795d563ef3e99daa85350b4f": {
+  "entailed": true,
+  "reason": "The passage explicitly states Bugliosi 'describes the film as \"one continuous lie\"' in reference to Stone's film."
+ },
+ "00beac029a9e99fc2fb6df85": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'lists thirty-two separate \"lies and fabrications\"Bugliosi, pp. 1360–1431 in Stone's film', directly supporting that Bugliosi's critique appears at pages 1360–1431 of his work."
+ },
+ "21d5de5add9486d7fdf7bc20": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Hoop Dreams is a 1994 American documentary film directed by Steve James."
+ },
+ "04a4ac069b5d061ed68e1a26": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film follows two African-American (players implied by context of basketball programs, Nike camp, and court play), and references basketball throughout."
+ },
+ "6286f3676925c3d1ace40679": {
+  "entailed": true,
+  "reason": "The passage states Ebert wrote the film was 'film of the year and one of the best of the decade,' directly supporting the nugget."
+ },
+ "3fcc852e61847784681d4204": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a documentary about Roger Ebert directed by Steve James, and identifies Steve James as the director of Hoop Dreams."
+ },
+ "a87896a2bcde09b37d000ec6": {
+  "entailed": true,
+  "reason": "The passage explicitly states that in 1996, Agee turned down a contract with the CBA's Connecticut Pride."
+ },
+ "a34e2659a9c9315a7b8e7f56": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Agee turned down the contract with the CBA's Connecticut Pride to take a role in the film Passing Glory."
+ },
+ "7947e1689cbaa07733ac7caa": {
+  "entailed": true,
+  "reason": "The passage states Agee took a role in 'Passing Glory with Hoop Dreams dire[ctor],' directly connecting the film to the Hoop Dreams director."
+ },
+ "fdef255bf13fcc6f7426e460": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Requiem for a Dream is a 2000 American psychological drama film directed by Darren Aronofsky."
+ },
+ "9cc1da6ef0a2cb83af239e22": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jared Leto is one of the starring actors in Requiem for a Dream."
+ },
+ "2f9b97a6a25adc72e809ed74": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Requiem for a Dream stars Ellen Burstyn among others."
+ },
+ "4209baff5d8260300ac82475": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jennifer Connelly is one of the starring actors in Requiem for a Dream."
+ },
+ "ad28e0628633563e321f9040": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Christopher McDonald as one of the starring actors in Requiem for a Dream."
+ },
+ "1789fb15964733565a6abc7a": {
+  "entailed": true,
+  "reason": "The passage states that Requiem for a Dream 'earned Ellen Burstyn an Ac[ademy Award nomination]', which directly supports the nugget."
+ },
+ "4e8da269a9cda0efd2e2329e": {
+  "entailed": true,
+  "reason": "The passage explicitly states Gael García Bernal was 'born 30 November 1978'."
+ },
+ "877538a477dd5ed0c5e9327f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Gael García Bernal is known for his performance in Amores perros (2000)."
+ },
+ "d5ecb14e73051491982d5a56": {
+  "entailed": true,
+  "reason": "The passage lists Amores perros as a Mexican film from 2000 with Gael García Bernal and Vanessa Bauche in the cast, directly supporting all claims in the nugget."
+ },
+ "3a4952fea8c3820753edab86": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Álvaro Guerrero was born on 26 March 1949 in Mexico City."
+ },
+ "d899c6c8d15d675dfaa0db1b": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Álvaro Guerrero... is a Mexican actor'."
+ },
+ "79ed389f8721c8faa72bcfc4": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Álvaro Guerrero appeared as a Jesuit in the Warner Bros. 1986 drama film."
+ },
+ "46be89926aa281c09a4fb2f3": {
+  "entailed": true,
+  "reason": "The passage explicitly states Álvaro Guerrero is 'best known for his role as \"Daniel\" in the 2000 film Amores Perros'."
+ },
+ "3144e6bd648e4f5b3ff7ea95": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'disputes over content and running time led to the project being shelved indefinitely' referring to the Mulholland Drive pilot."
+ },
+ "ce9ac39f3b50be220db7ba96": {
+  "entailed": true,
+  "reason": "The passage states that after the Mulholland Drive pilot was shelved, Lynch received $7 million from a French production company, implying this funding enabled the project to proceed as a film."
+ },
+ "79acb113225080630272e615": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mulholland Drive is a 2001 surrealist neo-noir mystery art film written and directed by David Lynch."
+ },
+ "03f62a29db5c2c35fdd5419d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Alain Sarde is a French film producer who co-produced David Lynch's Mulholland Drive."
+ },
+ "766793f2a4d1544b5b2f6ed9": {
+  "entailed": true,
+  "reason": "The passage explicitly states Lynch received the 'go-ahead to shoot a two-hour pilot for the series Mulholland Drive'."
+ },
+ "6eab5b52ff454eae3a5669e3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'disputes over content and running time led to the project being shelved indefinitely' regarding Mulholland Drive."
+ },
+ "5dfdcc07dce3b4c1acec423e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mulholland Drive is a 2001 surrealist neo-noir mystery art film written and directed by David Lynch."
+ },
+ "2bca2c65f61d8305524ceea7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'The Bookseller Gave Up Bathing' is a 1969 Swedish drama film."
+ },
+ "dc306445ee11279220e18c2b": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Jarl Kulle'."
+ },
+ "d4bf3f14ced45565b4783681": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Jarl Kulle as Krakow' in the cast, confirming he acted in the film as the character Krakow."
+ },
+ "44596239f0d09ccfe79cbb9a": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Margaretha Krook as Amelie' in the cast, directly supporting the nugget."
+ },
+ "c1e566130204a5a9215fc725": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Fernando Meirelles and Kátia Lund,' which supports the claim that Fernando Meirelles directed it."
+ },
+ "1ecfcb60d17dce8b7e4feea0": {
+  "entailed": true,
+  "reason": "The passage explicitly states the screenplay 'is adapted from the 1997 novel by Paulo Lins'."
+ },
+ "28ecdd15b91c95ecd0c15725": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Lins moved to the City of God favela at the age of seven."
+ },
+ "4a38b745542949f0da77ea50": {
+  "entailed": true,
+  "reason": "The passage directly states critics wrote that 'Though flawed, the sprawling, messy Gangs of New York is redeemed by impressive production design and Day-Lewis's electrifying performance,' which matches the nugget's claim."
+ },
+ "3d3f90840d2753682f7851fc": {
+  "entailed": true,
+  "reason": "The passage directly states critics summarized Gangs of New York as 'Though flawed' but 'redeemed by impressive production design and Day-Lewis's electrifying performance.'"
+ },
+ "47020e63fd22924ec1673f9f": {
+  "entailed": true,
+  "reason": "The passage directly states that Gangs of New York is 'flawed' but 'redeemed by impressive production design and Day-Lewis's electrifying performance,' which matches the nugget's claim."
+ },
+ "83c9c390a30fba57d6b54f4a": {
+  "entailed": true,
+  "reason": "The passage explicitly states Julianne Moore received nominations for Far from Heaven and The Hours."
+ },
+ "b4731d7192e29a57b143b895": {
+  "entailed": true,
+  "reason": "The passage explicitly states Julianne Moore received nominations for 'Far from Heaven and The Hours', directly supporting that The Hours earned her an Academy Award nomination."
+ },
+ "b21d10b5dc4b2f0b5ed4b65c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mendes drew from the paintings of Edward Hopper as a source of inspiration for the lighting of scenes in Road to Perdition."
+ },
+ "bbca09eb811bb894f01c71b1": {
+  "entailed": true,
+  "reason": "The passage explicitly states Mendes drew from Edward Hopper's paintings, 'particularly Hopper's New York Movie (1939),' directly supporting the nugget."
+ },
+ "b3586b492f2d4332e19fdaef": {
+  "entailed": false,
+  "reason": "The passage mentions Edward Hopper's paintings as inspiration for lighting but does not state that Hopper is American."
+ },
+ "698002a9108723bd7b27a13e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Hoechlin was selected to play Michael Sullivan Jr. in Road to Perdition and that he earned recognition for starring as Michael Sullivan Jr. in the 2002 film Road to Perdition."
+ },
+ "e27d50e2052ebb721c77c4ff": {
+  "entailed": true,
+  "reason": "The passage explicitly states Hoechlin was 'born September 11, 1987'."
+ },
+ "0a40b17a73e095f31e9fde1c": {
+  "entailed": true,
+  "reason": "The passage states 'In television, Hoechlin st...' indicating he had a television role after his initial film recognition."
+ },
+ "c16e455e4a1ee3280b65df22": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The building used for the pizza restaurant was a converted home in Stonington Borough at 70 Water St,' which directly supports the nugget."
+ },
+ "8e460675c2b0b704cf9fe727": {
+  "entailed": true,
+  "reason": "The passage states 'After the film's release, the real-life Mystic Pi...' which directly supports that the real-life Mystic Pizza was affected by something after the film's release, even though the passage is truncated."
+ },
+ "d05363f7e1ce35fe63ab7f95": {
+  "entailed": true,
+  "reason": "The passage states it is a 1988 film and mentions a pizza restaurant as a central location, supporting the claim that it is a 1988 film about a pizza restaurant."
+ },
+ "a29049587597b46e18dc9065": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mystic River is a 2003 American film directed by Clint Eastwood."
+ },
+ "b04b94bb3f7b679d5ede0003": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Focus 'chose an early release date on the basis of factors including the film's quality and early marketing campaign.'"
+ },
+ "1b112960835e59da2691fd93": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Focus chose an early release date based on factors including the film's quality and early marketing campaign."
+ },
+ "b486cdb4cb44e9e74b584ccf": {
+  "entailed": false,
+  "reason": "The passage states the early release date was chosen based on multiple factors including film quality, early marketing campaign, AND a lack of competition, not solely due to lack of competition."
+ },
+ "0bd5ebc115c09696aee492b4": {
+  "entailed": true,
+  "reason": "The passage states the early release date strategy 'was intended to give Lost [in Translation a competitive advantage]', directly supporting the nugget's claim."
+ },
+ "6bd2f8194867d00e6c997961": {
+  "entailed": true,
+  "reason": "The passage directly states that in July 2014, Tarantino said 'if any of my movies were going to spring from my other movies, it would be a third Kill Bill', which matches the nugget."
+ },
+ "0d16bea345723099445169ff": {
+  "entailed": true,
+  "reason": "The passage states 'In July 2014, Tarantino stated that he and...Thurman had talked again about a sequel,' which directly supports the nugget."
+ },
+ "41d14de291981c95707c6766": {
+  "entailed": true,
+  "reason": "The passage explicitly states Valdís Óskarsdóttir was born 6 May 1949."
+ },
+ "a20b549666ee73907ebf27db": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Valdís Óskarsdóttir 'is an Icelandic film editor.'"
+ },
+ "bff2d12842d9c6c7b588e445": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Eternal Sunshine of the Spotless Mind as one of Valdís Óskarsdóttir's works."
+ },
+ "ee78db940b0e4ef8c9967ec3": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a 2004 American surrealist science fiction romantic drama directed by Michel Gondry and written by Charlie Kaufman, which supports the nugget's claim."
+ },
+ "b3d6d75c8c7e1007c5da2b13": {
+  "entailed": true,
+  "reason": "The passage explicitly states Bruce James MacVittie's death date as May 7, 2022 in the opening sentence."
+ },
+ "afbc9edb62654f1d411ed29c": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Bruce MacVittie playing Mickey Mack in Million Dollar Baby (2004)."
+ },
+ "2e9b87b32dd0a1b050e35341": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The mountain featured in the film is a composite of Mount Lougheed south of the town of Canmore, Fortress and Moose Mountain in Kananaskis Count', directly supporting the nugget."
+ },
+ "366e297b72a29a1ffb65a924": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Mount Lougheed south of the town of Canmore', directly supporting the nugget."
+ },
+ "2d50307e6926d0e3d3448bf8": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the mountain in the film is a composite that includes Mount Lougheed south of Canmore."
+ },
+ "6c849555954b71bce2917a32": {
+  "entailed": true,
+  "reason": "The passage explicitly states the mountain is a composite of Mount Lougheed, Fortress, and Moose Mountain in Kananaskis County, directly supporting the nugget."
+ },
+ "2782693407f24e9d12408244": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is 'a 2005 historical drama film directed by George Clooney'."
+ },
+ "8869b3d8d249f813cf5948e1": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film has 'a screenplay by Clooney and Grant Heslov.'"
+ },
+ "3327410becb32c2264762c72": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Good Night and Good Luck' among nominees that tackle 'heavy subjects of McCarthyism,' directly linking that film to McCarthyism."
+ },
+ "d29261b768b91fe68d4831ec": {
+  "entailed": true,
+  "reason": "The passage directly states that the Academy Award for Best Original Screenplay is the Academy Award (also known as an Oscar) for the best screenplay not based upon previously published material."
+ },
+ "2a53a562c0de9e63413d8697": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Cathy Konrad (born June 29, 1963)', directly supporting the nugget."
+ },
+ "9ceb8def45370fb211e24ef5": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Cathy Konrad (born June 29, 1963) is an American film and television producer'."
+ },
+ "08d94a01bfd60f1977bc08ac": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Konrad produced 'Golden Globe-winner Walk the Line,' directly supporting the nugget."
+ },
+ "1e71ac231b3b29ae280624ec": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Best Director | Steven Spielberg' under the Critics' Choice Awards row, indicating a nomination for Munich."
+ },
+ "dae87d5943b0b7d9e9e3e9d7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mossad agents hunted down and killed those responsible for the killing of eleven Israeli athletes at the 1972 Munich Olympic Games, which directly matches the nugget (the nugget omits the German policeman but does not contradict the passage)."
+ },
+ "82cfd85070787cc081de426d": {
+  "entailed": true,
+  "reason": "The passage references 'Best Director | Steven Spielberg' for the film 'Munich' in the awards section, directly indicating Spielberg directed Munich."
+ },
+ "e2f8b6551a5332041e218944": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Jonathan Dayton and Valerie Faris (in their directorial debut)'."
+ },
+ "84ae0546598f1df0d2580bea": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Michael Arndt is best known for writing the screenplay for Little Miss Sunshine (2006)."
+ },
+ "93cf1179063646c7f9c055d2": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Michael Arndt is known for writing the screenplay for Toy Story 3 (2010)."
+ },
+ "1c11c8136a32817ab64c6579": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Michael Arndt is best known for writing the screenplay for The Hunger Games: Catching Fire (2013)."
+ },
+ "a66aa1b00733ece376ae5a64": {
+  "entailed": false,
+  "reason": "The passage states Arndt was fired from Star Wars: The Force Awakens, implying he did not write the final screenplay, and the film does not appear in his credited works table."
+ },
+ "e96403a7bdbd0b4689bb51d7": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Oblivion (2013) in the filmography table and notes it was 'Credited as Michael deBruyn'."
+ },
+ "691f6102c50b59afd099c68e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was written from a screenplay by Michael Lesslie and Michael Arndt, confirming Arndt co-wrote the screenplay."
+ },
+ "0a8dac1b521f04195bf6fc20": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was directed by Christopher Nolan, who co-wrote the screenplay with his brother Jonathan Nolan."
+ },
+ "c3272edefb4c3cc2ad5b97e7": {
+  "entailed": true,
+  "reason": "The passage refers to 'his brother' when Nolan discusses artistic differences, implying Jonathan Nolan has a brother, and contextually refers to Christopher Nolan as that brother."
+ },
+ "79a425e5311e123f6f3cb082": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Christopher Nolan reprised his duties as director, and brought his brother, Jonathan, to co-write the script for the second inst[allment]'."
+ },
+ "0d5d16361c63837d8b6583aa": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a '2007 American legal thriller film' that 'stars George Clooney as lawyer Michael Clayton'."
+ },
+ "439cf513e7795733bba216e2": {
+  "entailed": true,
+  "reason": "The passage states that after he pays off his restaurant debt, the operatives rig Michael's car with a bomb, directly supporting the nugget."
+ },
+ "18fed8b3fea48c3019516f09": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'the operatives rig Michael's car with a bomb and follow him through Westchester,' which directly supports the nugget."
+ },
+ "aacf1997504331ba547221ab": {
+  "entailed": true,
+  "reason": "The passage directly states that Sodonna was the gateway to the Inner River District on the planet Teyr."
+ },
+ "1c0caa636838243c2f0c12c6": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Sodonna was a city located at the mouth of the Noga River on Teyr,' which is identical to the nugget."
+ },
+ "228c0a763d9dc2ed43dc0c32": {
+  "entailed": false,
+  "reason": "The passage says Sodonna 'controlled all traffic' (via the waterways), but does not specify this control extended across all of Teyr's waterways—only that it controlled traffic at its location at the mouth of the Noga River."
+ },
+ "8b50f1710965d8a578ba5cc4": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Precious is a 2009 American drama film directed by Lee Daniels."
+ },
+ "2ab0fff712dfc32c3c18ede1": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Precious was given a limited-theatrical release on November 6, 2009.'"
+ },
+ "b5d3961e2d83b136f88e1349": {
+  "entailed": true,
+  "reason": "The passage explicitly states it 'was originally scheduled to appear on screens only in North America' after its limited-theatrical release on November 6, 2009."
+ },
+ "1345bf09847b11139b4319c6": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written, produced, edited, and directed by Joel and Ethan Coen', which entails the nugget's claim that it was written, produced, and directed by them (the nugget omits 'edited' but does not contradict the passage)."
+ },
+ "f1b3410884926878b7954476": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'Set in 1967'."
+ },
+ "b2fbf22b683403f5c543fdd9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'stars Michael Stuhlbarg as a Minnesotan Jewish man.'"
+ },
+ "fb727f5bd1379db416eff588": {
+  "entailed": true,
+  "reason": "The passage directly states that a critic highlighted Inception as 'a new form of narrative that revels in continuous exposition' and focuses on 'its structure and novel method of storytelling'."
+ },
+ "f2b82eda2e5fc4aafdf76405": {
+  "entailed": false,
+  "reason": "The passage does not explicitly state that Inception is a 2010 film directed by Christopher Nolan; it only mentions Nolan in the context of critical reviews without attributing direction of the film to him or stating its release year."
+ },
+ "1b011ee3114cc8af3c10be52": {
+  "entailed": true,
+  "reason": "The passage directly states critics 'see less value in the ambiguous ending of the film and more in its structure and novel method of storytelling,' which is exactly what the nugget claims."
+ },
+ "54bd1e5d3c87683f343cf8b1": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Descendants is a 2011 American tragicomedy film directed by Alexander Payne.'"
+ },
+ "067d31f1d1a70cb393f5d4dd": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the screenplay is based on the 2007 novel by Kaui Hart Hemmings."
+ },
+ "5775041e902716bc7c7903ea": {
+  "entailed": false,
+  "reason": "The passage does not mention Hawaiian land heirs or Matt being a Hawaiian land heir."
+ },
+ "40f7d45e976d52dccc685db1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Melancholia is a 2008 Philippine film directed by Lav Diaz."
+ },
+ "4e36d5363898cc88a7811ee0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Melancholia 'won the Horizons prize (Best Picture, Orizzonti) at the 65th Venice International Fil[m Festival]'."
+ },
+ "ccdd366150b0e0404b6cb89d": {
+  "entailed": false,
+  "reason": "The passage confirms Lars von Trier directed a film called Melancholia but does not describe it as 'apocalyptic.'"
+ },
+ "95f403c7fa9ef3c5846b0233": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Melancholia is a 2011 film written and directed by Lars von Trier."
+ },
+ "f980478682487f17a957f6ae": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Alexander Skarsgård as one of the starring cast members of Melancholia."
+ },
+ "0107f4f9af3d172eabc34fc8": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Melancholia stars Kirsten Dunst."
+ },
+ "eb6da3ab08666bde9183010a": {
+  "entailed": false,
+  "reason": "The passage mentions the AACTA Awards entry for Best Screenplay – International (won by Lars von Trier), but does not mention any AACTA nomination for Kirsten Dunst."
+ },
+ "4458150e49382e94231dc938": {
+  "entailed": false,
+  "reason": "The passage mentions AACTA Awards but provides no information connecting them to an Australian film academy."
+ },
+ "d84db3527d9b5e083887d63b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Yann Martel 'wrote the Man Booker Prize-winning novel Life of Pi.'"
+ },
+ "63f2b6ccbe0289ec73af5003": {
+  "entailed": true,
+  "reason": "The passage explicitly states Life of Pi was 'an international bestseller published in more than 50 territories'."
+ },
+ "ee8970ed9f91d8af69349a0c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Yann Martel 'wrote the Man Booker Prize-winning novel Life of Pi.'"
+ },
+ "6d3f7c60b381f1685725d163": {
+  "entailed": false,
+  "reason": "The passage makes no mention of a film adaptation of Life of Pi or Ang Lee."
+ },
+ "020e4cf650584d17a110d630": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The 19th Critics' Choice Awards took place on 16 January 2014.'"
+ },
+ "532b19613ca240fe9c222ec7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 12 Years a Slave won Best Picture at the 19th Critics' Choice Awards."
+ },
+ "2a6bfa71ef7f2e4c65d01350": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 12 Years a Slave won Best Supporting Actress at the 19th Critics' Choice Awards."
+ },
+ "b97a700802f60c632ccbe04c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that at the 19th Critics' Choice Awards, '12 Years a Slave' won Best Adapted Screenplay among other awards."
+ },
+ "8caedbc7cab4f11a7914b2dc": {
+  "entailed": true,
+  "reason": "The passage explicitly states that '12 Years a Slave' is a 2013 biographical historical drama film directed by Steve McQueen."
+ },
+ "500ad1af3cbb1da8add9c2e9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that by early November 2014, Disney had sold over three million Frozen costumes in North America."
+ },
+ "21354341f2afffc4899dc4ff": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'By the time the merchandise shortage was resolved in early November 2014, Disney had sold over three million Frozen costumes in North America.'"
+ },
+ "9522b2bacb3c7a3f9cddc79e": {
+  "entailed": true,
+  "reason": "The passage explicitly states Alice Terry 'was an American film actress and director' who 'began her career during the silent film era'."
+ },
+ "2f4454d409117f8e8e495299": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Terry was married to Rex Ingram, a prominent dir[ector]'."
+ },
+ "93e779bc68cb9dd21be481d6": {
+  "entailed": true,
+  "reason": "The passage explicitly states Lee Daniel is an American cinematographer whose best known films are Boyhood and Dazed and Confused."
+ },
+ "ed22b18c4f4f90b21c5e5a3d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that both Boyhood and Dazed and Confused were directed by Richard Linklater."
+ },
+ "ccfad7739baab9f66e0d6376": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Lee Cavender Daniel was born in Dallas, Texas."
+ },
+ "721b6d4f732483139b01abb3": {
+  "entailed": true,
+  "reason": "The passage states that Ronan joined the Budapest Hotel in November 2012, which directly supports the nugget."
+ },
+ "cd47517220ce0cd3e351e973": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Ronan feared the deadpan, theatrical acting style characteristic of Anderson's films would be too difficult to master."
+ },
+ "57080ea369d7c7a14b22e2a9": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Though a longtime Anderson fan, Ronan feared the deadpan, theatrical acting style...' confirming Saoirse Ronan was a longtime Anderson fan."
+ },
+ "c6778e18f2056415d4939f68": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Joaquin Phoenix as playing Larry \"Doc\" Sportello in the 2014 film Inherent Vice."
+ },
+ "0de2e3789970d46460cbccf9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Inherent Vice is a 2014 American film directed by Paul Thomas Anderson."
+ },
+ "9076b4d93e32454a46bbed10": {
+  "entailed": true,
+  "reason": "The passage states the film is 'based on the 2009 novel of the same name by Thomas Py...' (truncated but clearly referring to Thomas Pynchon), directly supporting the nugget."
+ },
+ "2963e9f8c5ffefddd92206fb": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Anderson adapted Thomas Pynchon's 2009 novel Inherent Vice into a film of the same name in 2014.'"
+ },
+ "d5d51c6f3d570c982cf39223": {
+  "entailed": false,
+  "reason": "The passage attributes the statement to 'University' (an unnamed university), not 'a university scholar', and the distinction matters—the passage does not specify it was a scholar who made the claim."
+ },
+ "9382e9c1a319bd83067c3544": {
+  "entailed": false,
+  "reason": "The passage attributes the 'historical landmark in the history of biopics' statement to 'University' (not a scholar), and it refers to Selma being the first major feature film about King's essential character, not explicitly as a landmark in biopics history in the same phrasing."
+ },
+ "87bc0a82a7a7e12b610ea525": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Selma is a 2014 historical drama film directed by Ava DuVernay'."
+ },
+ "4984e6f4c6d014ecb5e969a8": {
+  "entailed": true,
+  "reason": "The passage explicitly lists a Critics' Choice Movie Award for Best Ensemble associated with 'Selma', supporting the claim of a nomination (which a win would also satisfy)."
+ },
+ "c52f40f62eae2c1f0b7fa877": {
+  "entailed": true,
+  "reason": "The passage explicitly lists the Critics' Choice Movie Award for Best Ensemble for 'Selma' under the rowspan=7|2015 entry, confirming the year 2015."
+ },
+ "18dc9461e6fb9c3e647d4a71": {
+  "entailed": false,
+  "reason": "The passage mentions 'Selma' only in the context of awards, without providing any information about the film's subject matter or depicting the Alabama suffrage marches."
+ },
+ "e33666a6e53ecc95f9b0abb5": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a 2014 British biographical drama directed by James Marsh."
+ },
+ "9bb737e17a980454a93d4598": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'produced by Working Title Films'."
+ },
+ "cb2629721a8b2c915201e11b": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Set at the University of Cambridge' when describing the film."
+ },
+ "2b1d99b39c9d00862b175cc2": {
+  "entailed": true,
+  "reason": "The passage describes Stephen as developing theories about black holes and radiation as Lucasian Professor of Mathematics at Cambridge, which supports him being a theoretical physicist whose life the film details."
+ },
+ "e0bf1a5d879a0d28872a63c9": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Spotlight is a 2015 American biographical drama film' in its opening sentence."
+ },
+ "4c7464bcc553f608e10a04fd": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Tom McCarthy'."
+ },
+ "9fdd1143384f8437cf3b921a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'It is the third Hungarian film nominated for a Golden Globe,' directly supporting the nugget."
+ },
+ "74a1c15920f120f274babd88": {
+  "entailed": true,
+  "reason": "The passage states it is 'the first Hungar[ian film to win a Golden Globe]' (text is cut off but clearly implies this), and Nemes accepted the Golden Globe for Son of Saul."
+ },
+ "8ecd0e7226c6378eff5390af": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Nemes accepted the 2015 Golden Globe for Best Foreign Language Film for Son of Saul at the telecast on 10 January 2016."
+ },
+ "060f6c6427df0cc55ef2b3d3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Disney Infinity 3.0 is a toys-to-life action-adventure sandbox video game developed by Avalanche Software and published by Disney Interactive."
+ },
+ "dd33bdfd8ea5c9f380ef49ea": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'It was released on August 30, 2015.'"
+ },
+ "9d948b2b44e0067b061d7470": {
+  "entailed": true,
+  "reason": "The passage states Tomlin is 'an American actress, comedian' who 'started her career in stand-up comedy and sketch comedy', directly supporting the nugget."
+ },
+ "503114da46176d895b9db1cf": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'She appears in the film The Incredible Shrinking Woman as the lead character's neighbor.'"
+ },
+ "195e5687349974296a22c25b": {
+  "entailed": true,
+  "reason": "The passage states that Lily Tomlin was part of the cast of the sketch comedy program associated with Rowan (referring to Rowan & Martin's Laugh-In)."
+ },
+ "e478cc3bab0c9a7a34773b15": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Robbie Collin is 'a film critic from The Daily Telegraph,' which directly supports the nugget."
+ },
+ "866f9ce1a99d8b09b82655bd": {
+  "entailed": true,
+  "reason": "The passage directly quotes Robbie Collin as writing 'The Hateful Eight is a parlour-room epic, an entire nation in a single room', which matches the nugget exactly."
+ },
+ "a1c419b54579a107769850ff": {
+  "entailed": true,
+  "reason": "The passage states 'In 2015, Leigh starred in Quentin Tarantino's western f[ilm]' and mentions 'The Hateful Eight at the 2015 San Diego Comic-Con,' directly supporting that The Hateful Eight is Tarantino's 2015 western film."
+ },
+ "c122f4648c8e65d0f6df16b3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Kadara's name was a reference to Lando's original name of 'Lando Kadar' in Leigh Brackett's script for The Empire Strikes Back."
+ },
+ "9a215a0385e9b58528a4c564": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Kadara Calrissian was the daughter of Landonis Balthazar Calrissian, which matches the nugget's claim (the parenthetical 'Lando Calrissian' is just a common name clarification for the same person)."
+ },
+ "98eb10aafb34dd883dbb885e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written by Leigh Brackett and Lawrence Kasdan'."
+ },
+ "d95e401992897157308ed147": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a 'musical romance film', which directly supports the claim that it is not a comedy film."
+ },
+ "1e16f698be1dfbbb4708f2a9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Moonlight in Hawaii' is a 1941 American musical comedy film."
+ },
+ "ad7f270ecf191c0457d608c9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Moonlight Follies is a 1921 American silent comedy film."
+ },
+ "e9f4988d07e0874f6ac798eb": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Manson-Smith and Wootton created 'entertainment industry satire La La Land for Showtime,' directly supporting the nugget."
+ },
+ "cb91f16e04d7349f9908a2b0": {
+  "entailed": false,
+  "reason": "The passage states Manson-Smith directed Spirits with Shirley Ghostman and that he and Wootton created La La Land, but does not connect Wootton to Spirits with Shirley Ghostman, so the nugget's claim that La La Land was created by the same people involved with Spirits is not supported."
+ },
+ "2c3aa62232182a66a132174d": {
+  "entailed": true,
+  "reason": "The passage explicitly describes La La Land as an 'entertainment industry satire', which directly supports the claim that it skewers Hollywood/the entertainment industry."
+ },
+ "fb6e443136675e4965c0b862": {
+  "entailed": true,
+  "reason": "The passage explicitly states Raymond Herbert Witch's birth date as 6 October 1927 in the opening sentence."
+ },
+ "326ce9ffd4c490d67025d296": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Raymond Herbert Witch 'was an English theatre, motion picture and television actor.'"
+ },
+ "e06811ab88e771b48fad0b79": {
+  "entailed": false,
+  "reason": "The passage only uses 'Witch' as a surname for specific individuals and makes no claim about the word being associated with dark magic practitioners."
+ },
+ "67db24029eb46fcb636de1d2": {
+  "entailed": true,
+  "reason": "The passage explicitly states Raymond Herbert Witch's birth date as 6 October 1927 in the opening sentence."
+ },
+ "4807810dd8e157eadb79d2e3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Raymond Herbert Witch 'was an English theatre, motion picture and television actor,' which directly matches the nugget."
+ },
+ "b53998e6b8eac43c29378109": {
+  "entailed": false,
+  "reason": "The passage uses 'Witch' only as a surname and never defines or describes it as an English word meaning a female practitioner of dark magic."
+ },
+ "cbbd9e9e578d268df21124d2": {
+  "entailed": true,
+  "reason": "The passage explicitly states James Emil Coco's birth date as March 21, 1930."
+ },
+ "100245180185861c1ff19683": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'James Emil Coco (March 21, 1930 – February 25, 1987) was an American stage and screen actor.'"
+ },
+ "4edb0f4e68f124a31b09e3f0": {
+  "entailed": true,
+  "reason": "The passage explicitly states that James Coco 'was the recipient of a Primetime Emmy Award.'"
+ },
+ "8a0634476138bb888675ce57": {
+  "entailed": true,
+  "reason": "The passage explicitly states that James Coco 'was the recipient of a Primetime Emmy Award, a Drama Desk Award, a Cable ACE Award and three Obie Awards.'"
+ },
+ "88186ca8e37149c32f7afbe7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that James Coco was 'the recipient of a Primetime Emmy Award, a Drama Desk Award, a Cable ACE Award and three Obie Awards.'"
+ },
+ "a8a63e7aed04cb4d78348bcd": {
+  "entailed": true,
+  "reason": "The passage explicitly states Coco 'was the recipient of... three Obie Awards'."
+ },
+ "86f348ecdc984d025bb2198b": {
+  "entailed": true,
+  "reason": "The passage explicitly states Alex Coco won an Academy Award in the category Best Picture for his producing work on the film Anora."
+ },
+ "4e82e2d0534b3b661dbb899a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Anora is a 2024 film directed by Sean Baker."
+ },
+ "f4339d6d778c32792b36b289": {
+  "entailed": true,
+  "reason": "The passage lists 'Anora' as the Best Picture winner at the 97th Academy Awards ceremony in 2025."
+ },
+ "6788131477a2f837d5ff3d1a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Coco is a 2017 American animated fantasy comedy-drama film' in its opening sentence."
+ },
+ "d9539b9f0fa02ca2ab613580": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Coco 'was produced by Pixar Animation Studios'."
+ },
+ "6cd0be8d2573857c6206ea61": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'released by Walt Disney Pictures'."
+ },
+ "35730728a62f076e6b1ec071": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'was directed by Lee Unkrich, co-directed by Adrian Molina.'"
+ },
+ "72a027733e4f3695a1db7b15": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Coco is 'a 2017 American animated fantasy comedy-drama film produced by Pixar Animation Studios.'"
+ },
+ "cdbd24a3ce4c77a5e616a15c": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'released by Walt Disney Pictures'."
+ },
+ "cfcdaa43eb9f32b5fb2f717d": {
+  "entailed": true,
+  "reason": "The passage states Wallace has a copy of Rachael made to persuade Deckard to reveal the location of the replicants who helped hide his and Rachael's daughter, which directly supports the nugget."
+ },
+ "fd21f7926683785be689d121": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'After Deckard declines, Wallace has the copy killed,' which directly supports the nugget."
+ },
+ "62be15ce53f014be16e0af10": {
+  "entailed": true,
+  "reason": "The passage directly states 'Moviepilot countered that \"the gender politics in Blade Runner 2049 are intentional\"'."
+ },
+ "6dd0f0069a597a07b3f9af51": {
+  "entailed": true,
+  "reason": "The passage directly quotes Moviepilot stating 'The movie is about secondary citizens. Replicants. Orphans. Women. Slaves.'"
+ },
+ "43a87d060e3c13f8f4fd3c4e": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Replicants' as one of the secondary citizens alongside Orphans, Women, and Slaves."
+ },
+ "8536c9181bc6d30a4d084d9b": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Orphans' as one of the secondary citizen groups alongside Replicants, Women, and Slaves."
+ },
+ "447ff6e1aa18438dc487e4a4": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Women' among the secondary citizens: 'Replicants. Orphans. Women. Slaves.'"
+ },
+ "3247f9b58b627679b09a2aad": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Slaves' as one of the secondary citizen groups alongside Replicants, Orphans, and Women."
+ },
+ "11960c5938bbce2436a34166": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The film was released by Warner Bros. in North Americ[a]', directly supporting the nugget."
+ },
+ "0931028f08012a94f1de2eb1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Blade Runner 2049 is a 2017 American film directed by Denis Villeneuve."
+ },
+ "78a3e62e3de83a6a0d28752e": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In 2049 Los Angeles' when describing the plot setting."
+ },
+ "1718c756d8ba8721011a3d70": {
+  "entailed": true,
+  "reason": "The passage lists Best Production Design (Thor: Ragnarok), Best Visual Effects (Thor: Ragnarok), and Best Costume Design (Mayes C. Rubeo) as awards in the same table, indicating they were recognized at the same ceremony."
+ },
+ "b211f1eb14d1b7ffa0d213e0": {
+  "entailed": true,
+  "reason": "The passage lists both 'Best Production Design' for Thor: Ragnarok and 'Best Costume Design' for Mayes C. Rubeo in the same awards table, implying they were at the same ceremony."
+ },
+ "b7acfbd43435d302c4dee2d6": {
+  "entailed": true,
+  "reason": "The passage lists both Best Visual Effects (won by Thor: Ragnarok) and Best Costume Design (won by Mayes C. Rubeo) in what appears to be the same awards table, implying they were at the same ceremony."
+ },
+ "0af50ac3f7374abfd3370e85": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Inspiration for the road-trip aspect of Ragnarok included the films 48 Hrs. (1982)', directly supporting the nugget."
+ },
+ "c7af05fc9cb1b79ce0ca6ba6": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions 'the road-trip aspect of Ragnarok' as something that had inspirations from specific films."
+ },
+ "8969f795a5d5b30d4aadb39c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that inspiration for the road-trip aspect of Ragnarok included the film 48 Hrs. (1982), directly supporting the nugget's claim."
+ },
+ "36e80b8e3a670300cc247c42": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Charlotte Bruus Christensen as the cinematographer for 'A Quiet Place' (2018) in the table."
+ },
+ "1cfca0f3d44e1be128697149": {
+  "entailed": false,
+  "reason": "The passage describes A Quiet Place as a 2018 film but makes no mention of it being part of a franchise or being an installment in a series."
+ },
+ "0a50cd5399bf25ae2723c876": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Millicent Simmonds is a deaf American actress who starred in the 2018 horror film A Quiet Place."
+ },
+ "1466aee2900b3f8bddb63049": {
+  "entailed": true,
+  "reason": "The passage states her breakout role was in the 2017 drama Wonderstruck, which matches the nugget exactly."
+ },
+ "967c0dccfc0d9b88148b312b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pig is a 2021 American drama film directed by Michael Sarnoski."
+ },
+ "e1ef2e95d2a1a937c2ffb8d9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written and directed by Michael Sarnoski'."
+ },
+ "da4731cc1b528c4bd226dbe1": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'A Quiet Place: Day One is a 2024 American apocalyptic horror film'."
+ },
+ "15e6cc229516b9502445784e": {
+  "entailed": false,
+  "reason": "The passage states it is 'the third in the Quiet Place' franchise but does not indicate it is a prequel."
+ },
+ "bffd94e2724c7ac407088bb5": {
+  "entailed": false,
+  "reason": "The passage says 'Dea Pictures' (truncated/garbled) released A Quiet Place: Day One, not 'Paramount Pictures'."
+ },
+ "50927359a263b6d40fe5022e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that before Toller came to First Reformed, he was a military chaplain."
+ },
+ "b6e2f328d50de68fddef0dcf": {
+  "entailed": true,
+  "reason": "The passage states that Toller counters Michael's concern about bringing a child into a world threatened by climate change by telling Michael about his past as a military chaplain, supporting the nugget's claim about Toller confiding his past during that conversation."
+ },
+ "d2dbed2f78bc2f56d9d4af6d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'the name of the lead character is an allusion to the German playwright Ernst Toller,' directly supporting the nugget."
+ },
+ "deca57cb92b6bb510b678e98": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'First Reformed is a 2017 American psychological thriller film written and directed by Paul Schrader.'"
+ },
+ "e95332c1cfad8b34f475f20b": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written and directed by Paul Schrader'."
+ },
+ "0a0cf18adde8e1db209fc0ee": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'stars Ethan Hawke as a minister of a small congregation in upstate New York.'"
+ },
+ "059dcd79ad5d75facd0f1863": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Shoplifters is a 2018 Japanese drama film about a family that relies on shoplifting."
+ },
+ "29d335cb82487222bb2a4ff9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Shoplifters is 'Starring Lily Franky and Sakura Ando'."
+ },
+ "81208dd48d31ca4d82bc1ca4": {
+  "entailed": true,
+  "reason": "The passage explicitly lists '73rd Mainichi Film Awards | Best Actor | rowspan=\"4\"| Shoplifters' under a 2019 section for Lily Franky."
+ },
+ "4359c6448504d05c302d9eec": {
+  "entailed": true,
+  "reason": "The passage explicitly states Luàna Bajrami-Rahmani was 'born 14 March 2001'."
+ },
+ "d2db79fe5820fd39cb0b2757": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Luàna Bajrami-Rahmani... is a French actress.'"
+ },
+ "6c8c352d9af78538fb37b132": {
+  "entailed": true,
+  "reason": "The passage explicitly states she is known for her role in Portrait of a Lady on Fire (2019) and portrays Sophie in that film."
+ },
+ "e29a24586a64e09982155624": {
+  "entailed": true,
+  "reason": "The passage explicitly states she is known for her roles in 'School's Out (2018)', directly supporting the nugget."
+ },
+ "328b96d2cbacd460464331ab": {
+  "entailed": true,
+  "reason": "The passage explicitly states both release years (School's Out 2018, Portrait of a Lady on Fire 2019), confirming School's Out was released the year before Portrait of a Lady on Fire."
+ },
+ "e8b01f890ec32f3f22231e53": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Created by Bill Finger, Bob Kane, and Jerry Robinson' when introducing the Joker character."
+ },
+ "54a5c8b61a3545dab5e433fa": {
+  "entailed": true,
+  "reason": "The passage explicitly states Louise Ford collaborated with Robert Eggers on The Witch (2015), implying she edited it."
+ },
+ "b07e62f8faf3ff103b25678d": {
+  "entailed": true,
+  "reason": "The passage explicitly states Louise Ford collaborated with director Robert Eggers on The Lighthouse (2019)."
+ },
+ "ebc8aa6a8fda3df776f85b50": {
+  "entailed": true,
+  "reason": "The passage explicitly states Louise Ford collaborated with Robert Eggers on The Northman (2022) and lists it among her editing credits."
+ },
+ "a59e59813415c5d13386d906": {
+  "entailed": true,
+  "reason": "The passage states Louise Ford is known for collaborations with Robert Eggers including Nosferatu (2024), and the awards table lists her for Best Editing for Nosferatu in 2024."
+ },
+ "1a28b6a3012837892ce17678": {
+  "entailed": true,
+  "reason": "The passage explicitly lists all four films (The Witch, The Lighthouse, The Northman, and Nosferatu) as collaborations between Louise Ford and Robert Eggers."
+ },
+ "a49e0de235841f5c8ac406f7": {
+  "entailed": true,
+  "reason": "The passage explicitly describes Ken Miles as 'a hot-tempered English racing driver and mechanical engineer.'"
+ },
+ "5e58aa2987d7335e13ef189a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Shelby enlists his friend Ken Miles to develop the Ford GT40 Mk I prototype."
+ },
+ "5f5077b93c488a9fcbc2489a": {
+  "entailed": true,
+  "reason": "The passage states that Shelby enlists Ken Miles as a racing driver and describes Miles racing the Ford GT40, including specific racing incidents at Le Mans."
+ },
+ "9f5b2abdc2628c3c727b8c23": {
+  "entailed": false,
+  "reason": "The passage mentions Spider-Ham: Caught in a Ham was released on February 2 (truncated), but does not confirm the specific date of February 26."
+ },
+ "5ccc649d15e26111152d2997": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Spider-Ham: Caught in a Ham (2019, animated short film)', confirming it is a short film."
+ },
+ "53b8059d6aae24bc2eac4cd2": {
+  "entailed": true,
+  "reason": "The passage states that Lord and Christopher Miller were hired for a co-production and that 'The completed projects take the form of short films. The first, Spider-Ham: Caught in a Ham, was released in tandem with Into the Spider-Verse digital launch,' directly supporting the nugget."
+ },
+ "6a123e4d451f7891353c9ff1": {
+  "entailed": true,
+  "reason": "The passage explicitly states Alan Sun Kim was born April 23, 2012."
+ },
+ "a3ac0c118664fdafd2e79b2c": {
+  "entailed": true,
+  "reason": "The passage explicitly states Alan Sun Kim is 'widely known for his critically acclaimed role in the drama film Minari (2020)'."
+ },
+ "9046c12e895db20c17f3482d": {
+  "entailed": true,
+  "reason": "The passage explicitly states Alan Sun Kim was nominated for a BAFTA Award for Best Act[or] for his role in Minari (2020)."
+ },
+ "6032ad8243b890badbfca4a9": {
+  "entailed": false,
+  "reason": "The passage states he was nominated for an Academy Award for The Power of the Dog, but does not specify it was his *first* nomination."
+ },
+ "f783979f6973791fceef6334": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Peter Sciberras is an Australian film editor' in its opening sentence."
+ },
+ "2490dc17bad45e71541820ed": {
+  "entailed": true,
+  "reason": "The passage explicitly states Peter Sciberras was nominated for an Academy Award for Best Film Editing for The Power of the Dog."
+ },
+ "3a3e2aab562a3366cbefd70c": {
+  "entailed": true,
+  "reason": "The passage explicitly states a character 'was held in a cell for his homosexuality,' directly supporting the claim about an incarcerated painter jailed for homosexuality."
+ },
+ "6d23b8dd217281c11ed4a77b": {
+  "entailed": true,
+  "reason": "The passage states the character 'was bailed out by Howitzer' after being jailed 'for his homosexuality,' directly supporting the nugget."
+ },
+ "ca70f60cc15128d98c262d97": {
+  "entailed": false,
+  "reason": "The passage states it was Howitzer (not 'the painter') who bailed someone out and offered them a job, and the person bailed out was imprisoned for homosexuality, not necessarily a painter."
+ },
+ "7136f3ea644810bde1c4c93c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Kwan was exposed to the concept of modal realism through the Ross McElwee documentary Sherman's March (1986)."
+ },
+ "74ca6c7af0bf6ea892573193": {
+  "entailed": true,
+  "reason": "The passage describes Sherman's March (1986) as a documentary by Ross McElwee, which directly supports the nugget's claim that it is a documentary film directed by Ross McElwee."
+ },
+ "56b5945796a484db14da35e4": {
+  "entailed": true,
+  "reason": "The passage mentions the film being exposed to the concept of modal realism and confirms it is a 2022 film written and directed by Daniel Kwan and Daniel Scheinert (the Daniels)."
+ },
+ "bdd5e2ab4ff2dd3f519a480c": {
+  "entailed": true,
+  "reason": "The passage explicitly states Nielsen was nominated for Best Film Editing for The Banshees of Inisherin."
+ },
+ "8688b9557da38510a7b23b6e": {
+  "entailed": true,
+  "reason": "The passage states Nielsen won an Academy Award and was nominated for another in Best Film Editing for Sound of Metal and The Banshees of Inisherin, implying the win was for Sound of Metal."
+ },
+ "7b94850a66ac53cfc120568a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In April 2023, Screen Rant ranked The Banshees of Inisherin fourth on \"The 10 Best Movies of the 2020s (So Far)\"', directly supporting the nugget."
+ },
+ "764c9ad5015a42bb3cd52acb": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In April 2023, Screen Rant ranked The Banshees of Inisherin fourth on...' confirming the ranking was published in April 2023."
+ },
+ "ece98142f5539f5c87c4529c": {
+  "entailed": true,
+  "reason": "The passage explicitly states Charles Parnell is best known for the role of Rear Admiral Solomon 'Warlock' Bates in Top Gun: Maverick (2022)."
+ },
+ "1b9318a4b17fb6e654279406": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Top Gun: Maverick (2022)', directly confirming the film was released in 2022."
+ },
+ "527dea184004da0892478e0c": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions Charles Parnell as one of the people cast (joining the production in October 2018), which refers to Top Gun: Maverick based on the context of the passage."
+ },
+ "b4a709c5a2fc5e8bacef1bf3": {
+  "entailed": false,
+  "reason": "The passage says Maverick promised 'Rooster would not become a pilot' to a 'dying mother' but does not specify it was Goose's mother; the text is fragmented and unclear about whose mother is referenced."
+ },
+ "ef3d18b6b1716c0363cc9adc": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Rooster 'is the son of Maverick's late RIO and best friend, LTJG Nick \"Goose\"', which directly supports the nugget's claim."
+ },
+ "6bd4ae9476e6c7eecb302f60": {
+  "entailed": true,
+  "reason": "The passage states the film is from 2022 and references it as a sequel by mentioning 'More than 30 years after' the original Top Gun and including archive footage from the first film, confirming it is a 2022 sequel film."
+ },
+ "78b8136351e17db078bb2c9c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Greg Tarzan Davis played the role of Javy 'Coyote' Machado in Top Gun: Maverick in 2022."
+ },
+ "e96060e1268223676fa2c93a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Greg Tarzan Davis played 'Lieutenant Javy \"Coyote\" Machado' in Top Gun: Maverick in 2022."
+ },
+ "c8e4c0d52bfe9bae25ec6e88": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'received the inaugural Golden Globe Award for Cinematic and Box Office Achievement.'"
+ },
+ "801c5e566e7f7872cf6af361": {
+  "entailed": true,
+  "reason": "The passage explicitly states the award 'was first awarded in 2024', directly supporting the nugget."
+ },
+ "daa0255c7a167bf5ac5e506a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Golden Globe Award for Cinematic and Box Office Achievement is a Golden Globe Award.'"
+ },
+ "6c37e5a0225bf548c4ff1eb9": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Messi (born 4 April 2016) is a French Border Collie dog actor,' directly supporting the nugget."
+ },
+ "75886bae24c8f78015150482": {
+  "entailed": true,
+  "reason": "The passage explicitly states Messi is 'best known for his role as Snoop in the 2023 film Anatomy of a Fall', which directly matches the nugget."
+ },
+ "09ca3dadccbf317ce5e306d9": {
+  "entailed": false,
+  "reason": "The passage describes Justine Triet as a French film director but does not mention 'Anatomy of a Fall' or any specific film titles she directed."
+ },
+ "a14e32025103a735e31252e3": {
+  "entailed": true,
+  "reason": "The passage explicitly states Messi won multiple awards including the Palm Dog Award for his role as Snoop."
+ },
+ "6d51302789bea7abba8f444a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The sm not showing anything at all are used to draw images from the audience's minds,' which directly supports the nugget about techniques of showing and not showing being used to draw images from the audience's minds."
+ },
+ "dacd63757925de451a1538dd": {
+  "entailed": true,
+  "reason": "The passage directly states 'The film tests your 'zone of interest'' which matches the nugget's claim."
+ },
+ "a01db15e156c34d95ea3a104": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'paradoxically questions the present's fading memory of the Holocaust.'"
+ },
+ "7963dc4a2e199618b997cb59": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jonathan Romney of Screen International wrote about the film's technique of 'not showing anything at all' used to draw images from the audience's minds, which directly supports the nugget about showing and not showing."
+ },
+ "30ac869156af7e083dac7bb0": {
+  "entailed": true,
+  "reason": "The passage states Bayona directed 'Society of the Snow for Netflix, based on the true story of Uruguayan Air Force Flight 571'."
+ },
+ "4b7a7eaf391ea180b803797d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Society of the Snow is 'based on the true story of Uruguayan Air Force Flight 571, which crashed into the Andes in October 1972'."
+ },
+ "41263f9f5fb9b68ac8fbf70e": {
+  "entailed": true,
+  "reason": "The passage states 'The film was released theatrically to Spanish-speaking audiences in December', referring to Society of the Snow."
+ },
+ "50e555412dd8b2b50c15d1a6": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Society of the Snow is a 2023 survival drama film directed by J. A. Bayona'."
+ },
+ "338090e24cb114c0ae372a09": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Jessi continues rekindling her relationship with Gustavo (\"Mi camino\")', directly linking the musical number to that sequence."
+ },
+ "f9a1ee066b955c4466ec7c82": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Emilia Pérez is a 2024 French musical crime film written and directed by Jacques Audiard."
+ },
+ "c66d4e80c4745456a0cb8aec": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'She tells Emilia that the two plan to marry and move the family to a new home,' directly supporting the nugget."
+ },
+ "e83e7687d0df981aaba61ec2": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Woo Ki-hong as Sun-kyu (Eun-joo's brother)' in the cast listing."
+ },
+ "b22856f98e195e24ca28c303": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Woo Ki-hong as Sun-kyu (Eun-joo's brother)', directly supporting the nugget."
+ },
+ "1c0dfd32dfa30ea5815d6f2e": {
+  "entailed": false,
+  "reason": "The passage mentions Woo Ki-hong as Sun-kyu (Eun-joo's brother) but does not characterize the role as 'supporting,' which requires external knowledge about the film's role hierarchy."
+ },
+ "256351c0d2cbb44b26a05f55": {
+  "entailed": true,
+  "reason": "The passage directly states that Toei Hero Next gave the cast of recently aired Toei Tokusatsu shows (Kamen Rider and others) their roles in productions."
+ },
+ "c79333b86609e4ad0e8120e9": {
+  "entailed": true,
+  "reason": "The passage mentions 'Kamen Rider and Su' (truncated, but clearly referring to Super Sentai) as Toei Tokusatsu shows whose cast was given roles, which supports the nugget's claim."
+ },
+ "9a1e82562176067ca9c45399": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Children of Men is a 2006 film directed by Alfonso Cuarón."
+ },
+ "be128a7ab90c9e0ed25abbe8": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by Alfonso Cuarón, who co-wrote the script with his brother Carlos.'"
+ },
+ "42d32c9b803c273aa94564de": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a '2001 Mexican...road film directed by Alfonso Cuarón'."
+ },
+ "aed2cefe250d31e64f1a0ae2": {
+  "entailed": true,
+  "reason": "The passage explicitly states Wild Tales is a 2014 film written and directed by Argentine filmmaker Damián Szifron."
+ },
+ "4091f8abd427cbeb274bb647": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'is an Argentine-Spanish co-production'."
+ },
+ "c8e185ddeb445450f55b951a": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'A Separation is a 2011 Iranian drama film written and directed by Asghar Farhadi.'"
+ },
+ "cc84dbd53ce6522fbe6e9e99": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'also titled Nader and Simin, A Separation'."
+ },
+ "f2368c57fca655510336dac0": {
+  "entailed": true,
+  "reason": "The passage lists Peyman Moaadi for Best Performance by an Actor in a table that also shows the Asian Film Awards on 19 March 2012, supporting the nugget."
+ },
+ "5aac63918e8dad5871aaf7a7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the Asian Film Awards on 19 March 2012 included a Best Film nomination for 'A Separation'."
+ },
+ "042986d299a852d8500caa02": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Best Screenplay | Asghar Farhadi' in the context of awards for 'A Separation', and the Crystal Simorgh Award category mentions 'Best Director' in association with Farhadi, directly implying he directed the film."
+ },
+ "dd18626ff9e02d1565810300": {
+  "entailed": true,
+  "reason": "The passage references the Fajr International Film Festival dated 19 February 2011 awarding 'A Separation', and mentions it as an Iranian production (distributed through Filmiran, directed by Farhadi who references 'my country' Iran), supporting it as a 2011 Iranian film, though 'drama' is not explicitly stated."
+ }
+}

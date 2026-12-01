@@ -1,5 +1,5 @@
 %% retrank @ NTCIR-19 R2C2 --- v2, calibration-first framing, judge-robustness foregrounded.
-%% Revised version (not the camera-ready); ACM sigconf, 9 pages incl. refs. Requires the ACM `acmart' class.
+%% Revised version (not the camera-ready); ACM sigconf, 10 pages incl. refs. Requires the ACM `acmart' class.
 %% NOTE: numbers marked (official) are from data/eval/official/*; (self) are self-evaluated.
 \documentclass[sigconf,nonacm]{acmart}
 
@@ -52,7 +52,11 @@ $0.01$--$0.02$ \HMR{} within the candidate set, a lower bound. Our Claude self-e
 official \HMR{} of our two main runs to $0.0004$ (in-sample) but agrees only weakly on five
 held-out runs. The cleanest evidence that a verifier-based confidence cap helps is a base-model
 swap: on three GPT models, with answers and labels held fixed, the cap raised \HMR{} in all
-three cases (one individually significant), always through $\RO$.
+three cases (one individually significant), always through $\RO$. A post-hoc experiment runs
+Haiku 4.5, Sonnet 4.6 and Opus 4.7 end to end on the official topics and on 246 synthetic
+topics with gold answers: Opus has the lowest official \HMR{} and the most confident
+synthetic errors, and a confidence rule chosen on the synthetic topics alone does as well on the
+official topics as one chosen on them, largely by refusing more.
 \end{abstract}
 
 \keywords{answering with confidence, calibration, HMR, RAG, LLM evaluation}
@@ -109,6 +113,9 @@ and a base-model swap.
     out), model-tier substitutions, a base-model swap onto three GPT models under a fixed GPT
     judge (3/3 positive, one significant), and an encoder-only (no-LLM) baseline (\S\ref{sec:judge},
     \S\ref{sec:nollm}), with the design flaws we found stated (\S\ref{sec:corrections}).
+  \item A post-hoc comparison of Haiku, Sonnet and Opus run end to end, on the official topics
+    and on synthetic topics with gold answers, including whether a confidence rule chosen on
+    synthetic topics alone transfers (\S\ref{sec:synthexp}).
 \end{enumerate}
 
 \section{Task and Metric}
@@ -375,9 +382,10 @@ useless. The defensible, weaker conclusion is that \emph{phase-1 standing did no
 to phase-2}: our advantage rode on the pipeline operating over a competitor's pool, not on
 our own retrieval. The camera-ready version also cited AC-2 vs.\ AC-4 ($0.963$ vs.\ $0.868$)
 as evidence that a wider multi-team pool dilutes evidence; that contrast is confounded, because
-AC-2 refuses on \texttt{match\_score}$=0$ while AC-4 uses the cap. Under the same cap rule the
-self-evaluated difference is $0.922$ vs.\ $0.874$, and three AC-4 records are evaluator failures
-(\S\ref{sec:corrections}), so we treat pool dilution as suggestive only.
+AC-2 refuses on \texttt{match\_score}$=0$ while AC-4 uses the cap. Under the same cap rule, and with the three AC-4 records that were
+evaluator failures re-judged (\S\ref{sec:corrections}), the wider pool scores $0.937$ against
+$0.922$ ($+0.015$, 95\% CI $[-0.06,+0.12]$): we find no evidence that the wider pool dilutes
+evidence.
 
 \begin{table}[t]
 \centering\small
@@ -409,15 +417,20 @@ $95\%$ bootstrap CI on $\Delta\HMR{}$ excludes zero
 drawn from an exploratory sweep, the intervals are descriptive and \emph{not}
 multiplicity-adjusted; we label the evidence grade accordingly.
 \begin{description}
-  \item[Robust.] The mostly-Haiku pipeline ($\Delta\HMR{=}{-}0.17$, CI excludes zero); its three
-    evaluator failures, counted as correct or excluded, leave it at $0.76$--$0.78$.
-  \item[Not robust to evaluator failures.] Downgrading only the candidate stage to Haiku
-    ($-0.13$, CI excludes zero as reported): four of its records are evaluator failures scored
-    as wrong, and counting them as correct or excluding them gives $0.93$--$0.95$, so we no
-    longer claim the candidate stage is the most model-sensitive.
+  \item[Correction to the baseline.] The camera-ready compared the model-tier runs, all under
+    the 25/60 cap, with the main run under the refusal rule ($0.963$). Below, every contrast is
+    against the main configuration under the same cap rule ($0.922$), with evaluator failures
+    re-judged (\S\ref{sec:corrections}; \texttt{scripts/audit\_rejudged\_contrasts.py}).
+  \item[Robust.] Opus at Stage 1 ($0.775$, $\Delta{=}{-}0.15$, CI $[-0.40,-0.02]$) and the
+    mostly-Haiku pipeline ($0.784$, $\Delta{=}{-}0.14$, CI $[-0.35,-0.03]$).
+  \item[No detectable effect.] Haiku at a single stage: Stage 1 $-0.02$ ($[-0.09,+0.03]$),
+    Stage 2 $-0.02$, Stage 4 $+0.00$. The camera-ready's $-0.13$ for Stage 1 came from four
+    evaluator failures and the mixed baseline; we no longer claim the candidate stage is the
+    most model-sensitive.
   \item[Suggestive.] Answer-conditional pool refinement helps ($+0.085$, CI
-    $[-0.045,+0.44]$); a strong single-team pool beats naive multi-team pooling
-    ($-0.11$, CI $[-0.46,+0.04]$).
+    $[-0.045,+0.44]$).
+  \item[Reversed.] The camera-ready reported that a strong single-team pool beats naive
+    multi-team pooling; re-judged under one rule the wider pool is $+0.015$ (CI $[-0.06,+0.12]$).
   \item[Withdrawn.] The camera-ready reported an answer-first vs.\ nugget-first
     head-to-head. Nugget-first correctness was assigned by token overlap with the
     answer-first answer, not by a judge, so the comparison is not valid; we no longer report it.
@@ -484,7 +497,8 @@ slr2c2-AC-4         & 0.286 & 0.729 \\
 with a second Claude judge (Opus 4.7). Run ordering is preserved and the two main runs move
 by $\le0.001$ \HMR; only the hedged runs move materially (AC-3 $+0.03$, AC-4 $+0.06$
 Sonnet$\to$Opus). For both hedged runs the official score is \emph{below} both Claude judges
-(AC-3: official $0.903$, Sonnet $0.922$, Opus $0.951$; AC-4: $0.868$, $0.874$, $0.937$); the
+(AC-3: official $0.903$, Sonnet $0.922$, Opus $0.951$; AC-4: $0.868$, $0.874$, $0.937$; with its
+three Sonnet evaluator failures re-judged, AC-4's Sonnet score is also $0.937$); the
 camera-ready statement that the official scores fall between the judges was wrong.
 
 \paragraph{Objection B: you just used a stronger model.} We swapped models into the
@@ -493,14 +507,15 @@ not model capability. \emph{Correction on what was swapped:} the run the camera-
 called ``all-Opus'' used Opus 4.7 at Stage 1 (candidate answer and self-confidence) only, with
 Sonnet at Stages 2--4; the ``all-Haiku'' run used Haiku at Stages 1, 2 and 4 but Sonnet at
 Stage 3; and every run, including the submitted ones, used Haiku 4.5 for the Stage-4 answer
-comparison. Opus at the candidate stage lowered self-evaluated \HMR{} from $0.963$ to $0.787$,
-mostly through $\RO$ ($0.95\!\to\!0.68$; accuracy $-0.05$); four of its records are evaluator
-failures, and counting them as correct or excluding them gives $0.71$--$0.72$, so the drop does
-not depend on them. The camera-ready explanation (Opus's confidence failing ``under the
+comparison. All model-tier runs use the 25/60 cap, so the comparable main configuration is
+$0.922$, not the $0.963$ of the refusal rule that the camera-ready used. Opus at the candidate
+stage scored $0.787$ ($0.775$ with its four evaluator failures re-judged; $\Delta{=}{-}0.15$, CI
+$[-0.40,-0.02]$), mostly through $\RO$ ($0.68$; accuracy $-0.05$). The camera-ready explanation (Opus's confidence failing ``under the
 Sonnet-tuned verifier prompt'') is unsupported, since Opus did not run the verifier; our own
 log at the time notes that Opus gave terser answers that our evaluator graded wrong. The
-mostly-Haiku pipeline scored $0.792$ ($0.76$--$0.79$ depending on how its three evaluator
-failures are counted). We draw no conclusion about which model is better.
+mostly-Haiku pipeline scored $0.792$ ($0.784$ re-judged; $\Delta{=}{-}0.14$). We draw no
+conclusion about which model is better from these mixed runs; Section~\ref{sec:synthexp} runs
+each model end to end.
 
 \paragraph{Objection C: you overfit to the test set.} \emph{Correction:} the camera-ready
 version answered this by saying we tuned only on val250. We did not: the AC configuration and
@@ -734,18 +749,89 @@ Small generative reader (flan-t5) & Accuracy & 0.48 ($<$0.52) \\
 \end{tabular}}
 \end{table}
 
+\section{Post-hoc: One Model End to End, on Synthetic and Official Topics}
+\label{sec:synthexp}
+\emph{Added in this revision; run in December 2026, after the official results.} The model-tier
+runs above mix models across stages. Here Haiku 4.5, Sonnet 4.6 or Opus 4.7 runs \emph{every}
+LLM stage (candidate, nuggets, entailment, verifier and answer comparison), with the Sonnet
+prompts unchanged, on two topic sets: the 64 official topics (BITEM pool; labels from our
+Sonnet self-evaluator, topic 0039 by computation) and 246 synthetic val250 topics with known
+gold answers (pool from our own index: BM25 over 200-character windows, each widened to about
+700 characters, cross-encoder re-ranked; labels from a Sonnet judge against the gold answer).
+To keep cost down, Stage 1.5 re-ranks with the cross-encoder rather than the Sonnet refinement of
+the submitted runs, and the calls go through the Claude Code command-line interface (no
+extended thinking). Every call was logged; none failed. Code:
+\texttt{scripts/exp\_*.py}; data: \texttt{data/experiments/synth\_models/}.
+
+\begin{table}[t]
+\centering\small
+\caption{One model end to end. AUC: self-confidence ranking right above wrong answers (answered
+topics). Errors $\ge0.9$: wrong answers given with confidence at least 0.9. \HMR{} under the
+AC-2 rule (refuse when the verifier disagrees).}
+\label{tab:synthexp}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{Synthetic (246)} & \multicolumn{3}{c}{Official (64)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Model & Acc & AUC & errors $\ge$0.9 & \HMR & Acc & wrong & \HMR\\
+\midrule
+Haiku 4.5  & 0.72 & 0.85 & 3 & 0.90 & 0.92 & 4 & 0.95\\
+Sonnet 4.6 & 0.80 & 0.89 & 2 & 0.92 & 0.95 & 2 & 0.96\\
+Opus 4.7   & 0.78 & 0.85 & 6 & 0.88 & 0.94 & 4 & 0.78\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_refusal_tradeoff.pdf}
+\caption{Each point is one of 42 confidence rules (self-confidence threshold, refuse or cap when
+the verifier disagrees), scored on the synthetic (circles) and official (triangles) topics.
+Ringed: answer every topic at the model's own confidence. Refusing raises \HMR{} and lowers
+accuracy; with 2--4 official errors per model the official points move in large steps.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\paragraph{Models (Table~\ref{tab:synthexp}).} Sonnet is the most accurate and ranks its own
+answers best on both sets. Opus is not the most modest: it has the most confident errors on the
+synthetic topics and the lowest official \HMR{} ($0.78$), because its verifier agreed with two
+of its four official errors; Haiku's and Sonnet's verifiers flagged all of theirs. With prompts
+developed on Sonnet this is again naive substitution, not a capability ranking.
+
+\paragraph{Synthetic topics are harder and richer.} Accuracy is $0.72$--$0.80$, against
+$0.92$--$0.95$ officially, mostly because of retrieval: the gold answer string appears in the pool
+for 136 of 246 topics, where accuracy is $0.90$--$0.99$, against $0.51$--$0.57$ elsewhere (string
+matching misses paraphrases). The verifier flags only 43--50\% of the synthetic errors but 8 of
+the 10 official ones, and each model makes 10--18 synthetic errors against 2--4 official ones.
+
+\paragraph{Calibrating on synthetic topics only.} We chose a confidence rule from a grid of 42
+on the synthetic topics and applied it unchanged to the official topics. For all three models it
+scores the same official \HMR{} as the best rule chosen on the official topics themselves
+($0.956$, $0.965$, $0.957$), and the rank correlation of the 42 rules between the two sets is
+$0.63$, $0.63$ and $0.90$. But the chosen rule refuses below confidence $0.9$ as well as on
+disagreement, and wins by refusing: official accuracy falls from $0.92$ to $0.77$ (Haiku), $0.95$
+to $0.91$ (Sonnet) and $0.94$ to $0.84$ (Opus). A refusal counts as a wrong answer at confidence
+$0.05$, which \HMR{} barely penalises (Figure~\ref{fig:tradeoff}). Restricted to refusing only on
+disagreement, the transferred rule again matches the in-sample best ($0.947$, $0.964$, $0.835$);
+restricted to caps without refusal, it does for Sonnet and Opus but not for Haiku, where the
+synthetic topics favour no cap at all ($0.40$ officially, against $0.84$ with the 25 cap).
+Answering everything at the model's own confidence gives \HMR{} $0.82$--$0.87$ on the synthetic
+topics but $0.30$--$0.56$ on the official ones, where one or two confident errors set $\RO$.
+\emph{Caveats:} labels are LLM-generated on both sets, the synthetic topics are Claude-generated
+and judged by Sonnet, the grid is coarse, and $n{=}64$ official topics.
+
 \section{What Did Not Work}
 \label{sec:negative}
-Four interventions we expected to help, hurt. \emph{(The model-tier ablations below are
+Three interventions we tried did not help. \emph{(The model-tier ablations below are
 self-evaluated and hold prompts fixed at their Sonnet-developed form, so they measure naive
 substitution under our judge, not intrinsic model capability --- see \S\ref{sec:limits}.)}
-(1) \emph{Opus at the candidate stage.} Lowered \HMR{} by $0.176$, mostly through $\RO$
-(\S\ref{sec:judge}; not an all-Opus pipeline, as the camera-ready said).
-(2) \emph{Scaling down.} The mostly-Haiku pipeline lowered \HMR{} by $0.17$; per-stage
-differences are within the uncertainty created by evaluator failures.
-(3) \emph{Naive multi-team pooling.} A wider pool scored lower under the same rule
-($0.922\!\to\!0.874$, self-eval), suggestive only (\S\ref{sec:pool}).
-(4) \emph{Per-topic oracle pool selection.} Picking, per topic, the pool whose verifier
+(1) \emph{Opus at the candidate stage.} Lowered \HMR{} by $0.15$ under the same rule, mostly
+through $\RO$ (\S\ref{sec:judge}; not an all-Opus pipeline, as the camera-ready said; the
+end-to-end Opus run of \S\ref{sec:synthexp} shows the same pattern).
+(2) \emph{Scaling down.} The mostly-Haiku pipeline lowered \HMR{} by $0.14$; single-stage
+swaps show no detectable change.
+(3) \emph{Per-topic oracle pool selection.} Picking, per topic, the pool whose verifier
 most strongly agreed with its candidate --- an apparently free ``oracle'' --- also reduced
 \HMR: verifier agreement is a good \emph{ranking} signal but a biased \emph{selection}
 criterion, favouring confidently-wrong candidates on hard topics.
@@ -776,7 +862,9 @@ We are deliberately conservative about what the result does and does not show.
     re-tuning}, not intrinsic model capability; we do not claim Opus is intrinsically
     worse, only that the pipeline is co-adapted to its model and cannot be re-tiered for
     free. The ``all-Opus'' run used Opus only at Stage 1, and the
-    ``all-Haiku'' run kept Stage 3 on Sonnet (\S\ref{sec:judge}).
+    ``all-Haiku'' run kept Stage 3 on Sonnet (\S\ref{sec:judge}); the end-to-end runs of
+    \S\ref{sec:synthexp} were made after the official results, through the Claude Code
+    command-line interface rather than the API.
   \item \textbf{Small sample and evidence grades.} $n=64$ topics. Some findings are
     suggestive (answer-conditional refinement, CIs cross zero); we mark them as such rather than
     headlining them.
@@ -854,7 +942,10 @@ that result: our main runs combine high accuracy with high self-confidence, and 
 verifier-based rule changed the outcome on two topics, one through an API failure. At this
 accuracy level \HMR{} is decided by a handful of topics, so single-run \HMR{} differences
 should be read with care. The cleanest evidence that a verifier-based cap helps comes from
-the GPT base-model swap (3/3 positive, one significant, under a fixed GPT judge). The
+the GPT base-model swap (3/3 positive, one significant, under a fixed GPT judge). Synthetic
+topics with gold answers give several times as many errors as the official set; a rule chosen
+on them alone matched the best rule chosen on the official topics, so they are a practical way
+to set a confidence rule, provided accuracy is reported next to \HMR. The
 corrections are listed in Section~\ref{sec:corrections}.
 
 \section{Corrections to the camera-ready version}
@@ -872,9 +963,15 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
   \item \textbf{Model ablations.} ``All-Opus'' was Opus at Stage 1 only; ``all-Haiku'' kept
     Stage 3 on Sonnet; Stage-4 answer comparison used Haiku 4.5 in every run, including the
     submitted ones. The mechanism given for the Opus drop is withdrawn (\S\ref{sec:judge}).
-  \item \textbf{Evaluator failures.} 69 self-evaluation records (53 distinct inputs) were API
-    failures scored as wrong; the claim that the candidate stage is the most model-sensitive
-    is withdrawn (\S\ref{sec:ablations}).
+  \item \textbf{Evaluator failures.} 69 self-evaluation records (53 distinct inputs) were
+    failures scored as wrong. Cause: on date-arithmetic and counting questions the judge wrote
+    its reasoning before the JSON, our parser rejected the reply on every retry, and the failure
+    was cached. Re-judged (same judge and prompt, three votes, majority; topic 0039 by
+    computation), 24 of the 53 inputs are correct. The claim that the candidate stage is the
+    most model-sensitive is withdrawn (\S\ref{sec:ablations}).
+  \item \textbf{Ablation baseline.} The model-tier ablations (25/60 cap) were compared with the
+    main run under the refusal rule ($0.963$); the same-rule baseline is $0.922$
+    (\S\ref{sec:ablations}, \S\ref{sec:judge}).
   \item \textbf{Calibration transfer.} The cap and the correctness label came from one call;
     the experiment is not evidence of transfer, and its mean is $+0.064$, not $+0.065$
     (\S\ref{sec:transfer}).
@@ -882,8 +979,9 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
     (\S\ref{sec:results}).
   \item \textbf{Abstention on the BITEM pool.} It does change \HMR{} there ($+0.04$
     self-eval, $+0.06$ official) (\S\ref{sec:ablations}).
-  \item \textbf{Pool dilution.} The AC-2 vs.\ AC-4 contrast is confounded by the confidence
-    rule; same-rule difference $0.922$ vs.\ $0.874$ (\S\ref{sec:pool}).
+  \item \textbf{Pool dilution.} Withdrawn. The AC-2 vs.\ AC-4 contrast is confounded by the
+    confidence rule; under one rule, with evaluator failures re-judged, the wider pool scores
+    $0.937$ vs.\ $0.922$ (\S\ref{sec:pool}).
   \item \textbf{Judge stability.} Official scores of AC-3 and AC-4 are below both Claude
     judges, not between them (\S\ref{sec:judge}).
   \item \textbf{Bootstrap size.} Internal-ablation intervals used $B{=}2000$, not $5000$.

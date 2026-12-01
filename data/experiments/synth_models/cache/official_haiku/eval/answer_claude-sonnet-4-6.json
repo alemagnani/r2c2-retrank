@@ -1,0 +1,499 @@
+{
+ "c7e6548c6cf478c4cd038313": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Bor Gullet' matches the creature Saw Gerrera used as a torturing device in Rogue One (2016), as confirmed by nuggets 1 and 2."
+ },
+ "a74cc545b974e79f46c9c7a8": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2,
+   4
+  ],
+  "reason": "The system answer 'Black Widow' exactly matches the superhero alias confirmed by nuggets [2] and [4]."
+ },
+ "dcb0624a22580fbe003e311b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer exactly matches the Zeroth Law of Robotics as stated in nugget [1]."
+ },
+ "8e0f58cfa39aa9750cdb8b3b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Nuggets [1] and [2] together confirm that Roger Moore played James Bond in Moonraker, the film whose climax takes place in outer space."
+ },
+ "45c997abfc9d43295e40ddbc": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2
+  ],
+  "reason": "Nugget [2] directly confirms Lazenby appeared in only one Bond film, matching the system answer of 1."
+ },
+ "1d20b554a1acad24fd64a2c0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Soul Stone' matches nugget [1] which states Romanoff sacrificed herself to acquire the Soul Stone, confirmed by nugget [2] that the Soul Stone required a life sacrifice."
+ },
+ "50c05edcb0a227001a8e6540": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Love Is All Around' matches the original song title confirmed by nugget [1], and nugget [2] confirms it was adapted for the film."
+ },
+ "8f63b174c1c0d74b5c12f988": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "Ryan Reynolds played Green Lantern in a DC film and later Deadpool in the MCU (Deadpool & Wolverine), exactly matching the question's criteria."
+ },
+ "cc504971bdabebb2e1d7e7ef": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer correctly identifies the National Gallery in London as the gallery where Mr. Bean works, matching nugget [1] which specifies he works as a security guard there, and nugget [2] which confirms its London location."
+ },
+ "e14d7c6c036180bf5bb61eef": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2
+  ],
+  "reason": "Nugget [2] directly confirms that Jeff Goldblum played the Wizard of Oz in Wicked (2024), matching the system answer exactly."
+ },
+ "dc08d308354d17125f66438a": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2,
+   3
+  ],
+  "reason": "Zeniba is the character in Spirited Away who looks exactly like Yubaba, confirmed by nuggets stating she appears in the film and looks alike as twins."
+ },
+ "9682f1aa6448b9fa3c5e3a19": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Gareth' matches the nuggets which confirm Gareth suffers a fatal heart attack at the wedding of Carrie and Hamish."
+ },
+ "701dc673b8178752324e2539": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "The system answer correctly identifies Michael J. Fox as the actor who plays Marlene McFly, which is confirmed by nuggets 1 and 3."
+ },
+ "0e2ddebc55d186d53bf0e5ec": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "The Last Jedi was directed by Rian Johnson, not J.J. Abrams, while the other two sequel trilogy films (The Force Awakens and The Rise of Skywalker) were directed by J.J. Abrams."
+ },
+ "3a370ee608224a0090dcc489": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Donnie Yen plays blind characters in both Rogue One (Chirrut Îmwe) and John Wick: Chapter 4 (Caine), confirming the system answer."
+ },
+ "0ecabcb9c0da854c1767b8d2": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Avengers: Infinity War was released in April 2018, which is earlier than 1917's release in December 2019."
+ },
+ "0f31f09b8ee2833d20585b32": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "Avatar's $749.7 million in the US/Canada alone far exceeds Zootopia's $75.1 million opening weekend, and Avatar's worldwide gross exceeded $2.74 billion, confirming Avatar had a higher initial gross."
+ },
+ "67776213f3d5dcfa3e369d11": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "reason": "All five nuggets confirm Nolan directed exactly 5 films between 2000 and 2010, matching the system answer."
+ },
+ "3aa253fe4e51afb46e8fc9ab": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "The nuggets only confirm 5 movies (2002, 2003, 2006, 2007, 2010), but the system answer of 6 cannot be verified or refuted with certainty from the given nuggets alone; however, since we can only confirm 5 from the nuggets and the answer claims 6, it appears incorrect based on available evidence."
+ },
+ "13bad2421bc9f4afbe454b88": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Natalie Portman was born on June 9, 1981, which is earlier than Leelee Sobieski's birth date of June 10, 1983."
+ },
+ "0086a64b2bf79f26dbc6f298": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Katharine Hepburn won four Best Actress awards compared to Audrey Hepburn's one, making Katharine Hepburn the correct answer."
+ },
+ "a6ef490e45407210405954de": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Ingrid Bergman won Best Actress twice while Grace Kelly won once, confirming Bergman won more times."
+ },
+ "a9081aced708e468ca05669c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reason": "Nuggets 1-3 confirm three films released between 2000-2010, and nugget 4 confirms the fourth film was released in 2011, outside the range."
+ },
+ "a4319781c33880e6c24b55cd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Joaquin Phoenix' exactly matches nugget [1] which states Joaquin Phoenix plays Commodus in Gladiator (2000)."
+ },
+ "78215c464900bdb928441489": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer correctly identifies fava beans and a nice Chianti as the foods associated with Hannibal Lecter's census taker description, matching nugget [1] exactly."
+ },
+ "6c546e9747c9b442fbd6a9f0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer 'regal blue tang' exactly matches nugget [1] which states Dory is a regal blue tang fish."
+ },
+ "eb21401a76c675ade08242ac": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   4
+  ],
+  "reason": "The system answer correctly identifies the poster (of Raquel Welch) as what Andy escaped through/behind, matching nuggets about the poster concealing the tunnel."
+ },
+ "2fbbbd48fba27ad35b8ecfd5": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Nuggets [1] and [2] directly confirm that Ian McKellen played both Magneto in the X-Men films and Gandalf in The Lord of the Rings trilogy."
+ },
+ "78121304ec8c174c416717d2": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   3
+  ],
+  "reason": "Nugget [3] confirms that Humphrey Bogart portrayed Rick Blaine in Casablanca (1942)."
+ },
+ "466841a693227380fe29f9e9": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "The system answer '8' matches nugget [1] which states Slumdog Millionaire won eight Academy Awards, confirmed by nugget [3]."
+ },
+ "be68699ec688f562156aeeb5": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Nuggets [1] and [2] confirm that Bill Paxton played Brock Lovett in Titanic, matching the system answer exactly."
+ },
+ "46029a6aa280b56ed21b1ad7": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   3
+  ],
+  "reason": "The system answer correctly states 14 total players (7 per team), which matches nuggets [1] and [3] confirming each team has seven players and the total is 14."
+ },
+ "1e02d0dd9036f030dd5650b5": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that Lots-o'-Huggin' Bear's nickname is Lotso, matching the system answer exactly."
+ },
+ "cdbe1cfede0c03dc7e40a0ff": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer exactly matches nugget [1], which states the slogan of Monsters, Inc. is 'We Scare Because We Care'."
+ },
+ "65b0ad611877885341725f4d": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "Lasseter directed Toy Story, A Bug's Life, and Toy Story 2 (3 films), while Monsters, Inc. and Finding Nemo were directed by others, confirming the answer of 3."
+ },
+ "6e9b309d4ba7358ef33253fd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2
+  ],
+  "reason": "The system answer 'A113' exactly matches nugget [2] which states the secret no-return directive is designated as A113."
+ },
+ "bf428101317472b52ae7e9fa": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that Rakan Rushaidat voiced Fillmore in Cars 2, matching the system answer exactly."
+ },
+ "ee7650bb9bcbb1ac43d9ed7b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer correctly identifies Castle in the Sky (also known as Laputa: Castle in the Sky) as the first film produced/animated by Studio Ghibli, matching nuggets 1 and 2."
+ },
+ "baf0a973d94df24dac5e05ae": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Totoro' matches nuggets [1] and [2], which confirm Totoro is a Studio Ghibli character who made a cameo in Toy Story 3."
+ },
+ "04f6b20e945fb13922c6f947": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Spirited Away (2002) was indeed the first animated film to win the Golden Bear at the Berlin International Film Festival, and nugget [1] confirms what the Golden Bear is."
+ },
+ "ff268665e60d2cd0c570b09d": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "reason": "All 5 nuggets list Studio Ghibli films directed by Hayao Miyazaki since 2000, confirming the system answer of 5 is correct."
+ },
+ "eb2b524c8ad7ed698ff2ed15": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that three helicopters were sent to rescue the British royal family from Balmoral Castle."
+ },
+ "17aff9268ce1d3750aaac255": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that God's Eye first appears in Furious 7, matching the system answer exactly."
+ },
+ "a3ba2d1ca8113a80b25eea12": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "Both nuggets confirm Justin Lin co-wrote screenplays for exactly 2 mainline Fast & Furious films (F9 and Fast X), matching the system answer of 2."
+ },
+ "84c003c23525a085ba46629c": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "F9's $726.2M worldwide gross exceeds Fast X's $714.4M, confirming F9 had the higher worldwide box office."
+ },
+ "d1a5cb10934714939b4b4f01": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Murphy Cooper' matches the full name implied by nuggets [1] and [2], which confirm the daughter's name is Murphy with surname Cooper."
+ },
+ "97dd421f27da14d06cd91efa": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly confirms that Murphy Cooper's nickname is Murph, matching the system answer exactly."
+ },
+ "8c57093d937f7bcf530dd663": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   4
+  ],
+  "reason": "The system answer '10 years old' matches nuggets [1] and [4], which confirm Murph is 10 years old when Cooper departs on his mission."
+ },
+ "e4d82a8d48570786c3204f24": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "Christopher Nolan directed Interstellar, and his most recent film by August 2025 was Oppenheimer (released 2023)."
+ },
+ "128e99883564779103e25974": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Nugget [1] directly states that Tomorrowland was the first film released in Dolby Vision format in Dolby Cinema, matching the system answer exactly."
+ },
+ "e9df2e89ba8c54f4cc3c16a0": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   4
+  ],
+  "reason": "The system answer 'Hoth' exactly matches the planet where the Rebel Alliance established their base, as confirmed by nuggets 1 and 4."
+ },
+ "494608e67c9cc510f0cf20ba": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "Plo Koon discovered Ahsoka Tano (who wields two white lightsabers) on Shili and brought her to the Jedi Temple, matching the system answer exactly."
+ },
+ "0a1b5696d36c751003bc385f": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   2
+  ],
+  "reason": "The system answer exactly matches the Guardian's Mantra that Îmwe was repeating before his death, as confirmed by nugget [2]."
+ },
+ "4038fdcc228c0633c5db1542": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3
+  ],
+  "reason": "Samuel L. Jackson played Jedi Master Mace Windu in Episode III and portrayed Nick Fury in The Avengers/MCU, satisfying both conditions of the question."
+ },
+ "81ea32df9109e606f0045f9e": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer 'Starkiller Base' matches nugget [1] which states Han Solo died at Starkiller Base."
+ },
+ "35eb410e85288eff6a946bfe": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "reason": "All three MCU Spider-Man movies (Homecoming, Far From Home, No Way Home) contain the word 'Home' in their subtitles, confirming the system answer is correct."
+ },
+ "e5544c357476c17a5c7bdcdd": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2
+  ],
+  "reason": "The system answer 'Stardust' matches the nickname given to Jyn Erso by her father Galen, as confirmed by nuggets 1 and 2."
+ },
+ "e2b236b2bb70a66a00c53c6b": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "The system answer 'AT-AT walkers' matches nugget [1] which confirms AT-AT walkers were used by the Empire to attack the Rebel base in The Empire Strikes Back."
+ },
+ "2af24ad2b3f09d28360297eb": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "reason": "Rogue One grossed over $1 billion worldwide versus Solo's $393 million, making Rogue One clearly the more successful Star Wars spinoff by both box office and critical reception."
+ },
+ "f3e001caeca5dac73b76e772": {
+  "correct": true,
+  "relevant_nugget_indices": [
+   1
+  ],
+  "reason": "Avatar released December 18, 2009 and Avengers: Endgame released April 26, 2019, which is 10 years apart."
+ },
+ "ca35733e94ddb1e56ec7cd22": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "The correct count is approximately 8605 days, not 8766; 8766 would equal exactly 24 years but the actual span from November 19, 1995 to June 11, 2019 is about 8605 days."
+ },
+ "c414423394bffbeb4307a3f5": {
+  "correct": false,
+  "relevant_nugget_indices": [],
+  "reason": "Chirrut Îmwe and Baze Malbus (played by Chinese actors Donnie Yen and Jiang Wen) were killed in ground combat on Scarif, not by Tarkin via the Death Star."
+ }
+}

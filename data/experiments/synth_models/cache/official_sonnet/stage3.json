@@ -1,0 +1,990 @@
+{
+ "a4975c2a29ef5d2c7c858429": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Bor Gullet was a Mairan with the ability to read thoughts, which directly supports the nugget."
+ },
+ "342aaf62b135c8d07df06705": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha."
+ },
+ "92b5145b8dfbc7bbeb07efb9": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story,' which directly matches the nugget."
+ },
+ "400460acce7e9b8bddea2fd4": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Natasha Romanoff is 'primarily portrayed by Scarlett Johansson in the Marvel Cinematic Universe (MCU)' and that she adopts 'the alias, Black Widow'."
+ },
+ "0f4d9484e80df22839f2b873": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Romanoff was recruited by Clint Barton to join S.H.I.E.L.D. and adopted the alias Black Widow, directly supporting the nugget."
+ },
+ "26d781bf93b099cecae33eac": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'She played Black Widow in the Marvel Cinematic Universe (MCU) superhero film Iron Man 2 (2010),' directly supporting the nugget."
+ },
+ "dd2e2df975d783bc85c4e8f6": {
+  "entailed": true,
+  "reason": "The passage explicitly identifies Scarlett Johansson's character as 'Natasha Romanoff / Black Widow', confirming her superhero name in the MCU is Black Widow."
+ },
+ "fdddd98246303d116c4200de": {
+  "entailed": true,
+  "reason": "The passage explicitly quotes the Zeroth Law of Robotics as 'A robot may not harm humanity, or, by inaction, allow humanity to come to harm,' which matches the nugget exactly."
+ },
+ "9daed5a68a0401bced38b300": {
+  "entailed": true,
+  "reason": "The passage states that Asimov further developed the idea of generalizing the first law to refer to humankind as a whole in his Robot series as the Zeroth Law of Robotics, which directly supports the nugget."
+ },
+ "a8827bc98f168265b753b052": {
+  "entailed": true,
+  "reason": "The passage explicitly states that R. Daneel Olivaw hypothesised the 'Zeroth Law of Robotics,' as a preface to the Three Laws of Robotics."
+ },
+ "95ce38cfb9c07baee38d4f38": {
+  "entailed": true,
+  "reason": "The passage states Bond goes 'finally into outer space' to prevent the villain's plot, confirming the film's climax takes place in outer space."
+ },
+ "f1e962a61865cd07511d09e2": {
+  "entailed": true,
+  "reason": "The passage explicitly states Moonraker was 'the fourth to star Roger Moore as the fictional MI6 agent James Bond.'"
+ },
+ "55232a08aa4e7a1bbe19ab7f": {
+  "entailed": true,
+  "reason": "The passage explicitly states Moore played Bond in seven feature films for Eon Productions/MGM Studios, listing Moonraker (1979) among them."
+ },
+ "c4b1c300d1c0c6e78d96b066": {
+  "entailed": false,
+  "reason": "The passage mentions Bond investigates a vanishing Space Shuttle and prevents a plot, but does not mention a space station; the final confrontation is described as taking place 'into outer space' without specifying a space station."
+ },
+ "af349b0a9a90c1e511814c08": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Roger Moore as Commander James Bond \"007\", an MI6 agent assigned to look into the theft of a shuttle from the \"Moonraker\" space programme.'"
+ },
+ "75916fa63b8e6827841aa2ac": {
+  "entailed": true,
+  "reason": "The passage states Lazenby 'became the only actor to play the character just once' and his single film was 'On Her Majesty's Secret Service (1969)'."
+ },
+ "fdb32370550d6faf76a60261": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'He declined to return for subsequent Bond films.'"
+ },
+ "930f3b02cacb01c27bb2e3f3": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Lazenby's tenure as Bond is the shortest among the actors in the series.'"
+ },
+ "22952a129fc308c97269d189": {
+  "entailed": true,
+  "reason": "The passage directly quotes Rotten Tomatoes' critical consensus which states 'George Lazenby's only appearance as 007 is a fine entry in the series.'"
+ },
+ "e732ac894c5a9b6c56b3f882": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Scarlett Johansson as Natasha Romanoff / Black Widow' and describes her role in the film (which is contextually Avengers: Endgame based on references to Thanos, the Soul Stone, and other Endgame plot elements)."
+ },
+ "cb4a7c6bfff2d9338af05662": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Romanoff sacrifices herself for Barton to acquire the Soul Stone."
+ },
+ "c9067f61b8d17a4e3c6ff9c3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Romanoff jumps over the cliff, allowing Barton to obtain the Soul Stone at Vormir."
+ },
+ "19010aabe238dbe6e2cd484c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Red Skull says the Soul Stone 'can be acquired only by sacrificing a loved one.'"
+ },
+ "77f85057c26df0bb5aa91321": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Romanoff sacrifices herself to obtain the Soul Stone, successfully helping the team restore everyone."
+ },
+ "02a16ffa4ed27fa5a2ebd6ec": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Billy Mack records a Christmas version of the Troggs' song 'Love Is All Around', titling it 'Christmas Is All Around', which directly supports the nugget that it is a cover version."
+ },
+ "e4284f4afebe4e6cd88387e7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the soundtrack included 'a cover version of The Troggs' \"Love Is All Around\"', directly implying the original was performed by The Troggs."
+ },
+ "56c9feebbbcb2ef2ddd1e894": {
+  "entailed": true,
+  "reason": "The passage states that Billy Mack records 'Christmas Is All Around', directly supporting the nugget that this song is sung by the character Billy Mack."
+ },
+ "1f3b25266cd249bb634277f1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Love Is All Around' was later adapted into 'Christmas Is All Around' and sung by Billy Mack in the 2003 film Love Actually."
+ },
+ "82b559b02ed042e4ea4d3aae": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Ryan Reynolds stars as Hal Jordan / Green Lantern' in the 2011 film."
+ },
+ "cdf5f98c736e5c56fb634b5e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Ryan Reynolds portrays Wade Winston Wilson/Deadpool in 'the Marvel Cinematic Universe (MCU) media franchise produced by Marvel Studios.'"
+ },
+ "8343a4005fcbf484d2ad9283": {
+  "entailed": true,
+  "reason": "The passage explicitly states Green Lantern is 'based on the character from DC Comics,' directly supporting the claim that it is a DC Comics film."
+ },
+ "7fbae0f94d4d7c2afa18615e": {
+  "entailed": true,
+  "reason": "The passage states Reynolds stars as Wade Wilson / Deadpool in the film, which is the 34th film in the MCU, directly supporting that Reynolds reprised his role and the character was integrated into the MCU."
+ },
+ "61c8f5dac7bf040a6f1d3578": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Bean works as a security guard at the National Gallery in London."
+ },
+ "00d1c7f462b3de12ac9ec0e5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Mr. Bean is a security guard at the National Gallery in London."
+ },
+ "6adf805332eca4644dc80beb": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Jeff Goldblum as the Wonderful Wizard of Oz,' directly supporting the nugget."
+ },
+ "c8c6333fc8b48209a5390b0e": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In October 2022, it was announced that Jeff Goldblum was in final talks to star as the Wizard,' which directly supports the nugget."
+ },
+ "e4eb86bcd2c9e37268405a58": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Goldblum plays 'the Wizard of Oz in Wicked (2024) and Wicked: For Good (2025)'."
+ },
+ "939608b57b58e70a9b79da0a": {
+  "entailed": true,
+  "reason": "The passage explicitly lists 'Wicked' (2024) with the role 'The Wonderful Wizard of Oz', directly supporting the nugget."
+ },
+ "804efd49d1841d294bc0bf1e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that a shikigami 'shapeshifts into Yubaba's twin sister Zeniba.'"
+ },
+ "98626147d7b69211b6ec48f1": {
+  "entailed": true,
+  "reason": "The passage states that Sen travels by train across a sea to visit Zeniba, directly supporting the nugget."
+ },
+ "ea9f811ae2c80fde14eb38e4": {
+  "entailed": true,
+  "reason": "The passage states Natsuki reprised her 'famous roles of Yubaba/Zeniba' in 2024, implying she voiced both characters in the original Spirited Away."
+ },
+ "f66c900c3b077207bf1953b7": {
+  "entailed": true,
+  "reason": "The passage explicitly states that during Hamish's speech, Gareth suffers a fatal heart attack."
+ },
+ "96373dddc0dd35d7cd9895ac": {
+  "entailed": false,
+  "reason": "The passage confirms Simon Callow plays Gareth but does not mention the film 'Four Weddings and a Funeral'."
+ },
+ "4a36077f4fb89b0a0a958405": {
+  "entailed": true,
+  "reason": "The passage states that Gareth suffers a fatal heart attack during Hamish's speech, which occurs at Carrie and Hamish's wedding reception."
+ },
+ "800c067d3e6bc18d48b033dd": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Marlene McFly is 'portrayed by Michael J. Fox' in Part II."
+ },
+ "1a99f4183b79b5755342a4d5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Fox played three separate characters (Marty Sr., Marty Jr., and Marlene) who all interacted with each other."
+ },
+ "8072dea434e5c1739858877c": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Michael J. Fox as: Marty McFly, Marty McFly Jr., Marlene McFly', which directly supports the nugget."
+ },
+ "197ea4ae58206bae4353f7b1": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written and directed by Rian Johnson'."
+ },
+ "fd39a1139bfc920a9428db30": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'It is the second part of the Star Wars sequel trilogy.'"
+ },
+ "a72766eb13c04c1ba2f3c951": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by J. J. Abrams' and identifies it as 'Star Wars: Episode VII – The Force Awakens'."
+ },
+ "29b537593bfd0d6daa018589": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'directed by J.J. Abrams'."
+ },
+ "355b8823428710435383a55f": {
+  "entailed": true,
+  "reason": "The passage explicitly states Abrams 'served as executive producer for Star Wars: Episode VIII The Last Jedi,' distinguishing this role from his director/co-writer/co-producer roles on Episodes VII and IX."
+ },
+ "5787944f3d27cedda8f51c8b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Donnie Yen plays Caine, described as 'a blind High Table assassin,' which directly supports the nugget."
+ },
+ "dac3a700b04d98ca020cf73f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Donnie Yen plays Chirrut Îmwe, described as a blind warrior, which directly supports the nugget."
+ },
+ "eefe7b998cfc3a6405c1fa07": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is 'the first Star Wars anthology film.'"
+ },
+ "6c75b5da200f8d9d685023d9": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Donnie Yen as one of the featured cast members of John Wick: Chapter 4."
+ },
+ "4f76f85960e53c2457a2459c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Infinity War was released on April 27, 2018."
+ },
+ "13703a836742b15e545b919c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 1917 premiered in the UK on 4 December 2019 and was released theatrically in the United States on 25 December, which matches the nugget (the year 2019 is implied by context)."
+ },
+ "b9bcbbc881fb6be9bb6d445f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Avengers: Infinity War is a 2018 American superhero film'."
+ },
+ "d4a42d0b1acb23f9b6a4fc2c": {
+  "entailed": true,
+  "reason": "The passage explicitly states '1917 is a 2019 British war film' in its opening sentence."
+ },
+ "d798f173edb3ccc068d04a37": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film grossed '$77,025,481 over its opening weekend' and contextualizes this as a North American figure by referencing it as the '40th-largest opening weekend in North America.'"
+ },
+ "5780f427ed7518604f23023e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film scored $75.1 million in its opening weekend in the United States and Canada."
+ },
+ "218989c719796cbf01d7e1a5": {
+  "entailed": false,
+  "reason": "The passage states Zootopia's opening weekend was the fourth-biggest for an original film behind The Secret Life of Pets, Inside Out, and Avatar, but does not provide Avatar's specific opening weekend gross of $77 million, so that figure cannot be verified from the passage."
+ },
+ "151bf4a19f547c2feae95ca5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Memento is a 2000 film written and directed by Christopher Nolan."
+ },
+ "ab996f53a10745c5efa11abb": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Insomnia is a 2002 film directed by Christopher Nolan."
+ },
+ "cb5ad1957b3a36d33a39d891": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Batman Begins is a 2005 superhero film directed by Christopher Nolan."
+ },
+ "a62fd56e7d0f75931c0db4ba": {
+  "entailed": true,
+  "reason": "The passage explicitly states that The Prestige is a 2006 film directed by Christopher Nolan."
+ },
+ "dda5235a90e90684872b7c6f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Dark Knight is a 2008 superhero film directed by Christopher Nolan.'"
+ },
+ "4ac037efdc2f6290a286a684": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Inception is a 2010 film written and directed by Christopher Nolan."
+ },
+ "b0aec339c51b5b5565610766": {
+  "entailed": true,
+  "reason": "The passage explicitly states that in 2002, he made his motion picture debut in Arashi's first movie together, Pikanchi Life Is Hard Dakedo Happy."
+ },
+ "7936540e719ebf67f481a033": {
+  "entailed": false,
+  "reason": "The passage states the film's English title is 'The Blue Flame', not 'The Blue Light' as the nugget claims."
+ },
+ "fdc6c39f862b9d97ddd5034c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Letters from Iwo Jima is a 2006 film directed by Clint Eastwood and starring Kazunari Ninomiya."
+ },
+ "c0285d91f60672e1d5840325": {
+  "entailed": true,
+  "reason": "The passage explicitly states that on October 24, 2006, Ninomiya debuted as a voice actor by lending his voice to main character Black in the Michael Arias animated film Tekkon Kinkreet."
+ },
+ "ebe12d1daab722e7ac812314": {
+  "entailed": true,
+  "reason": "The passage explicitly states that in 2007, all members of Arashi co-starred in Kiiroi Namida with Ninomiya playing the main role of an aspiring manga artist."
+ },
+ "fc774a62cb274dc8261e9e73": {
+  "entailed": true,
+  "reason": "The passage explicitly states that on October 1, 2010, the live-action adaptation of Ōoku: The Inner Chambers, which starred Ninomiya, was released into theaters in Japan."
+ },
+ "eba614b7bd92641fc32e57f3": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is a 2002 Japanese movie and lists Kazunari Ninomiya (as Takuma) among the five main characters."
+ },
+ "de7d8639e7470ded0bc7dd2d": {
+  "entailed": true,
+  "reason": "The passage states Natalie Hershlag was 'born 1981-6-9', which corresponds to June 9, 1981."
+ },
+ "359b726f352bfc1a17e57e76": {
+  "entailed": true,
+  "reason": "The passage explicitly states Leelee Sobieski was 'born June 10, 1983'."
+ },
+ "7d63719dfdf06628a57d1536": {
+  "entailed": false,
+  "reason": "The passage confirms Natalie Portman was born in 1981 but contains no information about Leelee Sobieski or her birth year."
+ },
+ "7bc080770d273621f3694a1b": {
+  "entailed": true,
+  "reason": "The passage explicitly states she earned 'four Academy Awards for Best Actress—a record for any performer,' which directly matches the nugget."
+ },
+ "f9a999737c32373173678078": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The record for most wins is four, held by Katharine Hepburn.'"
+ },
+ "f999bc122f9ea73c6d48d3ae": {
+  "entailed": true,
+  "reason": "The passage explicitly states she was awarded the 1953 Academy Award for Best Actress for her performance in Roman Holiday, which directly supports the nugget."
+ },
+ "17f9444d628ddb7d05570549": {
+  "entailed": true,
+  "reason": "The passage explicitly lists Katharine Hepburn's Years Won as 1933, 1967, 1968, 1981, which matches the nugget exactly."
+ },
+ "1f7db5b0fe5ec9f72670f0cb": {
+  "entailed": true,
+  "reason": "The passage explicitly states Katharine Hepburn holds the record for most awards with 4 awards for Best Actress in a Leading Role resulting from 12 nominations."
+ },
+ "036ef955d48bfe4d111beef7": {
+  "entailed": true,
+  "reason": "The passage explicitly states Bergman won Best Actress for Gaslight (1944) and Anastasia (1956), implying two wins in that category."
+ },
+ "cfe7962a3eb2370b835ff43b": {
+  "entailed": false,
+  "reason": "The passage mentions she received an Academy Award but does not specify it was for Best Actress, that it was won only once, or that it was for The Country Girl (1954)."
+ },
+ "de994ff5b96e07ca917e82f4": {
+  "entailed": true,
+  "reason": "The passage explicitly states Grace Kelly has Total: 2 and Wins: 1, directly supporting the nugget's claim about her 2 nominations and 1 win."
+ },
+ "8b6df9c2287e17c42075659a": {
+  "entailed": true,
+  "reason": "The passage lists Ingrid Bergman with years won 1944 and 1956, directly supporting the nugget's claim of two Best Actress wins in those years."
+ },
+ "b6f895d29ce3d891d1b481af": {
+  "entailed": true,
+  "reason": "The passage explicitly describes the film as 'a 2003 American fantasy swashbuckler film', directly supporting that it was released in 2003."
+ },
+ "f66a07a1c79dec5e121952dd": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pirates of the Caribbean: Dead Man's Chest was released on July 7, 2006."
+ },
+ "35fab3f464a157e10b4be41b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pirates of the Caribbean: At World's End was released worldwide on May 25, 2007."
+ },
+ "7af46947666579494401a658": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pirates of the Caribbean: On Stranger Tides was released in 2011."
+ },
+ "bcf4a5d56fdb76c3233b067e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Pirates of the Caribbean: Dead Men Tell No Tales was released in 2017."
+ },
+ "8e1ee92742a92c55690db5c8": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Joaquin Phoenix as Commodus,' directly supporting the nugget."
+ },
+ "2d84b64fe9de0033a705091d": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Joaquin Phoenix as Commodus: The amoral and power-hungry son of Marcus Aurelius,' which directly supports the nugget."
+ },
+ "61db80f128c03e9f0ec65e0f": {
+  "entailed": true,
+  "reason": "The passage explicitly states Phoenix received 'a nomination for the Academy Award for Best Supporting Actor for his portrayal of Commodus in the historical drama Gladiator (2000)'."
+ },
+ "5c6d2311942739d95deb78d1": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Phoenix 'portrayed a fictionalized version of Roman Emperor Commodus in Ridley Scott's historical epic film Gladiator' in 2000."
+ },
+ "0e24ae154fe3257018a5d7f1": {
+  "entailed": true,
+  "reason": "The passage explicitly states Gladiator is a 2000 epic historical drama film directed by Ridley Scott and that Joaquin Phoenix is among its stars."
+ },
+ "800179e152ecdf0a8c78875a": {
+  "entailed": true,
+  "reason": "The passage directly quotes Hannibal Lecter saying he ate a census taker's liver with fava beans and a nice Chianti, confirming the nugget's claim."
+ },
+ "f057d73f344f22969aaccd34": {
+  "entailed": true,
+  "reason": "The passage states the famous example is 'a nice Chianti' in the film adaptation and 'a big Amarone' in the novel, which directly supports the nugget."
+ },
+ "ebb5b20c983cc1742195efa5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Hannibal Lecter's quote about eating a census taker's liver with fava beans and Chianti is ranked No. 21 on AFI's 100 Years...100 Movie Quotes."
+ },
+ "e86d7abb0cbfee5cd646d016": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'He is frequently depicted preparing gourmet meals from his victims' flesh.'"
+ },
+ "229b8c9c2c53659c399a4a78": {
+  "entailed": true,
+  "reason": "The passage explicitly describes Dory as 'a forgetful regal blue tang named Dory'."
+ },
+ "857a2be77652baa8a4d7325c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Ellen DeGeneres voices Dory, a regal blue tang with short-term memory loss."
+ },
+ "865248d6b07cc807537ee0e9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Dory's type is 'Pacific regal blue tang'."
+ },
+ "79fca51bfc53a98fdcc3e918": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Andy had dug a tunnel with his rock hammer over 19 years, which is exactly what the nugget claims."
+ },
+ "f7d095b611bc6c63d273e690": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Norton threw a rock at a poster of Raquel Welch hanging on the cell wall, which revealed the tunnel Andy had dug."
+ },
+ "063597fa3a14bd8a19d23dea": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Andy escaped through the tunnel and prison sewage pipe,' which directly supports the nugget."
+ },
+ "e968868fe921a93ffdc5d201": {
+  "entailed": true,
+  "reason": "The passage explicitly states that in The Shawshank Redemption, the poster hiding Andy Dufresne's escape tunnel was the famous pinup image of Welch in One Million Years B.C."
+ },
+ "4386477fefcf8b25933b7dec": {
+  "entailed": true,
+  "reason": "The passage explicitly states that a large poster of Welch is used by Andy Dufresne to conceal his tunnel digging in the 1994 film The Shawshank Redemption."
+ },
+ "c794b39cd64dcfec311838f6": {
+  "entailed": true,
+  "reason": "The passage explicitly states McKellen was cast as Magneto in X-Men (2000) and its sequels X2: X-Men United (2003) and X-Men: The Last Stand (2006)."
+ },
+ "163673c6d604564d576e69a4": {
+  "entailed": true,
+  "reason": "The passage explicitly states that McKellen was cast as the wizard Gandalf in Peter Jackson's film trilogy adaptation of The Lord of the Rings."
+ },
+ "4d79fa07f79f7234945ea512": {
+  "entailed": true,
+  "reason": "The passage explicitly states McKellen achieved worldwide fame for his roles as Magneto in the X-Men films and Gandalf in The Lord of the Rings trilogies."
+ },
+ "b59cb4c7e3409f4bd38dbe21": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Ian McKellen as Gandalf the White' in the cast of The Two Towers."
+ },
+ "cb882f8c4855d4ed1767261c": {
+  "entailed": true,
+  "reason": "The passage explicitly states Ian McKellen portrayed Erik Lehnsherr / Magneto in the first three films (X-Men, X2, X-Men: The Last Stand), which constitute the original X-Men trilogy."
+ },
+ "472a40ba9aa13123b26e1525": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Bogart played Rick Blaine, an expatriate nightclub owner, in Casablanca (1942)."
+ },
+ "59a0ab86305a8a89af26678e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film stars Humphrey Bogart."
+ },
+ "fcd8ed9fa4f6fc297a4d80f1": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Humphrey Bogart as Rick Blaine' under the top-billed actors section."
+ },
+ "b9e3bf6910135abc2f644d77": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Bogart's first romantic lead role was as Rick Blaine in Casablanca (1942)."
+ },
+ "03b1d84006c4900b07aef18f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the film won eight out of ten Academy Awards for which it was nominated."
+ },
+ "4db74e7e5543cc5251298b86": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was nominated for 10 Academy Awards in 2009 and won 8, which directly supports the nugget."
+ },
+ "43aefab6ce7d9d69d4ad112d": {
+  "entailed": false,
+  "reason": "The passage states the film won eight Academy Awards but does not specify that Best Picture was among them; it only mentions Boyle won Best Director."
+ },
+ "e8f5ac8bd5864535cfab71dc": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Bill Paxton as Brock Lovett, a treasure hunter looking for the Heart of the Ocean in the wreck of the Titanic in the present.'"
+ },
+ "1245c2c99e169faa677793c4": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Bill Paxton plays Brock Lovett, 'a treasure hunter looking for the Heart of the Ocean in the wreck of the Titanic in the present.'"
+ },
+ "09265afce5d7ef0d2e9ce5e8": {
+  "entailed": true,
+  "reason": "The passage explicitly states Paxton appeared in James Cameron's Titanic (1997) as one of his collaborations with the director."
+ },
+ "65093664ff2dddd563cf2e8b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Private First Class William L. Hudson is played by actor Bill Paxton in the 1986 film Aliens."
+ },
+ "2c039cc4b754e2a7e4365df4": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'In 1996, aboard the research vessel Akademik Mstislav Keldysh, treasure hunter Brock Lovett and his team explore the wreck of RMS Titanic.'"
+ },
+ "41cd983e381c49bf00d06b29": {
+  "entailed": true,
+  "reason": "The passage explicitly states that matches are played 'between two opposing teams of seven players each.'"
+ },
+ "5c5b49a432f3a0bab4b3c298": {
+  "entailed": true,
+  "reason": "The passage explicitly states that matches are played 'between two opposing teams of seven players each.'"
+ },
+ "e36e8b4b25c5442fe3050392": {
+  "entailed": true,
+  "reason": "The passage explicitly states each team consists of three Chasers, two Beaters, one Keeper, and one Seeker."
+ },
+ "6ba3c14de017b89c5e989d0e": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'was released in the United States on December 18,' and the year 2009 is established by the context of the premiere date mentioned in the same sentence."
+ },
+ "d58d175115d32451269bfb78": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film 'was released in the United States on April 26' (in the context of 2019, as established by the premiere date of April 22, 2019)."
+ },
+ "16b96669ad6986533e3df8cd": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Avatar was surpassed by Avengers: Endgame as the highest-grossing film of all time on July 21, 2019, which matches the nugget's claim of July 2019."
+ },
+ "c0ca5977095c2243ff77bd6b": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Lots-o'-Huggin' Bear, often shortened to Lotso'."
+ },
+ "6ffd416bd564de1b253434da": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Lotso is 'the main antagonist of the third film' (Toy Story 3)."
+ },
+ "a6fc38aa8298e2569cc474df": {
+  "entailed": true,
+  "reason": "The passage explicitly states Andy's toys are welcomed by Lots-O'-Huggin' Bear and uses 'Lotso' as his nickname throughout."
+ },
+ "5004ff7f20856778d454e3de": {
+  "entailed": true,
+  "reason": "The passage states that the factory's slogan was changed from 'We Scare Because We Care' to a new one, implying the original slogan in the film was 'We Scare Because We Care'."
+ },
+ "7688f5517a503cfb33e7d995": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The film was directed by John Lasseter.'"
+ },
+ "dabe83e67940f3c9dd4dc5b2": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The film was directed by John Lasseter.'"
+ },
+ "fb2660467b79b6b7c982cf60": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The film was directed by John Lasseter'."
+ },
+ "9b9e782a5aa3c703f221fd64": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was directed by Pete Docter, which supports the claim that Pete Docter, not John Lasseter, directed it."
+ },
+ "b35ab0566010984d1f6c9598": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Finding Nemo was the fifth Pixar film."
+ },
+ "900bf9573ce22cddb903dcbc": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was directed by Andrew Stanton, which supports the claim that Stanton (not John Lasseter) directed it."
+ },
+ "04b98520fd6da8cf750b5063": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Toy Story premiered at the El Capitan Theatre in Los Angeles on November 19, 1995'."
+ },
+ "da63abf1fb94d92550bef06e": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Toy Story 4 premiered in Hollywood, Los Angeles, on June 11, 2019.'"
+ },
+ "c3844551dae2207f5ee2d11b": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'AUTO reveals his secret no-return directive A113', directly naming the directive A113."
+ },
+ "8999e9472bfaeadc3f1c24ef": {
+  "entailed": true,
+  "reason": "The passage explicitly states that AUTO reveals directive A113 'orders them to not return to Earth on account of toxicity levels making Earth unlivable,' which directly supports the nugget."
+ },
+ "98694ae9c67e31fbf4c54132": {
+  "entailed": true,
+  "reason": "The passage states that Forthright issued directive A113 after discovering Earth had become too toxic to support life, which directly supports the nugget."
+ },
+ "46d93c5e650f5b8b5d8b094d": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Lloyd Sherr as: Fillmore', directly supporting the nugget."
+ },
+ "52cb5d8ad92fbbdcb537b274": {
+  "entailed": false,
+  "reason": "The passage states Lloyd Sherr voiced Fillmore in 'all other media after the first film,' but excludes Cars Mater-National Championship (voiced by Scott Wood) and Cars Toons (archival Carlin recordings), so 'all media' is not accurate."
+ },
+ "24f2befa895fbee6343274c3": {
+  "entailed": true,
+  "reason": "The passage states Carlin voiced Fillmore in Cars and Cars Toons via archival recordings, and that Lloyd Sherr replaced him in all other media after the first film due to Carlin's death."
+ },
+ "946f267a29e7f0ff44581cdc": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Castle in the Sky was the first film to be animated by Studio Ghibli.'"
+ },
+ "69fe69a1b9b58faa4b26afff": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is 'also known as Laputa: Castle in the Sky.'"
+ },
+ "d9cd5e50d96d02ac83e26bdf": {
+  "entailed": true,
+  "reason": "The passage explicitly states it is 'a 1986 Japanese animated fantasy adventure film.'"
+ },
+ "562912a127a90e99226b0ef9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written and directed by Hayao Miyazaki.'"
+ },
+ "204560a578f3db21f11f4a1e": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Laputa: Castle in the Sky was 'the first by Studio Ghibli.'"
+ },
+ "bbf93741fad780ee5a25844d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Totoro makes a cameo appearance in the Pixar film Toy Story 3 (2010)."
+ },
+ "3c62c749a16ed80c55ce9da9": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was animated by Studio Ghibli and that Totoro is the titular character of My Neighbor Totoro."
+ },
+ "9ac8e879f21d80c3a88752e4": {
+  "entailed": true,
+  "reason": "The passage states Miyazaki uses Totoro as part of his logo for Studio Ghibli, which supports the claim that Totoro serves as the studio's mascot."
+ },
+ "dfc01f4753ca2d1430c61bf2": {
+  "entailed": true,
+  "reason": "The passage explicitly states Totoro was not included in Toy Story 4 due to licensing problems."
+ },
+ "01bcffd7e140c1943af32002": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Disney's role in dubbing Studio Ghibli films was a factor that contributed to Totoro's appearance, which refers to Toy Story 3 given the context of the passage."
+ },
+ "65eb8391f163685c932f96fc": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Spirited Away 'was the first animated film to win the Golden Bear at the Berlin International Film Festival.'"
+ },
+ "8ee9f36288f05a05d0f4fddd": {
+  "entailed": false,
+  "reason": "The passage says Spirited Away was a 'co-recipient' of the Golden Bear but does not mention Bloody Sunday as the co-recipient."
+ },
+ "85cee413decba7fa2ec91aae": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Golden Bear (Goldener Bär) is the highest prize awarded for the best film at the Berlin International Film Festival.'"
+ },
+ "41693e88eeab805a579de5e4": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film was 'written and directed by Hayao Miyazaki' and 'animated by Studio Ghibli'."
+ },
+ "7417ceeedd2fd31ca45bbc5e": {
+  "entailed": true,
+  "reason": "The passage states the film was released on November 20, 2004, and that Miyazaki was inspired to direct the film for Studio Ghibli, which produced it."
+ },
+ "13538e79e55aea92468446d4": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a 2008 Japanese animated fantasy film written and directed by Hayao Miyazaki and animated by Studio Ghibli."
+ },
+ "14aefcad0121e4b6f0b8cf0c": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a 2013 Japanese animated film written and directed by Hayao Miyazaki and produced by Studio Ghibli."
+ },
+ "4ed7988355b03df3c15a6d75": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film is a 2023 Japanese animated fantasy film written and directed by Hayao Miyazaki and produced by Studio Ghibli."
+ },
+ "4622cf4a5d348f01c7e54c80": {
+  "entailed": true,
+  "reason": "The passage explicitly mentions all five films listed in the nugget (Spirited Away 2001, Howl's Moving Castle 2004, Ponyo 2008, The Wind Rises 2013, The Boy and the Heron 2023) as Miyazaki's works, all of which are post-2000 Studio Ghibli films."
+ },
+ "5e13b007c9b83359dd1bf45d": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The Avengers series is next, with four films on the list.'"
+ },
+ "25e23eaeadb3a966550c6f16": {
+  "entailed": true,
+  "reason": "The passage lists exactly four films under 'The Avengers series:' — The Avengers (2012), Avengers: Age of Ultron (2015), Avengers: Infinity War (2018), and Avengers: Endgame (2019) — matching the nugget exactly."
+ },
+ "7e72abee32c74b422244f2b9": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Avengers: Endgame is a '2019 American superhero film'."
+ },
+ "9571b147f43158bb63c22e0b": {
+  "entailed": true,
+  "reason": "The passage states the film is scheduled for release on December 18, 2026, which is after August 2025."
+ },
+ "965fc9916694913f8be78dae": {
+  "entailed": true,
+  "reason": "The passage explicitly states that three helicopters were sent to rescue the British royal family from Balmoral Castle in Scotland."
+ },
+ "3bdadb8daf69faaa85d90cfa": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the three helicopters crashed in Scotland after they flew into a superstorm's eye."
+ },
+ "782c2bb9f9f1d3a496773e45": {
+  "entailed": true,
+  "reason": "The passage states that siphoned air from the upper troposphere flash freezes anything in the cyclone eyes at temperatures below -150°F, which caused the helicopter crash by freezing the fuel on board."
+ },
+ "32329ae802c1523258df7419": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the team must prevent a terrorist from obtaining 'a hacking program known as God's Eye,' directly supporting the nugget."
+ },
+ "8c3d63251716a28990feaa9c": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Furious 7 is 'the seventh installment in the Fast & Furious franchise.'"
+ },
+ "2ef1d8ad61a4bed93a3e27ef": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Dominic Toretto, Brian O'Conner and their team are recruited to prevent Mose Jakande from obtaining the God's Eye hacking program."
+ },
+ "0366a6c92a992a43d405c154": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Ramsey is 'the creator of God's Eye, a program capable of tracking a specific person through digital services.'"
+ },
+ "e05118aa4e43eac08b232f5e": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Nobody offers Dom a way to hunt Shaw through a software named \"God's Eye\"', directly supporting the nugget."
+ },
+ "8f7ac8b7047fb1d552926c74": {
+  "entailed": true,
+  "reason": "The passage explicitly states that F9 'is the ninth mainline installment and the tenth installment overall in the Fast & Furious franchise.'"
+ },
+ "9458970120ce48733e3f945a": {
+  "entailed": true,
+  "reason": "The passage explicitly states that F9 was 'directed by Justin Lin, who co-wrote the screenplay with Daniel Casey.'"
+ },
+ "028eced9279ebbbbcd129f01": {
+  "entailed": true,
+  "reason": "The passage explicitly states Fast X 'is the tenth main installment and the eleventh installment overall in the Fast & Furious franchise.'"
+ },
+ "b0f48a569df8418941331b2b": {
+  "entailed": true,
+  "reason": "The passage states the screenplay was written by Dan Mazeau and Justin Lin, directly supporting the nugget."
+ },
+ "b58f03be50d67e2bf63f2bc0": {
+  "entailed": true,
+  "reason": "The passage states F9's story is by 'Justin Lin, Daniel Casey & Alfredo Botello' and screenwriter is 'Daniel Casey', directly supporting the nugget."
+ },
+ "276ab1eb4f234a752d0ebf28": {
+  "entailed": false,
+  "reason": "The passage does not mention Fast X or its screenwriters at all."
+ },
+ "b3298f4eb961ea19f9b3c6d0": {
+  "entailed": true,
+  "reason": "The passage explicitly states F9 had 'a worldwide total of $726.2 million.'"
+ },
+ "c3459bdadd264e90e390e174": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film had 'a worldwide total of $714.4 million'."
+ },
+ "c8aecdd73bf7cc320385b4f9": {
+  "entailed": true,
+  "reason": "The passage explicitly states F9's worldwide gross as $726,229,501 and Fast X's as $704,875,015, directly supporting that F9's gross exceeded Fast X's."
+ },
+ "13a6899b631b318680087c24": {
+  "entailed": true,
+  "reason": "The passage explicitly states Jessica Chastain plays 'Murphy \"Murph\" Cooper, Joseph's daughter,' directly supporting the nugget."
+ },
+ "f3f747807b713de627a9c214": {
+  "entailed": true,
+  "reason": "The passage explicitly lists the character as 'Murphy \"Murph\" Cooper', indicating that Murph is her nickname."
+ },
+ "434dc7fe6a65156b77feead0": {
+  "entailed": true,
+  "reason": "The passage consistently refers to Cooper's daughter as 'Murph' throughout, supporting the claim that she is referred to by this nickname."
+ },
+ "05f16b9b2f8465ff1b09df5f": {
+  "entailed": true,
+  "reason": "The passage refers to Cooper's child as both 'Murph' and uses this as the name throughout, indicating it is the nickname used for the character."
+ },
+ "ab929a288dda714370522307": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Interstellar, Murphy \"Murph\" Cooper (young) (Mackenzie Foy)', confirming Mackenzie Foy portrays young Murph."
+ },
+ "3142e6cdb273d8c250ee967f": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'Mackenzie Foy as 10-year-old Murph', which directly supports the nugget."
+ },
+ "9f83fadc0e77cdd5fef958b5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Murphy 'Murph' Cooper is 'Joseph's daughter'."
+ },
+ "877ec4525c182bc64763d881": {
+  "entailed": true,
+  "reason": "The passage states Cooper raises his children Murph and Tom alongside his father-in-law Donald, and he is later enlisted to pilot the Endurance spacecraft, confirming he raised them before joining the mission."
+ },
+ "4e4fd7d694ac5fa3176ed27d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Interstellar is a 2014 film directed by Christopher Nolan."
+ },
+ "c25f14a6279f611db943a081": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Oppenheimer is 'written, co-produced, and directed by Christopher Nolan.'"
+ },
+ "9882f320467fe1cb0a2ef982": {
+  "entailed": true,
+  "reason": "The passage lists Oppenheimer (2023) as the last film before The Odyssey (2026), directly supporting the claim that Oppenheimer is the most recent released film with The Odyssey scheduled for the future."
+ },
+ "af0dd379f4835ddd72b8b816": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'It is scheduled to be released in July 2026' referring to The Odyssey."
+ },
+ "a7679a2b5b2e756bdb4d2e21": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Tomorrowland 'was the first film to be released in Dolby Vision format in Dolby Cinema,' which directly matches the nugget."
+ },
+ "00622b5dacbd4a74fd673775": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Tomorrowland held its world premiere on May 9, 2015."
+ },
+ "22ebe97406fb8f3713d58e18": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Echo Base was established by the Rebel Alliance on the planet Hoth."
+ },
+ "50d091559a13bc006b0e8401": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the Rebel Alliance established its secret headquarters on Hoth following the Battle of Yavin, in ice caves known as Echo Base."
+ },
+ "410df6a6cac547f11060d2c6": {
+  "entailed": true,
+  "reason": "The passage states that Hoth first appeared in Star Wars: Episode V The Empire Strikes Back, and the quote references 'a rebel at Echo Base' (the Rebel Alliance base on Hoth), directly supporting the nugget."
+ },
+ "d990626f14add26ded24d943": {
+  "entailed": true,
+  "reason": "The passage states that a probe droid located the rebel base on Hoth, the Empire was alerted to the rebels' location, and subsequently launched a large-scale attack using AT-AT walkers."
+ },
+ "0e168fcb529cd9b27aa98690": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Tano was discovered on her homeworld of Shili by Jedi Master Plo Koon."
+ },
+ "f58c4b567a7ccf3c371e794d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Plo Koon brought Ahsoka Tano to the Jedi Temple on Coruscant to receive Jedi training."
+ },
+ "1f461a56e18244c17545f6d6": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Ahsoka Tano used two white lightsabers as her personal weapons."
+ },
+ "7cc460206b5cfba8f7776575": {
+  "entailed": true,
+  "reason": "The passage explicitly states that during a mission to Shili, Plo Koon found an infant, Force-sensitive Togruta named Ahsoka Tano and took her to the Temple for training."
+ },
+ "72562df8cb21654a8748844f": {
+  "entailed": true,
+  "reason": "The passage directly quotes Tano saying 'It was Master Plo Koon who found me and brought me to the Temple where I belonged,' which directly supports the nugget."
+ },
+ "3c04b49f1f4c2f2c0ad2e988": {
+  "entailed": true,
+  "reason": "The passage describes Îmwe stepping out of the bunker and repeating his mantra 'I am one with the Force, and the Force is with me' in the context of needing to reach the master switch ten meters away, directly supporting the nugget."
+ },
+ "1c9c9d0fa220f60d5b088514": {
+  "entailed": true,
+  "reason": "The passage explicitly states Îmwe continued repeating his mantra while striding towards the console and activated the master switch upon reaching it."
+ },
+ "7b4840c633049ab6893bfdfe": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Chirrut Îmwe and Baze Malbus both spoke the Mantra in their final moments while helping to steal the plans to the Death Star during the Battle of Scarif."
+ },
+ "9d3e19f1a4650d0c86713158": {
+  "entailed": true,
+  "reason": "The passage directly quotes the Guardian's Mantra, which begins with 'The Force is with me, And I am one with the Force'."
+ },
+ "7d7e8dd1221011c6bcd8e053": {
+  "entailed": false,
+  "reason": "The passage states Chirrut Îmwe died after assisting Erso and Andor in breaking into the Imperial archives, not after activating a master switch."
+ },
+ "0fa35aaf5bc0b203c049ed0d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Samuel L. Jackson plays Mace Windu, a Jedi Master, which directly supports the nugget's claim about his role in the film."
+ },
+ "d12eb025497f57770be4b43c": {
+  "entailed": false,
+  "reason": "The passage states Jackson portrayed Fury in twelve MCU films starting with Iron Man (2008), but does not specifically mention The Avengers."
+ },
+ "38a871ff863d1f76bcf7f7fb": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jackson gained widespread recognition as Jedi Mace Windu in the Star Wars prequel trilogy and as Nick Fury in 11 Marvel Cinematic Universe films."
+ },
+ "cfeb42e17bcf1962011706ed": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Han Solo fell down a shaft towards the core of Starkiller Base to his death, confirming he died on Starkiller Base."
+ },
+ "e6db94ae35d823c146b8f26d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Starkiller Base was 'built into and on the ice planet of Ilum.'"
+ },
+ "448d4633ed4dedb9fec11a12": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Ren ignited his lightsaber and impaled his father (Han Solo) through the torso on Starkiller Base (the planet with the oscillator)."
+ },
+ "0179e5a7836ddff0e2708c71": {
+  "entailed": true,
+  "reason": "The passage states the planet imploded and exploded into a dwarf star nicknamed 'Solo,' which directly supports the nugget's claim, though the passage does not mention the planet being Ilum."
+ },
+ "813b3e2f2014a1b20bb70be1": {
+  "entailed": true,
+  "reason": "The passage states the film is 'the 16th film in the Marvel Cinematic Universe (MCU)' and was released in 2017, and while it calls it 'the second Spider-Man film reboot,' it is the first MCU Spider-Man standalone film, which is supported by the February 2015 deal to integrate Spider-Man into the established MCU for the first time."
+ },
+ "425a0988d0bf42e3dbb36be8": {
+  "entailed": true,
+  "reason": "The passage states that Spider-Man: Far From Home (2019) is the sequel to Spider-Man: Homecoming (2017), making it the second MCU Spider-Man film."
+ },
+ "28e85e06886d5fce24ec5880": {
+  "entailed": true,
+  "reason": "The passage states a third MCU Spider-Man film was planned during Homecoming production, and the film being described is 'Spider-Man: No Way Home' (2021), which is explicitly identified as the sequel to the first two MCU Spider-Man films."
+ },
+ "8230879b5c0946dc51e1cdfb": {
+  "entailed": true,
+  "reason": "The passage states the title 'Spider-Man: No Way Home' continues the naming convention of the past two films of featuring 'home' in the title, implying all three MCU Spider-Man films have 'home' in their titles."
+ },
+ "5e91c63e96585cd24b0e0682": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Galen Erso 'affectionately referred to his daughter as \"Stardust\"', directly supporting the nugget."
+ },
+ "e60c27651140824f8bff38e3": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Jyn Erso is nicknamed 'Stardust' by her father."
+ },
+ "bb80ecfe62789f3136b5aa6d": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the Death Star plans were 'codenamed \"Stardust\" by Galen Erso'."
+ },
+ "cdc55d9f873807b21408dc01": {
+  "entailed": true,
+  "reason": "The passage states Jyn stopped at 'Stardust,' recognized it as the nickname her father gave her, and realized those must be the plans."
+ },
+ "e03fbb2deaf7161ba3d3209b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that 'Project Stardust' was named because key scientist Galen Erso called his daughter Jyn 'stardust'."
+ },
+ "b6545ca3d78c446fd44b5a40": {
+  "entailed": true,
+  "reason": "The passage explicitly states 'The All Terrain Armored Transport (AT-AT)' in its opening sentence, directly confirming the acronym expansion."
+ },
+ "4251baf993a6e9e1d0eb5206": {
+  "entailed": true,
+  "reason": "The passage explicitly states the AT-AT was 'a four-legged combat walker' used by 'the ground forces of the Galactic Empire'."
+ },
+ "07bfbced789cea25750db74b": {
+  "entailed": true,
+  "reason": "The passage explicitly states that the Empire launches a large-scale attack using AT-AT walkers, forcing the rebels to evacuate the base on Hoth."
+ },
+ "91f92663f84dc084de10cda7": {
+  "entailed": true,
+  "reason": "The passage explicitly states the book retells the tale of the Galactic Empire attacking the rebel base on Hoth with AT-AT walkers in The Empire Strikes Back."
+ },
+ "2b96a0c342687ca5c3000478": {
+  "entailed": true,
+  "reason": "The passage explicitly states the AT-AT 'was arguably the most feared and effective land vehicle in the Imperial Army,' which directly supports the nugget."
+ },
+ "3496ecfd6b564f4cb250e2c5": {
+  "entailed": true,
+  "reason": "The passage explicitly states the film had 'a worldwide total of $1.059 billion.'"
+ },
+ "aca11ae7860f1ede924d218d": {
+  "entailed": true,
+  "reason": "The passage states Solo grossed $393 million worldwide and was the first Star Wars film to be a commercial failure, which directly supports the nugget (the minor difference of '$393 million' vs '$393.2 million' is a rounding variation, not a contradiction)."
+ },
+ "d49454b99aa0fbd02ea5c5d5": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Deadline Hollywood calculated the film lost the studio $76.9 million when factoring together all expenses and revenues."
+ },
+ "444ff718b039ada34fe77e6f": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Rogue One grossed $1 billion worldwide, becoming the second-highest-grossing film of 2016."
+ },
+ "267b58d762828fe3da979e88": {
+  "entailed": false,
+  "reason": "The passage lists Rogue One and Solo: A Star Wars Story but does not label either as a 'spinoff,' so the claim that Rogue One is the most successful spinoff cannot be derived from the passage alone without external knowledge about which films are spinoffs."
+ },
+ "8e143ce77ea23e8843a31785": {
+  "entailed": true,
+  "reason": "The passage explicitly states that Donnie Yen portrayed Chirrut Îmwe in Rogue One: A Star Wars Story."
+ },
+ "b2f3aca7e20e2cdf617e3374": {
+  "entailed": false,
+  "reason": "The passage states 'Jiang' portrays Baze Malbus but never specifies the first name 'Wen'; the subject is referred to only as 'Jiang' throughout, so the full name 'Jiang Wen' is not supported by the passage text alone."
+ }
+}

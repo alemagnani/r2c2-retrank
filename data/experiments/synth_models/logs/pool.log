@@ -1,0 +1,13 @@
+246 topics; loading index and metadata...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 14316.25it/s]
+  25/246  gold-in-pool so far 13/25
+  50/246  gold-in-pool so far 30/50
+  75/246  gold-in-pool so far 45/75
+  100/246  gold-in-pool so far 57/100
+  125/246  gold-in-pool so far 72/125
+  150/246  gold-in-pool so far 87/150
+  175/246  gold-in-pool so far 99/175
+  200/246  gold-in-pool so far 109/200
+  225/246  gold-in-pool so far 125/225
+wrote /home/alessandro/workspace/r2c2-retrank/data/experiments/synth_models/ac_pool_val250.json: 246 topics, gold answer string found in pool for 136/246

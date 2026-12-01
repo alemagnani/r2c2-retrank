@@ -126,7 +126,15 @@ def _call_llm(client: anthropic.Anthropic, model: str, prompt: str,
             text = r.content[0].text.strip()
             text = re.sub(r"^```(?:json)?\s*", "", text)
             text = re.sub(r"\s*```$", "", text)
-            return json.loads(text)
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError:
+                # The judge sometimes reasons in prose (e.g. date arithmetic) before the JSON.
+                # Before 2026-12-01 this raised on every retry and the topic was scored wrong.
+                blocks = re.findall(r"\{[^{}]*\}", text)
+                if not blocks:
+                    raise
+                return json.loads(blocks[-1])
         except (json.JSONDecodeError, KeyError) as e:
             last_err = e
             if attempt < retries - 1:
@@ -258,7 +266,8 @@ def stage_b_answer_eval(
     result["relevant_nugget_indices"] = [
         i for i in result.get("relevant_nugget_indices", []) if isinstance(i, int) and 1 <= i <= len(entailed_nuggets)
     ]
-    cache[cache_key] = result
+    if not str(result.get("reason", "")).startswith("Stage B failed"):
+        cache[cache_key] = result   # never cache a failure, so a re-run retries it
     return result
 
 
