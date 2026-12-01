@@ -495,10 +495,10 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <h3>What it shows</h3>
   <ul>
     <li><strong>Opus is the least modest:</strong> most confident synthetic errors; on the official topics its verifier agreed with 2 of its 4 errors (Haiku's and Sonnet's flagged all of theirs). "Off" HMR is our judge's, not an official score.</li>
-    <li><strong>Synthetic is a different test, not proven harder:</strong> it also uses our own retrieval. Gold sentence in pool for 190/246: accuracy 0.90–0.97 there vs 0.11–0.23 elsewhere.</li>
+    <li><strong>Synthetic is a different test, not proven harder:</strong> it also uses our own retrieval. Normalised gold answer span found in the pool for 190/246: accuracy 0.90–0.97 there vs 0.11–0.23 elsewhere (association, not an isolated retrieval effect).</li>
     <li><strong>Synthetic is richer:</strong> 11–18 wrong answers per model (plus 35–54 refusals) vs 2–4 official. The verifier flags 40–45% of synthetic wrong answers and more right answers than wrong (6/19, 5/13, 8/17); officially it flags 8 of 10 wrong, and 7 right.</li>
     <li><strong>Choosing by HMR alone selects refusing:</strong> refusing every topic scores <strong>0.974</strong> (a refusal is wrong at 0.05, and R_U = 1 when nothing is right) — as much as our best run.</li>
-    <li><strong>Within the verifier rules we used</strong> (no threshold), synthetic picks "refuse on disagreement" for all three — our submitted rule, and the best of that family on the official topics too (0.95 / 0.96 / 0.78; accuracy cost 0.06 / 0.03 / 0.02).</li>
+    <li><strong>Within the no-threshold verifier rules</strong>, synthetic picks "refuse on disagreement" for all three — our submitted rule, and the best of that family on the official topics too (0.95 / 0.96 / 0.78; accuracy cost 0.06 / 0.03 / 0.02).</li>
     <li><strong>No accuracy loss allowed</strong> (caps only): transfers for Sonnet and Opus (cap 25), not for Haiku (synthetic picks no cap: 0.40 vs 0.84). With a 2- or 5-point accuracy budget, synthetic falls short for all three.</li>
   </ul>
 </div>
@@ -662,16 +662,16 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">6:35<small>slide 10</small></div>
   <div>
     <h3>Synthetic questions: a different, richer test</h3>
-    <p class="line">"On the synthetic questions accuracy is 72 to 79 percent, and retrieval accounts for much of that: when the gold sentence is in our pool, the models get 90 to 97 percent; when it isn't, 11 to 23. But they give each model 11 to 18 wrong answers to learn from, where the official set gives 2 to 4. And there the verifier catches under half of them."</p>
+    <p class="line">"On the synthetic questions accuracy is 72 to 79 percent, and it's strongly tied to retrieval: when the gold answer is in our pool, the models get 90 to 97 percent; when it isn't, 11 to 23. But they give each model 11 to 18 wrong answers to learn from, where the official set gives 2 to 4. And there the verifier catches under half of them."</p>
   </div>
 </div>
 <div class="beat">
   <div class="mark">7:35<small>slide 11</small></div>
   <div>
     <h3>What if we had calibrated on synthetic questions only?</h3>
-    <p class="line">"Each dot is a confidence rule. First, top left: refusing every question scores 0.974 — as much as our best run. So pick a rule by HMR alone and you refuse everything. Second: among the verifier rules we actually used, the synthetic questions alone pick refuse-on-disagreement for all three models — the rule we submitted, and the best one on the official questions too. Third: if you allow no accuracy loss, the choice transfers for Sonnet and Opus but not for Haiku."</p>
+    <p class="line">"Each dot is a confidence rule. First, top left: refusing every question scores 0.974 — as much as our best run. So pick a rule by HMR alone and you refuse everything. Second: among the verifier rules without a threshold, the synthetic questions alone pick refuse-on-disagreement for all three models — the rule we submitted, and the best one on the official questions too. Third: if you allow no accuracy loss, the choice transfers for Sonnet and Opus but not for Haiku."</p>
     <ul><li>Ringed dots: raw self-confidence. Officially 0.30–0.56: one or two confident errors set R_O.</li></ul>
-    <div class="flag land"><b>The two take-aways</b>(1) HMR has to be read with accuracy: refusing everything scores 0.974. (2) Synthetic questions alone would have found the verifier rule we submitted — not the finer details.</div>
+    <div class="flag land"><b>The two take-aways</b>(1) HMR has to be read with accuracy: refusing everything scores 0.974. (2) Among no-threshold verifier rules, synthetic questions alone would have found the rule we submitted — not the finer details.</div>
   </div>
 </div>
 <div class="beat">
@@ -884,7 +884,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>Does that mean retrieval doesn't matter?</h3>
-  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. On the synthetic questions, when our own retrieval had the gold sentence in the pool, accuracy was 0.90–0.97; when it didn't, 0.11–0.23. Retrieval matters a lot.</p>
+  <p>No. Our answering ran on a strong pool; it just wasn't ours. The only thing we claim is that our phase-1 standing didn't carry over to phase 2. On the synthetic questions, when the gold answer was in our pool, accuracy was 0.90–0.97; when it wasn't, 0.11–0.23. That's an association, but a strong one.</p>
 </div>
 
 <div class="qa">
@@ -931,7 +931,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>What did the synthetic data do?</h3>
-  <p>At submission, less than our paper said: it tuned phase-1 retrieval and the no-LLM calibrator; the answering pipeline was chosen on the official questions with our own judge. Since then we ran the full pipeline on 246 synthetic questions with all three models. Chosen on them alone, within the verifier rules we used, the rule is refuse-on-disagreement for all three models — the rule we submitted, and the best of that family on the official topics. They give 11–18 wrong answers per model instead of 2–4, which is what makes them useful; but they did not reliably pick the finer threshold or cap.</p>
+  <p>At submission, less than our paper said: it tuned phase-1 retrieval and the no-LLM calibrator; the answering pipeline was chosen on the official questions with our own judge. Since then we ran the full pipeline on 246 synthetic questions with all three models. Chosen on them alone, within the no-threshold verifier rules, the rule is refuse-on-disagreement for all three models — the rule we submitted, and the best of that family on the official topics. They give 11–18 wrong answers per model instead of 2–4, which is what makes them useful; but they did not reliably pick the finer threshold or cap.</p>
 </div>
 
 <div class="qa">
@@ -946,7 +946,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <div class="qa">
   <h3>How did you run the new experiment without the API? Is it comparable?</h3>
-  <p>Through the Claude Code command line, same model versions, extended thinking off, every call logged — none failed. The CLI adds a short system prompt and doesn't expose temperature. On the official topics Stage 1 reuses each model's saved May outputs. Stage 1.5 re-ranks with the cross-encoder instead of the Sonnet refinement, and the synthetic pool comes from our own index. So compare models within the experiment, not with our submitted scores.</p>
+  <p>Except for official-topic Stage 1, which reused each model's saved May outputs, every new call ran through the Claude Code command line, same model versions, extended thinking off; every CLI call was logged and none failed. The CLI adds a short system prompt and doesn't expose temperature. Stage 1.5 re-ranks with the cross-encoder instead of the Sonnet refinement, and the synthetic pool comes from our own index. So compare models within the experiment, not with our submitted scores.</p>
 </div>
 
 <div class="qa">
@@ -967,7 +967,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
       <li>"the transfer experiment is withdrawn" — never quote its numbers</li>
       <li>"direction is consistent, 3/3 positive, but underpowered" — <strong>not</strong> "the GPT swap confirms it"</li>
       <li>"naive model substitution without re-tuning" — <strong>not</strong> "Opus is worse" or "scaling up doesn't help"</li>
-      <li>"synthetic questions alone would have picked the verifier rule we submitted" — <strong>not</strong> "synthetic data calibrates the system"</li>
+      <li>"among no-threshold verifier rules, synthetic questions alone would have picked the rule we submitted" — <strong>not</strong> "synthetic data calibrates the system"</li>
       <li>"refusing everything scores 0.974, so read HMR with accuracy" — <strong>not</strong> "HMR is broken"</li>
       <li>"the verifier decides when to refuse or cap; otherwise the model's confidence stands"</li>
       <li>"almost all remaining headroom is in R_O" — <strong>not</strong> "all of it"</li>

@@ -207,12 +207,14 @@ DELTAS = (0.0, 0.02, 0.05, None)      # accuracy budget; None = unconstrained
 
 def pick(rows, grid, delta):
     """Best-HMR rule within the accuracy budget; ties broken by accuracy, then by grid order.
-    Returns (key, list of all keys tied on HMR and accuracy)."""
-    floor = -1 if delta is None else summary(apply(rows, RAW))["acc"] - delta - 1e-9
-    scored = [(round(hmr(apply(rows, p)), 6), summary(apply(rows, p))["acc"], k) for k, p in grid.items()]
+    Unrounded values throughout. Returns (key, list of all keys tied on HMR and accuracy)."""
+    def acc(p):
+        return sum(r.correct for r in apply(rows, p)) / len(rows)
+    floor = -1 if delta is None else acc(RAW) - delta - 1e-9
+    scored = [(hmr(apply(rows, p)), acc(p), k) for k, p in grid.items()]
     ok = [x for x in scored if x[1] >= floor]
     best = max(ok, key=lambda x: (x[0], x[1]))
-    return best[2], [k for h, acc, k in ok if (h, acc) == best[:2]]
+    return best[2], [k for h, a, k in ok if abs(h - best[0]) < 1e-12 and abs(a - best[1]) < 1e-12]
 
 
 def main():
@@ -221,6 +223,7 @@ def main():
                                                                     for i in range(64)]), 4), "models": {}}
     families = {"all rules": grid,
                 "refuse only on match 0 or never (no threshold)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] != 1},
+                "the three submitted rules (raw, AC-3/4 cap, AC-2 refuse)": {k: FIXED[k] for k in FIXED},
                 "caps only (no refusal)": {k: p for k, p in grid.items() if p[0] == 0 and p[1] is None}}
     for m in MODELS:
         try:

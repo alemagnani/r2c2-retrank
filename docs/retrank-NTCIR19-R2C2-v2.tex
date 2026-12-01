@@ -56,7 +56,7 @@ three cases (one individually significant), always through $\RO$. A post-hoc exp
 Haiku 4.5, Sonnet 4.6 and Opus 4.7 end to end on the official topics and on 246 synthetic
 topics with gold answers. Opus gives the most confident synthetic errors and the lowest
 self-evaluated \HMR{} on the official topics. Choosing a confidence rule by \HMR{} alone selects
-refusing (refusing every topic scores $0.974$); within the verifier rules we used, the synthetic
+refusing (refusing every topic scores $0.974$); within the no-threshold verifier rules, the synthetic
 topics alone select the rule we submitted.
 \end{abstract}
 
@@ -792,8 +792,8 @@ Opus 4.7   & 0.78 & 0.85 & 6 & 0.88 & 0.94 & 4 & 0.78\\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig_refusal_tradeoff.pdf}
-\caption{Each point is one of 84 confidence rules (self-confidence threshold; refuse or cap when
-the verifier disagrees), scored on the synthetic (circles) and official (triangles) topics.
+\caption{Each point is one of 84 confidence rules (self-confidence threshold; refusal at
+\texttt{match\_score} 0 or 0--1; optional 25/60 caps; refuse all), scored on the synthetic (circles) and official (triangles) topics.
 Ringed: raw self-confidence, keeping the pipeline's own refusals. Top left: refusing every topic,
 \HMR{} $0.974$. With 2--4 official-topic errors per model, the official points move in large steps.}
 \label{fig:tradeoff}
@@ -808,24 +808,26 @@ labels come from a Sonnet judge, so we do not read it as a ranking of models.
 
 \paragraph{The synthetic topics give a different, richer test.} Accuracy is $0.72$--$0.79$
 against $0.92$--$0.95$ on the official topics. The two conditions differ in retrieval as well as
-in questions: the gold answer's source sentence is in our pool for 190 of 246 synthetic topics,
-where accuracy is $0.90$--$0.97$, against $0.11$--$0.23$ elsewhere. Each model gives 11--18 wrong
+in questions: the normalised gold answer span is found in our pool for 190 of 246 synthetic
+topics, where accuracy is $0.90$--$0.97$, against $0.11$--$0.23$ elsewhere (an association, not
+an isolated retrieval effect). Each model gives 11--18 wrong
 answers on the synthetic topics (plus 35--54 refusals), against 2--4 on the official ones. The
 verifier flags (\texttt{match\_score}$=0$) 40--45\% of the synthetic wrong answers and flags more
 correct answers than wrong ones (Haiku 6 wrong / 19 correct, Sonnet 5/13, Opus 8/17); on the
 official topics it flags 8 of the 10 wrong answers, and 7 correct ones.
 
 \paragraph{Calibrating on synthetic topics only.} We chose a confidence rule on the synthetic
-topics and applied it unchanged to the official topics, over a grid of 84 rules (thresholds
-$0$--$0.98$, refuse or cap at 25/60 on disagreement, and refusing everything). Three results.
+topics and applied it unchanged to the official topics, over a grid of 84 settings combining
+self-confidence thresholds ($0$--$0.98$), refusal at \texttt{match\_score} 0 or 0--1, optional
+25/60 caps, and refusing everything. Three results.
 (i) \emph{Choosing by \HMR{} alone selects refusing.} A refusal counts as a wrong answer at
 confidence $0.05$, and $\RU=1$ when no answer is correct, so refusing every topic scores
 $0.974$ --- as much as our best submitted run --- and the unconstrained choice on either topic set
 refuses (nearly) everything. \HMR{} must be read together with accuracy.
-(ii) \emph{Within the verifier rules we used} (no threshold; refuse, cap or keep on
-disagreement), the synthetic topics choose ``refuse when the verifier disagrees'' for all three
+(ii) \emph{Within the no-threshold verifier rules} (refusal at \texttt{match\_score} 0 or never,
+with or without caps; six settings), the synthetic topics choose ``refuse when the verifier disagrees'' for all three
 models, which is the rule of our main submitted run and also the best of that family on the
-official topics ($0.95$, $0.96$, $0.78$), at an accuracy cost there of $0.06$, $0.03$ and $0.02$.
+official topics (the same holds among just the three submitted rules) ($0.95$, $0.96$, $0.78$), at an accuracy cost there of $0.06$, $0.03$ and $0.02$.
 (iii) \emph{With no accuracy loss allowed} (caps only), the synthetic choice is also the
 official-topic best for Sonnet and Opus (cap at 25), but not for Haiku, where the synthetic topics
 favour no cap at all ($0.40$ on the official topics, against $0.84$ with the 25 cap). With a
@@ -957,8 +959,8 @@ should be read with care. The cleanest evidence that a verifier-based cap helps 
 the GPT base-model swap (3/3 positive, one significant, under a fixed GPT judge). Refusing every
 topic scores \HMR{} $0.974$, so \HMR{} should be reported together with accuracy. Synthetic
 topics with gold answers give several times as many errors as the official set; in one post-hoc
-experiment they alone would have selected the verifier rule we submitted, though they did not
-reliably pick the best threshold or cap. The corrections are listed in Section~\ref{sec:corrections}.
+experiment, within the no-threshold verifier rules we tested, they alone would have selected the
+rule we submitted, though they did not reliably pick the best threshold or cap. The corrections are listed in Section~\ref{sec:corrections}.
 
 \section{Corrections to the camera-ready version}
 \label{sec:corrections}

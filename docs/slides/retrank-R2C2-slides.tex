@@ -218,7 +218,7 @@ Refuse, answers at 100 (= AC-1) & 0.97\\
 \begin{frame}{New experiment: one model for the whole pipeline}
 \vspace{0.1em}{\small Haiku 4.5, Sonnet 4.6 or Opus 4.7 at \emph{every} LLM stage, verifier included; Sonnet's prompts.
 Two question sets: the 64 official ones (BITEM's passages) and 246 \textbf{synthetic} ones
-with a known answer (our own index). Labels from a Sonnet judge on both.\par}
+with a known answer (our own index). Labels from a Sonnet judge (official 0039 computed).\par}
 \vspace{0.4em}
 \centering\small
 \begin{tabular}{l@{\hspace{1.2em}}ccc@{\hspace{1.6em}}ccc}
@@ -239,7 +239,7 @@ Opus   & 0.78 & 0.85 & \hl{6} & 0.94 & 4 & \hl{0.78}\\
   \item AUC: how well self-confidence ranks right above wrong answers. Prompts were written for Sonnet
 \end{itemize}
 \end{frame}
-\note{5:50. Sixty seconds. One model end to end, so no mixing. Point at the Opus row: more capable is not more modest. Naive substitution, not a ranking of models; the official-topic HMR is our judge's, not an official score.}
+\note{5:50. Sixty seconds. One model end to end, so no mixing. Point at the Opus row: Opus was not the most modest in this fixed-prompt experiment. Naive substitution, not a ranking of models; the official-topic HMR is our judge's, not an official score.}
 
 %% ---------------------------------------------------------------- 5:50 -- 6:35
 \begin{frame}{Synthetic questions: a different, richer test}
@@ -253,7 +253,7 @@ Opus   & 0.78 & 0.85 & \hl{6} & 0.94 & 4 & \hl{0.78}\\
 \end{itemize}
 \end{column}
 \begin{column}{0.46\textwidth}
-\begin{block}{Accuracy, by whether the gold sentence is in the pool}
+\begin{block}{Accuracy, by whether the gold answer span is in the pool}
 \centering\small
 \begin{tabular}{lcc}
 \toprule
@@ -264,22 +264,22 @@ Sonnet & 0.97 & 0.18\\
 Opus & 0.95 & 0.23\\
 \bottomrule
 \end{tabular}\\[0.4em]
-{\footnotesize Retrieval accounts for much of the gap.}
+{\footnotesize Strongly associated with retrieval; the question sets also differ.}
 \end{block}
 \end{column}
 \end{columns}
 \end{frame}
-\note{6:35. Forty-five seconds. The official set has so few errors that it barely tests a confidence rule; synthetic questions give five times as many. Careful: the two sets also differ in retrieval, so "harder" is not proven.}
+\note{6:35. Forty-five seconds. The official set has so few errors that it barely tests a confidence rule; synthetic questions give about four times as many wrong answers. Careful: the two sets also differ in retrieval, so "harder" is not proven.}
 
 %% ---------------------------------------------------------------- 6:35 -- 7:35
 \begin{frame}{What if we had calibrated on synthetic questions only?}
 \centering
-\includegraphics[width=0.84\textwidth]{../figures/fig_refusal_tradeoff.pdf}\\[-0.2em]
+\includegraphics[width=0.80\textwidth]{../figures/fig_refusal_tradeoff.pdf}\\[-0.2em]
 \raggedright\small
-Each point is one confidence rule (thresholds; refuse or cap on disagreement).
+Each point is one of 84 confidence rules (thresholds, refusals, caps).
 \begin{itemize}\setlength\itemsep{0.15em}
   \item Choose by \HMR{} alone and you refuse everything: that scores \hl{0.974}, as much as our best run
-  \item Among the verifier rules we used, synthetic questions pick \gd{refuse on disagreement} for all three models:
+  \item Among the no-threshold verifier rules, synthetic questions pick \gd{refuse on disagreement} for all three models:
         our submitted rule, and the best of that family on the official topics too
   \item With no accuracy loss allowed (caps only) the choice transfers for Sonnet and Opus, not for Haiku
 \end{itemize}
