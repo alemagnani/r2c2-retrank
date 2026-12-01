@@ -83,6 +83,18 @@ def summary(rs):
 RULES = ("raw", "capA", "refuse0", "saturate", "capA_nocrash", "refuse0_nocrash", "saturate_nocrash")
 
 
+def paired_bootstrap(topics, B=5000):
+    rng = random.Random(0)
+    a, b = rows("refuse0", topics), rows("raw", topics)
+    idx = list(range(len(a)))
+    d = []
+    for _ in range(B):
+        s = [rng.choice(idx) for _ in idx]
+        d.append(hmr([a[i] for i in s]) - hmr([b[i] for i in s]))
+    d.sort()
+    return {"delta": round(hmr(a) - hmr(b), 4), "ci95": [round(d[int(0.025 * B)], 4), round(d[int(0.975 * B)], 4)]}
+
+
 def main():
     res = {rule: summary(rows(rule)) for rule in RULES}
     off = sorted(set(S5) - OFFICIAL_OMITTED)
@@ -93,17 +105,9 @@ def main():
     res["verifier_triggered_topics"] = {q: {"candidate_confidence": S5[q]["candidate_confidence"], "candidate_correct": LABEL_MS0[q],
                                             "verifier_api_failure": q in VERIFIER_CRASHED}
                                         for q in sorted(S5) if S5[q]["match_score"] == 0 and S5[q]["n_entailed_nuggets"] > 0}
-    # paired topic bootstrap of refuse0 - raw
-    rng = random.Random(0)
-    a, b = rows("refuse0"), rows("raw")
-    idx = list(range(len(a)))
-    d = []
-    for _ in range(5000):
-        s = [rng.choice(idx) for _ in idx]
-        d.append(hmr([a[i] for i in s]) - hmr([b[i] for i in s]))
-    d.sort()
-    res["refuse0_minus_raw"] = {"delta": round(res["refuse0"]["HMR"] - res["raw"]["HMR"], 4),
-                                "ci95": [round(d[125], 4), round(d[4875], 4)]}
+    # paired topic bootstrap of refuse0 - raw (self-eval 65 topics, and the 64 official topics)
+    res["refuse0_minus_raw"] = paired_bootstrap(None)
+    res["on_64_official_topics"]["refuse0_minus_raw"] = paired_bootstrap(off)
     json.dump(res, open(os.path.join(BASE, "data/eval/ac_runs/stage5_counterfactuals.json"), "w"), indent=2)
     print(json.dumps(res, indent=2))
 

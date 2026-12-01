@@ -97,6 +97,13 @@
       "R_U": 1.0,
       "n_wrong": 3,
       "acc": 0.9531
+    },
+    "refuse0_minus_raw": {
+      "delta": 0.2806,
+      "ci95": [
+        -0.0238,
+        0.7836
+      ]
     }
   },
   "check_AC2_selfeval_HMR": 0.9626,

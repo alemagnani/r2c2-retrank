@@ -1,5 +1,5 @@
 %% retrank @ NTCIR-19 R2C2 --- v2, calibration-first framing, judge-robustness foregrounded.
-%% Target: ACM sigconf, <= 8 pages incl. refs. Requires the ACM `acmart' class.
+%% Revised version (not the camera-ready); ACM sigconf, 9 pages incl. refs. Requires the ACM `acmart' class.
 %% NOTE: numbers marked (official) are from data/eval/official/*; (self) are self-evaluated.
 \documentclass[sigconf,nonacm]{acmart}
 
@@ -632,8 +632,8 @@ SmoothHess~\cite{smoothhess} and integrated-Hessian~\cite{inthessians} interacti
 (Table~\ref{tab:sweep}), but only under strict feature parsimony. \emph{Every variance-based
 uncertainty estimator failed}: MC-dropout~\cite{gal2016} (AUC $0.53$), deep-ensemble
 score dispersion~\cite{ensembles2017} (AUC $0.51$); a last-layer Laplace
-approximation~\cite{laplace2021} targets the identical posterior-predictive variance and so
-we predict it behaves the same, though we did not run it.
+approximation~\cite{laplace2021} also targets predictive uncertainty through a spread, so
+we expect it to behave similarly, though we did not run it.
 The useful signal is the point estimate, not its spread. \emph{Abstention should be
 coverage-controlled} (conformal~\cite{conformal2023,mohri2024}), not \HMR-maximised
 --- in one configuration, \HMR{} maximisation answered only about $15\%$ of topics at about
@@ -901,6 +901,8 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
   \item \textbf{No-LLM vs.\ BITEM.} The ``same judge'' comparison used different evaluator
     procedures and is withdrawn, as are the claims that the LLM's contribution is accuracy
     alone and that the accuracy gap is robust to the judge (\S\ref{sec:nollm}).
+  \item \textbf{AC-4 pool.} AC-4 cites 10 PR runs from five teams, not a six-team pool
+    (\S\ref{sec:results}).
   \item \textbf{Number of wrong answers.} Officially two to seven per run (AC-3: 2, AC-1/AC-2:
     3, AC-4: 7), not ``three or four''.
 \end{enumerate}

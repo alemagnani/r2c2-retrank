@@ -161,7 +161,7 @@ $\RO\in[0.79,0.95]$. With 3 wrong answers (AC-1/AC-2), one confident error moves
 \textbf{2. What did our rule actually do?} It acted on \textbf{two topics}. Rescoring the same
 answers (official, 64 topics): own confidence only 0.68; cap 0.90; refuse 0.96; refuse at 100
 0.97. One wrong answer was refused because the verifier's \textbf{API call failed}; the one
-real disagreement refused a \textbf{correct} answer. Without the failure AC-2 would be $\approx$0.79.
+real disagreement refused a \textbf{correct} answer. Had that call succeeded and agreed, AC-2 would be $\approx$0.79.
 
 \vspace{0.5cm}
 \textbf{3. Can we trust our own judge?} Partly: 0.0004 from official on our two main runs

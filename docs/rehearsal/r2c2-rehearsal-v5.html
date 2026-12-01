@@ -512,7 +512,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 </div>
 
 <h2>Corrections to the camera-ready (the list to know)</h2>
-<div class="flag careful"><b>17 items, all in v2 §"Corrections"</b>
+<div class="flag careful"><b>18 items, all in v2 §"Corrections"</b>
   <ol>
     <li>Tuning was on the official topics with our own judge, not val250.</li>
     <li>AC-1/AC-2 refuse on match 0; only AC-3/AC-4 use the cap; the 60 cap never fired.</li>
@@ -531,6 +531,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
     <li>Reliability figure: main configuration plus three development configurations, two bins occupied; per-bin claim withdrawn.</li>
     <li>No-LLM vs BITEM "same judge" comparison withdrawn (different evaluator procedures).</li>
     <li>Wrong answers per run are 2–7 (3 in AC-1/AC-2), not "three or four".</li>
+    <li>AC-4's pool is 10 PR runs from 5 teams, not a six-team pool.</li>
   </ol>
 </div>
 
@@ -605,7 +606,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   <div class="mark">5:15<small>slide 7</small></div>
   <div>
     <h3>Check 2: what did our rule actually do?</h3>
-    <p class="line">"Same answers, only the confidence rule changes. The rule acted on two topics. One wrong answer was refused because the verifier's API call failed. The one genuine disagreement refused a correct answer. Without that failure, our main run would be about 0.79, not 0.96."</p>
+    <p class="line">"Same answers, only the confidence rule changes. The rule acted on two topics. One wrong answer was refused because the verifier's API call failed. The one genuine disagreement refused a correct answer. Had that call succeeded and agreed, our main run would be about 0.79, not 0.96."</p>
     <ul><li>Pause after this slide. It's the most important finding of the talk.</li></ul>
     <div class="flag land"><b>Frame it as the lesson</b>At this accuracy, HMR is decided by a handful of topics — check what your confidence rule actually does.</div>
   </div>

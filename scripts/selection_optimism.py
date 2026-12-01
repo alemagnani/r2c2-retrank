@@ -29,7 +29,47 @@ SUBMITTED = {
 }
 # A configuration fixed before seeing any AC result: plain pipeline on the first planned pool.
 A_PRIORI = "broad_A"
-N_CANDIDATES = 38  # pinned: the 65-topic candidate set as of 2026-12-01 (listed in the output)
+# Pinned input manifest: the 38 saved 65-topic candidates as of 2026-12-01.
+CANDIDATES = (
+    "bitem_only_all_haiku_A",
+    "bitem_only_broad_A",
+    "bitem_only_hybrid_SHSH_A",
+    "bitem_only_opus_A",
+    "bitem_only_refined_sonnet_A",
+    "bitem_only_refined_sonnet_A_recovered",
+    "bitem_only_s1_haiku_A",
+    "bitem_only_s2_haiku_A",
+    "bitem_only_s4_haiku_A",
+    "broad_A",
+    "broad_B",
+    "ensemble",
+    "ensemble_top1",
+    "ensemble_top12",
+    "ensemble_top2",
+    "ensemble_top3",
+    "ensemble_top4",
+    "ensemble_top5",
+    "ensemble_top7",
+    "ensemble_top9",
+    "error404_only_broad_A",
+    "error404_only_refined_sonnet_A",
+    "per_topic_best",
+    "per_topic_best_maxconf",
+    "refined_ce_A",
+    "refined_ce_B",
+    "refined_lexical_A",
+    "refined_lexical_B",
+    "refined_sonnet_A",
+    "refined_sonnet_B",
+    "retrank_only_broad_A",
+    "retrank_only_refined_sonnet_A",
+    "retrank_plus_error404_broad_A",
+    "retrank_plus_error404_refined_sonnet_A",
+    "tier1plus2_broad_A",
+    "tier1plus2_refined_sonnet_A",
+    "waterlooclarke_only_broad_A",
+    "waterlooclarke_only_refined_sonnet_A",
+)
 CRASH = "Stage B failed"  # self-evaluator API failure, scored as incorrect
 
 
@@ -50,7 +90,7 @@ def load(crash_as_right=False):
         cands[name] = {k: QuestionResult(k, bool(v["correct"]) or (crash_as_right and crashed(v)),
                                          float(v["confidence"]), 0, 0)
                        for k, v in pq.items()}
-    assert len(cands) == N_CANDIDATES, f"candidate set changed: {len(cands)}"
+    assert sorted(cands) == sorted(CANDIDATES), "candidate set differs from the pinned manifest"
     return cands
 
 
