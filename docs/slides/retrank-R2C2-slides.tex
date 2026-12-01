@@ -50,244 +50,196 @@
 \note{0:20 cumulative. Say the title sentence and move -- do not linger.}
 
 %% ---------------------------------------------------------------- 0:20 -- 1:20
-\begin{frame}{\HMR{} is not a QA metric}
+\begin{frame}{Phase 1: we came last}
 \begin{columns}[T]
-\begin{column}{0.56\textwidth}
-\begin{itemize}\setlength\itemsep{0.5em}
-  \item AC asks for an answer, a \textbf{confidence} in $[0,100]$, and grounded nuggets
-  \item \HMR{} rewards being confident \emph{when right} and diffident \emph{when wrong}
-        --- the organisers' \emph{modesty}
-  \item[] 
-  \item \hl{It is a calibration metric.}
-        That turned out to be most of the story.
+\begin{column}{0.55\textwidth}
+\begin{itemize}\setlength\itemsep{0.55em}
+  \item In passage retrieval (PR) our runs ranked \hl{last of 22}
+        \;(nDCG@20 0.09--0.11; top run 0.44)
+  \item Partly our own doing: we capped every passage at \textbf{200 characters}.
+        The task had no such limit --- we had misread a 200-character
+        \emph{preview} field in the corpus as a rule
+  \item The organisers' own reference passages average \textbf{$\sim$2,300 characters} ---
+        more than 10$\times$ longer than ours
 \end{itemize}
 \end{column}
 \begin{column}{0.42\textwidth}
-\begin{block}{Decomposition}
-\[ \HMR = \mathrm{harmonic\ mean}(\RO,\RU) \]
-\begin{itemize}
-  \item $\RO$ --- penalises \textbf{over}confidence
-  \item $\RU$ --- penalises \textbf{under}confidence
+\begin{block}{So in phase 2 we dropped our own passages}
+AC may answer from \emph{any} team's PR run.\\[0.4em]
+Our main runs answer only from \textbf{BITEM's} passages
+(2nd in phase 1). No AC run of ours cites our own.\\[0.4em]
+We are grateful the task was designed this way.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+{\small Everything that follows runs on another team's retrieval.\par}
+\end{frame}
+\note{1:20. Say it plainly and with a smile: our phase 1 was a disaster, partly self-inflicted. Thank BITEM and the organisers for the pooling rule. This sets the tone for the rest: modest.}
+
+%% ---------------------------------------------------------------- 1:20 -- 2:20
+\begin{frame}{How AC is scored: \HMR}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{itemize}\setlength\itemsep{0.5em}
+  \item Each answer comes with a confidence $c\in[0,1]$ (submitted as 0--100)
+  \item \HMR{} rewards high $c$ on \emph{correct} answers and low $c$ on
+        \emph{wrong} ones --- the organisers' \emph{modesty}
+  \item Harmonic mean $\Rightarrow$ \hl{the smaller reward dominates}
 \end{itemize}
-\vspace{0.3em}
-Harmonic $\Rightarrow$ \hl{the smaller term dominates.}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{block}{Definitions}
+\vspace{-0.3em}
+\begin{align*}
+\RO &= 1 - \tfrac{1}{|W|}\textstyle\sum_{q\in W} c_q\\[0.2em]
+\RU &= \tfrac{1}{|C|}\textstyle\sum_{q\in C} c_q\\[0.2em]
+\HMR &= \frac{2\,\RO\,\RU}{\RO+\RU}
+\end{align*}
+{\small $W$ = topics answered wrongly, $C$ = topics answered correctly.
+$\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \end{block}
 \end{column}
 \end{columns}
 \end{frame}
-\note{1:20. The whole talk hangs off this decomposition -- make sure it lands.}
+\note{2:20. R_O is one minus the average confidence on wrong answers; R_U is the average confidence on right answers. Read the two lines, not the symbols.}
 
-%% ---------------------------------------------------------------- 1:20 -- 2:00
-\begin{frame}{The result}
-\centering
-\vspace{0.5em}
-{\fontsize{34}{40}\selectfont\bfseries\color{ink}
-1st \quad 1st \quad 1st}\\[0.4em]
-{\large \HMR{} 0.974 \qquad Accuracy 0.969 \qquad \MNP{} 0.840}
-
-\vspace{1.2em}
-\begin{block}{}
-\centering\large
-Our \textbf{four} runs took the \textbf{four highest \HMR{} scores} among
-\textbf{25 runs from 7 teams}.\\[0.3em]
-Next-best submitted run: \textbf{0.761}.
-\end{block}
-
-\vspace{0.5em}
-{\small Several teams retrieved or answered very well --- this is a design emphasis,
-not a shortcoming of the field.}
-\end{frame}
-\note{2:00. State it plainly, credit the field in one sentence, move on.}
-
-%% ---------------------------------------------------------------- 2:00 -- 3:30
-\begin{frame}{The thesis, in one comparison}
-\centering
-\vspace{0.3em}
-\begin{tikzpicture}[font=\large]
-\node[draw=rule,fill=panel,line width=1.5pt,rounded corners,inner sep=16pt,
-      text width=0.74\textwidth,align=center] {
-  \textbf{BITEM}\quad accuracy \textbf{0.92}\quad$\longrightarrow$\quad\HMR{} \hl{0.49}\\[0.5em]
-  \textbf{retrank}\quad accuracy \textbf{0.95}\quad$\longrightarrow$\quad\HMR{} \gd{0.96}
-};
-\end{tikzpicture}
-
-\vspace{1.0em}
-{\large Two systems of \textbf{comparable answer quality}. A \hl{$2\times$ gap} in \HMR.}
-
-\vspace{0.8em}
-\begin{itemize}
-  \item High accuracy is \textbf{necessary but not sufficient} in R2C2
-  \item What separated us was \textbf{knowing when we had answered well}
-\end{itemize}
-\end{frame}
-\note{3:30. THE hook. Pause after the 2x. BITEM speaks before me -- acknowledge their talk here.}
-
-%% ---------------------------------------------------------------- 3:30 -- 4:45
-\begin{frame}{Most of the field collapses on one side}
-\centering\vspace{0.3em}
-\begin{tabular}{lccccc}
-\toprule
-Run & mode & conf. & acc. & $\RO$ & $\RU$\\
-\midrule
-\textbf{retrank-AC-1} & calibrated & 0.956 & 0.953 & \gd{0.95} & \gd{1.00}\\
-ORG-AC-1 & overconfident & 0.905 & 0.531 & \hl{0.09} & 0.90\\
-hit-u-AC-4 & under-confident & 0.016 & 0.813 & 0.99 & \hl{0.02}\\
-\bottomrule
-\end{tabular}
-
-\vspace{1.0em}
-\begin{itemize}
-  \item Confident and wrong $\Rightarrow$ $\RO$ collapses
-  \item Right but silent $\Rightarrow$ $\RU$ collapses
-  \item \hl{Either one sinks the harmonic mean.} Keeping \emph{both} high is the task.
-\end{itemize}
-\end{frame}
-\note{4:45. Two failure modes, one sentence each. Do not read the table aloud.}
-
-%% ---------------------------------------------------------------- 4:45 -- 6:00
-\begin{frame}{Method: answer first, then verify}
+%% ---------------------------------------------------------------- 2:20 -- 3:30
+\begin{frame}{Phase 2 pipeline: answer first, then verify}
 \centering\vspace{0.2em}
-\begin{tikzpicture}[font=\small,node distance=0.45cm,
+\begin{tikzpicture}[font=\small,node distance=0.4cm,
   s/.style={draw=rule,fill=white,line width=1pt,rounded corners,
-            text width=0.80\textwidth,inner sep=7pt},
+            text width=0.82\textwidth,inner sep=6pt},
   k/.style={draw=accent,fill=accent!8,line width=2pt,rounded corners,
-            text width=0.80\textwidth,inner sep=7pt}]
-\node[s] (a) {\textbf{0--1.} Pool other teams' passages, cross-encoder rerank $\to$ candidate answer};
-\node[s,below=of a] (b) {\textbf{2--3.} Targeted nuggets, entailment-filtered (this drives \MNP)};
+            text width=0.82\textwidth,inner sep=6pt}]
+\node[s] (a) {\textbf{0--1.} Pool BITEM's passages, cross-encoder rerank, cap 50 $\to$ candidate answer + self-confidence};
+\node[s,below=of a] (b) {\textbf{1.5--3.} Re-rank for the candidate (keep 30) $\to$ 3--8 cited nuggets $\to$ entailment filter (drives \MNP)};
 \node[k,below=of b] (c) {\textbf{4. Independent verifier} --- re-derives the answer from the
-  \emph{entailed nuggets only}, and compares};
+  \emph{entailed nuggets only}, no passages, and compares};
 \node[k,below=of c] (d) {\textbf{5. Confidence cap} --- disagree $\Rightarrow$ 25;\;
-  partial $\Rightarrow$ 60;\; agree $\Rightarrow$ unchanged};
+  partial $\Rightarrow$ 60;\; agree $\Rightarrow$ unchanged;\; no support $\Rightarrow$ refuse at 5};
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (a)--(b);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (b)--(c);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (c)--(d);
 \end{tikzpicture}
 
-\vspace{0.6em}
+\vspace{0.5em}
 {\large Confidence is anchored to the \hl{verifier}, not the generator's self-report.}
 \end{frame}
-\note{6:00. The red boxes are the key confidence mechanism; stages 3--5 form the calibration layer. Self-confidence still passes through when the verifier fully agrees.}
+\note{3:30. Claude Sonnet 4.6 at every stage. The red boxes are the confidence mechanism; self-confidence still passes through when the verifier fully agrees.}
 
-%% ---------------------------------------------------------------- 6:00 -- 6:45
-\begin{frame}{Four runs, one calibration layer}
-\centering\vspace{0.3em}
+%% ---------------------------------------------------------------- 3:30 -- 4:20
+\begin{frame}{How we chose the runs, and what they scored}
+\begin{itemize}\setlength\itemsep{0.3em}
+  \item All thresholds chosen on \textbf{val250}: 248 synthetic topics we generated
+        (50 question types, 559 movies). The 65 official topics were never used for tuning
+\end{itemize}
+\vspace{0.4em}
+\centering
 \begin{tabular}{llcccc}
 \toprule
 Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
 \midrule
-AC-1 & saturation & 0.95 & 1.00 & 0.953 & \gd{0.974}\\
+AC-1 & confidence saturation & 0.95 & 1.00 & 0.953 & 0.974\\
 AC-2 & main system & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & accuracy hedge & 0.85 & 0.964 & \textbf{0.969} & 0.903\\
+AC-3 & accuracy hedge & 0.85 & 0.964 & 0.969 & 0.903\\
 AC-4 & 6-team pool & 0.79 & 0.962 & 0.891 & 0.868\\
 \bottomrule
 \end{tabular}
-
-\vspace{1.0em}
-\begin{itemize}
-  \item Four deliberately different bets, \textbf{one shared calibration layer}
-  \item $\RU \ge 0.96$ throughout --- the layer is what holds it up
-  \item \HMR{} then \textbf{tracks $\RO$}, exactly as the decomposition predicts
-\end{itemize}
+\vspace{0.4em}
+\par{\small Official scores, 64 topics, LLM-judged. Best \MNP{} 0.840.\par}
 \end{frame}
-\note{6:45. Quick. The point is only: RU is held constant by the layer, so HMR follows RO.}
+\note{4:20. Our own numbers only. AC-4 added more passages and scored lower: the extra passages diluted the pool.}
 
-%% ---------------------------------------------------------------- 6:45 -- 7:30
-\begin{frame}{It is the method, not the pool}
-\begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\begin{itemize}\setlength\itemsep{0.6em}
-  \item Our winning runs use \hl{BITEM's passages}
-  \item Our own retrieval ranked \hl{last of 22} on nDCG@20
-        \;(0.09--0.11 vs.\ 0.44 top)
-  \item Retrieval standing and answering standing are strongly
-        \textbf{anti}-correlated
+%% ---------------------------------------------------------------- 4:20 -- 5:15
+\begin{frame}{After the results, check 1: is \HMR{} driven by $\RO$?}
+\begin{itemize}\setlength\itemsep{0.55em}
+  \item Official: $\RU\in[0.96,1.00]$ across our four runs, but $\RO\in[0.79,0.95]$ ---
+        \HMR{} follows $\RO$
+  \item Same on 16 development configurations: $\RU\in[0.79,0.98]$, $\RO\in[0.45,0.95]$
+  \item Every design choice that helped did so by \textbf{lowering confidence on wrong answers};
+        e.g.\ nugget-first instead of answer-first: same accuracy, $-0.29$ \HMR{},
+        all of it in $\RO$ (20 topics, preliminary)
 \end{itemize}
-\end{column}
-\begin{column}{0.44\textwidth}
+\vspace{0.6em}
+\begin{block}{}
 \centering
-\begin{block}{PR vs.\ AC standing}
-\centering
-{\fontsize{30}{36}\selectfont\bfseries\color{accent}$\rho_s \approx -0.94$}\\[0.4em]
-The best retriever was not\\the best answerer.
+Lesson: suppress confident errors; don't make correct answers more confident.
 \end{block}
-\end{column}
-\end{columns}
-\vspace{0.6em}
-{\small Partly mechanical: PR is re-scored by AC citations, and we cited BITEM.
-The claim is only that PR standing did not transfer to AC.\par}
-\vspace{0.3em}
-\centering{\large Cross-team pooling is what made this measurable --- thank you to the field.}
 \end{frame}
-\note{7:30. Genuine thanks here, it is not filler -- we won on someone else's passages.}
+\note{5:15. This is the main finding. Say the lesson slowly.}
 
-%% ---------------------------------------------------------------- 7:30 -- 8:25
-\begin{frame}{Our layer on other teams' answers}
-\centering\vspace{0.2em}
-{\small Hold each competitor's \emph{answers} fixed; replace only their confidence
-with our verifier-capped layer.}
-\vspace{0.6em}
-
-\begin{tabular}{lcccc}
-\toprule
-Team run & Acc & \HMR{} orig & $+$layer & $\Delta$\HMR\\
-\midrule
-Error404-AC-3 & 0.71 & 0.553 & 0.697 & \gd{$+$0.144}\\
-BITEM-AC-2 & 0.92 & 0.599 & 0.725 & \gd{$+$0.125}\\
-WaterlooClarke-AC-2 & 0.83 & 0.820 & 0.827 & $+$0.007\\
-hit-u-AC-1 \emph{(under-conf.)} & 0.81 & 0.197 & 0.179 & $-$0.018\\
-\midrule
-\color{gray}slr2c2-AC-4$^\dagger$ & \color{gray}0.68 & \color{gray}0.243 & \color{gray}0.619 & \color{gray}$+$0.376\\
-\bottomrule
-\end{tabular}
-
-\vspace{0.8em}
-\begin{itemize}
-  \item Mean \textbf{$+$0.065} over the four; lifts the \textbf{overconfident} teams, via $\RO$
-  \item Correctly \textbf{cannot} help the already under-confident one
-  \item {\small Scored by our self-evaluator, not the official judge.
-        $^\dagger$Quarantined: the run it mis-scores worst}
-\end{itemize}
-\end{frame}
-\note{8:25. The slide the room cares about. Expect the Q&A to come from here.}
-
-%% ---------------------------------------------------------------- 8:25 -- 9:25
-\begin{frame}{``You just used a strong LLM''}
-All R2C2 ground truth is LLM-generated, so we tested the objection rather than
-asserting against it:
-\vspace{0.6em}
-\begin{itemize}\setlength\itemsep{0.45em}
-  \item On our two main runs, self-evaluator matches the \emph{official} \HMR{} to \textbf{0.0004} (in-sample);
-        held out on 5 competitor runs it is only weak ($\rho{=}0.60$)
-  \item \textbf{Base-model swap:} streamlined pipeline on three GPT models reproduces
-        the calibration gain --- \gd{3/3} positive, 1 significant
-  \item \textbf{Cheapest tier} (all-Haiku) estimated at $\approx$0.79 (self-eval), in the
-        competitive range of the next-best 0.761 --- not parity
-  \item \textbf{No-LLM floor:} confidence is recoverable cheaply (AUC 0.80);
-        \emph{accuracy} is not (0.52)
-\end{itemize}
+%% ---------------------------------------------------------------- 5:15 -- 6:15
+\begin{frame}{Check 2: can we trust our own judge?}
+{\small We tuned against a Claude judge; the official labels come from Qwen-3.5 and GPT-5.5.}
 \vspace{0.5em}
-{\small Residual caveat: these use a surrogate judge, not the official Qwen$+$GPT ensemble.}
-\end{frame}
-\note{9:25. Sixty seconds. Say three things: tuned-vs-held-out judge, GPT 3/3 with one significant, the surrogate caveat. Opus and no-LLM details are for Q\&A.}
-
-%% ---------------------------------------------------------------- 9:25 -- 10:00
-\begin{frame}{Where the headroom is}
-\begin{itemize}\setlength\itemsep{0.5em}
-  \item $\RU$ is \textbf{near saturation}. Almost all remaining \HMR{} headroom lies in $\RO$ --- in separating
-        near-boundary topics in the \hl{upper tail} of the confidence distribution
-  \item A three-valued verifier score gives only \textbf{cap at 25 / cap at 60 / unchanged}
-        (refuse at 5) --- too coarse to resolve that tail
-  \item The verifier shares the generator's \textbf{model family}, so their agreement is
-        less independent than its form suggests
+\begin{itemize}\setlength\itemsep{0.55em}
+  \item On our two main runs, self-evaluated and official \HMR{} agree to \textbf{0.0004}
+        --- but these are runs we tuned against (in-sample)
+  \item A second Claude judge (Opus) keeps the run order; main runs move $\le 0.001$
+  \item \textbf{Held out} on 5 runs we did not tune against: only weak agreement,
+        $\rho{=}0.60$, $n{=}5$, $p{\approx}0.35$ --- \hl{not significant}
 \end{itemize}
-\vspace{0.8em}
+\vspace{0.6em}
+{\small We treat the judge as a diagnostic, not as validated.\par}
+\end{frame}
+\note{6:15. Lead with the weakness, not the 0.0004.}
+
+%% ---------------------------------------------------------------- 6:15 -- 7:35
+\begin{frame}{Check 3: is it the calibration layer or the model?}
+\begin{itemize}\setlength\itemsep{0.5em}
+  \item \textbf{Swap Claude tiers}, prompts held fixed: all-Opus $-0.18$ \HMR{}
+        (almost all $\RO$; accuracy only $-0.05$), all-Haiku $-0.17$.
+        Naive substitution, not a capability claim
+  \item The candidate-answer stage needs the strong model ($-0.13$); the verifier barely does ($-0.05$)
+  \item \textbf{Swap to GPT} (streamlined pipeline, GPT-5.5 judge): the cap raises \HMR{}
+        on 3/3 models, mean $+0.27$, one individually significant
+  \item \textbf{No LLM at all} (extractive QA committee): confidence still ranks answers
+        well (AUC 0.80); accuracy does not survive (0.52)
+\end{itemize}
+\end{frame}
+\note{7:35. Eighty seconds. Every number here is self-evaluated or surrogate-judged; say so once.}
+
+%% ---------------------------------------------------------------- 7:35 -- 8:35
+\begin{frame}{Check 4: does the layer work on other answer engines?}
+\begin{itemize}\setlength\itemsep{0.55em}
+  \item Took the \emph{submitted answers} of other teams' runs, held them fixed,
+        and replaced only the confidence with our verifier + cap
+  \item \HMR{} rose for \textbf{3 of 4} runs; mean $+0.065$ (four point deltas, no interval)
+  \item It cannot help a run that is already under-confident --- it only lowers confidence
+  \item A fifth run was excluded: our evaluator mis-scores it badly
+\end{itemize}
+\vspace{0.6em}
+{\small Scored by our self-evaluator; the official judge cannot be re-run.\par}
+\end{frame}
+\note{8:35. Say "under our evaluator it raised", never "it transfers". Thank the teams whose runs made this possible.}
+
+%% ---------------------------------------------------------------- 8:35 -- 9:30
+\begin{frame}{Limits, and what is still open}
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item All labels are LLM-generated; nothing here is human-validated; $n=64$
+  \item Our tuning topics are themselves Claude-generated
+  \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the
+        \hl{upper tail} of confidence
+  \item A three-valued verifier (cap 25 / cap 60 / unchanged) is too coarse for that tail
+  \item The verifier shares the generator's model family, so their agreement is
+        less independent than it looks
+\end{itemize}
+\end{frame}
+\note{9:30. Say these before anyone asks.}
+
+%% ---------------------------------------------------------------- 9:30 -- 10:00
+\begin{frame}{Thank you}
 \begin{block}{}
 \centering\large
-High accuracy is necessary, not sufficient.\\
-What separated retrank was \textbf{knowing when it had answered well}.
+Our retrieval came last; the task let us build on others'.\\[0.3em]
+What mattered for us was \textbf{knowing when an answer was well supported}.
 \end{block}
+\vspace{0.8em}
+\centering
+Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are built on.
 \end{frame}
-\note{10:00. Land on the block sentence and stop. Do not add anything after it.}
+\note{10:00. Stop here.}
 
 %% ============================ BACKUP ============================
 \appendix
@@ -295,7 +247,7 @@ What separated retrank was \textbf{knowing when it had answered well}.
 {\Large\bfseries\color{ink} Backup}\vfill
 \end{frame}
 
-\begin{frame}{Backup: official standing, all teams}
+\begin{frame}{Backup (only if asked): official standing}
 \centering
 \begin{tabular}{lccc}
 \toprule
@@ -347,7 +299,7 @@ the 65 official topics were never used for tuning.}
   \item Model-tier ablations hold prompts fixed --- they measure naive substitution,
         not model capability
   \item $n=64$ topics. Significance is reported only for the \MNP{} lead; the \HMR{}
-        and Accuracy leads and the $+$0.065 transfer mean are point estimates
+        and Accuracy standings and the $+$0.065 transfer mean are point estimates
 \end{itemize}
 \end{frame}
 
