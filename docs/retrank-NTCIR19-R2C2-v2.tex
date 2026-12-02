@@ -54,7 +54,7 @@ held-out runs. The cleanest evidence that a verifier-based confidence cap helps 
 swap: on three GPT models, with answers and labels held fixed, the cap raised \HMR{} in all
 three cases ($+0.17$, $+0.16$, $+0.32$; none individually significant), mostly through $\RO$; and,
 at no greater accuracy loss, refusing when the rebuilt answer differs beats the best confidence
-threshold on all six Claude and GPT models. A post-hoc experiment runs
+threshold on five of six Claude and GPT models (not gpt-5.6-sol). A post-hoc experiment runs
 Haiku 4.5, Sonnet 4.6 and Opus 4.7 end to end on the official topics and on 246 synthetic
 topics with gold answers. Opus gives the most confident synthetic errors and the lowest
 self-evaluated \HMR{} on the official topics. Choosing a confidence rule by \HMR{} alone selects
@@ -906,11 +906,11 @@ official topics it flags 8 of the 10 wrong answers, and 7 correct ones.
 below a self-confidence threshold (dashed lines in Fig.~\ref{fig:tradeoff}). On the official topics the
 wrong answers carried self-confidence 85--95 (Haiku), 88--90 (Sonnet) and 70--95 (Opus), against a median
 of 95--99 for right answers, so a threshold cannot remove them without removing right answers. Allowing
-the threshold no more accuracy loss than the AC-2 rule and choosing it in hindsight, the best threshold
-scores $0.53$, $0.69$ and $0.75$, against $0.95$, $0.96$ and $0.78$ for refusing when the rebuilt answer
+the threshold no more accuracy loss than the AC-2 rule and choosing it in hindsight over every cut-off
+(each observed confidence value), the best threshold scores $0.53$, $0.75$ and $0.75$, against $0.95$, $0.96$ and $0.78$ for refusing when the rebuilt answer
 differs (self-evaluated). The same comparison on the three GPT runs of \S\ref{sec:gptswap} (GPT-5.5
-judge; wrong answers at confidence 78--100) gives $0.65$, $0.77$, $0.58$ for the best threshold against
-$0.73$, $0.83$, $0.97$ (\texttt{scripts/exp\_threshold\_vs\_rebuild.py}). The gain is large for Haiku and Sonnet and small for Opus, whose rebuilt
+judge; wrong answers at confidence 78--100) gives $0.86$, $0.77$, $0.58$ for the best threshold against
+$0.73$, $0.83$, $0.97$: for gpt-5.6-sol, refusing below confidence $0.99$ does better than the rebuild check (\texttt{scripts/exp\_threshold\_vs\_rebuild.py}). The gain is large for Haiku and Sonnet and small for Opus, whose rebuilt
 answer agreed with two of its four errors; allowing three more points of accuracy, a $0.90$ threshold
 reaches $0.89$ for Opus, above the AC-2 rule. On the synthetic topics, where self-confidence ranks answers better (AUC
 $0.82$--$0.89$), the best such threshold scores $0.89$, $0.89$ and $0.89$ against $0.89$, $0.92$ and $0.88$.
@@ -1069,8 +1069,8 @@ verifier-based rule changed the outcome on two topics, one through an API failur
 accuracy level \HMR{} is decided by a handful of topics, so single-run \HMR{} differences
 should be read with care. The cleanest evidence that a verifier-based cap helps comes from
 the GPT base-model swap (3/3 positive, none individually significant, under a fixed GPT judge), and
-refusing when the rebuilt answer differs beats the best hindsight confidence threshold on all six
-Claude and GPT models. Refusing every
+refusing when the rebuilt answer differs beats the best hindsight confidence threshold on five of
+six Claude and GPT models. Refusing every
 topic scores \HMR{} $0.974$, so \HMR{} should be reported together with accuracy. Synthetic
 topics with gold answers give several times as many errors as the official set; in one post-hoc
 experiment, within the no-threshold verifier rules we tested, they alone would have selected the
@@ -1137,6 +1137,9 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
     check is undecided (8 of 63 topics). Topic 0020 was refused because its Stage-1 call
     failed, not because the model found no answer. Table~\ref{tab:trace} and the appendices now give each
     stage's instruction, input and output (\S\ref{sec:method}).
+  \item \textbf{Threshold comparison (revision-internal).} An earlier draft of this revision searched
+    12 fixed cut-offs and reported the rebuild check better on all six models; searching every cut-off,
+    gpt-5.6-sol's best threshold scores $0.86$ against $0.73$, and Sonnet's $0.75$ (not $0.69$).
   \item \textbf{GPT base-model swap.} The OFF arm kept the model's own confidence on refused topics
     (gpt-4.1-mini: $0.90$ on one refusal). With refusals at $0.05$ in both arms the gains are
     $+0.17$, $+0.16$, $+0.32$, none individually significant; the camera-ready reported $+0.156$,

@@ -66,7 +66,7 @@ the task allows. Then, for every question:\par}
 \node[stage] (s1) {\textbf{1. Answer} with the model's own confidence, from the passages};
 \node[stage,below=of s1] (s2) {\textbf{2. Evidence}: 3--8 short claims, each citing one passage; claims the passage doesn't support are dropped};
 \node[key,below=of s2] (s4) {\textbf{3. Rebuild}: a fresh call answers from the surviving claims \emph{alone}: no passages, no first answer};
-\node[key,below=of s4] (s5) {\textbf{4. Same answer?} (string match, else Haiku scores 0/1/2) Yes $\Rightarrow$ keep the confidence. No $\Rightarrow$ refuse (AC-1/2) or confidence $\le$25/100 (AC-3/4)};
+\node[key,below=of s4] (s5) {\textbf{4. Same answer?} (string match, else Haiku scores 0/1/2) Same $\Rightarrow$ keep the confidence. Different $\Rightarrow$ refuse (AC-1/2) or confidence $\le$25/100 (AC-3/4). Partly $\Rightarrow$ kept; $\le$60 in AC-3/4};
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s1)--(s2);
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s2)--(s4);
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s4)--(s5);
@@ -109,11 +109,12 @@ we refused one wrong answer and one correct one. A handful of topics decide \HMR
 \begin{columns}[t]
 \begin{column}{.30\paperwidth}
 {\Large
-\textbf{Is it Claude-specific?} No: three \textbf{GPT models} run all the steps instead
-(simplified pipeline, GPT-5.5 judge). Results in the table below, next to the three Claude models.
+\textbf{Is it Claude-specific?} Three \textbf{GPT models} run a simplified pipeline (no entailment
+filter; 65 questions; GPT-5.5 judge): see the table. With the 25/60 cap instead of refusing, \HMR{} rose
+for all three (+0.17, +0.16, +0.32; none significant).
 
 \vspace{0.5cm}
-\textbf{Limits.} All labels LLM-generated; $n=64$. Our judge, held out: $\rho{=}0.60$ ($n{=}5$, not
+\textbf{Limits.} All labels LLM-generated; $n=64$ (GPT: 65). Our judge, held out: $\rho{=}0.60$ ($n{=}5$, not
 significant). Model comparisons use our judge.
 \par}
 \end{column}
@@ -121,8 +122,8 @@ significant). Model comparisons use our judge.
 {\Large
 \textbf{Which Claude model, end to end?} Haiku, Sonnet or Opus at \emph{every} stage, on the 64
 official questions and \textbf{246 synthetic ones} (written by Sonnet from corpus articles on
-other films, answers known). Opus was the \textbf{least modest}: 0.78 vs 0.95--0.96 (our
-judge). Synthetic: 11--18 errors per model, not 2--4.
+other films, answers known). Opus was the \textbf{least modest}: 0.78 vs 0.95--0.96 (Sonnet's
+prompts, our judge). Synthetic: 11--18 errors per model, not 2--4.
 \par}
 \end{column}
 \end{columns}
@@ -136,24 +137,25 @@ judge). Synthetic: 11--18 errors per model, not 2--4.
 %% ============================ FIGURE ============================
 \begin{columns}[t]
 \begin{column}{.96\paperwidth}
-\begin{block}{Refusing when the rebuilt answer differs beats a confidence threshold}
-\centering\Large\setlength\tabcolsep{16pt}
+\begin{block}{Refusing when the rebuilt answer differs beats a confidence threshold on 5 of 6 models}
+\centering\large\setlength\tabcolsep{14pt}
 \begin{tabular}{lcccccc}
 \toprule
-\HMR, official questions & Haiku & Sonnet & Opus & gpt-5.6-sol & gpt-5.6-luna & gpt-4.1-mini\\
+\HMR{} (our judges), official questions & Haiku & Sonnet & Opus & gpt-5.6-sol & gpt-5.6-luna & gpt-4.1-mini\\
 \midrule
 Model's own confidence & 0.40 & 0.56 & 0.30 & 0.43 & 0.56 & 0.58\\
-Best confidence threshold$^{\ast}$ & 0.53 & 0.69 & 0.75 & 0.65 & 0.77 & 0.58\\
-\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & \textbf{0.73} & \textbf{0.83} & \textbf{0.97}\\
+Best confidence threshold$^{\ast}$ & 0.53 & 0.75 & 0.75 & \textbf{0.86} & 0.77 & 0.58\\
+\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & 0.73 & \textbf{0.83} & \textbf{0.97}\\
+\midrule
+Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to$.92 & .95$\to$.94 & .92$\to$.92\\
 \bottomrule
 \end{tabular}\par
 \vspace{0.2cm}\raggedright
-{\large $^{\ast}$Highest-\HMR{} threshold that keeps at least our rule's accuracy, picked in hindsight; this also covers
-any order-preserving recalibration of the score. Wrong
-answers came with confidence 70--100, like the right ones. Judges: ours (Claude), GPT-5.5 (GPT); 2--4
-errors per model. Opus barely gains (its rebuild agreed with 2 of its 4 errors). Plot: Claude models;
-dashed = threshold. On synthetic questions (blue) errors mostly come with low confidence (often the answer
-wasn't retrieved), so a threshold is enough there; the rebuild check matters for \textbf{confident} errors.\par}
+{\large $^{\ast}$Best cut-off on the model's own confidence (all tried, in hindsight) keeping at least our rule's accuracy;
+also covers refusing on any order-preserving recalibration. Wrong answers had confidence 70--100. Exceptions:
+\textbf{gpt-5.6-sol} (refusing below 0.99 does better); Opus barely gains. Self-evaluated; 2--4 errors per model.
+Plot: Claude models, each dot one of 84 rules; dashed = threshold. Synthetic (blue): errors mostly have low confidence
+(often the answer wasn't retrieved), so a threshold is enough there.\par}
 \vspace{0.4cm}
 \centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff_poster.pdf}
 \end{block}

@@ -129,19 +129,22 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \note{2:15. The heart of the talk. Answer, write the evidence as claims, rebuild the answer from the claims alone; if it does not come back, do not be confident. Forty-five seconds.}
 
 \begin{frame}{Why not just threshold the model's confidence?}
-\small The wrong answers came with confidence \hl{70--100}, as high as the right ones. No threshold on the model's score --- or on any order-preserving
-recalibration of it --- can separate them; rebuilding the answer can.\\[0.5em]
+\small The wrong answers came with confidence \hl{70--100}, as high as the right ones. A threshold on the model's score (or refusing on any order-preserving
+recalibration of it) mostly can't separate them; rebuilding the answer can --- on 5 of 6 models.\\[0.5em]
 \centering\footnotesize\setlength\tabcolsep{4pt}
 \begin{tabular}{lcccccc}
 \toprule
 \HMR, official questions & Haiku & Sonnet & Opus & gpt-5.6-sol & gpt-5.6-luna & gpt-4.1-mini\\
 \midrule
 Model's own confidence & 0.40 & 0.56 & 0.30 & 0.43 & 0.56 & 0.58\\
-Best confidence threshold$^\ast$ & 0.53 & 0.69 & 0.75 & 0.65 & 0.77 & 0.58\\
-\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & \textbf{0.73} & \textbf{0.83} & \textbf{0.97}\\
+Best confidence threshold$^\ast$ & 0.53 & 0.75 & 0.75 & \textbf{0.86} & 0.77 & 0.58\\
+\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & 0.73 & \textbf{0.83} & \textbf{0.97}\\
+\midrule
+Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to$.92 & .95$\to$.94 & .92$\to$.92\\
 \bottomrule
 \end{tabular}\\[0.5em]
-\raggedright\scriptsize $^\ast$Highest-\HMR{} threshold that keeps at least our rule's accuracy, picked in hindsight.
+\raggedright\scriptsize $^\ast$Best cut-off on the model's own confidence (every cut-off tried, in hindsight) keeping at least our rule's accuracy.
+\textbf{Exception: gpt-5.6-sol}, where refusing below 0.99 does better.
 Claude: one model end to end, our judge; GPT: simplified pipeline, GPT-5.5 judge; 2--4 errors per model.
 \textbf{Opus barely gains}: its rebuild agreed with 2 of its 4 errors. On 246 synthetic questions the errors mostly
 come with low confidence (often the answer wasn't retrieved), so a threshold is enough and the rebuild check adds

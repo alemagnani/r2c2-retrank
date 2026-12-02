@@ -14,15 +14,30 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
 
 BASE = Path(__file__).resolve().parent.parent
 A = json.load(open(BASE / "data/experiments/synth_models/analysis.json"))
+sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(BASE / "scripts"))
+import exp_analyze as EX  # noqa: E402
 OUT = BASE / "docs/figures"
 SYN, OFF, INK, MUTED = "#2a78d6", "#eb6834", "#14213D", "#6b6b6b"
 NAMES = {"haiku": "Haiku 4.5", "sonnet": "Sonnet 4.6", "opus": "Opus 4.7"}
 RAW = "tau0_refNone_cap11.0_cap01.0"
 ALL = "tau1.01_refNone_cap11.0_cap01.0"
 OURS = "tau0_ref0_cap11.0_cap01.0"  # submitted AC-2 rule: refuse when the verifier disagrees
+
+
+def threshold_curve(rows):
+    """(accuracy, HMR) for refusing below every observed self-confidence value, plus refuse-all."""
+    cs = sorted({r["c"] for r in rows if r["answered"]})
+    pts = []
+    for t in [0.0] + cs + [max(cs) + 1e-6]:
+        res = EX.apply(rows, (t, None, 1.0, 1.0))
+        pts.append((sum(x.correct for x in res) / len(res), EX.hmr(res)))
+    pts.sort()
+    return [p[0] for p in pts], [p[1] for p in pts]
 
 
 def draw(path, figsize, fs):
@@ -38,15 +53,13 @@ def draw(path, figsize, fs):
                    s=26 * k, marker="o", color=SYN, edgecolor="white", lw=0.8, label="synthetic (246)", zorder=3)
         ax.scatter([v["acc_official"] for v in g.values()], [v["official"] for v in g.values()],
                    s=34 * k, marker="^", color=OFF, edgecolor="white", lw=0.8, label="official (64)", zorder=3)
-        taus = sorted({v[0] for v in [(float(k.split("_")[0][3:]),) for k in g if k.endswith("_refNone_cap11.0_cap01.0")]})
-        for set_, col in (("synthetic", SYN), ("official", OFF)):   # threshold on own confidence only
-            pts = [g[f"tau{t:g}_refNone_cap11.0_cap01.0"] for t in taus]
-            ax.plot([q["acc_" + set_] for q in pts], [q[set_] for q in pts], color=col, lw=1.3, ls="--",
-                    alpha=0.85, zorder=2)
+        for set_, col in (("synthetic", SYN), ("official", OFF)):   # threshold on own confidence, every cut-off
+            xs_, ys_ = threshold_curve(EX.load("synth" if set_ == "synthetic" else "official", m))
+            ax.plot(xs_, ys_, color=col, lw=1.3, ls="--", alpha=0.85, zorder=2)
         for set_ in ("synthetic", "official"):     # ring the rule that answers everything
             ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90 * k, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
         x, y = g[RAW]["acc_official"], g[RAW]["official"]
-        ax.annotate("own confidence\n(answer everything)", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=fs - 2,
+        ax.annotate("own confidence\n(no extra refusals)", (x, y), xytext=(x - 0.45, y - (0.06 if y < 0.45 else 0.14)), fontsize=fs - 2,
                     color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
         for set_ in ("synthetic", "official"):     # square: the submitted rule (refuse on disagreement)
             ax.scatter([g[OURS]["acc_" + set_]], [g[OURS][set_]], s=110 * k, marker="s", facecolor="none",
@@ -82,4 +95,4 @@ def draw(path, figsize, fs):
 
 draw(OUT / "fig_refusal_tradeoff.pdf", (10, 3.4), 10)
 # poster: taller panels, larger type
-draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12.6, 3.75), 13)
+draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12.6, 3.55), 13)
