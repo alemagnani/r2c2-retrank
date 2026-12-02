@@ -52,7 +52,9 @@ $0.01$--$0.02$ \HMR{} within the candidate set, a lower bound. Our Claude self-e
 official \HMR{} of our two main runs to $0.0004$ (in-sample) but agrees only weakly on five
 held-out runs. The cleanest evidence that a verifier-based confidence cap helps is a base-model
 swap: on three GPT models, with answers and labels held fixed, the cap raised \HMR{} in all
-three cases (one individually significant), always through $\RO$. A post-hoc experiment runs
+three cases ($+0.17$, $+0.16$, $+0.32$; none individually significant), mostly through $\RO$; and,
+at no greater accuracy loss, refusing when the rebuilt answer differs beats the best confidence
+threshold on all six Claude and GPT models. A post-hoc experiment runs
 Haiku 4.5, Sonnet 4.6 and Opus 4.7 end to end on the official topics and on 246 synthetic
 topics with gold answers. Opus gives the most confident synthetic errors and the lowest
 self-evaluated \HMR{} on the official topics. Choosing a confidence rule by \HMR{} alone selects
@@ -112,7 +114,7 @@ and a base-model swap.
     runs used other teams' passages (\S\ref{sec:pool}).
   \item Checks against LLM-based evaluation: self-evaluator agreement (in-sample and held
     out), model-tier substitutions, a base-model swap onto three GPT models under a fixed GPT
-    judge (3/3 positive, one significant), and an encoder-only (no-LLM) baseline (\S\ref{sec:judge},
+    judge (3/3 positive, none individually significant), and an encoder-only (no-LLM) baseline (\S\ref{sec:judge},
     \S\ref{sec:nollm}), with the design flaws we found stated (\S\ref{sec:corrections}).
   \item A post-hoc comparison of Haiku, Sonnet and Opus run end to end, on the official topics
     and on synthetic topics with gold answers, including whether a confidence rule chosen on
@@ -663,11 +665,12 @@ on the 65 topics and BITEM pool, scoring correctness with a fixed GPT-5.5 judge
 (Table~\ref{tab:gptswap}). The ON and OFF runs share identical answers, nuggets, and
 correctness labels (including refusals) and differ \emph{only} in confidence; holding the
 judge fixed keeps those labels constant across ON/OFF, so the paired \HMR{} delta isolates the
-calibration rule. All three models improve, always via $\RO$ --- the same signature as Claude.
-The direction is consistent (3/3 positive) but the per-model effects are \emph{underpowered}:
-because the two GPT-5.6 variants are $\ge93\%$ accurate they have only $3$--$4$ incorrect
-answers to recalibrate, so their $\RO$ gains are positive with $95\%$ bootstrap CIs that cross
-zero; only GPT-4.1-mini (more errors, larger effect) is individually significant. Further
+calibration rule. Refusals (``I don't know'') are scored as wrong at confidence $0.05$ in both
+arms, as in the official metric. All three models improve, mostly via $\RO$ --- the same signature
+as Claude. The direction is consistent (3/3 positive) but the per-model effects are
+\emph{underpowered}: with 2--4 incorrect answers per model, every $95\%$ bootstrap CI touches zero.
+\emph{Correction:} the camera-ready reported $+0.500$ (significant) for GPT-4.1-mini; its OFF arm
+had kept the model's confidence ($0.90$) on one refused topic, which inflated the gain. Further
 caveats: correctness is scored by a GPT judge, not the official Qwen$+$GPT ensemble, so
 absolute \HMR{} here is context, not a like-for-like ranking (only GPT-4.1-mini-ON reaches the
 field's $0.761$; none reaches our Claude $0.963$). The claim we draw is narrow and supported:
@@ -679,21 +682,20 @@ family-level agreement, so this is cross-family from Claude but not judge-indepe
 \begin{table}[t]
 \centering\small
 \caption{Base-model swap: streamlined pipeline run on three OpenAI models (fixed GPT-5.5
-judge). Calibration raises \HMR{} for all three, always via $\RO$; $\Delta\HMR{}$ with $95\%$
-paired-bootstrap CI ($^\ast$ excludes zero). Direction consistent (3/3) but only GPT-4.1-mini
-is individually significant --- the accurate GPT-5.6 variants have too few errors to power the
-test. $\Delta\HMR{}$ is computed from unrounded values. Model ids as exposed on the account.}
+judge). Calibration raises \HMR{} for all three, mostly via $\RO$; $\Delta\HMR{}$ with $95\%$
+paired-bootstrap CI ($B{=}5000$), refusals at confidence $0.05$ in both arms. Direction consistent
+(3/3) but no model is individually significant (2--4 errors each). $\Delta\HMR{}$ is computed from unrounded values. Model ids as exposed on the account.}
 \label{tab:gptswap}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 Answer/verifier model & Acc & \HMR{} off & \HMR{} on & $\Delta$\HMR{} [95\% CI] \\
 \midrule
-gpt-5.6-sol    & 0.939 & 0.444 & 0.599 & $+$0.156 [$-$0.03,$+$0.63] \\
-gpt-5.6-luna   & 0.954 & 0.577 & 0.717 & $+$0.140 [$-$0.04,$+$0.49] \\
-gpt-4.1-mini   & 0.923 & 0.399 & 0.899 & $+$0.500 [$+$0.10,$+$0.81]$^\ast$ \\
+gpt-5.6-sol    & 0.939 & 0.428 & 0.599 & $+$0.171 [$-$0.01,$+$0.63] \\
+gpt-5.6-luna   & 0.954 & 0.560 & 0.717 & $+$0.157 [$-$0.01,$+$0.49] \\
+gpt-4.1-mini   & 0.923 & 0.579 & 0.899 & $+$0.320 [$-$0.00,$+$0.79] \\
 \midrule
-mean           & --- & --- & --- & $+$0.265 \\
+mean           & --- & --- & --- & $+$0.216 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -906,11 +908,16 @@ wrong answers carried self-confidence 85--95 (Haiku), 88--90 (Sonnet) and 70--95
 of 95--99 for right answers, so a threshold cannot remove them without removing right answers. Allowing
 the threshold no more accuracy loss than the AC-2 rule and choosing it in hindsight, the best threshold
 scores $0.53$, $0.69$ and $0.75$, against $0.95$, $0.96$ and $0.78$ for refusing when the rebuilt answer
-differs (self-evaluated). The gain is large for Haiku and Sonnet and small for Opus, whose rebuilt
+differs (self-evaluated). The same comparison on the three GPT runs of \S\ref{sec:gptswap} (GPT-5.5
+judge; wrong answers at confidence 78--100) gives $0.65$, $0.77$, $0.58$ for the best threshold against
+$0.73$, $0.83$, $0.97$ (\texttt{scripts/exp\_threshold\_vs\_rebuild.py}). The gain is large for Haiku and Sonnet and small for Opus, whose rebuilt
 answer agreed with two of its four errors; allowing three more points of accuracy, a $0.90$ threshold
 reaches $0.89$ for Opus, above the AC-2 rule. On the synthetic topics, where self-confidence ranks answers better (AUC
 $0.82$--$0.89$), the best such threshold scores $0.89$, $0.89$ and $0.89$ against $0.89$, $0.92$ and $0.88$.
-With 2--4 official errors per model these differences rest on a handful of topics.
+Because an order-preserving recalibration of self-confidence followed by a threshold refuses the same
+answers as some threshold on the raw score, the comparison also covers such recalibrations used for
+refusal (not recalibrations that change the submitted confidences without refusing, which we did not
+test). With 2--4 official errors per model these differences rest on a handful of topics.
 
 \paragraph{Calibrating on synthetic topics only.} We chose a confidence rule on the synthetic
 topics and applied it unchanged to the official topics, over a grid of 84 settings combining
@@ -965,7 +972,7 @@ We are deliberately conservative about what the result does and does not show.
     seven wrong answers officially (three in AC-1/AC-2); one topic decided by an API failure moves official \HMR{} by $0.17$--$0.20$
     (\S\ref{sec:whatdid}).
   \item \textbf{Cross-system evidence is limited.} The base-model swap
-    (\S\ref{sec:gptswap}) is the clean test (3/3 positive, one significant, GPT judge); the
+    (\S\ref{sec:gptswap}) is the clean test (3/3 positive, none individually significant, GPT judge); the
     calibration-transfer experiment is flawed (\S\ref{sec:transfer}).
   \item \textbf{Model-tier ablations hold prompts fixed.} The Opus and Haiku
     configurations reuse the prompts developed on Sonnet, changing only the model. The
@@ -1054,7 +1061,9 @@ that result: our main runs combine high accuracy with high self-confidence, and 
 verifier-based rule changed the outcome on two topics, one through an API failure. At this
 accuracy level \HMR{} is decided by a handful of topics, so single-run \HMR{} differences
 should be read with care. The cleanest evidence that a verifier-based cap helps comes from
-the GPT base-model swap (3/3 positive, one significant, under a fixed GPT judge). Refusing every
+the GPT base-model swap (3/3 positive, none individually significant, under a fixed GPT judge), and
+refusing when the rebuilt answer differs beats the best hindsight confidence threshold on all six
+Claude and GPT models. Refusing every
 topic scores \HMR{} $0.974$, so \HMR{} should be reported together with accuracy. Synthetic
 topics with gold answers give several times as many errors as the official set; in one post-hoc
 experiment, within the no-threshold verifier rules we tested, they alone would have selected the
@@ -1121,6 +1130,10 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
     check is undecided (8 of 63 topics). Topic 0020 was refused because its Stage-1 call
     failed, not because the model found no answer. Table~\ref{tab:trace} and the appendices now give each
     stage's instruction, input and output (\S\ref{sec:method}).
+  \item \textbf{GPT base-model swap.} The OFF arm kept the model's own confidence on refused topics
+    (gpt-4.1-mini: $0.90$ on one refusal). With refusals at $0.05$ in both arms the gains are
+    $+0.17$, $+0.16$, $+0.32$, none individually significant; the camera-ready reported $+0.156$,
+    $+0.140$, $+0.500$ with gpt-4.1-mini significant (\S\ref{sec:gptswap}).
   \item \textbf{Number of wrong answers.} Officially two to seven per run (AC-3: 2, AC-1/AC-2:
     3, AC-4: 7), not ``three or four''.
 \end{enumerate}

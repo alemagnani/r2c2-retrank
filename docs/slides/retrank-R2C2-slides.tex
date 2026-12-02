@@ -129,21 +129,22 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \note{2:15. The heart of the talk. Answer, write the evidence as claims, rebuild the answer from the claims alone; if it does not come back, do not be confident. Forty-five seconds.}
 
 \begin{frame}{Why not just threshold the model's confidence?}
-\small On the official questions the wrong answers came with confidence \hl{70--95}, as high as the right
-ones (median 95--99). A threshold can't separate them; rebuilding the answer can.\\[0.6em]
-\centering
-\begin{tabular}{lccc}
+\small The wrong answers came with confidence \hl{70--100}, as high as the right ones. No threshold on the model's score --- or on any order-preserving
+recalibration of it --- can separate them; rebuilding the answer can.\\[0.5em]
+\centering\footnotesize\setlength\tabcolsep{4pt}
+\begin{tabular}{lcccccc}
 \toprule
-HMR at the same accuracy (official) & Haiku & Sonnet & Opus\\
+\HMR, official questions & Haiku & Sonnet & Opus & gpt-5.6-sol & gpt-5.6-luna & gpt-4.1-mini\\
 \midrule
-Model's own confidence (answer all) & 0.40 & 0.56 & 0.30\\
-Best confidence threshold, picked in hindsight & 0.53 & 0.69 & 0.75\\
-\textbf{Rebuild check (our rule, nothing to tune)} & \textbf{0.95} & \textbf{0.96} & \textbf{0.78}\\
+Model's own confidence & 0.40 & 0.56 & 0.30 & 0.43 & 0.56 & 0.58\\
+Best confidence threshold$^\ast$ & 0.53 & 0.69 & 0.75 & 0.65 & 0.77 & 0.58\\
+\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & \textbf{0.73} & \textbf{0.83} & \textbf{0.97}\\
 \bottomrule
-\end{tabular}\\[0.6em]
-\raggedright\footnotesize Three Claude models end to end, our judge; ``same accuracy'' = the threshold may not lose more accuracy than our rule.
-\textbf{Opus: barely} (0.78 vs 0.75) --- its rebuild agreed with 2 of its 4 errors, and a 0.90 threshold reaches 0.89 for 3 more points of accuracy.
-On 246 synthetic questions a tuned threshold is about as good (0.89 vs 0.88--0.92).
+\end{tabular}\\[0.5em]
+\raggedright\scriptsize $^\ast$Highest-\HMR{} threshold that keeps at least our rule's accuracy, picked in hindsight.
+Claude: one model end to end, our judge; GPT: simplified pipeline, GPT-5.5 judge; 2--4 errors per model.
+\textbf{Opus barely gains}: its rebuild agreed with 2 of its 4 errors. On 246 synthetic questions a tuned
+threshold is about as good.
 \end{frame}
 \note{2:45. Thirty seconds. This is why the method makes sense: confident errors look like right answers to a threshold.}
 
@@ -315,13 +316,13 @@ Each point is one of 84 confidence rules (thresholds, refusals, caps).
 \toprule
 Model & \HMR{} off$\to$on & $\Delta$\\
 \midrule
-gpt-5.6-sol & 0.44$\to$0.60 & $+$0.16\\
-gpt-5.6-luna & 0.58$\to$0.72 & $+$0.14\\
-gpt-4.1-mini & 0.40$\to$0.90 & $+$0.50$^\ast$\\
+gpt-5.6-sol & 0.43$\to$0.60 & $+$0.17\\
+gpt-5.6-luna & 0.56$\to$0.72 & $+$0.16\\
+gpt-4.1-mini & 0.58$\to$0.90 & $+$0.32\\
 \bottomrule
 \end{tabular}\\[0.3em]
-3/3 positive, always via $\RO$; only one individually significant
-(the others make 3--4 errors).
+3/3 positive, mostly via $\RO$; none individually significant
+(2--4 errors each; CIs touch zero).
 \end{block}
 \end{column}
 \begin{column}{0.46\textwidth}
