@@ -7,6 +7,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -53,31 +54,20 @@
 \begin{block}{Phase 1 (retrieval): we came last}
 {\large
 \begin{itemize}
-  \item Our PR runs ranked \textbf{last of 22} on nDCG@20 (0.09--0.11; top run 0.44)
-  \item Partly our own doing: we capped every passage at \textbf{200 characters}.
-        The task had no such limit --- we misread a 200-character \emph{preview}
-        field in the corpus metadata as a rule
-  \item The organisers' reference passages average $\sim$\textbf{2,300} characters,
-        more than 10$\times$ ours
+  \item Our PR runs: \textbf{last of 22} on nDCG@20 (0.09--0.11; top 0.44)
+  \item Our mistake: we cut passages to \textbf{200 characters}, misreading a preview field
+        as a rule. Reference passages average $\sim$\textbf{2,300}
 \end{itemize}
 \vspace{0.3cm}
-So in phase 2 we \textbf{dropped our own passages}. AC may answer from \emph{any}
-team's PR run; our main runs answer only from \textbf{BITEM's} passages.
-We are grateful the task was designed this way.
+So for answering we used \textbf{BITEM's} passages, as the task allows.
 }
 \end{block}
 
 \begin{block}{What we built for phase 1}
 {\large
 \begin{itemize}
-  \item Rebuilt full articles from the passage metadata; cut 200-char sliding windows
-        (stride $\sim$16 words): 2.5M windows from 552k articles
-  \item BM25 (BM25S) top-200 or top-500 $\to$ cross-encoder rerank
-        (ms-marco-MiniLM-L-12-v2) $\to$ diversity selection (Jaccard overlap or MMR,
-        $\le$3 per article) $\to$ top 20
-  \item Dense and LoRA-tuned bi-encoder retrieval did not help
-  \item Tuned with a Claude judge counting distinct answer facts on synthetic topics,
-        always on our own 200-char windows
+  \item 2.5M 200-char windows $\to$ BM25 $\to$ cross-encoder rerank $\to$ diversity $\to$ top 20
+  \item Dense and LoRA bi-encoders did not help
 \end{itemize}
 }
 \end{block}
@@ -86,14 +76,34 @@ We are grateful the task was designed this way.
 {\large Each answer carries a confidence $c\in[0,1]$ (submitted 0--100).
 $W$ = topics answered wrongly, $C$ = topics answered correctly:\par}
 \vspace{0.2cm}
-{\Large
+{\large
 \begin{align*}
 \RO &= 1-\tfrac{1}{|W|}\textstyle\sum_{q\in W}c_q\\
 \RU &= \tfrac{1}{|C|}\textstyle\sum_{q\in C}c_q\\
 \HMR &= \frac{2\,\RO\,\RU}{\RO+\RU}
 \end{align*}}
-{\large ($\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.) Harmonic mean, so \textbf{the smaller reward dominates}: confident wrong answers
-lower $\RO$, diffident right answers lower $\RU$. The organisers call this \emph{modesty}.\par}
+{\large Harmonic mean: \textbf{the smaller reward dominates}. Confident wrong answers lower
+$\RO$; diffident right answers lower $\RU$.\par}
+\end{block}
+
+\begin{block}{Tuning and the four submitted runs}
+{\large Runs chosen with \textbf{our own Claude judge on the 65 official questions}, before
+labels existed (not on synthetic topics, as our camera-ready said).\par}
+\vspace{0.4cm}
+\centering\normalsize
+\begin{tabular}{llcccc}
+\toprule
+Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
+\midrule
+AC-1 & AC-2 at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
+AC-2 & main, refuse & 0.95 & 0.976 & 0.953 & 0.963\\
+AC-3 & main, cap 25 & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4cm}
+{\large Official, 64 topics. First on \HMR, accuracy and \MNP.\par}
 \end{block}
 
 \end{column}
@@ -102,8 +112,7 @@ lower $\RO$, diffident right answers lower $\RU$. The organisers call this \emph
 \begin{column}{.315\paperwidth}
 
 \begin{block}{Phase 2 (answering): answer first, then verify}
-{\large A separate \textbf{verifier} decides when to refuse or cap; otherwise the model's own
-confidence stands. Sonnet 4.6 at stages 1--4; the verifier's comparison is a Haiku call.\par}
+{\Large Sonnet 4.6 at stages 1--4; Haiku 4.5 compares answers in stage 4.\par}
 \vspace{0.5cm}
 \centering
 \begin{tikzpicture}[node distance=0.8cm,
@@ -125,27 +134,22 @@ confidence stands. Sonnet 4.6 at stages 1--4; the verifier's comparison is a Hai
 \end{tikzpicture}
 \end{block}
 
-\begin{block}{Tuning and the four submitted runs}
-{\large We chose the runs by scoring $\sim$40 candidates with \textbf{our own Claude judge on the
-65 official questions}, before official labels existed. (Our camera-ready said synthetic
-topics; those tuned only retrieval and the no-LLM arm.) Re-selecting on half the topics and scoring the other
-half: optimism $\approx$0.01--0.02 \HMR, a lower bound.\par}
-\vspace{0.4cm}
-\centering\normalsize
-\begin{tabular}{llcccc}
-\toprule
-Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
-\midrule
-AC-1 & AC-2 at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
-AC-2 & main, refuse & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & main, cap 25 & 0.85 & 0.964 & 0.969 & 0.903\\
-AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
-\bottomrule
-\end{tabular}
-
-\vspace{0.4cm}
-{\large Official scores, 64 LLM-judged topics; best \MNP{} 0.840.\par}
+\begin{block}{One question through the pipeline}
+{\Large \emph{``What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie
+from 2016?''}\par}
+\vspace{0.3cm}
+{\large
+\begin{tabular}{@{}>{\raggedright}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.69\columnwidth}@{}}
+\textbf{Answer} & ``Bor Gullet (a Mairan creature)'', self-confidence 99\\[0.15cm]
+\textbf{Nuggets} & 5 cited claims, all entailed, e.g.\ ``Saw Gerrera used Bor Gullet to
+torture Bodhi Rook on Jedha'' (BITEM-PG-1, rank 1)\\[0.15cm]
+\textbf{Verifier} & from the nuggets alone: ``Bor Gullet, a purple-skinned Mairan
+creature''; Haiku: match 2\\[0.15cm]
+\textbf{Rule} & submitted at confidence 99\\
+\end{tabular}\par}
 \end{block}
+
+
 
 \end{column}
 
@@ -153,42 +157,37 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \begin{column}{.315\paperwidth}
 
 \begin{block}{After the results: four checks}
-{\large
-\textbf{1. Is \HMR{} driven by $\RO$?} Yes. Across our runs $\RU\in[0.96,1.00]$ but
-$\RO\in[0.79,0.95]$. With 3 wrong answers (AC-1/AC-2), one confident error moves $\RO$ by $\sim$0.3.
+{\Large
+\textbf{1. \HMR{} is driven by $\RO$.} $\RU$ is 0.96--1.00; $\RO$ 0.79--0.95. One confident
+error moves $\RO$ by $\sim$0.3.
 
 \vspace{0.5cm}
-\textbf{2. What did our rule actually do?} It acted on \textbf{two topics}. Rescoring the same
-answers (official, 64 topics): own confidence only 0.68; cap 0.90; refuse 0.96; refuse at 100
-0.97. One wrong answer was refused because the verifier's \textbf{API call failed}; the one
-real disagreement refused a \textbf{correct} answer. Had that call succeeded and agreed, AC-2 would be $\approx$0.79.
+\textbf{2. Our rule acted on two topics.} One wrong answer was refused because an
+\textbf{API call failed}; the one real disagreement refused a \textbf{correct} answer.
 
 \vspace{0.5cm}
-\textbf{3. Can we trust our own judge?} Partly: 0.0004 from official on our two main runs
-(in-sample); held out on 5 runs, $\rho{=}0.60$, $n{=}5$, \textbf{not significant}.
+\textbf{3. Our judge:} close in-sample; held out, $\rho{=}0.60$, $n{=}5$, \textbf{not significant}.
 
 \vspace{0.5cm}
-\textbf{4. Layer or model?} Under the same rule, Opus at the candidate stage $-0.15$, mostly
-Haiku $-0.14$, both mostly in $\RO$ (prompts fixed). Run end to end, Opus scores lowest on the
-official topics (our judge: 0.78 vs 0.95--0.96). Among no-threshold verifier rules, 246
-\textbf{synthetic} questions alone would have picked our submitted one. Note: refusing \emph{everything} scores \HMR{} 0.974. On
-three GPT models the 25/60 cap raised \HMR{} 3/3 (one significant; GPT judge): the cleanest
-evidence the rule helps. With no LLM, confidence still ranks answers (AUC 0.80); accuracy 0.52.
+\textbf{4. Layer or model?} On three GPT models the cap raised \HMR{} 3/3 (one significant).
+Run end to end, Opus scores lowest (our judge).
 }
 \end{block}
 
-\begin{block}{Limits, and what is still open}
-{\large
+\begin{block}{Refusing everything scores 0.974}
+{\Large Every dot is a confidence rule (Haiku, Sonnet, Opus end to end; 246 synthetic and 64
+official questions). Top left: refuse all.\par}
+\vspace{0.3cm}
+\centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff.pdf}
+\end{block}
+
+\begin{block}{Limits}
+{\Large
 \begin{itemize}
-  \item All labels are LLM-generated; nothing is human-validated; $n=64$
-  \item Runs were chosen on the official questions with our own Claude judge
-  \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the
-        \textbf{upper tail} of confidence
-  \item A three-valued verifier (cap 25 / cap 60 / unchanged) is too coarse for that tail
-  \item The verifier shares the generator's \textbf{model family}, so their agreement is
-        less independent than it looks
-  \item \textbf{Corrections:} our camera-ready misstated how runs were tuned, the rule used by
-        AC-1/AC-2 and the Opus run; its transfer experiment is withdrawn. A corrected version is available.
+  \item All labels LLM-generated; $n=64$
+  \item Runs chosen on the official questions
+  \item Headroom is in $\RO$, the upper tail of confidence
+  \item \textbf{Corrections} to our camera-ready: corrected version available
 \end{itemize}
 }
 \end{block}
@@ -196,7 +195,7 @@ evidence the rule helps. With no LLM, confidence still ranks answers (AUC 0.80);
 \end{column}
 \end{columns}
 
-\vspace{1.0cm}
+\vfill
 \begin{beamercolorbox}[wd=\paperwidth,sep=28pt]{block title}
 \centering{\fontsize{44}{52}\selectfont\bfseries
 Our retrieval came last; the task let us build on others'.\\[0.3cm]

@@ -7,6 +7,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -370,6 +371,31 @@ Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are bu
 \appendix
 \begin{frame}[plain]\centering\vfill
 {\Large\bfseries\color{ink} Backup}\vfill
+\end{frame}
+
+\begin{frame}{Backup: one question through the pipeline (topic 0001, AC-2)}
+{\scriptsize\emph{``What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?''}}
+\vspace{0.2em}
+
+\scriptsize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright}p{0.15\textwidth}>{\raggedright}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Stage, model & Told to & Output (stored)\\
+\midrule
+0 Pool, cross-encoder & rank BITEM's passages, dedupe, cap 50 & 37 passages\\
+1 Candidate, Sonnet & answer \emph{only} from the passages; empty if unsupported; confidence 0--100 & ``Bor Gullet (a Mairan creature)'', 99\\
+1.5 Refine, Sonnet & rate each passage 0--3 for support of the answer; keep 30 & Bor Gullet passage: 3\\
+2 Nuggets, Sonnet & 3--8 atomic claims, each entailed by one cited passage & 5 claims, e.g.\ ``Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha'' (BITEM-PG-1, rank 1)\\
+3 Filter, Sonnet & does this passage entail this claim? & 5 of 5 kept\\
+4a Verifier, Sonnet & answer from the claims only (no passages, no candidate) & ``Bor Gullet, a purple-skinned Mairan creature'', 99\\
+4b Compare & string rule; else Haiku: same answer? 2/1/0 & Haiku: match 2\\
+5 Rule & match 0 $\Rightarrow$ refuse; else keep confidence & submitted at 99\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize Prompts verbatim: corrected paper, Appendix A. A failed call: Stage 1.5 scores the passage 0
+(85 of 1{,}743); Stage 4 records match 0 (topic 0039).}
 \end{frame}
 
 \begin{frame}{Backup (only if asked): official standing}

@@ -1,5 +1,5 @@
 %% retrank @ NTCIR-19 R2C2 --- v2, calibration-first framing, judge-robustness foregrounded.
-%% Revised version (not the camera-ready); ACM sigconf, 11 pages incl. refs. Requires the ACM `acmart' class.
+%% Revised version (not the camera-ready); ACM sigconf, 12 pages incl. refs. and appendices. Requires the ACM `acmart' class.
 %% NOTE: numbers marked (official) are from data/eval/official/*; (self) are self-evaluated.
 \documentclass[sigconf,nonacm]{acmart}
 
@@ -140,24 +140,104 @@ and GPT-5.5); we return to the consequences in Section~\ref{sec:judge}.
 \label{sec:method}
 Our system is answer-first with verification: a single candidate answer is proposed early,
 then used to focus nugget extraction and, crucially, confidence estimation. We describe the
-stages operationally so the calibration layer can be reproduced.
+stages operationally so the calibration layer can be reproduced; Table~\ref{tab:trace} follows
+one topic through every stage, and Appendix~\ref{app:prompts} gives the prompts verbatim.
+
+\begin{table*}[t]
+\caption{One official topic (0001) traced through the submitted pipeline (AC-2): the model at
+each stage, what it is told to do, its input, and its stored output. Question: \emph{``What did
+Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?''} Prompts are
+verbatim in Appendix~\ref{app:prompts}; outputs are copied from
+\texttt{data/processed/ac\_*bitem\_only*}. Appendix~\ref{app:traces} traces the two topics where
+the verifier changed the outcome.}
+\label{tab:trace}
+\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.105\textwidth}p{0.255\textwidth}p{0.21\textwidth}p{0.37\textwidth}@{}}
+\toprule
+Stage, model & What it is told to do & Input & Output (stored) \\
+\midrule
+0 Pool \newline cross-encoder, no LLM &
+Score every (question, passage) pair; deduplicate; keep the top 50. &
+BITEM-PG-1 and PG-2 for topic 0001. &
+37 distinct passages. Top two: ``The Seventh Sister used a Mind probe to torture Ezra
+Bridger\ldots'' (4.17); ``Bor Gullet was a purple-skinned Mairan with the ability to read
+thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha\ldots'' (4.16). \\
+1 Candidate \newline Sonnet 4.6 &
+Answer only from the passages, no outside knowledge; be concise (a count is a bare number); if
+the passages do not answer it, return an empty answer with confidence 0; rate confidence 0--100
+by how strongly the passages support the answer; reply in JSON. &
+Question and all 37 passages, each headed \texttt{[P$n$] team rank doc}, cut at 1{,}800
+characters. &
+answer ``Bor Gullet (a Mairan creature)'', confidence 99, reason ``Multiple passages (P2, P4,
+P14) explicitly state that Saw Gerrera used Bor Gullet\ldots'' \\
+1.5 Refine \newline Sonnet 4.6, one call per passage &
+Rate 0--3 how strongly this passage supports the candidate (3 states it, 2 strongly implies it,
+1 only mentions the entity, 0 unrelated or contradicting). &
+Question, candidate and one passage (first 1{,}500 characters); up to 50 calls. &
+Bor Gullet passage: score 3, ``Passage directly states Saw Gerrera used Bor Gullet (a Mairan) to
+torture Bodhi Rook''. Pool re-sorted by score (ties keep cross-encoder order), top 30 kept: four
+3s, one 2, six 1s, nineteen 0s. The rating call for the Seventh Sister passage failed, was scored
+0, and the passage fell from 1st to 12th. \\
+2 Nuggets \newline Sonnet 4.6 &
+Extract 3--8 atomic claims that support the candidate, each entailed by exactly one passage,
+citing that passage; a claim with one wrong detail is bogus; no outside knowledge. &
+Question, candidate and the 30 refined passages, headed \texttt{[P$n$] team run rank}. &
+Five nuggets, e.g.\ ``Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha'' $\to$ P1
+(BITEM-PG-1, rank 1); ``Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue
+One\ldots'' $\to$ P2 (BITEM-PG-2, rank 1). \\
+3 Filter \newline Sonnet 4.6, one call per nugget &
+Does the passage entail the nugget? Paraphrase is allowed; added facts, contradictions and
+unsupported claims are not entailed. &
+One nugget and its cited passage (first 1{,}500 characters). &
+All five entailed, e.g.\ ``The passage explicitly states that Saw Gerrera used Bor Gullet to
+torture Bodhi Rook on Jedha.'' Over the run, 232 of 256 nuggets were kept. \\
+4a Verifier \newline Sonnet 4.6 &
+Answer using only the listed nuggets, treated as true; no outside knowledge; empty answer if they
+are insufficient; confidence 0--100. &
+Question and the five entailed nuggets; no passages, no candidate. &
+``Bor Gullet, a purple-skinned Mairan creature'', confidence 99. \\
+4b Compare \newline string rule, else Haiku 4.5 &
+Rule: after normalisation, equal or one contains the other $\Rightarrow$ 2; either empty
+$\Rightarrow$ 0. Otherwise Haiku is asked whether the answers are equivalent: 2 full, 1 partial,
+0 none. &
+Candidate and verifier answers (and the question, for Haiku). &
+Neither equal nor contained, so Haiku: match 2, ``Both answers identify the same entity (Bor
+Gullet)\ldots''. Over the run the rule decided 55 of the 63 answered topics, Haiku 8. \\
+5 Confidence \newline no model &
+AC-2: match 0 $\Rightarrow$ ``I don't know'', 5; otherwise keep the self-confidence. &
+Self-confidence 99, match 2, five entailed nuggets. &
+Answer kept at confidence 99. \\
+6 Output \newline no model &
+Write the run format. &
+Answer, confidence, entailed nuggets and their passage keys. &
+\texttt{<0001>Bor Gullet (a Mairan creature);99}, then five lines such as
+\texttt{1;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha}. \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \begin{description}
   \item[Stage 0 --- Pool.] Aggregate top-$K$ passages from selected teams' PR runs,
     deduplicate by \texttt{(doc\_id, text-prefix)}, rank by a cross-encoder~\cite{monobert},
     cap at 50.
   \item[Stage 1 --- Candidate answer.] The generator reads the pool and returns
-    \texttt{(answer, $c_{\text{self}}$)}, instructed to answer only from the passages.
+    \texttt{(answer, $c_{\text{self}}$)}, instructed to answer only from the passages and to
+    return an empty answer when they do not contain one.
   \item[Stage 1.5 --- Answer-conditional refinement.] Re-rank the pool conditioned on the
-    candidate (cross-encoder on $\langle$question$\,|\,$answer$\rangle$, or pointwise
-    ``supports-the-answer'' scoring); keep top 30.
+    candidate; keep top 30. The submitted runs use pointwise scoring: Sonnet rates each passage
+    0--3 for how strongly it supports the candidate (a cross-encoder on
+    $\langle$question$\,|\,$answer$\rangle$ was a development alternative). A rating call that
+    failed after three tries was scored 0: 85 of the 1{,}743 ratings in the main configuration
+    (33 topics); we have not measured the effect.
   \item[Stage 2 --- Targeted nuggets.] Emit 3--8 atomic claims supporting the candidate,
     each citing one passage.
   \item[Stage 3 --- Bogus filter.] Entailment-check every passage--nugget pair;
     drop unsupported nuggets (this drives \MNP).
   \item[Stage 4 --- Verifier.] A separate call (Sonnet 4.6) derives an answer using
     \emph{only} the entailed nuggets (no passages); a second call (Haiku 4.5) compares it to
-    the candidate, yielding \texttt{match\_score}$\in\{0,1,2\}$. In our implementation an API
+    the candidate, yielding \texttt{match\_score}$\in\{0,1,2\}$ (a normalised string check
+    decides first: equal or contained $\Rightarrow 2$, either empty $\Rightarrow 0$; Haiku is
+    called only otherwise, 8 of 63 answered topics in the main run). In our implementation an API
     failure in this stage was recorded as \texttt{match\_score}$=0$ (see \S\ref{sec:whatdid}).
   \item[Stage 5 --- Confidence \& refusal.] No entailed nuggets or an empty candidate
     $\Rightarrow$ refuse (``I don't know'', confidence 5). Otherwise the rule depends on the run
@@ -1020,6 +1100,11 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
     alone and that the accuracy gap is robust to the judge (\S\ref{sec:nollm}).
   \item \textbf{AC-4 pool.} AC-4 cites 10 PR runs from five teams, not a six-team pool
     (\S\ref{sec:results}).
+  \item \textbf{Pipeline detail.} The camera-ready did not say that Stage 1.5 in the
+    submitted runs is a Sonnet rating, that 85 of its 1{,}743 ratings in the main configuration
+    were failed calls scored 0, or that the Stage-4 comparison calls Haiku only when a string
+    check is undecided (8 of 63 topics). Table~\ref{tab:trace} and the appendices now give each
+    stage's instruction, input and output (\S\ref{sec:method}).
   \item \textbf{Number of wrong answers.} Officially two to seven per run (AC-3: 2, AC-1/AC-2:
     3, AC-4: 7), not ``three or four''.
 \end{enumerate}
@@ -1050,5 +1135,154 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
 \bibitem{llmjudge} L.~Zheng et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. In {\em NeurIPS}, 2023.
 \bibitem{flant5} H.~W. Chung et al. Scaling Instruction-Finetuned Language Models. {\em arXiv:2210.11416}, 2022.
 \end{thebibliography}
+
+\appendix
+\section{Prompts, verbatim}
+\label{app:prompts}
+The six prompt templates used in the submitted runs, copied from \texttt{scripts/ac\_stage*.py}
+(placeholders in braces; long lines wrap). Every call is a single user message with no system
+prompt; temperature is not set (API default) and one sample is drawn; the reply is parsed as
+JSON. Maximum output tokens: 400 (Stage 1), 120 (1.5), 1{,}500 (2), 200 (3), 250 (4a), 120 (4b).
+
+\medskip\noindent\textbf{Stage 1 --- candidate (Sonnet 4.6)}\par\nopagebreak
+{\ttfamily\scriptsize\raggedright
+You are answering a movie question using ONLY the passages provided. Do not use external knowledge to fill gaps.\\
+\mbox{}\\
+Question: \{question\}\\
+\mbox{}\\
+Passages (numbered, with citation keys; truncated where long):\\
+\{passages\_block\}\\
+\mbox{}\\
+Tasks:\\
+1. Determine the answer. Be concise — a name, phrase, sentence, or short quotation matching the granularity the question implies. For counting or arithmetic questions, output ONLY the numeric or list answer (do NOT show your arithmetic in the answer field — that goes in \textquotedbl{}reason\textquotedbl{}).\\
+2. If the passages do not contain a clear answer, output:\\
+\mbox{}\hspace*{1em}\{\textquotedbl{}answer\textquotedbl{}: \textquotedbl{}\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}: 0, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}passages do not support an answer\textquotedbl{}\}\\
+\mbox{}\hspace*{1em}(Do NOT use external knowledge to invent an answer.)\\
+3. Otherwise, rate your confidence 0–100 based ONLY on how strongly the passages support the answer (not your prior knowledge).\\
+\mbox{}\\
+CRITICAL: Reply with JSON ONLY. No prose before or after. No \textquotedbl{}I need to...\textquotedbl{} or \textquotedbl{}Let me think...\textquotedbl{}. Output the JSON object first; if you need to show reasoning, put it inside the \textquotedbl{}reason\textquotedbl{} field of the JSON.\\
+\mbox{}\\
+Reply with JSON only:\\
+\{\\
+\mbox{}\hspace*{1em}\textquotedbl{}answer\textquotedbl{}: \textquotedbl{}\textless{}answer string or empty\textgreater{}\textquotedbl{},\\
+\mbox{}\hspace*{1em}\textquotedbl{}confidence\textquotedbl{}: \textless{}0-100 int\textgreater{},\\
+\mbox{}\hspace*{1em}\textquotedbl{}reason\textquotedbl{}: \textquotedbl{}\textless{}one short sentence\textgreater{}\textquotedbl{}\\
+\}\par}
+
+\medskip\noindent\textbf{Stage 1.5 --- refinement, one call per passage (Sonnet 4.6)}\par\nopagebreak
+{\ttfamily\scriptsize\raggedright
+Question: \{question\}\\
+Candidate answer: \{answer\}\\
+\mbox{}\\
+Passage: \{passage\}\\
+\mbox{}\\
+Rate 0–3 how strongly the passage SUPPORTS the candidate answer:\\
+\mbox{}\hspace*{1em}3 = directly states the answer\\
+\mbox{}\hspace*{1em}2 = strongly implies the answer (multiple supporting facts)\\
+\mbox{}\hspace*{1em}1 = mentions the answer entity but does not directly support it\\
+\mbox{}\hspace*{1em}0 = unrelated or contradictory\\
+\mbox{}\\
+Reply JSON only: \{\textquotedbl{}score\textquotedbl{}: \textless{}0|1|2|3\textgreater{}, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}\textless{}one short phrase\textgreater{}\textquotedbl{}\}\par}
+
+\medskip\noindent\textbf{Stage 2 --- nuggets (Sonnet 4.6)}\par\nopagebreak
+{\ttfamily\scriptsize\raggedright
+You are extracting nuggets from passages to ground a candidate answer.\\
+\mbox{}\\
+Question: \{question\}\\
+\mbox{}\\
+Candidate answer: \{candidate\_answer\}\\
+\mbox{}\\
+Passages (numbered with citation keys; some may be irrelevant):\\
+\{passages\_block\}\\
+\mbox{}\\
+Definition of a nugget:\\
+- A SINGLE atomic factual claim\\
+- Directly RELEVANT to deriving the candidate answer\\
+- ENTAILED by exactly ONE of the passages above (do NOT use external knowledge)\\
+- Stated concisely (paraphrasing allowed; do not add facts beyond the passage)\\
+- A nugget that is mostly true but adds a wrong detail (wrong year, wrong name, wrong number) is BOGUS — do not include it\\
+\mbox{}\\
+Extract 3–8 nuggets that together support the candidate answer. For EACH nugget:\\
+- cite EXACTLY ONE passage by its label (P1, P2, \ldots{}) — the one that most directly entails it\\
+- if multiple passages could be cited, pick the one with the most direct support\\
+\mbox{}\\
+Important: do NOT include a nugget if no single passage entails it. Quality over quantity.\\
+\mbox{}\\
+Reply with JSON only:\\
+\{\\
+\mbox{}\hspace*{1em}\textquotedbl{}nuggets\textquotedbl{}: [\\
+\mbox{}\hspace*{2em}\{\textquotedbl{}text\textquotedbl{}: \textquotedbl{}\textless{}concise atomic claim\textgreater{}\textquotedbl{}, \textquotedbl{}cite\textquotedbl{}: \textquotedbl{}P\textless{}N\textgreater{}\textquotedbl{}, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}\textless{}one short phrase\textgreater{}\textquotedbl{}\},\\
+\mbox{}\hspace*{2em}...\\
+\mbox{}\hspace*{1em}]\\
+\}\par}
+
+\medskip\noindent\textbf{Stage 3 --- entailment filter, one call per nugget (Sonnet 4.6)}\par\nopagebreak
+{\ttfamily\scriptsize\raggedright
+You are evaluating whether a passage entails a factual claim (a \textquotedbl{}nugget\textquotedbl{}).\\
+\mbox{}\\
+Passage: \{passage\_text\}\\
+\mbox{}\\
+Nugget: \{nugget\_text\}\\
+\mbox{}\\
+Does the passage entail the nugget? An entailed nugget is a claim that follows directly from the passage text without external knowledge. Paraphrasing is allowed; adding facts not in the passage is not. If the nugget contradicts the passage or asserts something the passage does not support, it is not entailed.\\
+\mbox{}\\
+Reply with JSON only:\\
+\{\textquotedbl{}entailed\textquotedbl{}: true|false, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}\textless{}one short sentence\textgreater{}\textquotedbl{}\}\par}
+
+\medskip\noindent\textbf{Stage 4a --- verifier (Sonnet 4.6)}\par\nopagebreak
+{\ttfamily\scriptsize\raggedright
+You are answering a movie question using ONLY the listed nuggets.\\
+Treat each nugget as a factually correct claim. Do NOT use external knowledge.\\
+\mbox{}\\
+Question: \{question\}\\
+\mbox{}\\
+Nuggets:\\
+\{nuggets\_block\}\\
+\mbox{}\\
+Tasks:\\
+1. Derive the answer using only the nuggets above. Be concise.\\
+2. If the nuggets are insufficient, output an empty answer.\\
+3. Rate confidence 0–100 based on how directly the nuggets imply the answer.\\
+\mbox{}\\
+Reply JSON only:\\
+\{\textquotedbl{}verifier\_answer\textquotedbl{}: \textquotedbl{}\textless{}answer string or empty\textgreater{}\textquotedbl{}, \textquotedbl{}verifier\_confidence\textquotedbl{}: \textless{}0-100 int\textgreater{}, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}\textless{}one short sentence\textgreater{}\textquotedbl{}\}\par}
+
+\medskip\noindent\textbf{Stage 4b --- answer comparison, only when the string rule is undecided (Haiku 4.5)}\par\nopagebreak
+{\ttfamily\scriptsize\raggedright
+Are these two answers equivalent (same name/value/quotation,\\
+paraphrasing or formatting differences allowed)? Question context: \{question\}\\
+\mbox{}\\
+Answer A: \{answer\_a\}\\
+Answer B: \{answer\_b\}\\
+\mbox{}\\
+Reply JSON only:\\
+\{\textquotedbl{}match\_score\textquotedbl{}: 0|1|2, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}\textless{}one short sentence\textgreater{}\textquotedbl{}\}\\
+\mbox{}\\
+\mbox{}\hspace*{1em}2 = full match (semantic equivalence — same entity/value)\\
+\mbox{}\hspace*{1em}1 = partial match (related but not exact)\\
+\mbox{}\hspace*{1em}0 = no match (different entities/values, or one is empty)\par}
+
+
+\section{Two more topics through the pipeline}
+\label{app:traces}
+\paragraph{0065: the verifier refuses a correct answer.} \emph{``In the most successful Star Wars
+spinoff movie, who killed the characters that are played by Chinese actors?''} Stage~1 answered
+(self-confidence 82, correct): ``Imperial death troopers killed both characters --- Chirrut Îmwe
+(played by Donnie Yen) was killed by an explosion caused by a death trooper, and Baze Malbus
+(played by Jiang Wen) was killed by a fragmentation grenade released by a dying death trooper.''
+Stage~2 produced six nuggets; Stage~3 dropped three, with stored reasons such as ``The passage
+states Malbus was killed by a C-25 fragmentation grenade but does not mention it was released by
+a dying Imperial death trooper'' and ``The passage lists Rogue One's gross but does not identify
+it as a `spinoff' \ldots''. From the three survivors (the two casting facts and Îmwe's death) the
+verifier returned an empty answer, confidence 15: ``The nuggets lack information about who killed
+Baze Malbus and don't confirm Rogue One is the most successful Star Wars spinoff''. An empty
+answer gives \texttt{match\_score}$=0$ by the string rule, so AC-2 refused (``I don't know'', 5)
+and AC-3 capped the confidence at 25.
+
+\paragraph{0039: a failed call refuses a wrong answer.} \emph{``How many days passed between the
+US premiere of `Toy Story' and the US premiere of `Toy Story 4'?''} Stage~1 answered ``8636''
+(self-confidence 90; the correct figure is 8{,}605). The Stage-4a verifier call failed on every
+retry; the code recorded an empty verifier answer, hence \texttt{match\_score}$=0$, and AC-2
+refused. This is the API failure discussed in \S\ref{sec:whatdid}.
 
 \end{document}
