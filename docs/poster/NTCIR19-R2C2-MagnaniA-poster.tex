@@ -150,9 +150,10 @@ Best confidence threshold$^{\ast}$ & 0.53 & 0.69 & 0.75 & 0.65 & 0.77 & 0.58\\
 \vspace{0.2cm}\raggedright
 {\large $^{\ast}$Highest-\HMR{} threshold that keeps at least our rule's accuracy, picked in hindsight; this also covers
 any order-preserving recalibration of the score. Wrong
-answers came with confidence 70--100, like the right ones. Claude: our judge; GPT: GPT-5.5 judge; 2--4
+answers came with confidence 70--100, like the right ones. Judges: ours (Claude), GPT-5.5 (GPT); 2--4
 errors per model. Opus barely gains (its rebuild agreed with 2 of its 4 errors). Plot: Claude models;
-dashed = threshold; on synthetic questions (blue) the two are close; refusing everything scores 0.974.\par}
+dashed = threshold. On synthetic questions (blue) errors mostly come with low confidence (often the answer
+wasn't retrieved), so a threshold is enough there; the rebuild check matters for \textbf{confident} errors.\par}
 \vspace{0.4cm}
 \centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff_poster.pdf}
 \end{block}

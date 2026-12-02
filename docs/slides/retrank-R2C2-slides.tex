@@ -143,8 +143,9 @@ Best confidence threshold$^\ast$ & 0.53 & 0.69 & 0.75 & 0.65 & 0.77 & 0.58\\
 \end{tabular}\\[0.5em]
 \raggedright\scriptsize $^\ast$Highest-\HMR{} threshold that keeps at least our rule's accuracy, picked in hindsight.
 Claude: one model end to end, our judge; GPT: simplified pipeline, GPT-5.5 judge; 2--4 errors per model.
-\textbf{Opus barely gains}: its rebuild agreed with 2 of its 4 errors. On 246 synthetic questions a tuned
-threshold is about as good.
+\textbf{Opus barely gains}: its rebuild agreed with 2 of its 4 errors. On 246 synthetic questions the errors mostly
+come with low confidence (often the answer wasn't retrieved), so a threshold is enough and the rebuild check adds
+almost nothing: it matters for \emph{confident} errors.
 \end{frame}
 \note{2:45. Thirty seconds. This is why the method makes sense: confident errors look like right answers to a threshold.}
 

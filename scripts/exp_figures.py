@@ -82,4 +82,4 @@ def draw(path, figsize, fs):
 
 draw(OUT / "fig_refusal_tradeoff.pdf", (10, 3.4), 10)
 # poster: taller panels, larger type
-draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12, 4.05), 13)
+draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12.6, 3.75), 13)
