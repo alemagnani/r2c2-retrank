@@ -400,24 +400,7 @@ p.iolab{margin:10px 0 2px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;
   <p>The camera-ready described only the cap rule, as if it applied to every run. In the main run the verifier gave match 2 on 61 topics and 0 on 4; the 60 cap never fired.</p>
 </div>
 
-<div class="depth">
-  <h3>Each stage: what the model is told, what goes in, what comes out</h3>
-  <p>Traced on official topic <strong>0001</strong>, AC-2, from the stored outputs. Question: <em>"What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?"</em> Every LLM call is one user message, no system prompt, temperature not set (API default), one sample, reply parsed as JSON. Full prompts: the v2 paper, Appendix A.</p>
-  <div class="scroll"><table>
-  <thead><tr><th>Stage · model</th><th>What it is told</th><th>Input</th><th>Output (stored)</th></tr></thead>
-  <tbody>
-  <tr><td><strong>0 Pool</strong><br>cross-encoder, no LLM</td><td>Score every (question, passage) pair; deduplicate by (article, first 64 characters); keep the top 50.</td><td>BITEM-PG-1 and PG-2 for this topic.</td><td>37 distinct passages. Top two: "The Seventh Sister used a Mind probe to torture Ezra Bridger…" (4.17); "Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha…" (4.16).</td></tr>
-  <tr><td><strong>1 Candidate</strong><br>Sonnet 4.6</td><td>Answer <em>only</em> from the passages, no outside knowledge. Be concise; a count is a bare number. If the passages don't answer it, return an empty answer with confidence 0. Rate confidence 0–100 by how strongly the passages support the answer. JSON only.</td><td>Question + all 37 passages, each headed <code>[P<i>n</i>] team rank doc</code>, cut at 1,800 characters.</td><td><code>answer</code> "Bor Gullet (a Mairan creature)", <code>confidence</code> 99, <code>reason</code> "Multiple passages (P2, P4, P14) explicitly state that Saw Gerrera used Bor Gullet…"</td></tr>
-  <tr><td><strong>1.5 Refine</strong><br>Sonnet 4.6, one call per passage</td><td>Rate 0–3 how strongly <em>this</em> passage supports the candidate: 3 states it, 2 strongly implies it, 1 only mentions the entity, 0 unrelated or contradicting.</td><td>Question, candidate, one passage (first 1,500 characters); up to 50 calls.</td><td>Bor Gullet passage: score 3, "Passage directly states Saw Gerrera used Bor Gullet (a Mairan) to torture Bodhi Rook". Re-sorted by score (ties keep cross-encoder order), top 30 kept: four 3s, one 2, six 1s, nineteen 0s. The Seventh Sister passage's rating call <strong>failed</strong>, was scored 0, and fell from 1st to 12th.</td></tr>
-  <tr><td><strong>2 Nuggets</strong><br>Sonnet 4.6</td><td>Extract 3–8 atomic claims that support the candidate, each entailed by exactly one passage, citing it. A claim with one wrong detail (year, name, number) is bogus. No outside knowledge.</td><td>Question, candidate, the 30 refined passages headed <code>[P<i>n</i>] team run rank</code>.</td><td>Five nuggets, e.g. "Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha" → P1 (BITEM-PG-1, rank 1); "Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One…" → P2 (BITEM-PG-2, rank 1).</td></tr>
-  <tr><td><strong>3 Filter</strong><br>Sonnet 4.6, one call per nugget</td><td>Does the passage entail the nugget? Paraphrase is fine; added facts, contradictions and unsupported claims are not.</td><td>One nugget + the passage it cites (first 1,500 characters).</td><td>All five entailed, e.g. "The passage explicitly states that Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha." Whole run: 232 of 256 nuggets kept.</td></tr>
-  <tr><td><strong>4a Verifier</strong><br>Sonnet 4.6</td><td>Answer using <em>only</em> the listed nuggets, treated as true. No outside knowledge. Empty answer if they are insufficient. Confidence 0–100.</td><td>Question + the five entailed nuggets. <strong>No passages, no candidate.</strong></td><td>"Bor Gullet, a purple-skinned Mairan creature", confidence 99.</td></tr>
-  <tr><td><strong>4b Compare</strong><br>string rule, else Haiku 4.5</td><td>Rule first: after normalising, equal or one contains the other → 2; either empty → 0. Otherwise Haiku: are these equivalent? 2 full, 1 partial, 0 none.</td><td>Candidate and verifier answers (+ question, for Haiku).</td><td>Neither equal nor contained → Haiku: match 2, "Both answers identify the same entity (Bor Gullet)…". Whole run: the rule decided 55 of 63 answered topics, Haiku 8.</td></tr>
-  <tr><td><strong>5 Confidence</strong><br>no model</td><td>AC-2: match 0 → "I don't know", 5; otherwise keep the self-confidence.</td><td>Self-confidence 99, match 2, five entailed nuggets.</td><td>Kept at 99.</td></tr>
-  <tr><td><strong>6 Output</strong><br>no model</td><td>Write the run format.</td><td>Answer, confidence, nuggets with passage keys.</td><td><code>&lt;0001&gt;Bor Gullet (a Mairan creature);99</code> then <code>1;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha</code> … (five lines).</td></tr>
-  </tbody></table></div>
-  <p><strong>When a call fails</strong>, each stage does something different: Stage 1.5 scores the passage 0 (85 of 1,743 ratings in the main run, 33 topics; effect not measured); Stage 3 assumes "entailed" (never happened in the main run); Stage 4a records an empty answer, so match 0 (topic 0039, which AC-2 then refused).</p>
-</div>
+
 
 <div class="depth">
   <h3>Passage vs nugget: the two units, with one example</h3>
@@ -436,47 +419,57 @@ p.iolab{margin:10px 0 2px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;
 </div>
 
 <div class="depth">
-  <h3>Phase 2, stage by stage: one real question, exact inputs and outputs</h3>
-  <p>This is for you, not for the poster. Everything below is the actual text the models saw and returned for official topic <strong>0001</strong> in our main run (AC-2), copied from the saved stage files; long passages are shortened with "…". Question: <em>"What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?"</em></p>
-  <p>Common to all LLM calls: one user message, no system prompt, temperature not set (API default), one sample, the reply parsed as JSON. Sonnet 4.6 everywhere except the answer comparison (Haiku 4.5).</p>
+  <h3>Phase 2, step by step: one real question from start to finish</h3>
+  <p>Question (official topic 0001): <strong>"What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?"</strong>. Everything below is the real data from our main run (AC-2). Each step shows the same four things: what we're trying to do, the prompt, the input, the output.</p>
+  <p class="iolab">The whole flow at a glance</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Step</th><th>Trying to…</th><th>Who</th><th>In</th><th>Out (topic 0001)</th></tr></thead>
+  <tbody>
+  <tr><td>0 Pool</td><td>collect candidate passages</td><td>code + small ranking model</td><td>BITEM's two retrieval runs</td><td>37 passages, ranked</td></tr>
+  <tr><td>1 Answer</td><td>answer, and say how sure</td><td>Sonnet, 1 call</td><td>question + 37 passages</td><td>"Bor Gullet (a Mairan creature)", confidence 99</td></tr>
+  <tr><td>1.5 Re-rank</td><td>put passages that support the answer first</td><td>Sonnet, 1 call per passage</td><td>question + answer + one passage</td><td>a 0–3 score per passage → best 30 kept</td></tr>
+  <tr><td>2 Nuggets</td><td>write the evidence as short claims, each citing a passage</td><td>Sonnet, 1 call</td><td>question + answer + 30 passages</td><td>5 claims with citations</td></tr>
+  <tr><td>3 Check</td><td>throw out claims the cited passage doesn't support</td><td>Sonnet, 1 call per claim</td><td>one claim + its passage</td><td>yes/no per claim → all 5 kept</td></tr>
+  <tr><td>4a Re-answer</td><td>see if the claims alone lead to the same answer</td><td>Sonnet, 1 call</td><td>question + 5 claims (no passages, no answer)</td><td>"Bor Gullet, a purple-skinned Mairan creature"</td></tr>
+  <tr><td>4b Compare</td><td>do the two answers agree?</td><td>code, else Haiku</td><td>the two answers</td><td>match 2 (agree)</td></tr>
+  <tr><td>5 Confidence</td><td>decide the confidence to submit, or refuse</td><td>code</td><td>confidence 99 + match 2</td><td>keep 99</td></tr>
+  <tr><td>6 Write</td><td>produce the submission</td><td>code</td><td>answer, 99, 5 claims</td><td>the run-file lines</td></tr>
+  </tbody></table></div>
+  <p>Every model call: one message, no system prompt, temperature not set, one reply, read as JSON.</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 0 · Pool: gather and rank passages</h3>
-  <p><strong>Why it exists:</strong> Our own retrieval came last, and the task lets AC answer from any team's PR run. This stage builds the set of passages every later stage reads from.</p>
-  <p><strong>Model and settings:</strong> No LLM. Cross-encoder <code>ms-marco-MiniLM-L-12-v2</code> scores each (question, passage) pair.</p>
-  <p><strong>What it is told:</strong> Take BITEM-PG-1 and BITEM-PG-2 (up to 20 passages each); drop duplicates by (article id, first 64 characters); sort by cross-encoder score; keep at most 50.</p>
-  <p class="iolab">Input: lines of BITEM's run file (topic; rank; doc; passage text)</p><pre class="io">0001;1;557172;Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact w …
-0001;2;471805;The Seventh Sister used a Mind probe to torture Ezra Bridger, in order to find Ahsoka. Admiral Brom Titus tortured Rex with a Interrogation droid to surrender his rebel friends. Saw Gerr …</pre>
-  <p class="iolab">Output: the ranked pool</p><pre class="io"> 1. BITEM-PG-1 rank 2   doc 471805  CE 4.17  “The Seventh Sister used a Mind probe to torture Ezra Bridger, in order …”
- 2. BITEM-PG-1 rank 1   doc 557172  CE 4.16  “Bor Gullet was a purple-skinned Mairan with the ability to read though …”
- 3. BITEM-PG-1 rank 10  doc 712388  CE 3.74  “Ventilators were medical devices that enabled individuals with respira …”
- 4. BITEM-PG-2 rank 1   doc 557172  CE 2.29  “Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue O …”
-    … 33 more (37 distinct passages in total)</pre>
-  <p><strong>What happens next:</strong> The pool goes to Stage 1 whole, and to Stage 1.5 for re-ranking. The passage key (team run, rank) is kept, because the final nuggets must cite it.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> Pools of 10–40 passages per topic (the two runs overlap), so the cap of 50 never applied. Topic 0001 had 37.</p>
+  <h3>Step 0 · Pool: collect the passages to read</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>Our own retrieval was poor, so we read passages that another team (BITEM) retrieved. We merge their two runs, remove duplicates, and rank what is left so the most relevant passages come first.</p>
+  <p><strong>Who does it:</strong> Code, plus a small ranking model (cross-encoder <code>ms-marco-MiniLM-L-12-v2</code>) that gives each (question, passage) pair a relevance score. Not an LLM, so no prompt.</p>
+  <p class="iolab">2 · Prompt</p><p>None — this step is plain code, no model.</p>
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">From BITEM-PG-1 (topic; rank; article id; passage text), first two of 20 lines:
+0001;1;557172;Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind h …
+0001;2;471805;The Seventh Sister used a Mind probe to torture Ezra Bridger, in order to find Ahsoka. Admiral Brom Titus tortured Rex with a Interrogation droid to surrend …
+…
+From BITEM-PG-2, first line of 20:
+0001;1;557172;Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story. The creature was illustrated by Ivan Manzella and designed by N …
+…</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">37 distinct passages (40 lines minus 3 duplicates), sorted by relevance score:
+ 1. BITEM-PG-1 rank 2   score 4.17  The Seventh Sister used a Mind probe to torture Ezra Bridger, in order …
+ 2. BITEM-PG-1 rank 1   score 4.16  Bor Gullet was a purple-skinned Mairan with the ability to read though …
+ 3. BITEM-PG-1 rank 10  score 3.74  Ventilators were medical devices that enabled individuals with respira …
+ 4. BITEM-PG-2 rank 1   score 2.29  Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue O …
+ …
+37. …</pre>
+  <p><strong>What we do with the output:</strong> All 37 go to Step 1. Each passage keeps its label (run, rank) because nuggets must cite it later.</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 1 · Candidate answer and self-confidence</h3>
-  <p><strong>Why it exists:</strong> Commit to one answer early, so every later stage can be <em>about</em> that answer, and get the model's own confidence as the starting point.</p>
-  <p><strong>Model and settings:</strong> Sonnet 4.6, max 400 output tokens, one call per topic.</p>
-  <p><strong>What it is told:</strong> answer only from the passages, never from its own knowledge; be concise (a count is a bare number, working goes in "reason"); if the passages don't answer it, return an empty answer with confidence 0; rate confidence 0–100 by how strongly the passages support the answer; JSON only.</p>
-  <p class="iolab">Input: the prompt as sent (first three of 37 passages shown)</p><pre class="io">You are answering a movie question using ONLY the passages provided. Do not use external knowledge to fill gaps.
+  <h3>Step 1 · Answer: one answer and the model's own confidence</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>Commit to one answer early, so every later step can be about <em>that</em> answer. The confidence the model gives here is the number we will submit unless Step 5 lowers it or refuses.</p>
+  <p><strong>Who does it:</strong> Sonnet 4.6, one call per question (max 400 output tokens).</p>
+  <p class="iolab">2 · Prompt — the instructions, exactly as in the code ({…} are the blanks filled with the input)</p><pre class="io">You are answering a movie question using ONLY the passages provided. Do not use external knowledge to fill gaps.
 
-Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+Question: {question}
 
 Passages (numbered, with citation keys; truncated where long):
-[P1] team=BITEM rank=2 doc=471805
-The Seventh Sister used a Mind probe to torture Ezra Bridger, in order to find Ahsoka. Admiral Brom Titus tortured Rex with a Interrogation droid to surrender his rebel friends. Saw Gerrera tortured Klik-Klak with electr …
-
-[P2] team=BITEM rank=1 doc=557172
-Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook w …
-
-[P3] team=BITEM rank=10 doc=712388
-Ventilators were medical devices that enabled individuals with respiratory disabilities to breathe. The guerilla Saw Gerrera used a portable negative pressure ventilator while leading the Partisans on Jedha. The Dowutin  …
-
-[P4] … [P37]  (34 more passages, same format)
+{passages_block}
 
 Tasks:
 1. Determine the answer. Be concise — a name, phrase, sentence, or short quotation matching the granularity the question implies. For counting or arithmetic questions, output ONLY the numeric or list answer (do NOT show your arithmetic in the answer field — that goes in &quot;reason&quot;).
@@ -493,24 +486,34 @@ Reply with JSON only:
   &quot;confidence&quot;: &lt;0-100 int&gt;,
   &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;
 }</pre>
-  <p class="iolab">Output: the stored reply</p><pre class="io">{
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">question = What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+
+passages_block = (all 37 passages, each with a header line; first three shown)
+[P1] team=BITEM rank=2 doc=471805
+The Seventh Sister used a Mind probe to torture Ezra Bridger, in order to find Ahsoka. Admiral Brom Titus tortured Rex with a Interrogation droid to surrender his rebel friends. Saw Gerrera tortured K …
+
+[P2] team=BITEM rank=1 doc=557172
+Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso …
+
+[P3] team=BITEM rank=10 doc=712388
+Ventilators were medical devices that enabled individuals with respiratory disabilities to breathe. The guerilla Saw Gerrera used a portable negative pressure ventilator while leading the Partisans on …
+…</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">{
   &quot;answer&quot;: &quot;Bor Gullet (a Mairan creature)&quot;,
   &quot;confidence&quot;: 99,
   &quot;reason&quot;: &quot;Multiple passages (P2, P4, P14) explicitly state that Saw Gerrera used Bor Gullet, a Mairan creature, to torture Bodhi Rook in the 2016 film Rogue One: A Star Wars Story.&quot;
 }</pre>
-  <p><strong>What happens next:</strong> An empty answer ends the topic: it is submitted as "I don't know" at confidence 5. Otherwise the answer and its confidence (99 here) go forward.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 63 answered, 2 empty. <strong>0025</strong> was a real "no answer": "The passages contain no box office information for either…". <strong>0020</strong> was not: the reply could not be parsed as JSON after four tries, and the code stored that as an empty answer ("parse failed"). So 0020's refusal was a failed call, not the model's judgement.</p>
+  <p><strong>What we do with the output:</strong> Answer = "Bor Gullet (a Mairan creature)". <strong>Confidence 99 = the model's own confidence.</strong> An empty answer would end here as "I don't know", confidence 5.</p><p><strong>Across all 65 questions:</strong> 63 answered, 2 empty (0020, 0025).</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 1.5 · Refine the pool around the candidate</h3>
-  <p><strong>Why it exists:</strong> The cross-encoder ranked passages for the <em>question</em>. Now that we have an answer, re-rank them by whether they support <em>that answer</em>, so Stage 2 sees the best evidence first.</p>
-  <p><strong>Model and settings:</strong> Sonnet 4.6, max 120 output tokens, one call per passage (up to 50 per topic). Passage cut at 1,500 characters.</p>
-  <p><strong>What it is told:</strong> rate 0–3 how strongly this one passage supports the candidate: 3 directly states it, 2 strongly implies it, 1 mentions the entity but doesn't support it, 0 unrelated or contradictory.</p>
-  <p class="iolab">Input: one of 37 calls for this topic (the Bor Gullet passage)</p><pre class="io">Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
-Candidate answer: Bor Gullet (a Mairan creature)
+  <h3>Step 1.5 · Re-rank: passages that support <em>this</em> answer first</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>The ranking from Step 0 was about the question. Now that we have an answer, we want the passages that actually support it at the top, so Step 2 finds the evidence easily. This score is only for ordering; it is never submitted.</p>
+  <p><strong>Who does it:</strong> Sonnet 4.6, one call <em>per passage</em> (37 calls here; max 120 output tokens each).</p>
+  <p class="iolab">2 · Prompt — the instructions, exactly as in the code ({…} are the blanks filled with the input)</p><pre class="io">Question: {question}
+Candidate answer: {answer}
 
-Passage: Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor refe …
+Passage: {passage}
 
 Rate 0–3 how strongly the passage SUPPORTS the candidate answer:
   3 = directly states the answer
@@ -519,41 +522,28 @@ Rate 0–3 how strongly the passage SUPPORTS the candidate answer:
   0 = unrelated or contradictory
 
 Reply JSON only: {&quot;score&quot;: &lt;0|1|2|3&gt;, &quot;reason&quot;: &quot;&lt;one short phrase&gt;&quot;}</pre>
-  <p class="iolab">Output: the reply, and the re-ranked pool</p><pre class="io">{&quot;score&quot;: 3, &quot;reason&quot;: &quot;Passage directly states Saw Gerrera used Bor Gullet (a Mairan) to torture Bodhi Rook&quot;}
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">question = What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+answer   = Bor Gullet (a Mairan creature)
+passage  = (one passage; this call is for the Bor Gullet passage)
+Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor refe …</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">{&quot;score&quot;: 3, &quot;reason&quot;: &quot;Passage directly states Saw Gerrera used Bor Gullet (a Mairan) to torture Bodhi Rook&quot;}
 
- 1. rating 3  BITEM-PG-1 rank 1   “Bor Gullet was a purple-skinned Mairan with the ability to read though …”
- 2. rating 3  BITEM-PG-2 rank 1   “Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue O …”
- 3. rating 3  BITEM-PG-2 rank 13  “Having defected, Imperial pilot Bodhi Rook seeks out Saw, carrying an  …”
- 4. rating 3  BITEM-PG-2 rank 5   “Rook was secured in a chair when Bor Gullet was set upon him. Though h …”
- 5. rating 2  BITEM-PG-2 rank 3   “Mairan, also referred to as mind flayers, or as Bors, were a sentient  …”
- 6. rating 1  BITEM-PG-1 rank 20  “By the time of the New Republic, some like the Centrist junior senator …”
-    … down to 30; the Seventh Sister passage (CE 1st) is now 12th: its rating call failed and scored 0</pre>
-  <p><strong>What happens next:</strong> Passages are sorted by rating (ties keep the cross-encoder order) and the top 30 go to Stage 2.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 1,743 ratings. <strong>85 failed calls (33 topics) were scored 0</strong>, which pushes a passage down; on 0001 that is what happened to the cross-encoder's top passage. We haven't measured whether it changed any answer.</p>
+(the other 36 calls give 0, 1, 2 or 3; e.g. a passage about Saw&#x27;s breathing mask got 0)</pre>
+  <p><strong>What we do with the output:</strong> Sort the 37 passages by score, highest first (ties keep the Step 0 order), and keep the top 30: here four scored 3, one 2, six 1, nineteen 0.</p><p><strong>Across all 65 questions:</strong> 1,743 such calls; a call that failed counted as score 0 (85 times).</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 2 · Nuggets: short claims that support the answer, each with a citation</h3>
-  <p><strong>Why it exists:</strong> The task scores nuggets (nugget precision, MNP), and our verifier needs small, checkable claims rather than whole passages.</p>
-  <p><strong>Model and settings:</strong> Sonnet 4.6, max 1,500 output tokens, one call per topic. Passages cut at 1,800 characters.</p>
-  <p><strong>What it is told:</strong> extract 3–8 atomic factual claims relevant to the candidate answer, each entailed by exactly one passage, citing that passage's label; paraphrase allowed but no added facts; a claim that is mostly true with one wrong detail (year, name, number) is bogus; quality over quantity.</p>
-  <p class="iolab">Input: the prompt (first three of 30 refined passages shown)</p><pre class="io">You are extracting nuggets from passages to ground a candidate answer.
+  <h3>Step 2 · Nuggets: write the evidence as short claims, each citing one passage</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>The task asks for "nuggets": short factual claims, each pointing to the passage that supports it. They are our evidence for the answer, and they are scored (nugget precision). They also feed the check in Step 4.</p>
+  <p><strong>Who does it:</strong> Sonnet 4.6, one call per question (max 1,500 output tokens).</p>
+  <p class="iolab">2 · Prompt — the instructions, exactly as in the code ({…} are the blanks filled with the input)</p><pre class="io">You are extracting nuggets from passages to ground a candidate answer.
 
-Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+Question: {question}
 
-Candidate answer: Bor Gullet (a Mairan creature)
+Candidate answer: {candidate_answer}
 
 Passages (numbered with citation keys; some may be irrelevant):
-[P1] team=BITEM run=BITEM-PG-1 rank=1
-Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook w …
-
-[P2] team=BITEM run=BITEM-PG-2 rank=1
-Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story. The creature was illustrated by Ivan Manzella and designed by Neal Scanlan, and it was sculpted at full size, which had never b …
-
-[P3] team=BITEM run=BITEM-PG-2 rank=13
-Having defected, Imperial pilot Bodhi Rook seeks out Saw, carrying an important message from Galen concerning the Empire&#x27;s construction of an ultimate weapon. He finds Gerrera&#x27;s hideout on Jedha but Gerrera&#x27;s Partisan so …
-
-[P4] … [P30]  (27 more passages)
+{passages_block}
 
 Definition of a nugget:
 - A SINGLE atomic factual claim
@@ -575,7 +565,16 @@ Reply with JSON only:
     ...
   ]
 }</pre>
-  <p class="iolab">Output: the stored reply (P labels are resolved back to run and rank)</p><pre class="io">{
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">question         = What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+candidate_answer = Bor Gullet (a Mairan creature)
+passages_block   = (the 30 re-ranked passages, labelled P1…P30; first two shown)
+[P1] team=BITEM run=BITEM-PG-1 rank=1
+Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso …
+
+[P2] team=BITEM run=BITEM-PG-2 rank=1
+Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story. The creature was illustrated by Ivan Manzella and designed by Neal Scanlan, and it was sculpted at full siz …
+…</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">{
   &quot;nuggets&quot;: [
     {
       &quot;text&quot;: &quot;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha&quot;,
@@ -604,46 +603,44 @@ Reply with JSON only:
     }
   ]
 }</pre>
-  <p><strong>What happens next:</strong> Each nugget is stored with the passage it cites (P1 → BITEM-PG-1 rank 1; P3 → BITEM-PG-2 rank 13), then checked one by one in Stage 3.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 256 nuggets for 63 topics: mostly 3–5 per topic; four topics got fewer than 3 (the model doesn't always follow the 3–8 instruction).</p>
+  <p><strong>What we do with the output:</strong> Each "cite" label is turned back into (run, rank): P1 → BITEM-PG-1 rank 1, P2 → BITEM-PG-2 rank 1, P3 → BITEM-PG-2 rank 13. Then each claim is checked in Step 3.</p><p><strong>Across all 65 questions:</strong> 256 claims for 63 questions, usually 3–5 each.</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 3 · Entailment filter</h3>
-  <p><strong>Why it exists:</strong> Stage 2 can over-reach. Any nugget its passage doesn't actually support would hurt nugget precision and could mislead the verifier, so each is checked on its own.</p>
-  <p><strong>Model and settings:</strong> Sonnet 4.6, max 200 output tokens, one call per nugget. Passage cut at 1,500 characters.</p>
-  <p><strong>What it is told:</strong> does this passage entail this claim? It must follow from the passage text without outside knowledge; paraphrase is fine; adding facts, contradicting, or asserting something the passage doesn't support means not entailed.</p>
-  <p class="iolab">Input: one of five calls for 0001</p><pre class="io">You are evaluating whether a passage entails a factual claim (a &quot;nugget&quot;).
+  <h3>Step 3 · Check: drop claims the cited passage doesn't support</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>Step 2 can over-reach (add a detail the passage doesn't say). Each claim is checked on its own against the one passage it cites; unsupported claims are dropped. This protects nugget precision and keeps Step 4 honest.</p>
+  <p><strong>Who does it:</strong> Sonnet 4.6, one call <em>per claim</em> (5 calls here; max 200 output tokens each).</p>
+  <p class="iolab">2 · Prompt — the instructions, exactly as in the code ({…} are the blanks filled with the input)</p><pre class="io">You are evaluating whether a passage entails a factual claim (a &quot;nugget&quot;).
 
-Passage: Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor refe …
+Passage: {passage_text}
 
-Nugget: Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
+Nugget: {nugget_text}
 
 Does the passage entail the nugget? An entailed nugget is a claim that follows directly from the passage text without external knowledge. Paraphrasing is allowed; adding facts not in the passage is not. If the nugget contradicts the passage or asserts something the passage does not support, it is not entailed.
 
 Reply with JSON only:
 {&quot;entailed&quot;: true|false, &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;}</pre>
-  <p class="iolab">Output: the reply</p><pre class="io">{&quot;entailed&quot;: true, &quot;reason&quot;: &quot;The passage explicitly states that Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha.&quot;}</pre>
-  <p><strong>What happens next:</strong> Kept nuggets go to the verifier and into the submitted run; dropped ones are gone. If none survive, the topic is refused.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 232 of 256 kept (24 dropped, 9.4%). A failed call would count as "entailed" — this never happened in the main run. On <strong>0065</strong> it dropped 3 of 6, e.g. "The passage states Malbus was killed by a C-25 fragmentation grenade but does not mention it was released by a dying Imperial death trooper" — which is what later made the verifier refuse a correct answer.</p>
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">passage_text = (the passage the claim cites: BITEM-PG-1, rank 1)
+Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor refe …
+
+nugget_text  = Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">{&quot;entailed&quot;: true, &quot;reason&quot;: &quot;The passage explicitly states that Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha.&quot;}
+
+(all five claims came back &quot;entailed&quot;: true)</pre>
+  <p><strong>What we do with the output:</strong> Keep the claims marked true, drop the rest. Here all 5 stay.</p><p><strong>Across all 65 questions:</strong> 232 of 256 kept. Example of a drop (topic 0065): "The passage states Malbus was killed by a C-25 fragmentation grenade but does not mention it was released by a dying Imperial death trooper."</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 4a · Verifier: answer again from the nuggets alone</h3>
-  <p><strong>Why it exists:</strong> The core idea: if the surviving claims really support the answer, a fresh call that sees <em>only</em> those claims should reach the same answer. It never sees the passages or the Stage 1 answer.</p>
-  <p><strong>Model and settings:</strong> Sonnet 4.6, max 250 output tokens, one call per topic.</p>
-  <p><strong>What it is told:</strong> answer using only the listed nuggets, treating each as true; no outside knowledge; empty answer if they are insufficient; confidence 0–100 for how directly the nuggets imply the answer.</p>
-  <p class="iolab">Input: the prompt as sent</p><pre class="io">You are answering a movie question using ONLY the listed nuggets.
+  <h3>Step 4a · Re-answer from the claims alone</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>The key check. If the surviving claims really support the answer, a fresh call that sees <em>only</em> those claims — not the passages, not the Step 1 answer — should reach the same answer. If it can't, we shouldn't trust the answer.</p>
+  <p><strong>Who does it:</strong> Sonnet 4.6, a new separate call (max 250 output tokens).</p>
+  <p class="iolab">2 · Prompt — the instructions, exactly as in the code ({…} are the blanks filled with the input)</p><pre class="io">You are answering a movie question using ONLY the listed nuggets.
 Treat each nugget as a factually correct claim. Do NOT use external knowledge.
 
-Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+Question: {question}
 
 Nuggets:
-[1] Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
-[2] Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts
-[3] Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story
-[4] Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso
-[5] Bor Gullet was used as a torturous creature by Gerrera to discover if Rook was being truthful
+{nuggets_block}
 
 Tasks:
 1. Derive the answer using only the nuggets above. Be concise.
@@ -652,25 +649,30 @@ Tasks:
 
 Reply JSON only:
 {&quot;verifier_answer&quot;: &quot;&lt;answer string or empty&gt;&quot;, &quot;verifier_confidence&quot;: &lt;0-100 int&gt;, &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;}</pre>
-  <p class="iolab">Output: the stored reply</p><pre class="io">{
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">question      = What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+nuggets_block =
+[1] Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
+[2] Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts
+[3] Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story
+[4] Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso
+[5] Bor Gullet was used as a torturous creature by Gerrera to discover if Rook was being truthful</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">{
   &quot;verifier_answer&quot;: &quot;Bor Gullet, a purple-skinned Mairan creature&quot;,
   &quot;verifier_confidence&quot;: 99,
   &quot;reason&quot;: &quot;Multiple nuggets directly state that Saw Gerrera used Bor Gullet as a torturing device in Rogue One (2016).&quot;
 }</pre>
-  <p><strong>What happens next:</strong> The verifier's answer is compared with the Stage 1 answer (4b). Its confidence is stored but not used by the rule.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> On 0065 it returned an empty answer (confidence 15, "The nuggets lack information about who killed Baze Malbus…"). On <strong>0039</strong> the call failed on every retry and the code stored an empty answer — that is the "API failure" refusal.</p>
+  <p><strong>What we do with the output:</strong> Only the answer text is used, in Step 4b. The confidence here (99) is stored but <strong>not</strong> used anywhere.</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 4b · Compare the two answers</h3>
-  <p><strong>Why it exists:</strong> Turn "do these agree?" into a number the rule can use: match 0, 1 or 2.</p>
-  <p><strong>Model and settings:</strong> First a string rule, no model: lowercase and normalise both; equal, or one inside the other → 2; either empty → 0. Only if that is undecided: Haiku 4.5, max 120 output tokens.</p>
-  <p><strong>What it is told:</strong> (Haiku) are these two answers equivalent — same name, value or quotation, paraphrase or formatting differences allowed? 2 full match, 1 partial, 0 no match.</p>
-  <p class="iolab">Input: the Haiku prompt for 0001 (the strings differ, so the rule couldn't decide)</p><pre class="io">Are these two answers equivalent (same name/value/quotation,
-paraphrasing or formatting differences allowed)? Question context: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+  <h3>Step 4b · Compare: do the two answers agree?</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>Turn "same answer or not?" into a number Step 5 can use: 2 = same, 1 = partly, 0 = different (or one is empty).</p>
+  <p><strong>Who does it:</strong> First plain code: lower-case both; if they are equal, or one is contained in the other → 2; if either is empty → 0. Only if that can't decide: Haiku 4.5 with this prompt (max 120 output tokens).</p>
+  <p class="iolab">2 · Prompt — the instructions, exactly as in the code ({…} are the blanks filled with the input)</p><pre class="io">Are these two answers equivalent (same name/value/quotation,
+paraphrasing or formatting differences allowed)? Question context: {question}
 
-Answer A: Bor Gullet (a Mairan creature)
-Answer B: Bor Gullet, a purple-skinned Mairan creature
+Answer A: {answer_a}
+Answer B: {answer_b}
 
 Reply JSON only:
 {&quot;match_score&quot;: 0|1|2, &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;}
@@ -678,42 +680,52 @@ Reply JSON only:
   2 = full match (semantic equivalence — same entity/value)
   1 = partial match (related but not exact)
   0 = no match (different entities/values, or one is empty)</pre>
-  <p class="iolab">Output: the reply</p><pre class="io">{&quot;match_score&quot;: 2, &quot;reason&quot;: &quot;Both answers identify the same entity (Bor Gullet) with equivalent descriptive details about its species origin, with Answer B providing additional physical description.&quot;}</pre>
-  <p><strong>What happens next:</strong> The match score goes to the confidence rule.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> The string rule decided 55 of 63 answered topics; Haiku decided 8. Final scores: match 2 on 61 topics, 0 on 4 (0020 and 0025 never reached here; 0039 failed call; 0065 empty verifier answer). Match 1 never occurred, so the 60 cap never fired.</p>
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">answer_a (Step 1)  = Bor Gullet (a Mairan creature)
+answer_b (Step 4a) = Bor Gullet, a purple-skinned Mairan creature
+question           = What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+
+(the code check can&#x27;t decide: not equal, neither contains the other → ask Haiku)</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">{&quot;match_score&quot;: 2, &quot;reason&quot;: &quot;Both answers identify the same entity (Bor Gullet) with equivalent descriptive details about its species origin, with Answer B providing additional physical description.&quot;}</pre>
+  <p><strong>What we do with the output:</strong> match = 2 goes to Step 5.</p><p><strong>Across all 65 questions:</strong> The code check decided 55 of 63 questions; Haiku was asked 8 times. Final: 61 agree (2); 2 disagree (0039, 0065); 0020 and 0025 had no answer to compare; never partial (1).</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 5 · Confidence rule (the only place calibration happens)</h3>
-  <p><strong>Why it exists:</strong> Decide the submitted confidence, or refuse.</p>
-  <p><strong>Model and settings:</strong> No model; a few lines of code.</p>
-  <p><strong>What it is told:</strong> All runs: no entailed nuggets or an empty answer → "I don't know", confidence 5. <strong>AC-2</strong>: match 0 → "I don't know", 5; otherwise keep the Stage 1 confidence. <strong>AC-1</strong>: as AC-2, then every answered topic at 100. <strong>AC-3/AC-4</strong>: match 0 → cap at 25, match 1 → cap at 60, match 2 → unchanged.</p>
-  <p class="iolab">Input: what the rule reads for 0001</p><pre class="io">candidate answer: Bor Gullet (a Mairan creature)
-self-confidence:  99
-match_score:      2
-entailed nuggets: 5</pre>
-  <p class="iolab">Output: the decision</p><pre class="io">answer: Bor Gullet (a Mairan creature)
-confidence: 99
-reason: verifier confirms candidate</pre>
-  <p><strong>What happens next:</strong> The answer, confidence and kept nuggets are written out.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> AC-2 refused 4 topics (0020, 0025, 0039, 0065) and kept the model's confidence on 61. Only 0039 and 0065 were decisions by the verifier, and 0039's came from a failed call.</p>
+  <h3>Step 5 · Confidence: decide what number to submit, or refuse</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>This is where calibration happens. The model's own confidence (Step 1) is kept when the check agrees, and lowered or replaced by a refusal when it doesn't — to avoid confident wrong answers.</p>
+  <p><strong>Who does it:</strong> Plain code. The rule depends on the run.</p>
+  <p class="iolab">2 · Prompt</p><p>None — this step is plain code, no model.</p>
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">topic 0001: model confidence 99, match 2
+topic 0039: answer &quot;8636&quot;, model confidence 90, match 0
+topic 0065: answer &quot;Imperial death troopers killed both…&quot;, model confidence 82, match 0</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">Rule, written out:
+  no claims left, or empty answer  -&gt; &quot;I don&#x27;t know&quot;, confidence 5   (all runs)
+  AC-2: match 0 -&gt; &quot;I don&#x27;t know&quot;, 5 ; otherwise keep the model&#x27;s confidence
+  AC-1: like AC-2, then every answered question at 100
+  AC-3/AC-4: match 0 -&gt; min(model confidence, 25) ; match 1 -&gt; min(model confidence, 60) ; match 2 -&gt; keep
+
+Results:
+  0001  AC-2: 99            AC-3: 99         AC-1: 100
+  0039  AC-2: I don&#x27;t know;5  AC-3: 8636;25    (wrong answer -&gt; low confidence either way)
+  0065  AC-2: I don&#x27;t know;5  AC-3: …;25       (correct answer -&gt; refused or low confidence)</pre>
+  <p><strong>What we do with the output:</strong> The final answer, confidence and kept claims go to Step 6.</p>
 </div>
 
 <div class="depth stage">
-  <h3>Stage 6 · Write the run file</h3>
-  <p><strong>Why it exists:</strong> Produce the official submission format.</p>
-  <p><strong>Model and settings:</strong> No model.</p>
-  <p><strong>What it is told:</strong> one block per topic: answer;confidence, then one line per nugget: number;PR run;rank;nugget text.</p>
-  <p class="iolab">Input: the Stage 5 record for 0001</p><pre class="io">Bor Gullet (a Mairan creature) · 99 · 5 nuggets with (run, rank)</pre>
-  <p class="iolab">Output: the submitted lines (retrank-AC-2.txt)</p><pre class="io">&lt;0001&gt;Bor Gullet (a Mairan creature);99
+  <h3>Step 6 · Write the submission</h3>
+  <p class="iolab">1 · What we're trying to do</p><p>Produce the official format: one block per question with "answer;confidence", then one line per claim: "number;run;rank;claim".</p>
+  <p><strong>Who does it:</strong> Plain code.</p>
+  <p class="iolab">2 · Prompt</p><p>None — this step is plain code, no model.</p>
+  <p class="iolab">3 · Input — what went into the blanks for topic 0001</p><pre class="io">answer = Bor Gullet (a Mairan creature)
+confidence = 99
+5 kept claims with their (run, rank)</pre>
+  <p class="iolab">4 · Output — what came back (stored)</p><pre class="io">&lt;0001&gt;Bor Gullet (a Mairan creature);99
 1;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
 2;BITEM-PG-1;1;Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts
 3;BITEM-PG-2;1;Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story
 4;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso
 5;BITEM-PG-2;13;Bor Gullet was used as a torturous creature by Gerrera to discover if Rook was being truthful
 &lt;/0001&gt;</pre>
-  <p><strong>What happens next:</strong> Zipped with AC-1, AC-3 and AC-4 and emailed to the organisers on 15 May.</p>
-  <p><strong>Across the whole run (AC-2, 65 topics):</strong> Refused topics are written as "I don't know;5" with no nuggets.</p>
+  <p><strong>What we do with the output:</strong> All 65 blocks go into retrank-AC-2.txt; the four runs were zipped and emailed on 15 May.</p>
 </div>
 
 <div class="depth">
