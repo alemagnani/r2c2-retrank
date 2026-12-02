@@ -6,6 +6,7 @@
 \usetheme{default}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{amsmath}
@@ -32,7 +33,7 @@
 \newcommand{\MNP}{\textsc{MNP}}
 \newcommand{\RO}{R_{\mathrm{O}}}
 \newcommand{\RU}{R_{\mathrm{U}}}
-\newcommand{\hero}[1]{{\fontsize{64}{70}\selectfont\bfseries\color{ink}#1}}
+\newcommand{\hero}[1]{{\fontsize{120}{130}\selectfont\bfseries\color{accent}#1}}
 
 \begin{document}
 \begin{frame}[t]
@@ -44,161 +45,152 @@
 {\fontsize{46}{54}\selectfont retrank at the NTCIR-19 R2C2 Task}\\[0.8cm]
 {\fontsize{36}{42}\selectfont Alessandro Magnani \quad\textbar\quad Independent Researcher \quad\textbar\quad Team \textbf{retrank} \quad\textbar\quad Subtasks: PR, AC}
 \end{beamercolorbox}
-\vspace{1.2cm}
+\vspace{1.0cm}
+
+%% ============================ HEADLINE NUMBERS ============================
+\begin{columns}[t]
+\begin{column}{.315\paperwidth}
+\begin{block}{}\centering
+\hero{0.974}\par\vspace{0.3cm}
+{\Large \HMR{} for \textbf{refusing every question}: as high as our best run.\par}
+\end{block}
+\end{column}
+\begin{column}{.315\paperwidth}
+\begin{block}{}\centering
+\hero{2 topics}\par\vspace{0.3cm}
+{\Large all that our verifier rule changed; one of them through a \textbf{failed API call}.\par}
+\end{block}
+\end{column}
+\begin{column}{.315\paperwidth}
+\begin{block}{}\centering
+\hero{Opus 0.78}\par\vspace{0.3cm}
+{\Large end to end, the \textbf{least modest} of three Claude models (Haiku 0.95, Sonnet 0.96).\par}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.6cm}
 
 \begin{columns}[t]
 
-%% ============================ COLUMN 1 ============================
+%% ============================ COLUMN 1: what we did ============================
 \begin{column}{.315\paperwidth}
 
-\begin{block}{Phase 1 (retrieval): we came last}
+\begin{block}{What we did}
 {\large
 \begin{itemize}
-  \item Our PR runs: \textbf{last of 22} on nDCG@20 (0.09--0.11; top 0.44)
-  \item Our mistake: we cut passages to \textbf{200 characters}, misreading a preview field
-        as a rule. Reference passages average $\sim$\textbf{2,300}
-\end{itemize}
-\vspace{0.3cm}
-So for answering we used \textbf{BITEM's} passages, as the task allows.
-}
-\end{block}
-
-\begin{block}{What we built for phase 1}
-{\large
-\begin{itemize}
-  \item 2.5M 200-char windows $\to$ BM25 $\to$ cross-encoder rerank $\to$ diversity $\to$ top 20
-  \item Dense and LoRA bi-encoders did not help
+  \item \textbf{Retrieval came last} (22 of 22): we cut passages to 200 characters, misreading
+        a preview field as a rule
+  \item So we \textbf{answered from BITEM's passages}, as the task allows
+  \item Runs chosen with our own Claude judge on the official questions, before labels existed
 \end{itemize}
 }
-\end{block}
-
-\begin{block}{How AC is scored: \HMR}
-{\large Each answer carries a confidence $c\in[0,1]$ (submitted 0--100).
-$W$ = topics answered wrongly, $C$ = topics answered correctly:\par}
-\vspace{0.2cm}
-{\large
-\begin{align*}
-\RO &= 1-\tfrac{1}{|W|}\textstyle\sum_{q\in W}c_q\\
-\RU &= \tfrac{1}{|C|}\textstyle\sum_{q\in C}c_q\\
-\HMR &= \frac{2\,\RO\,\RU}{\RO+\RU}
-\end{align*}}
-{\large Harmonic mean: \textbf{the smaller reward dominates}. Confident wrong answers lower
-$\RO$; diffident right answers lower $\RU$.\par}
-\end{block}
-
-\begin{block}{Tuning and the four submitted runs}
-{\large Runs chosen with \textbf{our own Claude judge on the 65 official questions}, before
-labels existed (not on synthetic topics, as our camera-ready said).\par}
 \vspace{0.4cm}
+\centering
+\begin{tikzpicture}[node distance=0.5cm,
+  stage/.style={draw=rule,fill=white,line width=1.5pt,rounded corners,
+                text width=0.82\columnwidth,inner sep=10pt,font=\large},
+  key/.style={draw=accent,fill=accent!8,line width=3pt,rounded corners,
+              text width=0.82\columnwidth,inner sep=10pt,font=\large}]
+\node[stage] (s1) {\textbf{Answer} + self-confidence, from the passages only};
+\node[stage,below=of s1] (s2) {\textbf{Nuggets}: 3--8 cited claims, each entailment-checked};
+\node[key,below=of s2] (s4) {\textbf{Verifier}: re-answers from the \emph{surviving nuggets only}, no passages};
+\node[key,below=of s4] (s5) {\textbf{Rule}: disagree $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4); agree $\Rightarrow$ keep confidence};
+\draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s1)--(s2);
+\draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s2)--(s4);
+\draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s4)--(s5);
+\end{tikzpicture}
+
+\vspace{0.3cm}
+{\large Sonnet 4.6 throughout; Haiku 4.5 compares the two answers.\par}
+\end{block}
+
+\begin{block}{Our four runs (official, 64 topics)}
 \centering\normalsize
 \begin{tabular}{llcccc}
 \toprule
-Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
+Run & rule & $\RO$ & $\RU$ & Acc & \HMR\\
 \midrule
 AC-1 & AC-2 at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
-AC-2 & main, refuse & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & main, cap 25 & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-2 & refuse & 0.95 & 0.976 & 0.953 & 0.963\\
+AC-3 & cap 25 & 0.85 & 0.964 & 0.969 & 0.903\\
 AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \bottomrule
 \end{tabular}
-
-\vspace{0.4cm}
-{\large Official, 64 topics. First on \HMR, accuracy and \MNP.\par}
-\end{block}
-
-\end{column}
-
-%% ============================ COLUMN 2 ============================
-\begin{column}{.315\paperwidth}
-
-\begin{block}{Phase 2 (answering): answer first, then verify}
-{\Large Sonnet 4.6 at stages 1--4; Haiku 4.5 compares answers in stage 4.\par}
-\vspace{0.5cm}
-\centering
-\begin{tikzpicture}[node distance=0.8cm,
-  stage/.style={draw=rule,fill=white,line width=1.5pt,rounded corners,
-                text width=0.80\columnwidth,inner sep=12pt,font=\large},
-  key/.style={draw=accent,fill=accent!8,line width=3pt,rounded corners,
-              text width=0.80\columnwidth,inner sep=12pt,font=\large}]
-\node[stage] (s0) {\textbf{0. Pool} \;--\; BITEM's passages, deduplicated, cross-encoder rerank, cap 50};
-\node[stage,below=of s0] (s1) {\textbf{1. Candidate answer} \;--\; answer + self-confidence, from the passages only};
-\node[stage,below=of s1] (s15) {\textbf{1.5 Refine} \;--\; re-rank the pool for that answer, keep 30};
-\node[stage,below=of s15] (s2) {\textbf{2--3. Nuggets + filter} \;--\; 3--8 atomic claims, each citing a passage, entailment-checked (drives \MNP)};
-\node[key,below=of s2]   (s4) {\textbf{4. Separate verifier} \;--\; re-derives the answer from the \emph{entailed nuggets only} (no passages), compares: match 0/1/2};
-\node[key,below=of s4]   (s5) {\textbf{5. Confidence rule} \;--\; no support $\Rightarrow$ refuse at 5; match 0 $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4); match 2 $\Rightarrow$ unchanged};
-\draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s0)--(s1);
-\draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s1)--(s15);
-\draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s15)--(s2);
-\draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s2)--(s4);
-\draw[-{Latex[length=8mm]},line width=2.5pt,color=ink] (s4)--(s5);
-\end{tikzpicture}
-\end{block}
-
-\begin{block}{One question through the pipeline}
-{\Large \emph{``What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie
-from 2016?''}\par}
-\vspace{0.3cm}
-{\large
-\begin{tabular}{@{}>{\raggedright}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.69\columnwidth}@{}}
-\textbf{Answer} & ``Bor Gullet (a Mairan creature)'', self-confidence 99\\[0.15cm]
-\textbf{Nuggets} & 5 cited claims, all entailed, e.g.\ ``Saw Gerrera used Bor Gullet to
-torture Bodhi Rook on Jedha'' (BITEM-PG-1, rank 1)\\[0.15cm]
-\textbf{Verifier} & from the nuggets alone: ``Bor Gullet, a purple-skinned Mairan
-creature''; Haiku: match 2\\[0.15cm]
-\textbf{Rule} & submitted at confidence 99\\
-\end{tabular}\par}
-\end{block}
-
-
-
-\end{column}
-
-%% ============================ COLUMN 3 ============================
-\begin{column}{.315\paperwidth}
-
-\begin{block}{After the results: four checks}
-{\Large
-\textbf{1. \HMR{} is driven by $\RO$.} $\RU$ is 0.96--1.00; $\RO$ 0.79--0.95. One confident
-error moves $\RO$ by $\sim$0.3.
-
-\vspace{0.5cm}
-\textbf{2. Our rule acted on two topics.} One wrong answer was refused because an
-\textbf{API call failed}; the one real disagreement refused a \textbf{correct} answer.
-
-\vspace{0.5cm}
-\textbf{3. Our judge:} close in-sample; held out, $\rho{=}0.60$, $n{=}5$, \textbf{not significant}.
-
-\vspace{0.5cm}
-\textbf{4. Layer or model?} On three GPT models the cap raised \HMR{} 3/3 (one significant).
-Run end to end, Opus scores lowest (our judge).
-}
-\end{block}
-
-\begin{block}{Refusing everything scores 0.974}
-{\Large Every dot is a confidence rule (Haiku, Sonnet, Opus end to end; 246 synthetic and 64
-official questions). Top left: refuse all.\par}
-\vspace{0.3cm}
-\centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff.pdf}
+\par\vspace{0.3cm}
+{\large First on \HMR, accuracy and \MNP.\par}
 \end{block}
 
 \begin{block}{Limits}
-{\Large
+{\large
 \begin{itemize}
   \item All labels LLM-generated; $n=64$
-  \item Runs chosen on the official questions
-  \item Headroom is in $\RO$, the upper tail of confidence
-  \item \textbf{Corrections} to our camera-ready: corrected version available
+  \item Our judge, held out: $\rho{=}0.60$, $n{=}5$, not significant
+  \item Model comparisons use our judge, not official scores
+  \item Our camera-ready had errors; \textbf{corrected version available}
 \end{itemize}
 }
 \end{block}
 
 \end{column}
+
+%% ============================ COLUMNS 2-3: what we found ============================
+\begin{column}{.64\paperwidth}
+\begin{block}{What we found}
+\begin{columns}[t]
+\begin{column}{.30\paperwidth}
+{\Large
+\textbf{1. $\RO$ decides \HMR.} $\RU$ is 0.96--1.00 in all our runs; $\RO$ 0.79--0.95. With three
+wrong answers, \textbf{one confident error moves $\RO$ by 0.3}.
+
+\vspace{0.6cm}
+\textbf{2. The verifier is worth a lot, on very few topics.} Same answers, official labels:
+model's own confidence \textbf{0.68}, our refusal rule \textbf{0.96}. But it acted on two topics: one
+refusal came from a \textbf{failed API call} that happened to hit our one confident error; the one
+real disagreement refused a \textbf{correct} answer.
+
+\vspace{0.6cm}
+\textbf{3. The rule carries over to GPT.} On three GPT models the cap raised \HMR{}
+\textbf{3 of 3} times (+0.16, +0.14, +0.50; one significant; GPT judge).
+\par}
+\end{column}
+\begin{column}{.30\paperwidth}
+{\Large
+\textbf{4. A bigger model is not more modest.} One model end to end, prompts written for Sonnet:
+Opus makes the most confident errors, and its own verifier agreed with 2 of its 4 official
+errors.
+
+\vspace{0.6cm}
+\textbf{5. Synthetic questions are a richer test.} 11--18 wrong answers per model, against 2--4 on
+the official set. Alone, they would have picked \textbf{the rule we submitted} (among no-threshold
+verifier rules), though not the finer thresholds.
+
+\vspace{0.6cm}
+\textbf{6. Read \HMR{} with accuracy.} Refusing everything scores 0.974, and at our accuracy a
+handful of topics decide the ranking.
+\par}
+\end{column}
 \end{columns}
+\end{block}
+\vspace{0.4cm}
+\begin{block}{Every confidence rule, three models: accuracy vs.\ \HMR}
+{\large Each dot is one rule (84 per model): 246 synthetic questions (blue), 64 official (orange).
+Ringed: the model's raw confidence. Top left: refuse everything.\par}
+\vspace{0.3cm}
+\centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff.pdf}
+\end{block}
+\end{column}
+
+\end{columns}
+\vspace{0.6cm}
+
+
+\vspace{0.6cm}
+
+
 
 \vfill
 \begin{beamercolorbox}[wd=\paperwidth,sep=28pt]{block title}
 \centering{\fontsize{44}{52}\selectfont\bfseries
-Our retrieval came last; the task let us build on others'.\\[0.3cm]
 At high accuracy, \HMR{} is decided by a handful of topics.}
 \end{beamercolorbox}
 

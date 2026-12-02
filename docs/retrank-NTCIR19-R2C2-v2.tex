@@ -1,5 +1,5 @@
 %% retrank @ NTCIR-19 R2C2 --- v2, calibration-first framing, judge-robustness foregrounded.
-%% Revised version (not the camera-ready); ACM sigconf, 12 pages incl. refs. and appendices. Requires the ACM `acmart' class.
+%% Revised version (not the camera-ready); ACM sigconf, 13 pages incl. refs. and appendices. Requires the ACM `acmart' class.
 %% NOTE: numbers marked (official) are from data/eval/official/*; (self) are self-evaluated.
 \documentclass[sigconf,nonacm]{acmart}
 
@@ -394,7 +394,9 @@ hit-u-AC-4    & under-confident & 0.016 & 0.813 & 0.99 & 0.02 \\
 \label{sec:whatdid}
 \emph{This subsection is new in the revised version.} In the main run the verifier returned
 \texttt{match\_score}$=2$ on 61 topics and $0$ on 4; the 60 cap never fired. Two of the four
-are topics with no entailed nuggets (0020, 0025; refused under every rule). The other two
+are topics with no Stage-1 answer (0020, 0025; refused under every rule): for 0025 the model
+reported that the passages had no answer, but for 0020 the Stage-1 reply could not be parsed
+after four tries and was stored as an empty answer. The other two
 are the only topics where the rule mattered:
 \begin{itemize}
   \item \textbf{0039} (``8636'' days; the correct premiere-to-premiere count is 8,605): wrong,
@@ -1103,7 +1105,8 @@ in the repository (\texttt{scripts/audit\_*.py}, \texttt{scripts/selection\_opti
   \item \textbf{Pipeline detail.} The camera-ready did not say that Stage 1.5 in the
     submitted runs is a Sonnet rating, that 85 of its 1{,}743 ratings in the main configuration
     were failed calls scored 0, or that the Stage-4 comparison calls Haiku only when a string
-    check is undecided (8 of 63 topics). Table~\ref{tab:trace} and the appendices now give each
+    check is undecided (8 of 63 topics). Topic 0020 was refused because its Stage-1 call
+    failed, not because the model found no answer. Table~\ref{tab:trace} and the appendices now give each
     stage's instruction, input and output (\S\ref{sec:method}).
   \item \textbf{Number of wrong answers.} Officially two to seven per run (AC-3: 2, AC-1/AC-2:
     3, AC-4: 7), not ``three or four''.

@@ -254,6 +254,10 @@ tr.us td:first-child::before{content:"▸ ";color:var(--rail)}
 
 em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;font-variant-numeric:tabular-nums}
 .foot{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+pre.io{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.45;background:var(--io-bg,#f4f5f7);border:1px solid var(--io-rule,#d9dce2);border-radius:6px;padding:10px 12px;margin:4px 0 12px;max-height:none}
+p.iolab{margin:10px 0 2px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) pre.io{--io-bg:#1d2129;--io-rule:#343a46}}
+:root[data-theme="dark"] pre.io{--io-bg:#1d2129;--io-rule:#343a46}
 </style>
 
 <div class="wrap">
@@ -416,6 +420,287 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 </div>
 
 <div class="depth">
+  <h3>Phase 2, stage by stage: one real question, exact inputs and outputs</h3>
+  <p>This is for you, not for the poster. Everything below is the actual text the models saw and returned for official topic <strong>0001</strong> in our main run (AC-2), copied from the saved stage files; long passages are shortened with "…". Question: <em>"What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?"</em></p>
+  <p>Common to all LLM calls: one user message, no system prompt, temperature not set (API default), one sample, the reply parsed as JSON. Sonnet 4.6 everywhere except the answer comparison (Haiku 4.5).</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 0 · Pool: gather and rank passages</h3>
+  <p><strong>Why it exists:</strong> Our own retrieval came last, and the task lets AC answer from any team's PR run. This stage builds the set of passages every later stage reads from.</p>
+  <p><strong>Model and settings:</strong> No LLM. Cross-encoder <code>ms-marco-MiniLM-L-12-v2</code> scores each (question, passage) pair.</p>
+  <p><strong>What it is told:</strong> Take BITEM-PG-1 and BITEM-PG-2 (up to 20 passages each); drop duplicates by (article id, first 64 characters); sort by cross-encoder score; keep at most 50.</p>
+  <p class="iolab">Input: lines of BITEM's run file (topic; rank; doc; passage text)</p><pre class="io">0001;1;557172;Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact w …
+0001;2;471805;The Seventh Sister used a Mind probe to torture Ezra Bridger, in order to find Ahsoka. Admiral Brom Titus tortured Rex with a Interrogation droid to surrender his rebel friends. Saw Gerr …</pre>
+  <p class="iolab">Output: the ranked pool</p><pre class="io"> 1. BITEM-PG-1 rank 2   doc 471805  CE 4.17  “The Seventh Sister used a Mind probe to torture Ezra Bridger, in order …”
+ 2. BITEM-PG-1 rank 1   doc 557172  CE 4.16  “Bor Gullet was a purple-skinned Mairan with the ability to read though …”
+ 3. BITEM-PG-1 rank 10  doc 712388  CE 3.74  “Ventilators were medical devices that enabled individuals with respira …”
+ 4. BITEM-PG-2 rank 1   doc 557172  CE 2.29  “Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue O …”
+    … 33 more (37 distinct passages in total)</pre>
+  <p><strong>What happens next:</strong> The pool goes to Stage 1 whole, and to Stage 1.5 for re-ranking. The passage key (team run, rank) is kept, because the final nuggets must cite it.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> Pools of 10–40 passages per topic (the two runs overlap), so the cap of 50 never applied. Topic 0001 had 37.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 1 · Candidate answer and self-confidence</h3>
+  <p><strong>Why it exists:</strong> Commit to one answer early, so every later stage can be <em>about</em> that answer, and get the model's own confidence as the starting point.</p>
+  <p><strong>Model and settings:</strong> Sonnet 4.6, max 400 output tokens, one call per topic.</p>
+  <p><strong>What it is told:</strong> answer only from the passages, never from its own knowledge; be concise (a count is a bare number, working goes in "reason"); if the passages don't answer it, return an empty answer with confidence 0; rate confidence 0–100 by how strongly the passages support the answer; JSON only.</p>
+  <p class="iolab">Input: the prompt as sent (first three of 37 passages shown)</p><pre class="io">You are answering a movie question using ONLY the passages provided. Do not use external knowledge to fill gaps.
+
+Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+
+Passages (numbered, with citation keys; truncated where long):
+[P1] team=BITEM rank=2 doc=471805
+The Seventh Sister used a Mind probe to torture Ezra Bridger, in order to find Ahsoka. Admiral Brom Titus tortured Rex with a Interrogation droid to surrender his rebel friends. Saw Gerrera tortured Klik-Klak with electr …
+
+[P2] team=BITEM rank=1 doc=557172
+Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook w …
+
+[P3] team=BITEM rank=10 doc=712388
+Ventilators were medical devices that enabled individuals with respiratory disabilities to breathe. The guerilla Saw Gerrera used a portable negative pressure ventilator while leading the Partisans on Jedha. The Dowutin  …
+
+[P4] … [P37]  (34 more passages, same format)
+
+Tasks:
+1. Determine the answer. Be concise — a name, phrase, sentence, or short quotation matching the granularity the question implies. For counting or arithmetic questions, output ONLY the numeric or list answer (do NOT show your arithmetic in the answer field — that goes in &quot;reason&quot;).
+2. If the passages do not contain a clear answer, output:
+   {&quot;answer&quot;: &quot;&quot;, &quot;confidence&quot;: 0, &quot;reason&quot;: &quot;passages do not support an answer&quot;}
+   (Do NOT use external knowledge to invent an answer.)
+3. Otherwise, rate your confidence 0–100 based ONLY on how strongly the passages support the answer (not your prior knowledge).
+
+CRITICAL: Reply with JSON ONLY. No prose before or after. No &quot;I need to...&quot; or &quot;Let me think...&quot;. Output the JSON object first; if you need to show reasoning, put it inside the &quot;reason&quot; field of the JSON.
+
+Reply with JSON only:
+{
+  &quot;answer&quot;: &quot;&lt;answer string or empty&gt;&quot;,
+  &quot;confidence&quot;: &lt;0-100 int&gt;,
+  &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;
+}</pre>
+  <p class="iolab">Output: the stored reply</p><pre class="io">{
+  &quot;answer&quot;: &quot;Bor Gullet (a Mairan creature)&quot;,
+  &quot;confidence&quot;: 99,
+  &quot;reason&quot;: &quot;Multiple passages (P2, P4, P14) explicitly state that Saw Gerrera used Bor Gullet, a Mairan creature, to torture Bodhi Rook in the 2016 film Rogue One: A Star Wars Story.&quot;
+}</pre>
+  <p><strong>What happens next:</strong> An empty answer ends the topic: it is submitted as "I don't know" at confidence 5. Otherwise the answer and its confidence (99 here) go forward.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 63 answered, 2 empty. <strong>0025</strong> was a real "no answer": "The passages contain no box office information for either…". <strong>0020</strong> was not: the reply could not be parsed as JSON after four tries, and the code stored that as an empty answer ("parse failed"). So 0020's refusal was a failed call, not the model's judgement.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 1.5 · Refine the pool around the candidate</h3>
+  <p><strong>Why it exists:</strong> The cross-encoder ranked passages for the <em>question</em>. Now that we have an answer, re-rank them by whether they support <em>that answer</em>, so Stage 2 sees the best evidence first.</p>
+  <p><strong>Model and settings:</strong> Sonnet 4.6, max 120 output tokens, one call per passage (up to 50 per topic). Passage cut at 1,500 characters.</p>
+  <p><strong>What it is told:</strong> rate 0–3 how strongly this one passage supports the candidate: 3 directly states it, 2 strongly implies it, 1 mentions the entity but doesn't support it, 0 unrelated or contradictory.</p>
+  <p class="iolab">Input: one of 37 calls for this topic (the Bor Gullet passage)</p><pre class="io">Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+Candidate answer: Bor Gullet (a Mairan creature)
+
+Passage: Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor refe …
+
+Rate 0–3 how strongly the passage SUPPORTS the candidate answer:
+  3 = directly states the answer
+  2 = strongly implies the answer (multiple supporting facts)
+  1 = mentions the answer entity but does not directly support it
+  0 = unrelated or contradictory
+
+Reply JSON only: {&quot;score&quot;: &lt;0|1|2|3&gt;, &quot;reason&quot;: &quot;&lt;one short phrase&gt;&quot;}</pre>
+  <p class="iolab">Output: the reply, and the re-ranked pool</p><pre class="io">{&quot;score&quot;: 3, &quot;reason&quot;: &quot;Passage directly states Saw Gerrera used Bor Gullet (a Mairan) to torture Bodhi Rook&quot;}
+
+ 1. rating 3  BITEM-PG-1 rank 1   “Bor Gullet was a purple-skinned Mairan with the ability to read though …”
+ 2. rating 3  BITEM-PG-2 rank 1   “Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue O …”
+ 3. rating 3  BITEM-PG-2 rank 13  “Having defected, Imperial pilot Bodhi Rook seeks out Saw, carrying an  …”
+ 4. rating 3  BITEM-PG-2 rank 5   “Rook was secured in a chair when Bor Gullet was set upon him. Though h …”
+ 5. rating 2  BITEM-PG-2 rank 3   “Mairan, also referred to as mind flayers, or as Bors, were a sentient  …”
+ 6. rating 1  BITEM-PG-1 rank 20  “By the time of the New Republic, some like the Centrist junior senator …”
+    … down to 30; the Seventh Sister passage (CE 1st) is now 12th: its rating call failed and scored 0</pre>
+  <p><strong>What happens next:</strong> Passages are sorted by rating (ties keep the cross-encoder order) and the top 30 go to Stage 2.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 1,743 ratings. <strong>85 failed calls (33 topics) were scored 0</strong>, which pushes a passage down; on 0001 that is what happened to the cross-encoder's top passage. We haven't measured whether it changed any answer.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 2 · Nuggets: short claims that support the answer, each with a citation</h3>
+  <p><strong>Why it exists:</strong> The task scores nuggets (nugget precision, MNP), and our verifier needs small, checkable claims rather than whole passages.</p>
+  <p><strong>Model and settings:</strong> Sonnet 4.6, max 1,500 output tokens, one call per topic. Passages cut at 1,800 characters.</p>
+  <p><strong>What it is told:</strong> extract 3–8 atomic factual claims relevant to the candidate answer, each entailed by exactly one passage, citing that passage's label; paraphrase allowed but no added facts; a claim that is mostly true with one wrong detail (year, name, number) is bogus; quality over quantity.</p>
+  <p class="iolab">Input: the prompt (first three of 30 refined passages shown)</p><pre class="io">You are extracting nuggets from passages to ground a candidate answer.
+
+Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+
+Candidate answer: Bor Gullet (a Mairan creature)
+
+Passages (numbered with citation keys; some may be irrelevant):
+[P1] team=BITEM run=BITEM-PG-1 rank=1
+Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook w …
+
+[P2] team=BITEM run=BITEM-PG-2 rank=1
+Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story. The creature was illustrated by Ivan Manzella and designed by Neal Scanlan, and it was sculpted at full size, which had never b …
+
+[P3] team=BITEM run=BITEM-PG-2 rank=13
+Having defected, Imperial pilot Bodhi Rook seeks out Saw, carrying an important message from Galen concerning the Empire&#x27;s construction of an ultimate weapon. He finds Gerrera&#x27;s hideout on Jedha but Gerrera&#x27;s Partisan so …
+
+[P4] … [P30]  (27 more passages)
+
+Definition of a nugget:
+- A SINGLE atomic factual claim
+- Directly RELEVANT to deriving the candidate answer
+- ENTAILED by exactly ONE of the passages above (do NOT use external knowledge)
+- Stated concisely (paraphrasing allowed; do not add facts beyond the passage)
+- A nugget that is mostly true but adds a wrong detail (wrong year, wrong name, wrong number) is BOGUS — do not include it
+
+Extract 3–8 nuggets that together support the candidate answer. For EACH nugget:
+- cite EXACTLY ONE passage by its label (P1, P2, …) — the one that most directly entails it
+- if multiple passages could be cited, pick the one with the most direct support
+
+Important: do NOT include a nugget if no single passage entails it. Quality over quantity.
+
+Reply with JSON only:
+{
+  &quot;nuggets&quot;: [
+    {&quot;text&quot;: &quot;&lt;concise atomic claim&gt;&quot;, &quot;cite&quot;: &quot;P&lt;N&gt;&quot;, &quot;reason&quot;: &quot;&lt;one short phrase&gt;&quot;},
+    ...
+  ]
+}</pre>
+  <p class="iolab">Output: the stored reply (P labels are resolved back to run and rank)</p><pre class="io">{
+  &quot;nuggets&quot;: [
+    {
+      &quot;text&quot;: &quot;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha&quot;,
+      &quot;cite&quot;: &quot;P1&quot;,
+      &quot;reason&quot;: &quot;directly states Saw Gerrera used Bor Gullet to torture Bodhi Rook&quot;
+    },
+    {
+      &quot;text&quot;: &quot;Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts&quot;,
+      &quot;cite&quot;: &quot;P1&quot;,
+      &quot;reason&quot;: &quot;describes Bor Gullet as a Mairan with mind-reading ability&quot;
+    },
+    {
+      &quot;text&quot;: &quot;Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story&quot;,
+      &quot;cite&quot;: &quot;P2&quot;,
+      &quot;reason&quot;: &quot;confirms the 2016 spinoff film context&quot;
+    },
+    {
+      &quot;text&quot;: &quot;Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso&quot;,
+      &quot;cite&quot;: &quot;P1&quot;,
+      &quot;reason&quot;: &quot;explains the purpose of using Bor Gullet as a torture device&quot;
+    },
+    {
+      &quot;text&quot;: &quot;Bor Gullet was used as a torturous creature by Gerrera to discover if Rook was being truthful&quot;,
+      &quot;cite&quot;: &quot;P3&quot;,
+      &quot;reason&quot;: &quot;confirms Bor Gullet&#x27;s role as a torturing device for truth-finding&quot;
+    }
+  ]
+}</pre>
+  <p><strong>What happens next:</strong> Each nugget is stored with the passage it cites (P1 → BITEM-PG-1 rank 1; P3 → BITEM-PG-2 rank 13), then checked one by one in Stage 3.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 256 nuggets for 63 topics: mostly 3–5 per topic; four topics got fewer than 3 (the model doesn't always follow the 3–8 instruction).</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 3 · Entailment filter</h3>
+  <p><strong>Why it exists:</strong> Stage 2 can over-reach. Any nugget its passage doesn't actually support would hurt nugget precision and could mislead the verifier, so each is checked on its own.</p>
+  <p><strong>Model and settings:</strong> Sonnet 4.6, max 200 output tokens, one call per nugget. Passage cut at 1,500 characters.</p>
+  <p><strong>What it is told:</strong> does this passage entail this claim? It must follow from the passage text without outside knowledge; paraphrase is fine; adding facts, contradicting, or asserting something the passage doesn't support means not entailed.</p>
+  <p class="iolab">Input: one of five calls for 0001</p><pre class="io">You are evaluating whether a passage entails a factual claim (a &quot;nugget&quot;).
+
+Passage: Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor refe …
+
+Nugget: Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
+
+Does the passage entail the nugget? An entailed nugget is a claim that follows directly from the passage text without external knowledge. Paraphrasing is allowed; adding facts not in the passage is not. If the nugget contradicts the passage or asserts something the passage does not support, it is not entailed.
+
+Reply with JSON only:
+{&quot;entailed&quot;: true|false, &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;}</pre>
+  <p class="iolab">Output: the reply</p><pre class="io">{&quot;entailed&quot;: true, &quot;reason&quot;: &quot;The passage explicitly states that Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha.&quot;}</pre>
+  <p><strong>What happens next:</strong> Kept nuggets go to the verifier and into the submitted run; dropped ones are gone. If none survive, the topic is refused.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> 232 of 256 kept (24 dropped, 9.4%). A failed call would count as "entailed" — this never happened in the main run. On <strong>0065</strong> it dropped 3 of 6, e.g. "The passage states Malbus was killed by a C-25 fragmentation grenade but does not mention it was released by a dying Imperial death trooper" — which is what later made the verifier refuse a correct answer.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 4a · Verifier: answer again from the nuggets alone</h3>
+  <p><strong>Why it exists:</strong> The core idea: if the surviving claims really support the answer, a fresh call that sees <em>only</em> those claims should reach the same answer. It never sees the passages or the Stage 1 answer.</p>
+  <p><strong>Model and settings:</strong> Sonnet 4.6, max 250 output tokens, one call per topic.</p>
+  <p><strong>What it is told:</strong> answer using only the listed nuggets, treating each as true; no outside knowledge; empty answer if they are insufficient; confidence 0–100 for how directly the nuggets imply the answer.</p>
+  <p class="iolab">Input: the prompt as sent</p><pre class="io">You are answering a movie question using ONLY the listed nuggets.
+Treat each nugget as a factually correct claim. Do NOT use external knowledge.
+
+Question: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+
+Nuggets:
+[1] Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
+[2] Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts
+[3] Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story
+[4] Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso
+[5] Bor Gullet was used as a torturous creature by Gerrera to discover if Rook was being truthful
+
+Tasks:
+1. Derive the answer using only the nuggets above. Be concise.
+2. If the nuggets are insufficient, output an empty answer.
+3. Rate confidence 0–100 based on how directly the nuggets imply the answer.
+
+Reply JSON only:
+{&quot;verifier_answer&quot;: &quot;&lt;answer string or empty&gt;&quot;, &quot;verifier_confidence&quot;: &lt;0-100 int&gt;, &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;}</pre>
+  <p class="iolab">Output: the stored reply</p><pre class="io">{
+  &quot;verifier_answer&quot;: &quot;Bor Gullet, a purple-skinned Mairan creature&quot;,
+  &quot;verifier_confidence&quot;: 99,
+  &quot;reason&quot;: &quot;Multiple nuggets directly state that Saw Gerrera used Bor Gullet as a torturing device in Rogue One (2016).&quot;
+}</pre>
+  <p><strong>What happens next:</strong> The verifier's answer is compared with the Stage 1 answer (4b). Its confidence is stored but not used by the rule.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> On 0065 it returned an empty answer (confidence 15, "The nuggets lack information about who killed Baze Malbus…"). On <strong>0039</strong> the call failed on every retry and the code stored an empty answer — that is the "API failure" refusal.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 4b · Compare the two answers</h3>
+  <p><strong>Why it exists:</strong> Turn "do these agree?" into a number the rule can use: match 0, 1 or 2.</p>
+  <p><strong>Model and settings:</strong> First a string rule, no model: lowercase and normalise both; equal, or one inside the other → 2; either empty → 0. Only if that is undecided: Haiku 4.5, max 120 output tokens.</p>
+  <p><strong>What it is told:</strong> (Haiku) are these two answers equivalent — same name, value or quotation, paraphrase or formatting differences allowed? 2 full match, 1 partial, 0 no match.</p>
+  <p class="iolab">Input: the Haiku prompt for 0001 (the strings differ, so the rule couldn't decide)</p><pre class="io">Are these two answers equivalent (same name/value/quotation,
+paraphrasing or formatting differences allowed)? Question context: What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?
+
+Answer A: Bor Gullet (a Mairan creature)
+Answer B: Bor Gullet, a purple-skinned Mairan creature
+
+Reply JSON only:
+{&quot;match_score&quot;: 0|1|2, &quot;reason&quot;: &quot;&lt;one short sentence&gt;&quot;}
+
+  2 = full match (semantic equivalence — same entity/value)
+  1 = partial match (related but not exact)
+  0 = no match (different entities/values, or one is empty)</pre>
+  <p class="iolab">Output: the reply</p><pre class="io">{&quot;match_score&quot;: 2, &quot;reason&quot;: &quot;Both answers identify the same entity (Bor Gullet) with equivalent descriptive details about its species origin, with Answer B providing additional physical description.&quot;}</pre>
+  <p><strong>What happens next:</strong> The match score goes to the confidence rule.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> The string rule decided 55 of 63 answered topics; Haiku decided 8. Final scores: match 2 on 61 topics, 0 on 4 (0020 and 0025 never reached here; 0039 failed call; 0065 empty verifier answer). Match 1 never occurred, so the 60 cap never fired.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 5 · Confidence rule (the only place calibration happens)</h3>
+  <p><strong>Why it exists:</strong> Decide the submitted confidence, or refuse.</p>
+  <p><strong>Model and settings:</strong> No model; a few lines of code.</p>
+  <p><strong>What it is told:</strong> All runs: no entailed nuggets or an empty answer → "I don't know", confidence 5. <strong>AC-2</strong>: match 0 → "I don't know", 5; otherwise keep the Stage 1 confidence. <strong>AC-1</strong>: as AC-2, then every answered topic at 100. <strong>AC-3/AC-4</strong>: match 0 → cap at 25, match 1 → cap at 60, match 2 → unchanged.</p>
+  <p class="iolab">Input: what the rule reads for 0001</p><pre class="io">candidate answer: Bor Gullet (a Mairan creature)
+self-confidence:  99
+match_score:      2
+entailed nuggets: 5</pre>
+  <p class="iolab">Output: the decision</p><pre class="io">answer: Bor Gullet (a Mairan creature)
+confidence: 99
+reason: verifier confirms candidate</pre>
+  <p><strong>What happens next:</strong> The answer, confidence and kept nuggets are written out.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> AC-2 refused 4 topics (0020, 0025, 0039, 0065) and kept the model's confidence on 61. Only 0039 and 0065 were decisions by the verifier, and 0039's came from a failed call.</p>
+</div>
+
+<div class="depth stage">
+  <h3>Stage 6 · Write the run file</h3>
+  <p><strong>Why it exists:</strong> Produce the official submission format.</p>
+  <p><strong>Model and settings:</strong> No model.</p>
+  <p><strong>What it is told:</strong> one block per topic: answer;confidence, then one line per nugget: number;PR run;rank;nugget text.</p>
+  <p class="iolab">Input: the Stage 5 record for 0001</p><pre class="io">Bor Gullet (a Mairan creature) · 99 · 5 nuggets with (run, rank)</pre>
+  <p class="iolab">Output: the submitted lines (retrank-AC-2.txt)</p><pre class="io">&lt;0001&gt;Bor Gullet (a Mairan creature);99
+1;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
+2;BITEM-PG-1;1;Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts
+3;BITEM-PG-2;1;Bor Gullet first appeared in the 2016 Star Wars Anthology film Rogue One: A Star Wars Story
+4;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso
+5;BITEM-PG-2;13;Bor Gullet was used as a torturous creature by Gerrera to discover if Rook was being truthful
+&lt;/0001&gt;</pre>
+  <p><strong>What happens next:</strong> Zipped with AC-1, AC-3 and AC-4 and emailed to the organisers on 15 May.</p>
+  <p><strong>Across the whole run (AC-2, 65 topics):</strong> Refused topics are written as "I don't know;5" with no nuggets.</p>
+</div>
+
+<div class="depth">
   <h3>The two topics where the verifier mattered</h3>
   <ul>
     <li><strong>0065, a correct answer refused.</strong> Candidate (82, correct): death troopers killed both Chirrut Îmwe (Donnie Yen) and Baze Malbus (Jiang Wen). Six nuggets; the filter dropped three, e.g. "The passage states Malbus was killed by a C-25 fragmentation grenade but does not mention it was released by a dying Imperial death trooper." From the three left, the verifier returned an <em>empty</em> answer (confidence 15): "The nuggets lack information about who killed Baze Malbus…". Empty → match 0 → AC-2 refused; AC-3 capped at 25.</li>
@@ -447,7 +732,7 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <div class="depth">
   <h3>Two topics decide it</h3>
   <ul>
-    <li><strong>0020, 0025:</strong> no entailed nuggets → refused under every rule.</li>
+    <li><strong>0020, 0025:</strong> no Stage 1 answer → refused under every rule. For 0025 the model said the passages had no box-office figures; for 0020 the Stage 1 call itself failed (its reply could not be parsed after four tries).</li>
     <li><strong>0039</strong> "8636 days" (correct: 8,605): wrong, model confidence 90. The verifier's Stage-4 call <strong>failed with an API error</strong>, recorded as match 0 → refused in AC-2.</li>
     <li><strong>0065</strong>: correct, confidence 82. A genuine verifier disagreement → refused in AC-2 (a correct answer thrown away).</li>
   </ul>
@@ -751,114 +1036,91 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 
 <h2>Both posters: Tue 8 Dec, 12:30–14:00, 3F Cafeteria</h2>
 <div class="flag careful"><b>Which poster is on the wall</b>
-  The file uploaded on 26 Nov is the old version, and the 1 Dec poster is shorter again: less text, plus the one-question example and the refusal figure. Print the newest PDF. If a visitor has read the online copy, say: "the printed one is corrected, and the corrected paper has the details."
+  The 2 Dec poster is a new layout: three headline numbers on top, "What we did" on the left, six findings and a large figure on the right. The file uploaded on 26 Nov is the old version. Print the newest PDF. If a visitor has read the online copy, say: "the printed one is corrected, and the corrected paper has the details."
 </div>
 
 <h2>How to run 90 minutes at a poster</h2>
 <ul>
-  <li><strong>Open with a question, not a monologue:</strong> "Do you work on RAG, on evaluation, or on calibration?" Then pick the route below.</li>
-  <li><strong>Stand beside column 2</strong> (the pipeline). Everything starts there, and the example under it is the easiest thing to point at.</li>
-  <li><strong>Keep the poster short and your words long.</strong> The poster now carries only the headlines; the numbers and caveats below are for you to say, not for them to read.</li>
-  <li><strong>Have on your phone:</strong> the v2 paper (Table 1 = one question through every stage; Appendix A = the prompts) and this page's Numbers tab.</li>
+  <li><strong>Open with a question:</strong> "Do you work on RAG, on evaluation, or on calibration?" Then pick a route below.</li>
+  <li><strong>Start at the three big numbers.</strong> Everyone in the room knows HMR, so skip the task. Lead with "refusing every question scores 0.974".</li>
+  <li><strong>The poster carries headlines; you carry the detail.</strong> The pipeline is four boxes on the poster. If someone wants more, walk them through topic 0001 from memory (Paper &amp; setup tab, "stage by stage") or show the v2 paper on your phone: Table 1 and Appendix A (prompts).</li>
   <li><strong>If someone from BITEM comes by:</strong> thank them first. Our main runs answer only from their passages.</li>
 </ul>
 
 <h2>Three depths</h2>
 <div class="depth"><h3>30 seconds</h3>
-<p>"Our retrieval came last, so we answered from another team's passages, with a separate verifier that can refuse. We placed first on the answering metrics, but when we audited it, the verifier had changed only two topics, and one of those changes came from a failed API call. At our accuracy, HMR is decided by a handful of topics — and refusing everything scores 0.974."</p></div>
+<p>"Refusing every question scores HMR 0.974 — as high as our best run. [point at 0.974] We placed first, and when we audited why, our verifier rule had changed just two topics, one of them because an API call failed. [point at 2 topics] And a bigger model isn't more modest: run end to end, Opus scored lowest. [point at Opus 0.78] At high accuracy, HMR is decided by a handful of topics."</p></div>
 
 <div class="depth"><h3>2 minutes</h3>
-<p>"In phase 1 we came last of 22 on retrieval. We had cut every passage to 200 characters, because we misread a preview field in the metadata as a rule; real passages average about 2,300. [point at column 1, top]</p>
-<p>The task lets you answer from any team's retrieval, so we used BITEM's passages. [move to column 2] Our pipeline is answer-first. Sonnet reads the passages and gives an answer plus its own confidence. Then it writes three to eight short claims, each citing a passage, and a filter checks each claim against its passage. A <em>separate</em> call sees only the surviving claims — no passages, no answer — and answers again. If the two answers disagree, we refuse. [point at the example] Here: 'Bor Gullet', confidence 99; five claims; the verifier, from the claims alone, also says Bor Gullet; so we keep 99.</p>
-<p>HMR [column 1, formulas] is a harmonic mean of two rewards: one minus the average confidence on wrong answers, and the average confidence on right answers. The smaller one dominates. [column 3] Our right-answer reward is 0.96 to 1; the wrong-answer reward is where everything happens. With three wrong answers, one confident mistake moves it by 0.3.</p>
-<p>And the honest part: the rule changed two topics. One was a wrong answer refused because the verifier's API call failed. The other refused a correct answer."</p></div>
+<p>"[left column] Our retrieval came last, so we answered from BITEM's passages. Sonnet answers with a confidence, writes short cited claims, a filter checks each claim, and a separate call re-answers from the surviving claims only. If the two answers disagree, we refuse.</p>
+<p>[finding 1] At our accuracy the reward on right answers is saturated, 0.96 to 1. Everything happens in the wrong-answer reward: with three wrong answers, one confident mistake moves it by 0.3.</p>
+<p>[finding 2] So the verifier is worth a lot — on the same answers, the model's own confidence scores 0.68 and our rule 0.96 — but it acted on only two topics. One refusal came from a failed API call that happened to land on our one confident error. The other refused a correct answer.</p>
+<p>[the big 0.974, then the figure] And refusing everything scores 0.974. So HMR has to be read next to accuracy."</p></div>
 
 <div class="depth"><h3>5 minutes</h3>
-<p>The 2-minute version, then add, in this order, stopping whenever they stop nodding:</p>
+<p>The 2-minute version, then add, stopping when they stop nodding:</p>
 <ol>
-  <li><strong>How we chose the runs.</strong> "We scored about 40 candidate runs with our own Claude judge on the 65 official questions — before labels existed. The camera-ready said synthetic topics; that's wrong, and the corrected paper says so. Re-selecting on half the topics and scoring the other half suggests 0.01 to 0.02 of optimism, as a lower bound."</li>
-  <li><strong>What each run is.</strong> "AC-2 is the main system: refuse on disagreement. AC-1 is the same answers at confidence 100 — it scores 0.974, as high as anything, which tells you how saturated HMR is here. AC-3 caps at 25 instead of refusing. AC-4 uses a wider pool."</li>
-  <li><strong>Can we trust our judge?</strong> "On our two main runs it's within 0.0004 of official, but that's in-sample. Held out on five other runs: rho 0.60, not significant. It orders the extremes; that's all we claim."</li>
-  <li><strong>Is it the layer or the model?</strong> "On three GPT models, adding the cap raised HMR all three times; only one is individually significant. Run end to end, Opus scored lowest of the three Claude models on the official questions by our judge — 0.78 against 0.95 and 0.96 — because its own verifier agreed with two of its four mistakes."</li>
-  <li><strong>The figure.</strong> "Each dot is a confidence rule. Top left is 'refuse everything': 0.974. So you can't read HMR without accuracy. Among the verifier rules we actually used, 246 synthetic questions alone would have picked the rule we submitted."</li>
-  <li><strong>End on the limits.</strong> "All labels are LLM-generated, n is 64, and we chose runs on the official questions. The corrected paper lists everything we got wrong in the camera-ready."</li>
+  <li><strong>Finding 3, GPT.</strong> "On three GPT models, adding the cap raised HMR all three times; one is individually significant. That's our cleanest evidence the rule helps, because the GPT models make more confident errors for it to catch."</li>
+  <li><strong>Finding 4, models.</strong> "We ran Haiku, Sonnet and Opus at every stage. Opus made the most confident errors, and its own verifier agreed with two of its four official mistakes — 0.78 by our judge, against 0.95 and 0.96. The prompts were written for Sonnet, so this is not a ranking of the models."</li>
+  <li><strong>Finding 5, synthetic questions.</strong> "246 synthetic questions with known answers give 11 to 18 wrong answers per model instead of 2 to 4. Chosen on them alone, among the verifier rules without a threshold, you'd have picked the rule we submitted — but not the finer thresholds."</li>
+  <li><strong>The figure.</strong> See the panel notes below.</li>
+  <li><strong>How we chose runs, and the limits.</strong> "With our own Claude judge on the official questions, before labels existed. Held out, the judge is only rho 0.60 on five runs, not significant. All labels are LLM-generated, n is 64, and the corrected paper lists what our camera-ready got wrong."</li>
 </ol></div>
 
 <h2>Routes by visitor</h2>
 <div class="cols">
-  <div class="col"><h4>RAG / QA builder</h4><p>Pipeline → example → "what is each model told" (below) → the two topics where the verifier mattered → "what happens when a call fails". They'll want prompts: v2 paper, Appendix A.</p></div>
-  <div class="col"><h4>Evaluation / metrics</h4><p>HMR formulas → R_U saturated, R_O decides → AC-1 at 100 scores 0.974 → refuse-all 0.974 → the figure. Ask them how they'd report HMR with accuracy.</p></div>
-  <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge check (not significant) → the corrections. Say them plainly, first, before they find them.</p></div>
+  <div class="col"><h4>RAG / QA builder</h4><p>Left column → "what is each model told" (below, and the stage-by-stage section) → finding 2 and the two topics → "what happens when a call fails".</p></div>
+  <div class="col"><h4>Evaluation / metrics</h4><p>0.974 → finding 1 (R_O decides) → finding 6 → the figure. Ask how they'd report HMR alongside accuracy.</p></div>
+  <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge not significant → the corrections. Say them first, plainly.</p></div>
 </div>
 
-<h2>Panel by panel: what to point at, what to say, what's no longer printed</h2>
+<h2>Panel by panel</h2>
 
-<div class="depth"><h3>Column 1 · Phase 1: we came last</h3>
-<p><strong>Point at:</strong> "last of 22" and "200 characters".</p>
-<p><strong>Say:</strong> "Our PR runs scored 0.09 to 0.11 nDCG@20; the top run 0.44. Partly our own doing: the corpus metadata has a 200-character preview field, and we took it as a length rule. The organisers' reference passages average about 2,300 characters, more than ten times ours."</p>
-<p><strong>Off the poster now:</strong> we rebuilt full articles from the passage metadata, cut 200-character sliding windows with a stride of about 16 words (2.5M windows from 552k articles), retrieved BM25 (BM25S) top-200 or top-500, reranked with the ms-marco-MiniLM-L-12-v2 cross-encoder, then diversity selection (Jaccard overlap or MMR, at most 3 per article) to the top 20. Dense retrieval and a LoRA-tuned bi-encoder did not help. Tuned with a Claude judge counting distinct answer facts on synthetic topics — always on our own 200-character windows, which is why tuning didn't save us.</p>
-<p><strong>If asked "so retrieval doesn't matter?":</strong> "It matters a lot — we just used someone else's. On synthetic questions, accuracy was 0.90–0.97 when the gold answer was in our pool and 0.11–0.23 when it wasn't."</p>
-</div>
-
-<div class="depth"><h3>Column 1 · How AC is scored</h3>
-<p><strong>Point at:</strong> the two reward lines, not the HMR fraction.</p>
-<p><strong>Say:</strong> "Each answer carries a confidence. R_O is one minus the average confidence on wrong answers — it punishes over-confidence. R_U is the average confidence on right answers — it punishes under-confidence. HMR is their harmonic mean, so the smaller one dominates. The organisers call this modesty."</p>
-<p><strong>Edge cases (off the poster):</strong> R_O = 1 if there are no wrong answers; R_U = 1 if there are no right ones. A refusal counts as a wrong answer at confidence 0.05. That is why refusing every question scores 0.974: R_O = 0.95 and R_U = 1.</p>
-</div>
-
-<div class="depth"><h3>Column 1 · Tuning and the four runs</h3>
-<p><strong>Point at:</strong> the table, then AC-1's 0.974.</p>
-<p><strong>Say:</strong> "We chose the runs with our own Claude judge on the 65 official questions, before labels existed — not on synthetic topics, as our camera-ready said. Re-selection on random halves suggests 0.01–0.02 of optimism, a lower bound."</p>
-<p><strong>Roles:</strong> AC-1 = AC-2's answers at confidence 100 (0.974); AC-2 = main, refuse on disagreement (0.963); AC-3 = main, cap at 25 (0.903, the highest accuracy, 0.969); AC-4 = wider multi-team pool, cap (0.868). Official, 64 topics; first on HMR, accuracy, and nugget precision (best MNP 0.840). Only MNP was tested for significance.</p>
-</div>
-
-<div class="depth"><h3>Column 2 · The pipeline (the core of the poster)</h3>
-<p><strong>Point at:</strong> the two red boxes.</p>
-<p><strong>Say:</strong> "Answer first, then verify. The key design choice is that the verifier never sees the passages or the first answer — only the claims that survived the filter. If it can't get back to the same answer from those, we don't trust the answer."</p>
-<p><strong>What each model is told</strong> (say it in one breath per stage; full table in the Paper tab, prompts in the v2 paper's Appendix A):</p>
+<div class="depth"><h3>Top row · three headline numbers</h3>
 <ul>
-  <li><strong>Stage 0, no LLM:</strong> BITEM's two runs, deduplicated, cross-encoder rerank, cap 50.</li>
-  <li><strong>Stage 1, Sonnet:</strong> "answer only from these passages; if they don't answer it, say nothing; give a confidence 0–100 for how strongly the passages support you."</li>
-  <li><strong>Stage 1.5, Sonnet, one call per passage:</strong> "rate 0–3 how strongly this passage supports the candidate"; keep the top 30.</li>
-  <li><strong>Stage 2, Sonnet:</strong> "3–8 atomic claims supporting the answer, each entailed by exactly one passage, cite it; one wrong detail makes a claim bogus".</li>
-  <li><strong>Stage 3, Sonnet, one call per claim:</strong> "does this passage entail this claim?" Drop the ones it doesn't. This is what drives nugget precision.</li>
-  <li><strong>Stage 4, Sonnet then Haiku:</strong> "answer using only these claims"; then a string check, and Haiku only if the strings don't settle it (8 of 63 topics): "are these the same answer? 2/1/0".</li>
-  <li><strong>Stage 5, no LLM:</strong> no claims or no answer → "I don't know" at 5; match 0 → refuse (AC-1/2) or cap 25 (AC-3/4); match 1 → cap 60 in AC-3/4 (never fired in the main run); match 2 → keep the model's own confidence.</li>
+  <li><strong>0.974.</strong> "A refusal counts as a wrong answer at confidence 0.05, so refusing everything gives R_O = 0.95, and R_U = 1 because there are no right answers. HMR 0.974 — the same as our AC-1."</li>
+  <li><strong>2 topics.</strong> "In our main run the verifier agreed on 61 topics. It disagreed on two that had answers: 0039, where its call failed and that was recorded as disagreement — it refused our one confident wrong answer, 8,636 days instead of 8,605 — and 0065, where it couldn't reconstruct a correct answer from the claims that survived the filter, so we refused a right answer."</li>
+  <li><strong>Opus 0.78.</strong> "Every stage Opus, Sonnet's prompts, our judge. Opus is accurate (0.94 on official topics) but when it was wrong, its own verifier agreed with it on two of four. Haiku and Sonnet flagged all theirs."</li>
 </ul>
-<p><strong>If asked "why Haiku for the comparison?":</strong> "It's a cheap equivalence check, and the string rule decides most topics anyway. We didn't test a different comparer."</p>
-<p><strong>If asked "same model family generating and verifying?":</strong> "Yes, and that's a real limit: their agreement is less independent than it looks. The GPT swap is our partial answer."</p>
 </div>
 
-<div class="depth"><h3>Column 2 · One question through the pipeline</h3>
-<p><strong>Point at:</strong> each row, top to bottom.</p>
-<p><strong>Say:</strong> "Topic 0001. The candidate is 'Bor Gullet, a Mairan creature', confidence 99. Five claims, all pass the filter — for example 'Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha', from BITEM's top passage. The verifier, from the claims alone, says 'Bor Gullet, a purple-skinned Mairan creature'. The strings differ, so Haiku decides: same answer, match 2. We submit at 99."</p>
-<p><strong>Then contrast with 0065</strong> (not printed): "Here's when it goes wrong. On 0065 the answer was right, but the filter dropped the claims about how one character died, so the verifier couldn't answer, and we refused a correct answer." And 0039: "the verifier's call failed, the code recorded that as disagreement, and it happened to refuse our one confident wrong answer."</p>
+<div class="depth"><h3>Left · What we did, our runs, limits</h3>
+<p><strong>Phase 1 (if asked):</strong> PR runs 0.09–0.11 nDCG@20, last of 22 (top 0.44). We cut passages to 200 characters because we misread a preview field as a rule; reference passages average about 2,300. Pipeline: 2.5M 200-character windows from 552k articles → BM25 top-200/500 → MiniLM cross-encoder → diversity (Jaccard or MMR, ≤3 per article) → top 20. Dense and LoRA bi-encoders did not help.</p>
+<p><strong>The four boxes, one breath each</strong> (full detail with real inputs and outputs: Paper &amp; setup tab):</p>
+<ul>
+  <li><strong>Answer:</strong> Sonnet reads up to 40 of BITEM's passages, answers only from them, and rates its confidence 0–100. (Before it, a cross-encoder ranks the pool; after it, Sonnet re-rates each passage 0–3 for support of that answer and keeps 30.)</li>
+  <li><strong>Nuggets:</strong> 3–8 short claims, each citing one passage; then a separate call per claim checks the passage really entails it. 232 of 256 survived.</li>
+  <li><strong>Verifier:</strong> a fresh call sees only the surviving claims — no passages, no first answer — and answers again. A string check compares the two; Haiku decides only when strings differ (8 of 63).</li>
+  <li><strong>Rule:</strong> disagree → refuse (AC-1/2) or cap 25 (AC-3/4); agree → keep the model's confidence. Partial match would cap at 60 in AC-3/4, but never happened.</li>
+</ul>
+<p><strong>Runs table:</strong> AC-1 is AC-2's answers at 100 (0.974); AC-2 the main system (0.963); AC-3 caps at 25 instead of refusing (0.903, best accuracy 0.969); AC-4 a wider multi-team pool (0.868). First on HMR, accuracy and nugget precision (MNP 0.840); only MNP was tested for significance.</p>
+<p><strong>How runs were chosen (say it if asked, plainly):</strong> about 40 candidates scored with our own Claude judge on the 65 official questions, before labels. Re-selection on random halves suggests 0.01–0.02 of optimism, a lower bound.</p>
 </div>
 
-<div class="depth"><h3>Column 3 · Four checks</h3>
+<div class="depth"><h3>Right · What we found (1–6)</h3>
 <ol>
-  <li><strong>HMR is driven by R_O.</strong> R_U 0.96–1.00 across our runs, R_O 0.79–0.95. With 3 wrong answers (AC-1/AC-2), one confident error moves R_O by about 0.3.</li>
-  <li><strong>What our rule did.</strong> Same answers rescored (official, 64 topics): own confidence only 0.68; cap 0.90; refuse 0.96; refuse, then 100 on the rest, 0.97. Had 0039's call succeeded and agreed, AC-2 would be about 0.79. "If it had succeeded and agreed" is an assumption: a working verifier might also have disagreed.</li>
-  <li><strong>Our judge.</strong> In-sample, 0.0004 from official on our two main runs. Held out on five other runs: ρ = 0.60, n = 5, permutation p ≈ 0.35, mean absolute error 0.12. "A diagnostic that orders the extremes." Don't name runs.</li>
-  <li><strong>Layer or model?</strong> GPT swap: cap raised HMR 3/3 (+0.16, +0.14, +0.50), only gpt-4.1-mini significant, fixed GPT-5.5 judge. Same rule, Claude: Opus at the candidate stage −0.15, mostly-Haiku −0.14, mostly through R_O. End to end: Opus 0.78 vs 0.95–0.96 (our judge). No LLM at all: confidence still ranks answers (AUC 0.80 with the interaction calibrator) but accuracy is 0.52.</li>
+  <li><strong>R_O decides.</strong> R_U 0.96–1.00, R_O 0.79–0.95 across our runs; with 3 wrong answers (AC-1/AC-2) one confident error moves R_O by about 0.3.</li>
+  <li><strong>Verifier: worth a lot, on very few topics.</strong> Same answers, official labels: own confidence 0.68; cap 0.90; refuse 0.96; refuse then 100 on the rest 0.97. Had 0039's call succeeded and agreed, AC-2 would be about 0.79 — an assumption: a working verifier might also have disagreed.</li>
+  <li><strong>GPT.</strong> +0.16, +0.14, +0.50; only gpt-4.1-mini individually significant; fixed GPT-5.5 judge; ON and OFF share answers and labels.</li>
+  <li><strong>Bigger is not more modest.</strong> Confident synthetic errors (≥0.9): Haiku 4, Sonnet 2, Opus 6. Official: Opus's verifier agreed with 2 of its 4 errors.</li>
+  <li><strong>Synthetic.</strong> 11–18 wrong answers (plus 35–54 refusals) per model vs 2–4 official. Accuracy 0.90–0.97 when the gold answer span was in our pool, 0.11–0.23 when not. Picks the submitted rule only among no-threshold verifier rules; with no accuracy loss allowed, caps transfer for Sonnet and Opus, not Haiku.</li>
+  <li><strong>Read HMR with accuracy.</strong> Refuse-all 0.974; a handful of topics decide rankings at this accuracy.</li>
 </ol>
 </div>
 
-<div class="depth"><h3>Column 3 · The figure: refusing everything scores 0.974</h3>
+<div class="depth"><h3>Right · The figure</h3>
 <p><strong>Point at:</strong> the top-left corner of each panel, then the ringed dot.</p>
-<p><strong>Say:</strong> "Each dot is one confidence rule, for Haiku, Sonnet and Opus run end to end. Blue: 246 synthetic questions. Orange: the official ones. Top left is refuse-everything: 0.974. The ringed dot is the model's raw confidence: officially 0.30 to 0.56, because one or two confident errors set R_O. So pick a rule by HMR alone and you refuse everything."</p>
-<p><strong>The synthetic result, precisely:</strong> among the no-threshold verifier rules, the synthetic questions alone pick refuse-on-disagreement for all three models — the rule we submitted. They don't reliably pick the finer thresholds or caps. The synthetic set gives 11–18 wrong answers per model versus 2–4 official, which is what makes it useful.</p>
+<p><strong>Say:</strong> "Each dot is one confidence rule — 84 per model. Accuracy across, HMR up. Blue is 246 synthetic questions, orange the 64 official ones. Top left is refuse-everything: 0.974. The ringed dot is the model's raw confidence: officially only 0.30 to 0.56, because one or two confident errors set R_O. Pick a rule by HMR alone and you end up refusing everything; that's why accuracy has to sit next to it."</p>
 </div>
 
-<div class="depth"><h3>Column 3 · Limits</h3>
-<p><strong>Printed:</strong> LLM labels, n = 64; runs chosen on the official questions; headroom in R_O; corrections.</p>
-<p><strong>Also say if there's time:</strong> R_U is near saturation, so almost all headroom is in the upper tail of confidence; a three-valued verifier is too coarse for that tail; the verifier shares the generator's model family.</p>
-<p><strong>The corrections, in one breath:</strong> "Our camera-ready misstated how runs were tuned, which rule AC-1 and AC-2 used, and what the 'all-Opus' run was; the calibration-transfer experiment is withdrawn; some ablation comparisons used the wrong baseline; and a few evaluator failures were counted as wrong answers. The corrected version lists all of it."</p>
+<div class="depth"><h3>Left · Limits</h3>
+<p><strong>Printed:</strong> LLM labels, n = 64; judge held out not significant; model comparisons use our judge; corrected version available.</p>
+<p><strong>The corrections in one breath:</strong> "Our camera-ready misstated how runs were tuned, which rule AC-1 and AC-2 used, and what the 'all-Opus' run was; the calibration-transfer experiment is withdrawn; some ablations used the wrong baseline; some evaluator failures were scored as wrong answers. The corrected version lists all of it."</p>
 </div>
 
 <h2>Quick answers people ask at posters</h2>
-<div class="qa"><h3>Can I see the prompts?</h3><p>"Yes — Appendix A of the corrected paper, verbatim. Short version: every stage is told to use only what it's given, reply in JSON, and give a reason."</p></div>
-<div class="qa"><h3>What happens when an API call fails?</h3><p>"Depends on the stage, and we only found this in the audit. A failed passage rating scores 0 — 85 of 1,743 in the main run. A failed entailment check counts as entailed — never happened. A failed verifier counts as disagreement — once, topic 0039, and it refused a wrong answer by luck."</p></div>
+<div class="qa"><h3>Can I see the prompts?</h3><p>"Yes — Appendix A of the corrected paper, verbatim, and Table 1 walks one question through every stage. Short version: every stage is told to use only what it's given, reply in JSON, and give a reason."</p></div>
+<div class="qa"><h3>What happens when an API call fails?</h3><p>"Depends on the stage, and we only found this in the audit. A failed passage rating scores 0 — 85 of 1,743 in the main run. A failed entailment check counts as entailed — never happened. A failed verifier counts as disagreement — once, topic 0039, and it refused a wrong answer by luck. And a failed first answer counts as 'no answer' — topic 0020."</p></div>
 <div class="qa"><h3>Why not just use the model's own confidence?</h3><p>"On the same answers, the model's own confidence alone scores 0.68 officially. Its confidence was high and mostly right; one confident error (0039, confidence 90) is enough to pull R_O down that far."</p></div>
 <div class="qa"><h3>Is HMR a good metric then?</h3><p>"It measures something real — modesty — but at high accuracy it's decided by a few topics, and refusing everything scores 0.974. I'd report it next to accuracy, always. What do you think?"</p></div>
 <div class="qa"><h3>How much did all this cost?</h3><p>"Between 14 and 49 model calls per answered question, about 34 on average; topic 0001 took 46. Most are the one-call-per-passage rating at Stage 1.5." (If pressed for dollars: we didn't track cost per run — say so.)</p></div>
