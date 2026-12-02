@@ -999,8 +999,9 @@ confidence = 99
 <div class="beat">
   <div class="mark">2:15<small>slide 4</small></div>
   <div>
-    <h3>Phase 2 pipeline</h3>
-    <p class="line">"Answer first, then a separate verifier re-derives the answer from the nuggets alone. If it disagrees, we refuse or cap; otherwise the model's own confidence stands."</p>
+    <h3>The key idea: can the answer be rebuilt from its own evidence?</h3>
+    <p class="line">"Here is the one idea. The model answers and gives its confidence. It then writes its evidence as short claims, each citing a passage, and we drop the ones the passage doesn't support. Then a fresh call gets only those claims — no passages, no first answer — and answers again. If the same answer comes back, we keep the model's confidence. If it doesn't, we refuse, or drop the confidence to 25. If the evidence can't give back the answer, don't be confident."</p>
+    <div class="flag careful"><b>If asked "is that independent?"</b>No: it's a self-consistency check by the same model family. It catches answers their own evidence doesn't support, not mistakes the evidence shares.</div>
   </div>
 </div>
 <div class="beat">
@@ -1114,7 +1115,7 @@ confidence = 99
   <li><strong>Open with a question:</strong> "Do you work on RAG, on evaluation, or on calibration?" Then pick a route below.</li>
   <li><strong>Skip the task.</strong> Everyone in the room knows HMR. Start from the plot, or from "R_O decides".</li>
   <li><strong>The plot is the centrepiece.</strong> Stand next to it. Most conversations should end there.</li>
-  <li><strong>The poster carries headlines; you carry the detail.</strong> The pipeline is four boxes. For more, walk through topic 0001 from memory (Paper &amp; setup tab, "stage by stage"), or show the v2 paper on your phone: Table 1, Appendix A for the prompts.</li>
+  <li><strong>The poster carries headlines; you carry the detail.</strong> The idea is four boxes on the left: answer, evidence, rebuild, same answer? For more, walk through topic 0001 from memory (Paper &amp; setup tab, "stage by stage"), or show the v2 paper on your phone: Table 1, Appendix A for the prompts.</li>
   <li><strong>If someone from BITEM comes by:</strong> thank them first. Our main runs answer only from their passages.</li>
 </ul>
 

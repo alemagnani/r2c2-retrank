@@ -53,41 +53,35 @@
 %% ============================ LEFT: what we did ============================
 \begin{column}{.315\paperwidth}
 
-\begin{block}{What we did}
-{\large
-\begin{itemize}
-  \item \textbf{Retrieval came last} (22 of 22): we cut passages to 200 characters, misreading
-        a preview field as a rule
-  \item So we \textbf{answered from BITEM's passages}, as the task allows
-\end{itemize}
-}
+\begin{block}{The idea: can the answer be rebuilt from its own evidence?}
+{\large Our retrieval came last (22 of 22), so we answered from \textbf{BITEM's passages}, as
+the task allows. Then, for every question:\par}
 \vspace{0.3cm}
 \centering
 \begin{tikzpicture}[node distance=0.45cm,
   stage/.style={draw=rule,fill=white,line width=1.5pt,rounded corners,
-                text width=0.82\columnwidth,inner sep=10pt,font=\large},
+                text width=0.84\columnwidth,inner sep=10pt,font=\large},
   key/.style={draw=accent,fill=accent!8,line width=3pt,rounded corners,
-              text width=0.82\columnwidth,inner sep=10pt,font=\large}]
-\node[stage] (s1) {\textbf{Answer} + self-confidence, from the passages only};
-\node[stage,below=of s1] (s2) {\textbf{Nuggets}: 3--8 cited claims, each entailment-checked};
-\node[key,below=of s2] (s4) {\textbf{Verifier}: re-answers from the \emph{surviving nuggets only}, no passages};
-\node[key,below=of s4] (s5) {\textbf{Rule}: disagree $\Rightarrow$ refuse (AC-1/2) or confidence capped at 25/100 (AC-3/4); agree $\Rightarrow$ keep the model's confidence};
+              text width=0.84\columnwidth,inner sep=10pt,font=\large}]
+\node[stage] (s1) {\textbf{1. Answer} with the model's own confidence, from the passages};
+\node[stage,below=of s1] (s2) {\textbf{2. Evidence}: 3--8 short claims, each citing one passage; claims the passage doesn't support are dropped};
+\node[key,below=of s2] (s4) {\textbf{3. Rebuild}: a fresh call answers from the surviving claims \emph{alone}: no passages, no first answer};
+\node[key,below=of s4] (s5) {\textbf{4. Same answer?} Yes $\Rightarrow$ keep the confidence. No $\Rightarrow$ refuse (AC-1/2) or confidence $\le$25/100 (AC-3/4)};
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s1)--(s2);
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s2)--(s4);
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s4)--(s5);
 \end{tikzpicture}
 
-\vspace{0.2cm}
-{\large Sonnet 4.6 throughout; Haiku 4.5 compares the two answers. Runs chosen with our own
-Claude judge on the official questions.\par}
+\vspace{0.3cm}
+\raggedright
+{\large A self-consistency check, not an independent judge: it catches answers their own
+evidence doesn't support, not mistakes the evidence shares. Sonnet 4.6 throughout; runs chosen
+with our own Claude judge.\par}
 \end{block}
 
 
 
-\begin{block}{Limits}
-{\large All labels LLM-generated; $n=64$. Our judge, held out: $\rho{=}0.60$ ($n{=}5$, not
-significant). Model comparisons use our judge, not official scores.\par}
-\end{block}
+
 
 \end{column}
 
@@ -106,8 +100,8 @@ AC-2 (refuse) & 0.95 & 0.976 & 0.953 & 0.963 & AC-4 (wider pool) & 0.79 & 0.962 
 \end{tabular}}
 \par\vspace{0.4cm}\raggedright
 {\Large \textbf{$\RO$ decides \HMR:} $\RU$ is 0.96--1.00, $\RO$ 0.79--0.95; with three wrong answers,
-\textbf{one confident error moves $\RO$ by 0.3}. \textbf{Our rule acted on only two topics}: it
-refused one wrong answer and one correct one. A handful of topics decide \HMR.\par}
+\textbf{one confident error moves $\RO$ by 0.3}. \textbf{The rebuild failed on only two topics}:
+we refused one wrong answer and one correct one. A handful of topics decide \HMR.\par}
 \end{block}
 
 \vspace{0.3cm}
@@ -117,7 +111,7 @@ refused one wrong answer and one correct one. A handful of topics decide \HMR.\p
 {\Large
 \textbf{Does the rule help other models?} Three \textbf{GPT models} answer instead of Claude
 (simplified pipeline). On the same answers, capping the model's own confidence at
-25/100 when our verifier disagrees (60 on partial agreement) raised \HMR{} for \textbf{all 3}: +0.16, +0.14, +0.50 (one significant; GPT-5.5
+25/100 when the rebuilt answer differs (60 on partial agreement) raised \HMR{} for \textbf{all 3}: +0.16, +0.14, +0.50 (one significant; GPT-5.5
 judge).
 \par}
 \end{column}
@@ -131,6 +125,11 @@ judge). Synthetic: 11--18 errors per model, not 2--4.
 \end{column}
 \end{columns}
 \end{block}
+\vspace{0.3cm}
+\begin{block}{Limits}
+{\Large All labels LLM-generated; $n=64$. Our judge, held out: $\rho{=}0.60$ ($n{=}5$, not
+significant). Model comparisons use our judge, not official scores.\par}
+\end{block}
 \end{column}
 
 \end{columns}
@@ -139,12 +138,11 @@ judge). Synthetic: 11--18 errors per model, not 2--4.
 %% ============================ FIGURE ============================
 \begin{columns}[t]
 \begin{column}{.96\paperwidth}
-\begin{block}{Own confidence is cheap to fix and easy to over-fix: \HMR{} rewards refusing}
-{\Large Three Claude models end to end. Each dot is one confidence rule applied to the same
-answers (84 per model: a confidence threshold, refusal when the verifier disagrees, confidence caps, in every
-combination). Official questions (orange): own confidence scores only \textbf{0.30--0.56};
-refusing on disagreement, \textbf{0.78--0.96} for 2--6 points of accuracy; refusing everything,
-\textbf{0.974}. Synthetic questions (blue) show the same trade-off.\par}
+\begin{block}{When the answer can't be rebuilt, refuse: most of the gain for a few points of accuracy}
+{\Large Three Claude models end to end. Each dot is one confidence rule on the same answers (84 per
+model: thresholds, refusal when the answers differ, confidence caps). Official questions (orange): own confidence scores only \textbf{0.30--0.56}; our rule
+(square), \textbf{0.78--0.96} for 2--6 points of accuracy. But refusing everything scores
+\textbf{0.974}: read \HMR{} next to accuracy. Synthetic (blue): our rule lands mid-curve, \textbf{0.88--0.92} for 5--8 points of accuracy.\par}
 \vspace{0.4cm}
 \centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff_poster.pdf}
 \end{block}
@@ -157,7 +155,7 @@ refusing on disagreement, \textbf{0.78--0.96} for 2--6 points of accuracy; refus
 \vfill
 \begin{beamercolorbox}[wd=\paperwidth,sep=28pt]{block title}
 \centering{\fontsize{44}{52}\selectfont\bfseries
-Read \HMR{} next to accuracy: refusing everything scores 0.974.}
+If the evidence can't rebuild the answer, don't be confident.}
 \end{beamercolorbox}
 
 \end{frame}

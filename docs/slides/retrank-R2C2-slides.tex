@@ -106,28 +106,27 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \note{1:30. R_O is one minus the average confidence on wrong answers; R_U is the average confidence on right answers. Read the two lines, not the symbols.}
 
 %% ---------------------------------------------------------------- 1:50 -- 2:45
-\begin{frame}{Phase 2 pipeline: answer first, then verify}
+\begin{frame}{The key idea: can the answer be rebuilt from its own evidence?}
 \centering\vspace{0.2em}
-\begin{tikzpicture}[font=\small,node distance=0.4cm,
+\begin{tikzpicture}[font=\small,node distance=0.35cm,
   s/.style={draw=rule,fill=white,line width=1pt,rounded corners,
-            text width=0.82\textwidth,inner sep=6pt},
+            text width=0.82\textwidth,inner sep=5pt},
   k/.style={draw=accent,fill=accent!8,line width=2pt,rounded corners,
-            text width=0.82\textwidth,inner sep=6pt}]
-\node[s] (a) {\textbf{0--1.} Pool BITEM's passages, cross-encoder rerank, cap 50 $\to$ candidate answer + self-confidence};
-\node[s,below=of a] (b) {\textbf{1.5--3.} Re-rank for the candidate (keep 30) $\to$ 3--8 cited nuggets $\to$ entailment filter (drives \MNP)};
-\node[k,below=of b] (c) {\textbf{4. Separate verifier} --- re-derives the answer from the
-  \emph{entailed nuggets only}, no passages, and compares};
-\node[k,below=of c] (d) {\textbf{5. Confidence rule} --- no support $\Rightarrow$ refuse at 5;\;
-  disagree $\Rightarrow$ refuse (AC-1/2) or cap confidence at 25/100 (AC-3/4);\; agree $\Rightarrow$ model's own confidence};
+            text width=0.82\textwidth,inner sep=5pt}]
+\node[s] (a) {\textbf{1. Answer} with the model's own confidence, from BITEM's passages};
+\node[s,below=of a] (b) {\textbf{2. Evidence}: 3--8 short claims, each citing one passage; claims the passage doesn't support are dropped};
+\node[k,below=of b] (c) {\textbf{3. Rebuild}: a fresh call answers from the surviving claims \emph{alone} --- no passages, no first answer};
+\node[k,below=of c] (d) {\textbf{4. Same answer?} Yes $\Rightarrow$ keep the confidence.\; No $\Rightarrow$ refuse (AC-1/2) or confidence $\le$25/100 (AC-3/4)};
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (a)--(b);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (b)--(c);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (c)--(d);
 \end{tikzpicture}
 
 \vspace{0.5em}
-{\large The \hl{verifier} decides when to refuse or cap; otherwise the model's confidence stands.}
+{\large If the evidence can't give back the same answer, \hl{don't be confident}.}\par
+\vspace{0.2em}{\footnotesize A self-consistency check, not an independent judge. Sonnet 4.6 throughout; Haiku 4.5 compares the two answers.\par}
 \end{frame}
-\note{2:15. Sonnet 4.6 at stages 1-4; the verifier's answer comparison is a Haiku call. Forty-five seconds.}
+\note{2:15. The heart of the talk. Answer, write the evidence as claims, rebuild the answer from the claims alone; if it does not come back, do not be confident. Forty-five seconds.}
 
 %% ---------------------------------------------------------------- 2:45 -- 3:25
 \begin{frame}{How we chose the runs, and what they scored}

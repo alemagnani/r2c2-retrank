@@ -41,21 +41,32 @@ def draw(path, figsize, fs):
         for set_ in ("synthetic", "official"):     # ring the rule that answers everything
             ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90 * k, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
         x, y = g[RAW]["acc_official"], g[RAW]["official"]
-        ax.annotate("raw self-confidence", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=fs - 2,
+        ax.annotate("own confidence\n(answer everything)", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=fs - 2,
                     color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+        for set_ in ("synthetic", "official"):     # square: the submitted rule (refuse on disagreement)
+            ax.scatter([g[OURS]["acc_" + set_]], [g[OURS][set_]], s=110 * k, marker="s", facecolor="none",
+                       edgecolor=INK, lw=1.4, zorder=4)
         x, y = g[OURS]["acc_official"], g[OURS]["official"]
-        ax.scatter([x], [y], s=110 * k, marker="s", facecolor="none", edgecolor=INK, lw=1.4, zorder=4)
-        ax.annotate("our rule\n(refuse on\ndisagreement)", (x, y), xytext=(x - 0.55, y - 0.36), fontsize=fs - 2,
-                    color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-        ax.annotate("refuse\neverything", (0, g[ALL]["official"]), xytext=(0.06, 0.62), fontsize=fs - 2,
+        xs, ys = g[OURS]["acc_synthetic"], g[OURS]["synthetic"]
+        tx, ty = min(x, xs) - 0.45, min(y, ys) - 0.15
+        for px, py in ((x, y), (xs, ys)):          # one label, a line to each square
+            ax.annotate("", (px, py), xytext=(tx + 0.12, ty + 0.005),
+                        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+        ax.text(tx, ty, "our rule\n(refuse when the\nanswers differ)", fontsize=fs - 2, color=INK, va="top")
+        ax.annotate("refuse\neverything", (0, g[ALL]["official"]), xytext=(0.04, 0.40), fontsize=fs - 2,
                     color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
         ax.set_title(NAMES[m], color=INK, fontsize=fs + 1, fontweight="bold")
         ax.set_xlabel("accuracy")
         ax.set_xlim(-0.03, 1.0)
         ax.set_ylim(0.25, 1.0)
     axes[0].set_ylabel("HMR")
-    axes[1].legend(loc="lower left", frameon=False, fontsize=fs - 1.5)
-    fig.tight_layout()
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], ls="", marker="o", color=SYN, label="synthetic (246)"),
+               Line2D([], [], ls="", marker="^", color=OFF, label="official (64)"),
+               Line2D([], [], ls="", marker="o", mfc="none", mec=INK, ms=9, label="own confidence"),
+               Line2D([], [], ls="", marker="s", mfc="none", mec=INK, ms=9, label="our rule")]
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=fs - 1)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(path)
     plt.close(fig)
     print("wrote", path)
@@ -63,4 +74,4 @@ def draw(path, figsize, fs):
 
 draw(OUT / "fig_refusal_tradeoff.pdf", (10, 3.4), 10)
 # poster: taller panels, larger type
-draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12, 4.7), 13)
+draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12, 4.05), 13)
