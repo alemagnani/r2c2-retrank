@@ -22,6 +22,7 @@ SYN, OFF, INK, MUTED = "#2a78d6", "#eb6834", "#14213D", "#6b6b6b"
 NAMES = {"haiku": "Haiku 4.5", "sonnet": "Sonnet 4.6", "opus": "Opus 4.7"}
 RAW = "tau0_refNone_cap11.0_cap01.0"
 ALL = "tau1.01_refNone_cap11.0_cap01.0"
+OURS = "tau0_ref0_cap11.0_cap01.0"  # submitted AC-2 rule: refuse when the verifier disagrees
 
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": "#c8ccd4", "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED, "font.family": "DejaVu Sans"})
@@ -38,6 +39,10 @@ for ax, (m, r) in zip(axes, A["models"].items()):
         ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
     x, y = g[RAW]["acc_official"], g[RAW]["official"]
     ax.annotate("raw self-confidence", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=8,
+                color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+    x, y = g[OURS]["acc_official"], g[OURS]["official"]
+    ax.scatter([x], [y], s=110, marker="s", facecolor="none", edgecolor=INK, lw=1.4, zorder=4)
+    ax.annotate("our rule\n(refuse on\ndisagreement)", (x, y), xytext=(x - 0.55, y - 0.36), fontsize=8,
                 color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
     ax.annotate("refuse\neverything", (0, g[ALL]["official"]), xytext=(0.06, 0.62), fontsize=8,
                 color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))

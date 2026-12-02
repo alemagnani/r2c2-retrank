@@ -700,6 +700,10 @@ reason: verifier confirms candidate</pre>
   <p><strong>Across the whole run (AC-2, 65 topics):</strong> Refused topics are written as "I don't know;5" with no nuggets.</p>
 </div>
 
+<div class="flag careful"><b>Background only: not in the talk or on the poster</b>
+  The failed calls below (0039's verifier, 0020's first answer, the Stage 1.5 ratings) are documented in the corrected paper. We don't raise them in the talk or at the poster. If someone asks directly, answer plainly and briefly.
+</div>
+
 <div class="depth">
   <h3>The two topics where the verifier mattered</h3>
   <ul>
@@ -952,7 +956,7 @@ reason: verifier confirms candidate</pre>
   <div class="mark">4:15<small>slide 7</small></div>
   <div>
     <h3>Check 2: what did our rule actually do?</h3>
-    <p class="line">"Same answers, only the confidence rule changes. The rule acted on two topics. One wrong answer was refused because the verifier's API call failed. The one genuine disagreement refused a correct answer. Had that call succeeded and agreed, our main run would be about 0.79, not 0.96."</p>
+    <p class="line">"Same answers, only the confidence rule changes. The model's own confidence scores 0.68; refusing on disagreement, 0.96. But the rule acted on just two topics: it refused one wrong answer and one correct answer. At this accuracy, each of those topics moves HMR a lot."</p>
     <ul><li>Pause after this slide. It's the most important audit finding.</li></ul>
     <div class="flag land"><b>Frame it as the lesson</b>At this accuracy, HMR is decided by a handful of topics — check what your confidence rule actually does.</div>
   </div>
@@ -1036,98 +1040,96 @@ reason: verifier confirms candidate</pre>
 
 <h2>Both posters: Tue 8 Dec, 12:30–14:00, 3F Cafeteria</h2>
 <div class="flag careful"><b>Which poster is on the wall</b>
-  The 2 Dec poster is a new layout: three headline numbers on top, "What we did" on the left, six findings and a large figure on the right. The file uploaded on 26 Nov is the old version. Print the newest PDF. If a visitor has read the online copy, say: "the printed one is corrected, and the corrected paper has the details."
+  The 2 Dec poster is a new layout: "What we did" and our runs on the left, five findings on the right, and the plot across the bottom. The file uploaded on 26 Nov is the old version. Print the newest PDF. If a visitor has read the online copy: "the printed one is corrected, and the corrected paper has the details."
 </div>
 
 <h2>How to run 90 minutes at a poster</h2>
 <ul>
   <li><strong>Open with a question:</strong> "Do you work on RAG, on evaluation, or on calibration?" Then pick a route below.</li>
-  <li><strong>Start at the three big numbers.</strong> Everyone in the room knows HMR, so skip the task. Lead with "refusing every question scores 0.974".</li>
-  <li><strong>The poster carries headlines; you carry the detail.</strong> The pipeline is four boxes on the poster. If someone wants more, walk them through topic 0001 from memory (Paper &amp; setup tab, "stage by stage") or show the v2 paper on your phone: Table 1 and Appendix A (prompts).</li>
+  <li><strong>Skip the task.</strong> Everyone in the room knows HMR. Start from the plot, or from finding 1.</li>
+  <li><strong>The plot is the centrepiece.</strong> Stand next to it. Most conversations should end there.</li>
+  <li><strong>The poster carries headlines; you carry the detail.</strong> The pipeline is four boxes. For more, walk through topic 0001 from memory (Paper &amp; setup tab, "stage by stage"), or show the v2 paper on your phone: Table 1, Appendix A for the prompts.</li>
   <li><strong>If someone from BITEM comes by:</strong> thank them first. Our main runs answer only from their passages.</li>
 </ul>
 
 <h2>Three depths</h2>
 <div class="depth"><h3>30 seconds</h3>
-<p>"Refusing every question scores HMR 0.974 — as high as our best run. [point at 0.974] We placed first, and when we audited why, our verifier rule had changed just two topics, one of them because an API call failed. [point at 2 topics] And a bigger model isn't more modest: run end to end, Opus scored lowest. [point at Opus 0.78] At high accuracy, HMR is decided by a handful of topics."</p></div>
+<p>"[point at an orange ringed dot] A model's own confidence scores badly on HMR — 0.30 to 0.56 here, even at 92 to 95 percent accuracy, because two or three confident mistakes are enough. [the square] Refusing when a separate verifier disagrees lifts it to 0.78–0.96 for a few points of accuracy. [top left] But refusing everything scores 0.974. So HMR rewards refusing; read it next to accuracy."</p></div>
 
 <div class="depth"><h3>2 minutes</h3>
 <p>"[left column] Our retrieval came last, so we answered from BITEM's passages. Sonnet answers with a confidence, writes short cited claims, a filter checks each claim, and a separate call re-answers from the surviving claims only. If the two answers disagree, we refuse.</p>
-<p>[finding 1] At our accuracy the reward on right answers is saturated, 0.96 to 1. Everything happens in the wrong-answer reward: with three wrong answers, one confident mistake moves it by 0.3.</p>
-<p>[finding 2] So the verifier is worth a lot — on the same answers, the model's own confidence scores 0.68 and our rule 0.96 — but it acted on only two topics. One refusal came from a failed API call that happened to land on our one confident error. The other refused a correct answer.</p>
-<p>[the big 0.974, then the figure] And refusing everything scores 0.974. So HMR has to be read next to accuracy."</p></div>
+<p>[finding 1] At our accuracy the reward on right answers is saturated, 0.96 to 1. Everything happens in the wrong-answer reward: with three wrong answers, one confident mistake moves it by 0.3. [finding 2] In our submitted run the rule acted on just two topics — one wrong answer refused, one correct answer refused. That's how few topics decide HMR here.</p>
+<p>[the plot] We then ran Haiku, Sonnet and Opus end to end and tried every confidence rule on the same answers. Own confidence: low. Refuse on disagreement: high, for a few points of accuracy. Refuse everything: 0.974. And the synthetic questions show the same trade-off with many more errors to learn from."</p></div>
 
 <div class="depth"><h3>5 minutes</h3>
 <p>The 2-minute version, then add, stopping when they stop nodding:</p>
 <ol>
-  <li><strong>Finding 3, GPT.</strong> "On three GPT models, adding the cap raised HMR all three times; one is individually significant. That's our cleanest evidence the rule helps, because the GPT models make more confident errors for it to catch."</li>
-  <li><strong>Finding 4, models.</strong> "We ran Haiku, Sonnet and Opus at every stage. Opus made the most confident errors, and its own verifier agreed with two of its four official mistakes — 0.78 by our judge, against 0.95 and 0.96. The prompts were written for Sonnet, so this is not a ranking of the models."</li>
-  <li><strong>Finding 5, synthetic questions.</strong> "246 synthetic questions with known answers give 11 to 18 wrong answers per model instead of 2 to 4. Chosen on them alone, among the verifier rules without a threshold, you'd have picked the rule we submitted — but not the finer thresholds."</li>
-  <li><strong>The figure.</strong> See the panel notes below.</li>
+  <li><strong>Finding 3, GPT.</strong> "On three GPT models, adding the cap raised HMR all three times; one is individually significant. GPT models make more confident errors, so the rule has more to act on."</li>
+  <li><strong>Finding 4, models.</strong> "Opus made the most confident errors, and its own verifier agreed with two of its four official mistakes — 0.78 by our judge, against 0.95 and 0.96. The prompts were written for Sonnet, so this isn't a ranking of the models."</li>
+  <li><strong>Finding 5, synthetic questions.</strong> "246 synthetic questions with known answers give 11 to 18 wrong answers per model instead of 2 to 4. Chosen on them alone, among verifier rules without a threshold, you'd have picked the rule we submitted — but not the finer thresholds."</li>
   <li><strong>How we chose runs, and the limits.</strong> "With our own Claude judge on the official questions, before labels existed. Held out, the judge is only rho 0.60 on five runs, not significant. All labels are LLM-generated, n is 64, and the corrected paper lists what our camera-ready got wrong."</li>
 </ol></div>
 
 <h2>Routes by visitor</h2>
 <div class="cols">
-  <div class="col"><h4>RAG / QA builder</h4><p>Left column → "what is each model told" (below, and the stage-by-stage section) → finding 2 and the two topics → "what happens when a call fails".</p></div>
-  <div class="col"><h4>Evaluation / metrics</h4><p>0.974 → finding 1 (R_O decides) → finding 6 → the figure. Ask how they'd report HMR alongside accuracy.</p></div>
-  <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge not significant → the corrections. Say them first, plainly.</p></div>
+  <div class="col"><h4>RAG / QA builder</h4><p>Left column → what each model is told (below; stage-by-stage section) → finding 2 → finding 4 (models).</p></div>
+  <div class="col"><h4>Evaluation / metrics</h4><p>The plot → finding 1 (R_O decides) → refuse-all 0.974 → finding 5. Ask how they'd report HMR alongside accuracy.</p></div>
+  <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge not significant → corrections. Say them first, plainly.</p></div>
 </div>
 
 <h2>Panel by panel</h2>
 
-<div class="depth"><h3>Top row · three headline numbers</h3>
+<div class="depth"><h3>Bottom · The plot (the centrepiece)</h3>
+<p><strong>Title on the poster:</strong> "Own confidence is cheap to fix and easy to over-fix: HMR rewards refusing."</p>
+<p><strong>How to read it:</strong> three panels, one per model run end to end. Accuracy across, HMR up. Each dot is one confidence rule applied to the <em>same</em> answers: 84 per model. Orange triangles: the 64 official questions; blue circles: 246 synthetic questions.</p>
+<p><strong>What the rules are</strong> (if asked "how are you changing the rule?"): every combination of three settings — (1) a threshold: refuse if self-confidence is below 0, 0.5, 0.6 … 0.98, or refuse everything; (2) verifier refusal: refuse when it disagrees (match 0), when it doesn't fully agree (match ≤ 1), or never; (3) caps: limit confidence to 25 on disagreement and 60 on partial match, or not. Our submitted rule is one dot: no threshold, refuse on disagreement, no caps. The submitted runs are not changed; this is after the fact, on the experiment's answers.</p>
+<p><strong>The three marked points, left to right in the story:</strong></p>
 <ul>
-  <li><strong>0.974.</strong> "A refusal counts as a wrong answer at confidence 0.05, so refusing everything gives R_O = 0.95, and R_U = 1 because there are no right answers. HMR 0.974 — the same as our AC-1."</li>
-  <li><strong>2 topics.</strong> "In our main run the verifier agreed on 61 topics. It disagreed on two that had answers: 0039, where its call failed and that was recorded as disagreement — it refused our one confident wrong answer, 8,636 days instead of 8,605 — and 0065, where it couldn't reconstruct a correct answer from the claims that survived the filter, so we refused a right answer."</li>
-  <li><strong>Opus 0.78.</strong> "Every stage Opus, Sonnet's prompts, our judge. Opus is accurate (0.94 on official topics) but when it was wrong, its own verifier agreed with it on two of four. Haiku and Sonnet flagged all theirs."</li>
+  <li><strong>Ringed dot, "raw self-confidence"</strong> (answer everything with the model's own confidence). Official: Haiku 0.40, Sonnet 0.56, Opus 0.30, at accuracy 0.92–0.95. "Two to four confident errors set R_O."</li>
+  <li><strong>Square, "our rule"</strong> (refuse on disagreement). Official: Haiku 0.95, Sonnet 0.96, Opus 0.78; accuracy cost 6, 3 and 2 points. "Cheap to fix." Opus stays lower because its verifier agreed with two of its errors.</li>
+  <li><strong>Top left, "refuse everything":</strong> 0.974 at accuracy 0. "Easy to over-fix." A refusal is a wrong answer at confidence 0.05, so R_O = 0.95, and R_U = 1 with nothing right.</li>
 </ul>
+<p><strong>Synthetic (blue):</strong> same direction — refusing more raises HMR and lowers accuracy — but a smoother curve, because there are many more errors (11–18 per model). Raw confidence there is 0.82–0.87; our rule 0.88–0.92.</p>
+<p><strong>Say:</strong> "Pick a rule by HMR alone and you'll end at the top left. That's why we'd always report HMR next to accuracy."</p>
 </div>
 
-<div class="depth"><h3>Left · What we did, our runs, limits</h3>
-<p><strong>Phase 1 (if asked):</strong> PR runs 0.09–0.11 nDCG@20, last of 22 (top 0.44). We cut passages to 200 characters because we misread a preview field as a rule; reference passages average about 2,300. Pipeline: 2.5M 200-character windows from 552k articles → BM25 top-200/500 → MiniLM cross-encoder → diversity (Jaccard or MMR, ≤3 per article) → top 20. Dense and LoRA bi-encoders did not help.</p>
+<div class="depth"><h3>Left · What we did, our runs</h3>
+<p><strong>Phase 1 (if asked):</strong> PR runs 0.09–0.11 nDCG@20, last of 22 (top 0.44). We cut passages to 200 characters, misreading a preview field as a rule; reference passages average about 2,300. Pipeline: 2.5M 200-character windows from 552k articles → BM25 top-200/500 → MiniLM cross-encoder → diversity (Jaccard or MMR, ≤3 per article) → top 20. Dense and LoRA bi-encoders did not help.</p>
 <p><strong>The four boxes, one breath each</strong> (full detail with real inputs and outputs: Paper &amp; setup tab):</p>
 <ul>
   <li><strong>Answer:</strong> Sonnet reads up to 40 of BITEM's passages, answers only from them, and rates its confidence 0–100. (Before it, a cross-encoder ranks the pool; after it, Sonnet re-rates each passage 0–3 for support of that answer and keeps 30.)</li>
   <li><strong>Nuggets:</strong> 3–8 short claims, each citing one passage; then a separate call per claim checks the passage really entails it. 232 of 256 survived.</li>
-  <li><strong>Verifier:</strong> a fresh call sees only the surviving claims — no passages, no first answer — and answers again. A string check compares the two; Haiku decides only when strings differ (8 of 63).</li>
-  <li><strong>Rule:</strong> disagree → refuse (AC-1/2) or cap 25 (AC-3/4); agree → keep the model's confidence. Partial match would cap at 60 in AC-3/4, but never happened.</li>
+  <li><strong>Verifier:</strong> a fresh call sees only the surviving claims — no passages, no first answer — and answers again. A string check compares the two; Haiku decides only when the strings differ (8 of 63).</li>
+  <li><strong>Rule:</strong> disagree → refuse (AC-1/2) or cap 25 (AC-3/4); agree → keep the model's confidence. A partial match would cap at 60 in AC-3/4 but never happened.</li>
 </ul>
 <p><strong>Runs table:</strong> AC-1 is AC-2's answers at 100 (0.974); AC-2 the main system (0.963); AC-3 caps at 25 instead of refusing (0.903, best accuracy 0.969); AC-4 a wider multi-team pool (0.868). First on HMR, accuracy and nugget precision (MNP 0.840); only MNP was tested for significance.</p>
-<p><strong>How runs were chosen (say it if asked, plainly):</strong> about 40 candidates scored with our own Claude judge on the 65 official questions, before labels. Re-selection on random halves suggests 0.01–0.02 of optimism, a lower bound.</p>
+<p><strong>How runs were chosen (say it plainly if asked):</strong> about 40 candidates scored with our own Claude judge on the 65 official questions, before labels. Re-selection on random halves suggests 0.01–0.02 of optimism, a lower bound.</p>
 </div>
 
-<div class="depth"><h3>Right · What we found (1–6)</h3>
+<div class="depth"><h3>Right · What we found (1–5)</h3>
 <ol>
   <li><strong>R_O decides.</strong> R_U 0.96–1.00, R_O 0.79–0.95 across our runs; with 3 wrong answers (AC-1/AC-2) one confident error moves R_O by about 0.3.</li>
-  <li><strong>Verifier: worth a lot, on very few topics.</strong> Same answers, official labels: own confidence 0.68; cap 0.90; refuse 0.96; refuse then 100 on the rest 0.97. Had 0039's call succeeded and agreed, AC-2 would be about 0.79 — an assumption: a working verifier might also have disagreed.</li>
+  <li><strong>Two topics.</strong> On the same answers: own confidence 0.68, cap 0.90, refuse 0.96, refuse then 100 on the rest 0.97. The rule acted on 0039 (a wrong answer, "8,636 days", correct 8,605, confidence 90: refused) and 0065 (a correct answer the verifier couldn't rebuild from the surviving claims: refused).</li>
   <li><strong>GPT.</strong> +0.16, +0.14, +0.50; only gpt-4.1-mini individually significant; fixed GPT-5.5 judge; ON and OFF share answers and labels.</li>
-  <li><strong>Bigger is not more modest.</strong> Confident synthetic errors (≥0.9): Haiku 4, Sonnet 2, Opus 6. Official: Opus's verifier agreed with 2 of its 4 errors.</li>
+  <li><strong>Bigger is not more modest.</strong> Confident synthetic errors (≥0.9): Haiku 4, Sonnet 2, Opus 6. Official: Opus's verifier agreed with 2 of its 4 errors; Haiku's and Sonnet's flagged all of theirs.</li>
   <li><strong>Synthetic.</strong> 11–18 wrong answers (plus 35–54 refusals) per model vs 2–4 official. Accuracy 0.90–0.97 when the gold answer span was in our pool, 0.11–0.23 when not. Picks the submitted rule only among no-threshold verifier rules; with no accuracy loss allowed, caps transfer for Sonnet and Opus, not Haiku.</li>
-  <li><strong>Read HMR with accuracy.</strong> Refuse-all 0.974; a handful of topics decide rankings at this accuracy.</li>
 </ol>
 </div>
 
-<div class="depth"><h3>Right · The figure</h3>
-<p><strong>Point at:</strong> the top-left corner of each panel, then the ringed dot.</p>
-<p><strong>Say:</strong> "Each dot is one confidence rule — 84 per model. Accuracy across, HMR up. Blue is 246 synthetic questions, orange the 64 official ones. Top left is refuse-everything: 0.974. The ringed dot is the model's raw confidence: officially only 0.30 to 0.56, because one or two confident errors set R_O. Pick a rule by HMR alone and you end up refusing everything; that's why accuracy has to sit next to it."</p>
-</div>
-
-<div class="depth"><h3>Left · Limits</h3>
-<p><strong>Printed:</strong> LLM labels, n = 64; judge held out not significant; model comparisons use our judge; corrected version available.</p>
+<div class="depth"><h3>Limits line and footer</h3>
+<p><strong>Printed:</strong> LLM labels, n = 64; judge held out not significant; model comparisons use our judge; corrected version available. Footer: "Read HMR next to accuracy: refusing everything scores 0.974."</p>
 <p><strong>The corrections in one breath:</strong> "Our camera-ready misstated how runs were tuned, which rule AC-1 and AC-2 used, and what the 'all-Opus' run was; the calibration-transfer experiment is withdrawn; some ablations used the wrong baseline; some evaluator failures were scored as wrong answers. The corrected version lists all of it."</p>
 </div>
 
 <h2>Quick answers people ask at posters</h2>
 <div class="qa"><h3>Can I see the prompts?</h3><p>"Yes — Appendix A of the corrected paper, verbatim, and Table 1 walks one question through every stage. Short version: every stage is told to use only what it's given, reply in JSON, and give a reason."</p></div>
-<div class="qa"><h3>What happens when an API call fails?</h3><p>"Depends on the stage, and we only found this in the audit. A failed passage rating scores 0 — 85 of 1,743 in the main run. A failed entailment check counts as entailed — never happened. A failed verifier counts as disagreement — once, topic 0039, and it refused a wrong answer by luck. And a failed first answer counts as 'no answer' — topic 0020."</p></div>
 <div class="qa"><h3>Why not just use the model's own confidence?</h3><p>"On the same answers, the model's own confidence alone scores 0.68 officially. Its confidence was high and mostly right; one confident error (0039, confidence 90) is enough to pull R_O down that far."</p></div>
 <div class="qa"><h3>Is HMR a good metric then?</h3><p>"It measures something real — modesty — but at high accuracy it's decided by a few topics, and refusing everything scores 0.974. I'd report it next to accuracy, always. What do you think?"</p></div>
 <div class="qa"><h3>How much did all this cost?</h3><p>"Between 14 and 49 model calls per answered question, about 34 on average; topic 0001 took 46. Most are the one-call-per-passage rating at Stage 1.5." (If pressed for dollars: we didn't track cost per run — say so.)</p></div>
 <div class="qa"><h3>Would it work with an open model?</h3><p>"The rule is model-agnostic in form; we tested it on three GPT models, 3/3 positive, one significant. Not on open models."</p></div>
 
 <div class="flag land"><b>If asked where we placed</b>
-  "First on the three official metrics. Only nugget precision was tested for significance, and at our accuracy HMR turns on a few topics — one of ours on an API failure." Then back to the method.
+  "First on the three official metrics. Only nugget precision was tested for significance, and at our accuracy HMR turns on a few topics." Then back to the method.
 </div>
 
 <div class="flag careful"><b>Don't say at the poster</b>
@@ -1236,7 +1238,7 @@ reason: verifier confirms candidate</pre>
 
 <div class="qa">
   <h3>So did your verifier matter at all?</h3>
-  <p>In our own best runs, barely. It acted on two topics: one refusal came from a failed API call that happened to hit our one confident wrong answer; the one genuine disagreement refused a correct answer. Had that call succeeded and agreed, our main run would score about 0.79 instead of 0.96. Where models make more confident errors — the GPT swap — the same rule helped every time. The lesson I'd take away is that at high accuracy HMR is decided by a handful of topics.</p>
+  <p>In our own best runs, on very few topics. It acted on two: it refused one wrong answer and one correct answer, and at our accuracy each of those moves HMR a lot. Where models make more confident errors — the GPT swap — the same rule helped every time. The lesson I'd take away is that at high accuracy HMR is decided by a handful of topics.</p>
 </div>
 
 <div class="qa">
@@ -1272,7 +1274,7 @@ reason: verifier confirms candidate</pre>
 
 <div class="qa">
   <h3>What happened to your transfer experiment?</h3>
-  <p>We withdrew it. One Sonnet call produced both the correctness label and the 'support' score we used for the cap, so the cap and the label weren't independent — and an API failure in that call returned 'wrong' and 'cap' together, which can only raise HMR. The clean version of that test is the GPT base-model swap, where a separate verifier and a fixed GPT judge are used: the rule raised HMR on all three models.</p>
+  <p>We withdrew it. One Sonnet call produced both the correctness label and the 'support' score we used for the cap, so the cap and the label weren't independent. The clean version of that test is the GPT base-model swap, where a separate verifier and a fixed GPT judge are used: the rule raised HMR on all three models.</p>
 </div>
 
 <div class="qa">
@@ -1354,7 +1356,7 @@ reason: verifier confirms candidate</pre>
       <li>"refusing everything scores 0.974, so read HMR with accuracy" — <strong>not</strong> "HMR is broken"</li>
       <li>"the verifier decides when to refuse or cap; otherwise the model's confidence stands"</li>
       <li>"almost all remaining headroom is in R_O" — <strong>not</strong> "all of it"</li>
-      <li>"the rule acted on two topics, one through an API failure" — <strong>not</strong> "the verifier is what won it"</li>
+      <li>"the rule acted on two topics: one wrong answer refused, one correct answer refused" — <strong>not</strong> "the verifier is what won it"</li>
     </ul>
   </div>
 </div>

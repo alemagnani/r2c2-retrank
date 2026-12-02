@@ -876,7 +876,8 @@ Opus 4.7   & 0.78 & 0.85 & 6 & 0.88 & 0.94 & 4 & 0.78\\
 \includegraphics[width=0.86\textwidth]{figures/fig_refusal_tradeoff.pdf}
 \caption{Each point is one of 84 confidence rules (self-confidence threshold; refusal at
 \texttt{match\_score} 0 or 0--1; optional 25/60 caps; refuse all), scored on the synthetic (circles) and official (triangles) topics.
-Ringed: raw self-confidence, keeping the pipeline's own refusals. Top left: refusing every topic,
+Ringed: raw self-confidence, keeping the pipeline's own refusals. Square: the submitted AC-2 rule
+(refuse on \texttt{match\_score} 0), official topics. Top left: refusing every topic,
 \HMR{} $0.974$. With 2--4 official-topic errors per model, the official points move in large steps.}
 \label{fig:tradeoff}
 \end{figure*}

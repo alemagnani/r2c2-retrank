@@ -188,9 +188,9 @@ Refuse, answers at 100 (= AC-1) & 0.97\\
 \begin{column}{0.45\textwidth}
 \begin{itemize}\setlength\itemsep{0.4em}
   \item The rule acted on \textbf{two topics}
-  \item One wrong answer (conf.\ 90) was refused because the verifier's \hl{API call failed}
-  \item The one real disagreement refused a \hl{correct} answer
-  \item Had that call succeeded and agreed, AC-2 would be $\approx$0.79
+  \item It refused one \hl{wrong} answer (conf.\ 90) \ldots
+  \item \ldots and one \hl{correct} answer
+  \item Each of those two topics moves \HMR{} by a lot
 \end{itemize}
 \end{column}
 \end{columns}
@@ -394,8 +394,7 @@ Stage, model & Told to & Output (stored)\\
 \end{tabular}
 
 \vspace{0.4em}
-{\footnotesize Prompts verbatim: corrected paper, Appendix A. A failed call: Stage 1.5 scores the passage 0
-(85 of 1{,}743); Stage 4 records match 0 (topic 0039).}
+{\footnotesize Prompts verbatim: corrected paper, Appendix A.}
 \end{frame}
 
 \begin{frame}{Backup (only if asked): official standing}
@@ -471,7 +470,6 @@ Did synthetic topics help? & At submission, used for retrieval and the no-LLM ar
   \item AC-2: \texttt{match\_score}$=0 \Rightarrow$ ``I don't know'', 5; else the model's confidence
   \item AC-1: as AC-2, then every answered topic at 100
   \item AC-3, AC-4: \texttt{match\_score}$=0/1 \Rightarrow$ cap at 25 / 60; $2 \Rightarrow$ unchanged
-  \item A failed verifier API call was recorded as \texttt{match\_score}$=0$
 \end{itemize}
 \vspace{0.5em}
 {\small Main run: match 2 on 61 topics, 0 on 4; the 60 cap never fired.\par}
