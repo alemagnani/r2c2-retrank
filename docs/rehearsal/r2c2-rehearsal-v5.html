@@ -1040,13 +1040,13 @@ reason: verifier confirms candidate</pre>
 
 <h2>Both posters: Tue 8 Dec, 12:30–14:00, 3F Cafeteria</h2>
 <div class="flag careful"><b>Which poster is on the wall</b>
-  The 2 Dec poster is a new layout: "What we did" and our runs on the left, five findings on the right, and the plot across the bottom. The file uploaded on 26 Nov is the old version. Print the newest PDF. If a visitor has read the online copy: "the printed one is corrected, and the corrected paper has the details."
+  The 2 Dec poster is a new layout. Left: "What we did" and limits. Right: "Our submitted runs" (table, R_O decides, two topics) and "After the evaluation: two more tests" (GPT; three Claude models on official and synthetic questions). Bottom: the plot, full width. The file uploaded on 26 Nov is the old version. Print the newest PDF. If a visitor has read the online copy: "the printed one is corrected, and the corrected paper has the details."
 </div>
 
 <h2>How to run 90 minutes at a poster</h2>
 <ul>
   <li><strong>Open with a question:</strong> "Do you work on RAG, on evaluation, or on calibration?" Then pick a route below.</li>
-  <li><strong>Skip the task.</strong> Everyone in the room knows HMR. Start from the plot, or from finding 1.</li>
+  <li><strong>Skip the task.</strong> Everyone in the room knows HMR. Start from the plot, or from "R_O decides".</li>
   <li><strong>The plot is the centrepiece.</strong> Stand next to it. Most conversations should end there.</li>
   <li><strong>The poster carries headlines; you carry the detail.</strong> The pipeline is four boxes. For more, walk through topic 0001 from memory (Paper &amp; setup tab, "stage by stage"), or show the v2 paper on your phone: Table 1, Appendix A for the prompts.</li>
   <li><strong>If someone from BITEM comes by:</strong> thank them first. Our main runs answer only from their passages.</li>
@@ -1058,22 +1058,22 @@ reason: verifier confirms candidate</pre>
 
 <div class="depth"><h3>2 minutes</h3>
 <p>"[left column] Our retrieval came last, so we answered from BITEM's passages. Sonnet answers with a confidence, writes short cited claims, a filter checks each claim, and a separate call re-answers from the surviving claims only. If the two answers disagree, we refuse.</p>
-<p>[finding 1] At our accuracy the reward on right answers is saturated, 0.96 to 1. Everything happens in the wrong-answer reward: with three wrong answers, one confident mistake moves it by 0.3. [finding 2] In our submitted run the rule acted on just two topics — one wrong answer refused, one correct answer refused. That's how few topics decide HMR here.</p>
+<p>[submitted runs box] At our accuracy the reward on right answers is saturated, 0.96 to 1. Everything happens in the wrong-answer reward: with three wrong answers, one confident mistake moves it by 0.3. In our submitted run the rule acted on just two topics — one wrong answer refused, one correct answer refused. That's how few topics decide HMR here.</p>
 <p>[the plot] We then ran Haiku, Sonnet and Opus end to end and tried every confidence rule on the same answers. Own confidence: low. Refuse on disagreement: high, for a few points of accuracy. Refuse everything: 0.974. And the synthetic questions show the same trade-off with many more errors to learn from."</p></div>
 
 <div class="depth"><h3>5 minutes</h3>
 <p>The 2-minute version, then add, stopping when they stop nodding:</p>
 <ol>
-  <li><strong>Finding 3, GPT.</strong> "On three GPT models, adding the cap raised HMR all three times; one is individually significant. GPT models make more confident errors, so the rule has more to act on."</li>
-  <li><strong>Finding 4, models.</strong> "Opus made the most confident errors, and its own verifier agreed with two of its four official mistakes — 0.78 by our judge, against 0.95 and 0.96. The prompts were written for Sonnet, so this isn't a ranking of the models."</li>
-  <li><strong>Finding 5, synthetic questions.</strong> "246 synthetic questions with known answers give 11 to 18 wrong answers per model instead of 2 to 4. Chosen on them alone, among verifier rules without a threshold, you'd have picked the rule we submitted — but not the finer thresholds."</li>
+  <li><strong>Two more tests, GPT.</strong> "On three GPT models, adding the cap raised HMR all three times; one is individually significant. GPT models make more confident errors, so the rule has more to act on."</li>
+  <li><strong>Two more tests, three Claude models.</strong> "Opus made the most confident errors, and its own verifier agreed with two of its four official mistakes — 0.78 by our judge, against 0.95 and 0.96. The prompts were written for Sonnet, so this isn't a ranking of the models."</li>
+  <li><strong>Synthetic questions.</strong> "246 synthetic questions with known answers give 11 to 18 wrong answers per model instead of 2 to 4. Chosen on them alone, among verifier rules without a threshold, you'd have picked the rule we submitted — but not the finer thresholds."</li>
   <li><strong>How we chose runs, and the limits.</strong> "With our own Claude judge on the official questions, before labels existed. Held out, the judge is only rho 0.60 on five runs, not significant. All labels are LLM-generated, n is 64, and the corrected paper lists what our camera-ready got wrong."</li>
 </ol></div>
 
 <h2>Routes by visitor</h2>
 <div class="cols">
-  <div class="col"><h4>RAG / QA builder</h4><p>Left column → what each model is told (below; stage-by-stage section) → finding 2 → finding 4 (models).</p></div>
-  <div class="col"><h4>Evaluation / metrics</h4><p>The plot → finding 1 (R_O decides) → refuse-all 0.974 → finding 5. Ask how they'd report HMR alongside accuracy.</p></div>
+  <div class="col"><h4>RAG / QA builder</h4><p>Left column → what each model is told (below; stage-by-stage section) → "two topics" → three Claude models.</p></div>
+  <div class="col"><h4>Evaluation / metrics</h4><p>The plot → "R_O decides" → refuse-all 0.974 → synthetic questions. Ask how they'd report HMR alongside accuracy.</p></div>
   <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge not significant → corrections. Say them first, plainly.</p></div>
 </div>
 
@@ -1106,22 +1106,24 @@ reason: verifier confirms candidate</pre>
 <p><strong>How runs were chosen (say it plainly if asked):</strong> about 40 candidates scored with our own Claude judge on the 65 official questions, before labels. Re-selection on random halves suggests 0.01–0.02 of optimism, a lower bound.</p>
 </div>
 
-<div class="depth"><h3>Right · What we found (1–5)</h3>
+<div class="depth"><h3>Right · Submitted runs, and two more tests</h3>
 <ol>
   <li><strong>R_O decides.</strong> R_U 0.96–1.00, R_O 0.79–0.95 across our runs; with 3 wrong answers (AC-1/AC-2) one confident error moves R_O by about 0.3.</li>
   <li><strong>Two topics.</strong> On the same answers: own confidence 0.68, cap 0.90, refuse 0.96, refuse then 100 on the rest 0.97. The rule acted on 0039 (a wrong answer, "8,636 days", correct 8,605, confidence 90: refused) and 0065 (a correct answer the verifier couldn't rebuild from the surviving claims: refused).</li>
-  <li><strong>GPT.</strong> +0.16, +0.14, +0.50; only gpt-4.1-mini individually significant; fixed GPT-5.5 judge; ON and OFF share answers and labels.</li>
+  <li><strong>GPT (what it is):</strong> a simplified version of our pipeline (candidate → nuggets → verifier → rule; no re-rank, no entailment filter) with three GPT models doing the answering and verifying, on the 65 topics and BITEM pool. "OFF" submits each model's own confidence; "ON" applies our 25/60 verifier cap to the <em>same</em> answers. HMR, ON minus OFF: +0.16, +0.14, +0.50; only gpt-4.1-mini individually significant; fixed GPT-5.5 judge; ON and OFF share answers and labels.</li>
   <li><strong>Bigger is not more modest.</strong> Confident synthetic errors (≥0.9): Haiku 4, Sonnet 2, Opus 6. Official: Opus's verifier agreed with 2 of its 4 errors; Haiku's and Sonnet's flagged all of theirs.</li>
-  <li><strong>Synthetic.</strong> 11–18 wrong answers (plus 35–54 refusals) per model vs 2–4 official. Accuracy 0.90–0.97 when the gold answer span was in our pool, 0.11–0.23 when not. Picks the submitted rule only among no-threshold verifier rules; with no accuracy loss allowed, caps transfer for Sonnet and Opus, not Haiku.</li>
+  <li><strong>Synthetic (what it is):</strong> 246 questions Sonnet wrote from corpus articles about films <em>other</em> than the 65 official topics, each with a known answer (our val250 set, originally built to tune phase-1 retrieval). Passages come from our own index. 11–18 wrong answers (plus 35–54 refusals) per model vs 2–4 official. Accuracy 0.90–0.97 when the gold answer span was in our pool, 0.11–0.23 when not. Picks the submitted rule only among no-threshold verifier rules; with no accuracy loss allowed, caps transfer for Sonnet and Opus, not Haiku.</li>
 </ol>
 </div>
 
-<div class="depth"><h3>Limits line and footer</h3>
+<div class="depth"><h3>Left · Limits, and the footer</h3>
 <p><strong>Printed:</strong> LLM labels, n = 64; judge held out not significant; model comparisons use our judge; corrected version available. Footer: "Read HMR next to accuracy: refusing everything scores 0.974."</p>
 <p><strong>The corrections in one breath:</strong> "Our camera-ready misstated how runs were tuned, which rule AC-1 and AC-2 used, and what the 'all-Opus' run was; the calibration-transfer experiment is withdrawn; some ablations used the wrong baseline; some evaluator failures were scored as wrong answers. The corrected version lists all of it."</p>
 </div>
 
 <h2>Quick answers people ask at posters</h2>
+<div class="qa"><h3>How do you decide which nuggets to submit?</h3><p>"Sonnet writes 3 to 8 claims that support its answer, each citing one passage. A separate call checks each claim against the passage it cites and drops it if the passage doesn't entail it. Everything that survives is submitted, in the order it was written — no ranking, no cap. In the main run 232 of 256 survived, 1 to 6 per question. A refused question gets no nuggets."</p></div>
+<div class="qa"><h3>Is the confidence per passage or per question?</h3><p>"Per question: one number for the answer. Stage 1 gives it after reading all the passages for that question. The 0–3 per-passage rating at Stage 1.5 is only for re-ordering passages; it is never submitted. The rule then keeps that one confidence, refuses, or caps it."</p></div>
 <div class="qa"><h3>Can I see the prompts?</h3><p>"Yes — Appendix A of the corrected paper, verbatim, and Table 1 walks one question through every stage. Short version: every stage is told to use only what it's given, reply in JSON, and give a reason."</p></div>
 <div class="qa"><h3>Why not just use the model's own confidence?</h3><p>"On the same answers, the model's own confidence alone scores 0.68 officially. Its confidence was high and mostly right; one confident error (0039, confidence 90) is enough to pull R_O down that far."</p></div>
 <div class="qa"><h3>Is HMR a good metric then?</h3><p>"It measures something real — modesty — but at high accuracy it's decided by a few topics, and refusing everything scores 0.974. I'd report it next to accuracy, always. What do you think?"</p></div>

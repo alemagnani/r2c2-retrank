@@ -9,6 +9,7 @@
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -45,7 +46,7 @@
 {\fontsize{46}{54}\selectfont retrank at the NTCIR-19 R2C2 Task}\\[0.8cm]
 {\fontsize{36}{42}\selectfont Alessandro Magnani \quad\textbar\quad Independent Researcher \quad\textbar\quad Team \textbf{retrank} \quad\textbar\quad Subtasks: PR, AC}
 \end{beamercolorbox}
-\vspace{1.0cm}
+\vspace{0.6cm}
 
 \begin{columns}[t]
 
@@ -81,52 +82,51 @@
 Claude judge on the official questions.\par}
 \end{block}
 
-\begin{block}{Our four runs (official, 64 topics)}
-\centering\normalsize
-\begin{tabular}{llcccc}
-\toprule
-Run & rule & $\RO$ & $\RU$ & Acc & \HMR\\
-\midrule
-AC-1 & AC-2 at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
-AC-2 & refuse & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & cap 25 & 0.85 & 0.964 & 0.969 & 0.903\\
-AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
-\bottomrule
-\end{tabular}
-\par\vspace{0.2cm}
-{\large First on \HMR, accuracy and \MNP.\par}
+
+
+\begin{block}{Limits}
+{\large All labels LLM-generated; $n=64$. Our judge, held out: $\rho{=}0.60$ ($n{=}5$, not
+significant). Our camera-ready had errors: \textbf{a corrected version is available}.\par}
 \end{block}
 
 \end{column}
 
 %% ============================ RIGHT: what we found ============================
 \begin{column}{.64\paperwidth}
-\begin{block}{What we found}
+\begin{block}{Our submitted runs: first on \HMR, accuracy and \MNP{} (official, 64 topics)}
+\centering\large
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc@{\hspace{1.5cm}}lcccc}
+\toprule
+Run (rule) & $\RO$ & $\RU$ & Acc & \HMR & Run (rule) & $\RO$ & $\RU$ & Acc & \HMR\\
+\midrule
+AC-1 (AC-2 at 100) & 0.95 & 1.00 & 0.953 & 0.974 & AC-3 (cap 25) & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-2 (refuse) & 0.95 & 0.976 & 0.953 & 0.963 & AC-4 (wider pool) & 0.79 & 0.962 & 0.891 & 0.868\\
+\bottomrule
+\end{tabular}}
+\par\vspace{0.4cm}\raggedright
+{\Large \textbf{$\RO$ decides \HMR:} $\RU$ is 0.96--1.00, $\RO$ 0.79--0.95; with three wrong answers,
+\textbf{one confident error moves $\RO$ by 0.3}. \textbf{Our rule acted on only two topics}: it
+refused one wrong answer and one correct one. A handful of topics decide \HMR.\par}
+\end{block}
+
+\vspace{0.3cm}
+\begin{block}{After the evaluation: two more tests}
 \begin{columns}[t]
 \begin{column}{.30\paperwidth}
 {\Large
-\textbf{1. $\RO$ decides \HMR.} $\RU$ is 0.96--1.00 in all our runs; $\RO$ 0.79--0.95. With three
-wrong answers, \textbf{one confident error moves $\RO$ by 0.3}.
-
-\vspace{0.5cm}
-\textbf{2. Our rule acted on only two topics.} It refused one wrong answer and one correct
-one. At this accuracy, \textbf{a handful of topics decide \HMR}.
-
-\vspace{0.5cm}
-\textbf{3. The rule carries over to GPT.} On three GPT models the cap raised \HMR{}
-\textbf{3 of 3} times (+0.16, +0.14, +0.50; one significant; GPT judge).
+\textbf{Does the rule help other models?} Three \textbf{GPT models} answer instead of Claude
+(simplified pipeline). On the same answers, adding our verifier cap to the model's own
+confidence raised \HMR{} for \textbf{all 3}: +0.16, +0.14, +0.50 (one significant; GPT-5.5
+judge).
 \par}
 \end{column}
 \begin{column}{.30\paperwidth}
 {\Large
-\textbf{4. A bigger model is not more modest.} One model end to end (Sonnet's prompts, our
-judge): \textbf{Opus 0.78}, Haiku 0.95, Sonnet 0.96. Opus's own verifier agreed with 2 of its 4
-errors.
-
-\vspace{0.5cm}
-\textbf{5. Synthetic questions are a richer test.} 11--18 wrong answers per model, against 2--4
-on the official set. Alone, they would have picked \textbf{the rule we submitted} (among verifier rules without a
-threshold), though not the finer thresholds.
+\textbf{Which Claude model, end to end?} Haiku, Sonnet or Opus at \emph{every} stage, on the 64
+official questions and \textbf{246 synthetic ones} (written by Sonnet from corpus articles on
+other films, answers known). Opus was the \textbf{least modest}: 0.78 vs 0.95--0.96 (our
+judge). Synthetic: 11--18 errors per model, not 2--4.
 \par}
 \end{column}
 \end{columns}
@@ -140,25 +140,19 @@ threshold), though not the finer thresholds.
 \begin{columns}[t]
 \begin{column}{.96\paperwidth}
 \begin{block}{Own confidence is cheap to fix and easy to over-fix: \HMR{} rewards refusing}
-{\Large Each dot is one confidence rule applied to the same answers (84 per model): a confidence
-threshold, refusal when the verifier disagrees, and caps, in every combination. Official questions
-(orange): the model's own confidence scores only \textbf{0.30--0.56}; refusing on disagreement
-lifts it to \textbf{0.78--0.96} for 2--6 points of accuracy; refusing everything scores
+{\Large Three Claude models end to end. Each dot is one confidence rule applied to the same
+answers (84 per model: a confidence threshold, refusal when the verifier disagrees, caps, in every
+combination). Official questions (orange): own confidence scores only \textbf{0.30--0.56};
+refusing on disagreement, \textbf{0.78--0.96} for 2--6 points of accuracy; refusing everything,
 \textbf{0.974}. Synthetic questions (blue) show the same trade-off.\par}
 \vspace{0.4cm}
-\centering\includegraphics[width=0.92\columnwidth]{../figures/fig_refusal_tradeoff.pdf}
+\centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff_poster.pdf}
 \end{block}
 \end{column}
 \end{columns}
 \vspace{0.5cm}
 
-\begin{columns}[t]
-\begin{column}{.96\paperwidth}
-{\large\centering \textbf{Limits:} all labels LLM-generated; $n=64$; our judge, held out, $\rho{=}0.60$
-($n{=}5$, not significant); model comparisons use our judge. Our camera-ready had errors:
-\textbf{a corrected version is available}.\par}
-\end{column}
-\end{columns}
+
 
 \vfill
 \begin{beamercolorbox}[wd=\paperwidth,sep=28pt]{block title}

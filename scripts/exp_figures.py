@@ -24,34 +24,43 @@ RAW = "tau0_refNone_cap11.0_cap01.0"
 ALL = "tau1.01_refNone_cap11.0_cap01.0"
 OURS = "tau0_ref0_cap11.0_cap01.0"  # submitted AC-2 rule: refuse when the verifier disagrees
 
-plt.rcParams.update({"font.size": 10, "axes.edgecolor": "#c8ccd4", "axes.labelcolor": INK,
-                     "xtick.color": MUTED, "ytick.color": MUTED, "font.family": "DejaVu Sans"})
-fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharex=True, sharey=True)
-for ax, (m, r) in zip(axes, A["models"].items()):
-    g = r["grid"]
-    ax.grid(color="#eceef1", lw=0.6)
-    ax.set_axisbelow(True)
-    ax.scatter([v["acc_synthetic"] for v in g.values()], [v["synthetic"] for v in g.values()],
-               s=26, marker="o", color=SYN, edgecolor="white", lw=0.8, label="synthetic (246)", zorder=3)
-    ax.scatter([v["acc_official"] for v in g.values()], [v["official"] for v in g.values()],
-               s=34, marker="^", color=OFF, edgecolor="white", lw=0.8, label="official (64)", zorder=3)
-    for set_ in ("synthetic", "official"):     # ring the rule that answers everything
-        ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
-    x, y = g[RAW]["acc_official"], g[RAW]["official"]
-    ax.annotate("raw self-confidence", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=8,
-                color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-    x, y = g[OURS]["acc_official"], g[OURS]["official"]
-    ax.scatter([x], [y], s=110, marker="s", facecolor="none", edgecolor=INK, lw=1.4, zorder=4)
-    ax.annotate("our rule\n(refuse on\ndisagreement)", (x, y), xytext=(x - 0.55, y - 0.36), fontsize=8,
-                color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-    ax.annotate("refuse\neverything", (0, g[ALL]["official"]), xytext=(0.06, 0.62), fontsize=8,
-                color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-    ax.set_title(NAMES[m], color=INK, fontsize=11, fontweight="bold")
-    ax.set_xlabel("accuracy")
-    ax.set_xlim(-0.03, 1.0)
-    ax.set_ylim(0.25, 1.0)
-axes[0].set_ylabel("HMR")
-axes[1].legend(loc="lower left", frameon=False, fontsize=8.5)
-fig.tight_layout()
-fig.savefig(OUT / "fig_refusal_tradeoff.pdf")
-print("wrote", OUT / "fig_refusal_tradeoff.pdf")
+
+def draw(path, figsize, fs):
+    k = (fs / 10) ** 2  # marker area scales with type size
+    plt.rcParams.update({"font.size": fs, "axes.edgecolor": "#c8ccd4", "axes.labelcolor": INK,
+                         "xtick.color": MUTED, "ytick.color": MUTED, "font.family": "DejaVu Sans"})
+    fig, axes = plt.subplots(1, 3, figsize=figsize, sharex=True, sharey=True)
+    for ax, (m, r) in zip(axes, A["models"].items()):
+        g = r["grid"]
+        ax.grid(color="#eceef1", lw=0.6)
+        ax.set_axisbelow(True)
+        ax.scatter([v["acc_synthetic"] for v in g.values()], [v["synthetic"] for v in g.values()],
+                   s=26 * k, marker="o", color=SYN, edgecolor="white", lw=0.8, label="synthetic (246)", zorder=3)
+        ax.scatter([v["acc_official"] for v in g.values()], [v["official"] for v in g.values()],
+                   s=34 * k, marker="^", color=OFF, edgecolor="white", lw=0.8, label="official (64)", zorder=3)
+        for set_ in ("synthetic", "official"):     # ring the rule that answers everything
+            ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90 * k, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
+        x, y = g[RAW]["acc_official"], g[RAW]["official"]
+        ax.annotate("raw self-confidence", (x, y), xytext=(x - 0.45, y - 0.06), fontsize=fs - 2,
+                    color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+        x, y = g[OURS]["acc_official"], g[OURS]["official"]
+        ax.scatter([x], [y], s=110 * k, marker="s", facecolor="none", edgecolor=INK, lw=1.4, zorder=4)
+        ax.annotate("our rule\n(refuse on\ndisagreement)", (x, y), xytext=(x - 0.55, y - 0.36), fontsize=fs - 2,
+                    color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+        ax.annotate("refuse\neverything", (0, g[ALL]["official"]), xytext=(0.06, 0.62), fontsize=fs - 2,
+                    color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+        ax.set_title(NAMES[m], color=INK, fontsize=fs + 1, fontweight="bold")
+        ax.set_xlabel("accuracy")
+        ax.set_xlim(-0.03, 1.0)
+        ax.set_ylim(0.25, 1.0)
+    axes[0].set_ylabel("HMR")
+    axes[1].legend(loc="lower left", frameon=False, fontsize=fs - 1.5)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    print("wrote", path)
+
+
+draw(OUT / "fig_refusal_tradeoff.pdf", (10, 3.4), 10)
+# poster: taller panels, larger type
+draw(OUT / "fig_refusal_tradeoff_poster.pdf", (12, 4.7), 13)
