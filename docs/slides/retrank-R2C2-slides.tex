@@ -118,7 +118,7 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \node[k,below=of b] (c) {\textbf{4. Separate verifier} --- re-derives the answer from the
   \emph{entailed nuggets only}, no passages, and compares};
 \node[k,below=of c] (d) {\textbf{5. Confidence rule} --- no support $\Rightarrow$ refuse at 5;\;
-  disagree $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4);\; agree $\Rightarrow$ model's own confidence};
+  disagree $\Rightarrow$ refuse (AC-1/2) or cap confidence at 25/100 (AC-3/4);\; agree $\Rightarrow$ model's own confidence};
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (a)--(b);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (b)--(c);
 \draw[-{Latex[length=3mm]},line width=1.2pt,color=ink] (c)--(d);
@@ -144,7 +144,7 @@ Run & role & $\RO$ & $\RU$ & Acc & \HMR\\
 \midrule
 AC-1 & AC-2 answers at conf.\ 100 & 0.95 & 1.00 & 0.953 & 0.974\\
 AC-2 & main, refuse on disagree & 0.95 & 0.976 & 0.953 & 0.963\\
-AC-3 & main, cap 25 on disagree & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-3 & main, confidence $\le$25 on disagree & 0.85 & 0.964 & 0.969 & 0.903\\
 AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \bottomrule
 \end{tabular}
@@ -179,7 +179,7 @@ Lesson: suppress confident errors; don't make correct answers more confident.
 Rule & \HMR\\
 \midrule
 Model's own confidence only & 0.68\\
-Cap 25 on disagree (= AC-3) & 0.90\\
+Confidence $\le$25 on disagree (= AC-3) & 0.90\\
 Refuse on disagree (= AC-2) & 0.96\\
 Refuse, answers at 100 (= AC-1) & 0.97\\
 \bottomrule
@@ -469,7 +469,7 @@ Did synthetic topics help? & At submission, used for retrieval and the no-LLM ar
   \item All runs: no entailed nuggets or empty answer $\Rightarrow$ ``I don't know'', \texttt{conf}$=5$
   \item AC-2: \texttt{match\_score}$=0 \Rightarrow$ ``I don't know'', 5; else the model's confidence
   \item AC-1: as AC-2, then every answered topic at 100
-  \item AC-3, AC-4: \texttt{match\_score}$=0/1 \Rightarrow$ cap at 25 / 60; $2 \Rightarrow$ unchanged
+  \item AC-3, AC-4: \texttt{match\_score}$=0/1 \Rightarrow$ cap confidence at 25 / 60 (of 100); $2 \Rightarrow$ unchanged
 \end{itemize}
 \vspace{0.5em}
 {\small Main run: match 2 on 61 topics, 0 on 4; the 60 cap never fired.\par}

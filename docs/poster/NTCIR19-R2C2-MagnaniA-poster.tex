@@ -71,7 +71,7 @@
 \node[stage] (s1) {\textbf{Answer} + self-confidence, from the passages only};
 \node[stage,below=of s1] (s2) {\textbf{Nuggets}: 3--8 cited claims, each entailment-checked};
 \node[key,below=of s2] (s4) {\textbf{Verifier}: re-answers from the \emph{surviving nuggets only}, no passages};
-\node[key,below=of s4] (s5) {\textbf{Rule}: disagree $\Rightarrow$ refuse (AC-1/2) or cap 25 (AC-3/4); agree $\Rightarrow$ keep confidence};
+\node[key,below=of s4] (s5) {\textbf{Rule}: disagree $\Rightarrow$ refuse (AC-1/2) or confidence capped at 25/100 (AC-3/4); agree $\Rightarrow$ keep the model's confidence};
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s1)--(s2);
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s2)--(s4);
 \draw[-{Latex[length=7mm]},line width=2.5pt,color=ink] (s4)--(s5);
@@ -100,7 +100,7 @@ significant). Our camera-ready had errors: \textbf{a corrected version is availa
 \toprule
 Run (rule) & $\RO$ & $\RU$ & Acc & \HMR & Run (rule) & $\RO$ & $\RU$ & Acc & \HMR\\
 \midrule
-AC-1 (AC-2 at 100) & 0.95 & 1.00 & 0.953 & 0.974 & AC-3 (cap 25) & 0.85 & 0.964 & 0.969 & 0.903\\
+AC-1 (AC-2, conf.\ 100) & 0.95 & 1.00 & 0.953 & 0.974 & AC-3 (conf.\ $\le$25) & 0.85 & 0.964 & 0.969 & 0.903\\
 AC-2 (refuse) & 0.95 & 0.976 & 0.953 & 0.963 & AC-4 (wider pool) & 0.79 & 0.962 & 0.891 & 0.868\\
 \bottomrule
 \end{tabular}}
@@ -116,8 +116,8 @@ refused one wrong answer and one correct one. A handful of topics decide \HMR.\p
 \begin{column}{.30\paperwidth}
 {\Large
 \textbf{Does the rule help other models?} Three \textbf{GPT models} answer instead of Claude
-(simplified pipeline). On the same answers, adding our verifier cap to the model's own
-confidence raised \HMR{} for \textbf{all 3}: +0.16, +0.14, +0.50 (one significant; GPT-5.5
+(simplified pipeline). On the same answers, capping the model's own confidence at
+25/100 when our verifier disagrees (60 on partial agreement) raised \HMR{} for \textbf{all 3}: +0.16, +0.14, +0.50 (one significant; GPT-5.5
 judge).
 \par}
 \end{column}
@@ -141,7 +141,7 @@ judge). Synthetic: 11--18 errors per model, not 2--4.
 \begin{column}{.96\paperwidth}
 \begin{block}{Own confidence is cheap to fix and easy to over-fix: \HMR{} rewards refusing}
 {\Large Three Claude models end to end. Each dot is one confidence rule applied to the same
-answers (84 per model: a confidence threshold, refusal when the verifier disagrees, caps, in every
+answers (84 per model: a confidence threshold, refusal when the verifier disagrees, confidence caps, in every
 combination). Official questions (orange): own confidence scores only \textbf{0.30--0.56};
 refusing on disagreement, \textbf{0.78--0.96} for 2--6 points of accuracy; refusing everything,
 \textbf{0.974}. Synthetic questions (blue) show the same trade-off.\par}
