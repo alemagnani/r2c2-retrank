@@ -403,6 +403,20 @@ p.iolab{margin:10px 0 2px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;
 
 
 <div class="depth">
+  <h3>The chain in plain words</h3>
+  <ol>
+    <li><strong>Answer from the passages.</strong> Sonnet reads all of BITEM's passages for the question (10–40) and gives one answer plus its own confidence, 0–100.</li>
+    <li><strong>Cut the passages.</strong> Sonnet scores each passage 0–3 for how well it supports <em>that</em> answer; we keep the best 30. (This score only orders passages; it is never submitted.)</li>
+    <li><strong>Extract nuggets.</strong> From those 30 passages, Sonnet writes 3–8 short claims that support the answer, each citing one passage.</li>
+    <li><strong>Check each nugget.</strong> A separate call per nugget asks "does this passage really say this?"; nuggets that fail are dropped.</li>
+    <li><strong>Answer again from the nuggets only.</strong> A fresh call sees just the question and the surviving nuggets — no passages, no first answer — and answers.</li>
+    <li><strong>Are the two answers the same?</strong> Code compares them (Haiku only when the strings don't settle it): same / partly / different.</li>
+    <li><strong>Set the confidence.</strong> Same → submit with the model's own confidence. Different → refuse ("I don't know", 5) in AC-1/AC-2, or submit with confidence at most 25 in AC-3/AC-4.</li>
+  </ol>
+  <p>The whole point is steps 5–6: <strong>if the evidence alone can't give back the answer, don't be confident.</strong> Steps 2–4 prepare that evidence.</p>
+</div>
+
+<div class="depth">
   <h3>Passage vs nugget: the two units, with one example</h3>
   <ul>
     <li><strong>Passage</strong> = a chunk of a Wikipedia or Wookieepedia article, retrieved by a team's <em>PR run</em>. Each PR run lists up to 20 passages per question, identified by (run name, rank). Typically a paragraph, a few hundred to a few thousand characters. We don't write passages; we only choose which ones to read.</li>
@@ -764,6 +778,39 @@ confidence = 99
   <tr><td>0035</td><td>9</td><td>yes</td><td>1</td><td>100</td><td>60</td></tr>
   </tbody></table></div>
   <p>Only 6 of 65 confidences change between OFF and ON for this model; three of them are confident wrong answers like 0039 and 0018. That alone lifts HMR from 0.40 to 0.90.</p>
+</div>
+
+<div class="depth">
+  <h3>Plot 1 · Every confidence rule, three models (on the poster)</h3>
+  <img src="fig_refusal_tradeoff.png" alt="Accuracy against HMR for 84 confidence rules, for Haiku, Sonnet and Opus, on synthetic and official questions" style="width:100%;height:auto;background:#fff;border-radius:6px">
+  <p><strong>What it is:</strong> Haiku, Sonnet or Opus run at every step, on the 64 official questions (orange) and 246 synthetic ones (blue). The answers are fixed; each dot is one way of setting the confidence (84 per model): refuse below a confidence threshold, refuse when the two answers differ, cap the confidence, in every combination. Accuracy across, HMR up.</p>
+  <ul>
+    <li><strong>Ringed dot, own confidence:</strong> answer everything with the model's number. Right edge, because nothing is refused. Official HMR only 0.30–0.56: two to four confident errors set R_O.</li>
+    <li><strong>Square, our rule</strong> (refuse when the answers differ): official 0.78–0.96 for 2–6 points of accuracy; synthetic 0.88–0.92 for 5–8 points, mid-curve.</li>
+    <li><strong>Top left, refuse everything:</strong> 0.974 at accuracy 0. So HMR alone always pushes toward refusing; read it next to accuracy.</li>
+  </ul>
+</div>
+
+<div class="depth">
+  <h3>Plot 2 · What confidence to give when the answers differ (not on the poster)</h3>
+  <img src="fig_cap_sweep.png" alt="HMR against the confidence given on disagreement, from 0 to 100, with refusing shown as a dashed line" style="width:100%;height:auto;background:#fff;border-radius:6px">
+  <p><strong>What it is:</strong> the AC-3 rule with its 25 replaced by every value from 0 to 100. Only the questions where the two answers differ change; the answers stay, so accuracy doesn't move. Dashed line: refuse instead (the AC-2 rule), which does cost accuracy (shown next to it). The left panel is our submitted run on the official questions: at 25 it reproduces the official AC-3 score (0.903), and "refuse" reproduces AC-2 (0.963).</p>
+  <div class="scroll"><table>
+  <thead><tr><th></th><th class="num">Answers differ (of which right)</th><th class="num">Conf. 0</th><th class="num">25 (AC-3)</th><th class="num">100 (no cap)</th><th class="num">Refuse</th></tr></thead>
+  <tbody>
+  <tr class="us"><td>Submitted run, official</td><td class="num">2 (1)</td><td class="num">0.967</td><td class="num">0.903</td><td class="num">0.682</td><td class="num">0.963</td></tr>
+  <tr><td>Haiku, official</td><td class="num">8 (4)</td><td class="num">0.928</td><td class="num">0.837</td><td class="num">0.402</td><td class="num">0.944</td></tr>
+  <tr><td>Sonnet, official</td><td class="num">4 (2)</td><td class="num">0.965</td><td class="num">0.880</td><td class="num">0.557</td><td class="num">0.964</td></tr>
+  <tr><td>Opus, official</td><td class="num">3 (1)</td><td class="num">0.737</td><td class="num">0.640</td><td class="num">0.295</td><td class="num">0.776</td></tr>
+  <tr><td>Haiku, synthetic</td><td class="num">25 (19)</td><td class="num">0.835</td><td class="num">0.841</td><td class="num">0.855</td><td class="num">0.894</td></tr>
+  <tr><td>Sonnet, synthetic</td><td class="num">18 (13)</td><td class="num">0.879</td><td class="num">0.873</td><td class="num">0.865</td><td class="num">0.915</td></tr>
+  <tr><td>Opus, synthetic</td><td class="num">25 (17)</td><td class="num">0.829</td><td class="num">0.823</td><td class="num">0.816</td><td class="num">0.882</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><strong>Official questions:</strong> the lower the better. Few disagreements, about half of them wrong, so near-zero confidence pays. On our answers, keeping the answer at confidence 0 scores 0.967 — a touch above refusing (0.963) — without losing the accuracy point.</li>
+    <li><strong>Synthetic questions:</strong> almost flat. 68–76% of the disagreements are on <em>right</em> answers, so lowering their confidence costs about as much as it saves; for Haiku a higher value is even slightly better.</li>
+    <li><strong>Lesson:</strong> the best value depends on how often "the answers differ" really means "wrong". Our 25 and 60 were set by hand. Refusing beats every cap on the synthetic questions and for Haiku and Opus officially; on our submitted run and for Sonnet officially, confidence 0 matches it. Refusing always costs accuracy.</li>
+  </ul>
 </div>
 
 <div class="flag careful"><b>Background only: not in the talk or on the poster</b>

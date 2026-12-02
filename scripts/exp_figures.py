@@ -68,6 +68,8 @@ def draw(path, figsize, fs):
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=fs - 1)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(path)
+    if str(path).endswith("tradeoff.pdf"):
+        fig.savefig(str(path)[:-4] + ".png", dpi=170)
     plt.close(fig)
     print("wrote", path)
 
