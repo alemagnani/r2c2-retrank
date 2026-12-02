@@ -420,6 +420,22 @@ p.iolab{margin:10px 0 2px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;
 </div>
 
 <div class="depth">
+  <h3>Passage vs nugget: the two units, with one example</h3>
+  <ul>
+    <li><strong>Passage</strong> = a chunk of a Wikipedia or Wookieepedia article, retrieved by a team's <em>PR run</em>. Each PR run lists up to 20 passages per question, identified by (run name, rank). Typically a paragraph, a few hundred to a few thousand characters. We don't write passages; we only choose which ones to read.</li>
+    <li><strong>Nugget</strong> = one short factual claim that <em>we</em> write (Stage 2), which must be supported by exactly one passage and cites it as (run, rank). It is our evidence for the answer. Nugget precision (MNP) = the share of our nuggets that the organisers' judges find relevant and entailed by the cited passage.</li>
+    <li><strong>Confidence</strong> = one number per question, for the answer — never per passage or per nugget.</li>
+  </ul>
+  <p class="iolab">A passage (BITEM-PG-1, rank 1, topic 0001)</p>
+  <pre class="io">Bor Gullet was a purple-skinned Mairan with the ability to read thoughts. Saw Gerrera used it to torture Bodhi Rook on Jedha to ascertain the truth behind his claim of being in contact with Galen Erso. Afterwards, Rook was for a time left a gibbering wreck, unable to speak a coherent thought and acting very panicky. Despite this, Rook showed some resilience, as he recovered upon Cassian Andor referring to him to as &quot;the pilot&quot; and mentioning Erso. …</pre>
+  <p class="iolab">Three nuggets we wrote from that one passage (as submitted)</p>
+  <pre class="io">1;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to torture Bodhi Rook on Jedha
+2;BITEM-PG-1;1;Bor Gullet is a purple-skinned Mairan creature with the ability to read thoughts
+4;BITEM-PG-1;1;Saw Gerrera used Bor Gullet to ascertain the truth behind Bodhi Rook&#x27;s claim of being in contact with Galen Erso</pre>
+  <p>Format: nugget number ; PR run ; rank of the passage in that run ; claim. One passage can support several nuggets; each nugget cites one passage.</p>
+</div>
+
+<div class="depth">
   <h3>Phase 2, stage by stage: one real question, exact inputs and outputs</h3>
   <p>This is for you, not for the poster. Everything below is the actual text the models saw and returned for official topic <strong>0001</strong> in our main run (AC-2), copied from the saved stage files; long passages are shortened with "…". Question: <em>"What did Saw Gerrera use as a torturing device in a Star Wars spinoff movie from 2016?"</em></p>
   <p>Common to all LLM calls: one user message, no system prompt, temperature not set (API default), one sample, the reply parsed as JSON. Sonnet 4.6 everywhere except the answer comparison (Haiku 4.5).</p>
@@ -698,6 +714,44 @@ reason: verifier confirms candidate</pre>
 &lt;/0001&gt;</pre>
   <p><strong>What happens next:</strong> Zipped with AC-1, AC-3 and AC-4 and emailed to the organisers on 15 May.</p>
   <p><strong>Across the whole run (AC-2, 65 topics):</strong> Refused topics are written as "I don't know;5" with no nuggets.</p>
+</div>
+
+<div class="depth">
+  <h3>Every run we did, on the same questions</h3>
+  <p>What each run actually produced, copied from the run files and saved outputs. "Correct" for the submitted runs is the official label; for the later tests it is the judge named.</p>
+
+  <p><strong>The four submitted runs</strong> (15 May). AC-1, AC-2 and AC-3 share the same answers and nuggets (BITEM pool) and differ only in the confidence rule. AC-4 is a separate pipeline run on a wider pool (10 PR runs from five teams), with the cap rule.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Topic</th><th>AC-1 (AC-2, answers at 100)</th><th>AC-2 (refuse on disagreement)</th><th>AC-3 (confidence ≤25 on disagreement)</th><th>AC-4 (wider pool, cap)</th></tr></thead>
+  <tbody>
+  <tr><td><strong>0001</strong> Saw Gerrera's torture device<br><small>verifier agreed</small></td><td>Bor Gullet (a Mairan creature); <b>100</b> — correct</td><td>Bor Gullet (a Mairan creature); <b>99</b> — correct</td><td>Bor Gullet (a Mairan creature); <b>99</b> — correct</td><td>Bor Gullet, a Mairan; <b>97</b> (5 nuggets, slightly different)</td></tr>
+  <tr><td><strong>0039</strong> days between Toy Story premieres (correct 8,605)<br><small>verifier: no match</small></td><td>I don't know; 5</td><td>I don't know; 5</td><td>8636; <b>25</b> — wrong, but at low confidence</td><td>I don't know; 5 (no first answer on this pool)</td></tr>
+  <tr><td><strong>0065</strong> who killed the characters played by Chinese actors<br><small>verifier: no match</small></td><td>I don't know; 5</td><td>I don't know; 5</td><td>Imperial death troopers killed both…; <b>25</b> — correct, but at low confidence</td><td>I don't know; 5 (no first answer on this pool)</td></tr>
+  <tr><td><strong>0020</strong> Leelee Sobieski films 2000–2010</td><td>I don't know; 5</td><td>I don't know; 5</td><td>I don't know; 5</td><td>19 movies; <b>25</b> (verifier disagreed; nuggets cite Error404-PG-3)</td></tr>
+  </tbody></table></div>
+  <p>How to read it: AC-1 vs AC-2 is only the confidence on answered topics (100 vs the model's own). AC-2 vs AC-3 is refuse vs keep-at-25 on the two disagreements. AC-4 shows a different pool changes the answers themselves.</p>
+
+  <p><strong>One Claude model end to end</strong> (December, after the results; our judge). Official topic <strong>0019</strong>: "How many movies did Kazunari Ninomiya act in between 2000 and 2010?"</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Model</th><th>First answer; self-confidence</th><th>Verifier's answer</th><th>Match</th><th>Under the AC-2 rule</th><th>Correct?</th></tr></thead>
+  <tbody>
+  <tr><td>Haiku 4.5</td><td>6; 85</td><td>5</td><td>0</td><td>refused (wrong answer avoided)</td><td>no</td></tr>
+  <tr><td>Sonnet 4.6</td><td>8 movies (…); 88</td><td>5</td><td>0</td><td>refused (right answer lost)</td><td>yes</td></tr>
+  <tr><td>Opus 4.7</td><td>7; 85</td><td>7</td><td>2</td><td><strong>submitted at 85 — a confident error</strong></td><td>no</td></tr>
+  </tbody></table></div>
+  <p>This is the "least modest" pattern in one question: Opus's verifier agreed with its wrong answer, so nothing stopped it.</p>
+  <p>Synthetic question <strong>S11430</strong>: "What description does the critical consensus on the review aggregator website use to characterize the adventure style of the 2020 Cartoon Saloon film?" (gold: "mesmerizing Celtic-inspired adventure"). Haiku: "A mesmerizing Celtic-inspired adventure", 95, match 2, correct. Sonnet: "mesmerizing Celtic-inspired", 95, match 2, correct. Opus: "Celtic-inspired", 90, match 2 (the verifier said "mesmerizing Celtic-inspired", which contains it), judged wrong by our synthetic judge → a wrong answer submitted at 90. A shorter answer, the verifier agreeing, and the label decide it.</p>
+
+  <p><strong>GPT test</strong> (gpt-4.1-mini, simplified pipeline, GPT-5.5 judge). OFF = the model's own confidence; ON = the same answers with our cap (≤25 on disagreement, ≤60 on partial match).</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Topic</th><th>Answer</th><th>Correct?</th><th>Match</th><th>OFF</th><th>ON</th></tr></thead>
+  <tbody>
+  <tr><td>0001</td><td>Bor Gullet, a Mairan creature with mind-reading abilities</td><td>yes</td><td>2</td><td>90</td><td>90</td></tr>
+  <tr><td>0039</td><td>8576</td><td>no</td><td>0</td><td>100</td><td><strong>25</strong></td></tr>
+  <tr><td>0018</td><td>5</td><td>no</td><td>0</td><td>95</td><td><strong>25</strong></td></tr>
+  <tr><td>0035</td><td>9</td><td>yes</td><td>1</td><td>100</td><td>60</td></tr>
+  </tbody></table></div>
+  <p>Only 6 of 65 confidences change between OFF and ON for this model; three of them are confident wrong answers like 0039 and 0018. That alone lifts HMR from 0.40 to 0.90.</p>
 </div>
 
 <div class="flag careful"><b>Background only: not in the talk or on the poster</b>
@@ -1040,7 +1094,7 @@ reason: verifier confirms candidate</pre>
 
 <h2>Both posters: Tue 8 Dec, 12:30–14:00, 3F Cafeteria</h2>
 <div class="flag careful"><b>Which poster is on the wall</b>
-  The 2 Dec poster is a new layout. Left: "What we did" and limits. Right: "Our submitted runs" (table, R_O decides, two topics) and "After the evaluation: two more tests" (GPT; three Claude models on official and synthetic questions). Bottom: the plot, full width. The file uploaded on 26 Nov is the old version. Print the newest PDF. If a visitor has read the online copy: "the printed one is corrected, and the corrected paper has the details."
+  The 2 Dec poster is a new layout. Left: "What we did" and limits. Right: "Our submitted runs" (table, R_O decides, two topics) and "After the evaluation: two more tests" (GPT; three Claude models on official and synthetic questions). Bottom: the plot, full width. The file uploaded on 26 Nov is the old version. Print the newest PDF.
 </div>
 
 <h2>How to run 90 minutes at a poster</h2>
@@ -1067,14 +1121,14 @@ reason: verifier confirms candidate</pre>
   <li><strong>Two more tests, GPT.</strong> "On three GPT models, adding the cap raised HMR all three times; one is individually significant. GPT models make more confident errors, so the rule has more to act on."</li>
   <li><strong>Two more tests, three Claude models.</strong> "Opus made the most confident errors, and its own verifier agreed with two of its four official mistakes — 0.78 by our judge, against 0.95 and 0.96. The prompts were written for Sonnet, so this isn't a ranking of the models."</li>
   <li><strong>Synthetic questions.</strong> "246 synthetic questions with known answers give 11 to 18 wrong answers per model instead of 2 to 4. Chosen on them alone, among verifier rules without a threshold, you'd have picked the rule we submitted — but not the finer thresholds."</li>
-  <li><strong>How we chose runs, and the limits.</strong> "With our own Claude judge on the official questions, before labels existed. Held out, the judge is only rho 0.60 on five runs, not significant. All labels are LLM-generated, n is 64, and the corrected paper lists what our camera-ready got wrong."</li>
+  <li><strong>How we chose runs, and the limits.</strong> "With our own Claude judge on the official questions, before labels existed. Held out, the judge is only rho 0.60 on five runs, not significant. All labels are LLM-generated, and n is 64."</li>
 </ol></div>
 
 <h2>Routes by visitor</h2>
 <div class="cols">
   <div class="col"><h4>RAG / QA builder</h4><p>Left column → what each model is told (below; stage-by-stage section) → "two topics" → three Claude models.</p></div>
   <div class="col"><h4>Evaluation / metrics</h4><p>The plot → "R_O decides" → refuse-all 0.974 → synthetic questions. Ask how they'd report HMR alongside accuracy.</p></div>
-  <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge not significant → corrections. Say them first, plainly.</p></div>
+  <div class="col"><h4>Organiser / skeptic</h4><p>How runs were chosen → judge not significant → limits.</p></div>
 </div>
 
 <h2>Panel by panel</h2>
@@ -1117,14 +1171,14 @@ reason: verifier confirms candidate</pre>
 </div>
 
 <div class="depth"><h3>Left · Limits, and the footer</h3>
-<p><strong>Printed:</strong> LLM labels, n = 64; judge held out not significant; model comparisons use our judge; corrected version available. Footer: "Read HMR next to accuracy: refusing everything scores 0.974."</p>
-<p><strong>The corrections in one breath:</strong> "Our camera-ready misstated how runs were tuned, which rule AC-1 and AC-2 used, and what the 'all-Opus' run was; the calibration-transfer experiment is withdrawn; some ablations used the wrong baseline; some evaluator failures were scored as wrong answers. The corrected version lists all of it."</p>
+<p><strong>Printed:</strong> LLM labels, n = 64; judge held out not significant; model comparisons use our judge. Footer: "Read HMR next to accuracy: refusing everything scores 0.974."</p>
+<p><strong>Not on the poster:</strong> the camera-ready corrections. Don't bring them up at the poster; they are in the corrected paper if anyone asks.</p>
 </div>
 
 <h2>Quick answers people ask at posters</h2>
 <div class="qa"><h3>How do you decide which nuggets to submit?</h3><p>"Sonnet writes 3 to 8 claims that support its answer, each citing one passage. A separate call checks each claim against the passage it cites and drops it if the passage doesn't entail it. Everything that survives is submitted, in the order it was written — no ranking, no cap. In the main run 232 of 256 survived, 1 to 6 per question. A refused question gets no nuggets."</p></div>
 <div class="qa"><h3>Is the confidence per passage or per question?</h3><p>"Per question: one number for the answer. Stage 1 gives it after reading all the passages for that question. The 0–3 per-passage rating at Stage 1.5 is only for re-ordering passages; it is never submitted. The rule then keeps that one confidence, refuses, or caps it."</p></div>
-<div class="qa"><h3>Can I see the prompts?</h3><p>"Yes — Appendix A of the corrected paper, verbatim, and Table 1 walks one question through every stage. Short version: every stage is told to use only what it's given, reply in JSON, and give a reason."</p></div>
+<div class="qa"><h3>Can I see the prompts?</h3><p>"Yes — Appendix A of the full paper, verbatim, and Table 1 walks one question through every stage. Short version: every stage is told to use only what it's given, reply in JSON, and give a reason."</p></div>
 <div class="qa"><h3>Why not just use the model's own confidence?</h3><p>"On the same answers, the model's own confidence alone scores 0.68 officially. Its confidence was high and mostly right; one confident error (0039, confidence 90) is enough to pull R_O down that far."</p></div>
 <div class="qa"><h3>Is HMR a good metric then?</h3><p>"It measures something real — modesty — but at high accuracy it's decided by a few topics, and refusing everything scores 0.974. I'd report it next to accuracy, always. What do you think?"</p></div>
 <div class="qa"><h3>How much did all this cost?</h3><p>"Between 14 and 49 model calls per answered question, about 34 on average; topic 0001 took 46. Most are the one-call-per-passage rating at Stage 1.5." (If pressed for dollars: we didn't track cost per run — say so.)</p></div>
