@@ -138,11 +138,12 @@ significant). Model comparisons use our judge, not official scores.\par}
 %% ============================ FIGURE ============================
 \begin{columns}[t]
 \begin{column}{.96\paperwidth}
-\begin{block}{When the answer can't be rebuilt, refuse: most of the gain for a few points of accuracy}
-{\Large Three Claude models end to end. Each dot is one confidence rule on the same answers (84 per
-model: thresholds, refusal when the answers differ, confidence caps). Official questions (orange): own confidence scores only \textbf{0.30--0.56}; our rule
-(square), \textbf{0.78--0.96} for 2--6 points of accuracy. But refusing everything scores
-\textbf{0.974}: read \HMR{} next to accuracy. Synthetic (blue): our rule lands mid-curve, \textbf{0.88--0.92} for 5--8 points of accuracy.\par}
+\begin{block}{For Haiku and Sonnet, checking the rebuilt answer beats a confidence threshold}
+{\Large Each dot: one confidence rule on the same answers (three Claude models end to end). Official
+(orange): wrong answers had confidence \textbf{70--95}, like the right ones, so a \textbf{threshold on the
+model's confidence} (dashed) can't separate them. At the same accuracy the best threshold, picked in
+hindsight, scores \textbf{0.53 / 0.69 / 0.75}; our rule (square, nothing to tune) \textbf{0.95 / 0.96 / 0.78}.
+\textbf{Not for Opus}: its rebuild agreed with 2 of its 4 errors. Synthetic (blue): the two are close.\par}
 \vspace{0.4cm}
 \centering\includegraphics[width=\columnwidth]{../figures/fig_refusal_tradeoff_poster.pdf}
 \end{block}

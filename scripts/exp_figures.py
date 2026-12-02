@@ -38,6 +38,11 @@ def draw(path, figsize, fs):
                    s=26 * k, marker="o", color=SYN, edgecolor="white", lw=0.8, label="synthetic (246)", zorder=3)
         ax.scatter([v["acc_official"] for v in g.values()], [v["official"] for v in g.values()],
                    s=34 * k, marker="^", color=OFF, edgecolor="white", lw=0.8, label="official (64)", zorder=3)
+        taus = sorted({v[0] for v in [(float(k.split("_")[0][3:]),) for k in g if k.endswith("_refNone_cap11.0_cap01.0")]})
+        for set_, col in (("synthetic", SYN), ("official", OFF)):   # threshold on own confidence only
+            pts = [g[f"tau{t:g}_refNone_cap11.0_cap01.0"] for t in taus]
+            ax.plot([q["acc_" + set_] for q in pts], [q[set_] for q in pts], color=col, lw=1.3, ls="--",
+                    alpha=0.85, zorder=2)
         for set_ in ("synthetic", "official"):     # ring the rule that answers everything
             ax.scatter([g[RAW]["acc_" + set_]], [g[RAW][set_]], s=90 * k, facecolor="none", edgecolor=INK, lw=1.2, zorder=4)
         x, y = g[RAW]["acc_official"], g[RAW]["official"]
@@ -64,8 +69,9 @@ def draw(path, figsize, fs):
     handles = [Line2D([], [], ls="", marker="o", color=SYN, label="synthetic (246)"),
                Line2D([], [], ls="", marker="^", color=OFF, label="official (64)"),
                Line2D([], [], ls="", marker="o", mfc="none", mec=INK, ms=9, label="own confidence"),
-               Line2D([], [], ls="", marker="s", mfc="none", mec=INK, ms=9, label="our rule")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=fs - 1)
+               Line2D([], [], ls="", marker="s", mfc="none", mec=INK, ms=9, label="our rule"),
+               Line2D([], [], ls="--", color=MUTED, label="confidence threshold only")]
+    fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=fs - 1)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(path)
     if str(path).endswith("tradeoff.pdf"):

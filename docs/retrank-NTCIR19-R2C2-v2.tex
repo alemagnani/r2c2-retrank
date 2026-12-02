@@ -876,7 +876,7 @@ Opus 4.7   & 0.78 & 0.85 & 6 & 0.88 & 0.94 & 4 & 0.78\\
 \includegraphics[width=0.86\textwidth]{figures/fig_refusal_tradeoff.pdf}
 \caption{Each point is one of 84 confidence rules (self-confidence threshold; refusal at
 \texttt{match\_score} 0 or 0--1; optional 25/60 caps; refuse all), scored on the synthetic (circles) and official (triangles) topics.
-Ringed: raw self-confidence, keeping the pipeline's own refusals. Squares: the submitted AC-2 rule
+Ringed: raw self-confidence, keeping the pipeline's own refusals. Dashed: self-confidence threshold only. Squares: the submitted AC-2 rule
 (refuse on \texttt{match\_score} 0) on each topic set. Top left: refusing every topic,
 \HMR{} $0.974$. With 2--4 official-topic errors per model, the official points move in large steps.}
 \label{fig:tradeoff}
@@ -899,6 +899,18 @@ answers on the synthetic topics (plus 35--54 refusals), against 2--4 on the offi
 verifier flags (\texttt{match\_score}$=0$) 40--45\% of the synthetic wrong answers and flags more
 correct answers than wrong ones (Haiku 6 wrong / 19 correct, Sonnet 5/13, Opus 8/17); on the
 official topics it flags 8 of the 10 wrong answers, and 7 correct ones.
+
+\paragraph{Rebuild check versus a confidence threshold.} The grid includes rules that only refuse
+below a self-confidence threshold (dashed lines in Fig.~\ref{fig:tradeoff}). On the official topics the
+wrong answers carried self-confidence 85--95 (Haiku), 88--90 (Sonnet) and 70--95 (Opus), against a median
+of 95--99 for right answers, so a threshold cannot remove them without removing right answers. Allowing
+the threshold no more accuracy loss than the AC-2 rule and choosing it in hindsight, the best threshold
+scores $0.53$, $0.69$ and $0.75$, against $0.95$, $0.96$ and $0.78$ for refusing when the rebuilt answer
+differs (self-evaluated). The gain is large for Haiku and Sonnet and small for Opus, whose rebuilt
+answer agreed with two of its four errors; allowing three more points of accuracy, a $0.90$ threshold
+reaches $0.89$ for Opus, above the AC-2 rule. On the synthetic topics, where self-confidence ranks answers better (AUC
+$0.82$--$0.89$), the best such threshold scores $0.89$, $0.89$ and $0.89$ against $0.89$, $0.92$ and $0.88$.
+With 2--4 official errors per model these differences rest on a handful of topics.
 
 \paragraph{Calibrating on synthetic topics only.} We chose a confidence rule on the synthetic
 topics and applied it unchanged to the official topics, over a grid of 84 settings combining

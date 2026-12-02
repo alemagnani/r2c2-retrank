@@ -788,6 +788,7 @@ confidence = 99
     <li><strong>Ringed dot, own confidence:</strong> answer everything with the model's number. Right edge, because nothing is refused. Official HMR only 0.30–0.56: two to four confident errors set R_O.</li>
     <li><strong>Square, our rule</strong> (refuse when the answers differ): official 0.78–0.96 for 2–6 points of accuracy; synthetic 0.88–0.92 for 5–8 points, mid-curve.</li>
     <li><strong>Top left, refuse everything:</strong> 0.974 at accuracy 0. So HMR alone always pushes toward refusing; read it next to accuracy.</li>
+  <li><strong>Dashed lines, confidence threshold only:</strong> refuse when the model's own confidence is below a cut-off. Official: the wrong answers had confidence 70–95, like the right ones (median 95–99), so the threshold line climbs only by giving up a lot of accuracy. At the same accuracy, best threshold (picked in hindsight) 0.53 / 0.69 / 0.75 vs our rule 0.95 / 0.96 / 0.78. Opus barely gains (0.78 vs 0.75; a 0.90 threshold reaches 0.89 for 3 more points of accuracy), because its rebuild agreed with 2 of its 4 errors. Synthetic: 0.89 / 0.89 / 0.89 vs 0.89 / 0.92 / 0.88 — about the same.</li>
   </ul>
 </div>
 
@@ -1054,20 +1055,28 @@ confidence = 99
 <div class="beat">
   <div class="mark">2:45<small>slide 5</small></div>
   <div>
+    <h3>Why not just threshold the model's confidence?</h3>
+    <p class="line">"The obvious alternative is to refuse whenever the model's own confidence is low. It doesn't work here: on the official questions the wrong answers came with confidence 70 to 95 — as high as the right ones. At the same accuracy, the best threshold, even picked in hindsight, scores 0.53, 0.69 and 0.75; the rebuild check scores 0.95, 0.96 and 0.78, with nothing to tune. For Opus it barely helps: its rebuild agreed with two of its four mistakes, and a threshold at 0.9 does better if you give up three more points of accuracy. On the synthetic questions a threshold does about as well."</p>
+    <div class="flag careful"><b>Say "picked in hindsight" and "official questions"</b>Don't say "thresholds don't work" in general: on the synthetic set they're about as good.</div>
+  </div>
+</div>
+<div class="beat">
+  <div class="mark">2:45<small>slide 6</small></div>
+  <div>
     <h3>How we chose the runs</h3>
     <p class="line">"We picked the runs by scoring about forty candidates with our own Claude judge on the official questions — before the official labels existed. Our paper says we tuned on synthetic topics; that was wrong. Re-selecting on half the topics suggests about 0.01 to 0.02 of optimism."</p>
     <div class="flag careful"><b>Say it plainly</b>No hedging, no apology theatre. One sentence, then move on.</div>
   </div>
 </div>
 <div class="beat">
-  <div class="mark">3:15<small>slide 6</small></div>
+  <div class="mark">3:15<small>slide 7</small></div>
   <div>
     <h3>Check 1: is HMR driven by R_O?</h3>
     <p class="line">"R_U barely moves; R_O decides the score. And our best runs have only three wrong answers, so one confident error moves R_O by about 0.3."</p>
   </div>
 </div>
 <div class="beat">
-  <div class="mark">4:15<small>slide 7</small></div>
+  <div class="mark">4:15<small>slide 8</small></div>
   <div>
     <h3>Check 2: what did our rule actually do?</h3>
     <p class="line">"Same answers, only the confidence rule changes. The model's own confidence scores 0.68; refusing on disagreement, 0.96. But the rule acted on just two topics: it refused one wrong answer and one correct answer. At this accuracy, each of those topics moves HMR a lot."</p>
@@ -1076,14 +1085,14 @@ confidence = 99
   </div>
 </div>
 <div class="beat">
-  <div class="mark">4:50<small>slide 8</small></div>
+  <div class="mark">4:50<small>slide 9</small></div>
   <div>
     <h3>Check 3: our own judge</h3>
     <p class="line">"Our judge matches the official score to 0.0004 on our two main runs — but those are the runs we selected. Held out, agreement is weak and not significant."</p>
   </div>
 </div>
 <div class="beat">
-  <div class="mark">5:50<small>slide 9</small></div>
+  <div class="mark">5:50<small>slide 10</small></div>
   <div>
     <h3>New: one model for the whole pipeline</h3>
     <p class="line">"So we ran a new experiment: Haiku, Sonnet or Opus at every stage, verifier included, on the official questions and on 246 synthetic questions with known answers. Sonnet ranks its own answers best. Opus is not the most modest: it makes the most confident errors on the synthetic questions, and on the official ones its own verifier agreed with two of its four mistakes, so by our judge it scores 0.78 against 0.95 and 0.96."</p>
@@ -1091,14 +1100,14 @@ confidence = 99
   </div>
 </div>
 <div class="beat">
-  <div class="mark">6:35<small>slide 10</small></div>
+  <div class="mark">6:35<small>slide 11</small></div>
   <div>
     <h3>Synthetic questions: a different, richer test</h3>
     <p class="line">"On the synthetic questions accuracy is 72 to 79 percent, and it's strongly associated with whether the gold answer span is found in our pool: when it is, the models get 90 to 97 percent; when it isn't, 11 to 23. But they give each model 11 to 18 wrong answers to learn from, where the official set gives 2 to 4. And there the verifier catches under half of them."</p>
   </div>
 </div>
 <div class="beat">
-  <div class="mark">7:35<small>slide 11</small></div>
+  <div class="mark">7:35<small>slide 12</small></div>
   <div>
     <h3>What if we had calibrated on synthetic questions only?</h3>
     <p class="line">"Each dot is a confidence rule. First, top left: refusing every question scores 0.974 — as much as our best run. So pick a rule by HMR alone and you refuse everything. Second: among the verifier rules without a threshold, the synthetic questions alone pick refuse-on-disagreement for all three models — the rule we submitted, and the best one on the official questions too. Third: if you allow no accuracy loss, the choice transfers for Sonnet and Opus but not for Haiku."</p>
@@ -1107,7 +1116,7 @@ confidence = 99
   </div>
 </div>
 <div class="beat">
-  <div class="mark">8:10<small>slide 12</small></div>
+  <div class="mark">8:10<small>slide 13</small></div>
   <div>
     <h3>Check 4: a verifier cap on GPT</h3>
     <p class="line">"On three GPT models, with answers and labels fixed, the 25/60 verifier cap raised HMR every time, through R_O. GPT models make more confident errors for it to act on."</p>
@@ -1115,7 +1124,7 @@ confidence = 99
   </div>
 </div>
 <div class="beat">
-  <div class="mark">8:45<small>slide 13</small></div>
+  <div class="mark">8:45<small>slide 14</small></div>
   <div>
     <h3>Corrections to our paper</h3>
     <p class="line">"We found these by auditing our own code and outputs after the camera-ready. A corrected version is available."</p>
@@ -1123,14 +1132,14 @@ confidence = 99
   </div>
 </div>
 <div class="beat">
-  <div class="mark">9:30<small>slide 14</small></div>
+  <div class="mark">9:30<small>slide 15</small></div>
   <div>
     <h3>Open questions</h3>
     <p class="line">"Refusing everything scores HMR 0.974. Should HMR always be reported with accuracy, and should confidence rules be chosen on larger synthetic sets? I'd like to hear what you think."</p>
   </div>
 </div>
 <div class="beat">
-  <div class="mark">9:50<small>slide 15</small></div>
+  <div class="mark">9:50<small>slide 16</small></div>
   <div>
     <h3>Thank you</h3>
     <p class="line">"Our retrieval came last; the task let us build on others'. At high accuracy HMR is decided by a handful of topics — check what your confidence rule actually does. Thank you to the organisers and to BITEM."</p>
@@ -1194,7 +1203,7 @@ confidence = 99
 <h2>Panel by panel</h2>
 
 <div class="depth"><h3>Bottom · The plot (the centrepiece)</h3>
-<p><strong>Title on the poster:</strong> "Own confidence is cheap to fix and easy to over-fix: HMR rewards refusing."</p>
+<p><strong>Title on the poster:</strong> "For Haiku and Sonnet, checking the rebuilt answer beats a confidence threshold." <strong>Say:</strong> "The dashed line is the obvious alternative, refusing below a confidence cut-off. On the official questions our wrong answers were as confident as the right ones, so the line only climbs by throwing away accuracy. The square — our rule — sits above it at the same accuracy for Haiku and Sonnet. For Opus it barely does: Opus's rebuild agreed with two of its mistakes."</p>
 <p><strong>How to read it:</strong> three panels, one per model run end to end. Accuracy across, HMR up. Each dot is one confidence rule applied to the <em>same</em> answers: 84 per model. Orange triangles: the 64 official questions; blue circles: 246 synthetic questions.</p>
 <p><strong>What the rules are</strong> (if asked "how are you changing the rule?"): every combination of three settings — (1) a threshold: refuse if self-confidence is below 0, 0.5, 0.6 … 0.98, or refuse everything; (2) verifier refusal: refuse when it disagrees (match 0), when it doesn't fully agree (match ≤ 1), or never; (3) caps: limit confidence to 25 on disagreement and 60 on partial match, or not. Our submitted rule is one dot: no threshold, refuse on disagreement, no caps. The submitted runs are not changed; this is after the fact, on the experiment's answers.</p>
 <p><strong>The three marked points, left to right in the story:</strong></p>
