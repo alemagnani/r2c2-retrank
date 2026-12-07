@@ -456,6 +456,24 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
   </ul>
 </div>
 
+<h2>How much did the synthetic data help?</h2>
+<div class="depth">
+  <h3>What we can say, and what we never measured</h3>
+  <ul>
+    <li><strong>Why it existed:</strong> no official labels were available before either deadline. Synthetic topics were our only tuning signal: retrieval settings in phase 1, every threshold and configuration in phase 2 (val250). Without them we would have shipped untuned defaults or guessed.</li>
+    <li><strong>What it protected:</strong> the 65 official topics were never used for tuning, which is why the judge agreement and the official scores aren't fitted to the test set.</li>
+    <li><strong>Evidence it partly transferred:</strong> the val250-chosen configuration kept R_U ≥ 0.96 on all four official runs.</li>
+    <li><strong>Evidence of a synthetic-to-real gap:</strong>
+      <ul>
+        <li>Phase 1, under our own judge: 3.1 nuggets per topic and 7.7% of topics with none on synthetic topics, vs 2.2 and 26% on the real 65. Synthetic topics were generated <em>from</em> the corpus, so they were always answerable.</li>
+        <li>The synthetic validation could not reveal the 200-character mistake.</li>
+        <li>No-LLM arm: an all-feature calibrator overfit val250 (AUC collapsed to 0.60 on the real topics); a coverage guarantee set at 0.90 delivered 0.71.</li>
+      </ul>
+    </li>
+    <li><strong>Never measured:</strong> how much tuning on val250 bought over untuned defaults. The clean experiment: score every candidate configuration on the official topics, then report (a) the loss of the val250 pick vs the best-in-hindsight pick, (b) rank agreement between val250 and official, (c) the gain over raw self-confidence with no cap. It's on the open-questions slide.</li>
+  </ul>
+</div>
+
 <h2>After the results: the four hypotheses we tested</h2>
 
 <div class="depth">
@@ -857,6 +875,11 @@ em.t{font-style:normal;font-family:var(--mono);font-size:.92em;font-weight:500;f
 <div class="qa">
   <h3>Is mean confidence matching mean accuracy just an aggregate coincidence?</h3>
   <p>It could be. A near-zero mean calibration error can hide poor per-bin reliability. That's why the paper includes a reliability diagram, and it's on a backup slide. Confidence tracks accuracy across bins, not just on average.</p>
+</div>
+
+<div class="qa">
+  <h3>What would have happened without the synthetic data?</h3>
+  <p>We don't know precisely — we never ran that ablation, and it's on my open-questions slide. What we know: with no labels before the deadline, it was our only way to choose thresholds, and the chosen settings held up officially. But synthetic topics were easier than real ones — always answerable — and a richer calibrator overfit them. So I'd call it necessary and partly transferable, not measured.</p>
 </div>
 
 <div class="qa">

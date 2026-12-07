@@ -1,0 +1,76 @@
+<title>retrank at NTCIR-19 R2C2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a short conference handout — one heading, three items as preview cards, a small facts strip. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#14213d; --ink-soft:#4a5670; --rule:#d6dae2; --accent:#bc4749;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151d; --surface:#1a202b; --ink:#e6ebf3; --ink-soft:#a9b4c6; --rule:#2e3646; --accent:#e07a7c; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151d; --surface:#1a202b; --ink:#e6ebf3; --ink-soft:#a9b4c6; --rule:#2e3646; --accent:#e07a7c; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 56px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:28px}
+header{display:grid;gap:6px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.4vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--ink-soft);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+a.card{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--accent)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{aspect-ratio:3/4;background:#fff;border-bottom:1px solid var(--rule);display:grid;place-items:center;overflow:hidden;max-width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb.wide img{object-fit:contain;background:#fff}
+.meta{padding:14px 16px 16px;display:grid;gap:4px;align-content:start}
+.meta h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.meta p{margin:0;color:var(--ink-soft);font-size:14px}
+.open{font-family:var(--mono);font-size:12px;color:var(--accent);margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:16px}
+.facts b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion: reduce){a.card{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">NTCIR-19 · R2C2 · Tokyo, 8–10 Dec 2026</span>
+    <h1>Answering with Confidence is a Calibration Problem</h1>
+    <p class="lede">Team retrank, Alessandro Magnani (Independent Researcher). The paper, the 12-minute talk and the A0 poster. Each card opens the PDF.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="../retrank-NTCIR19-R2C2-v2.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="thumb-paper.png" alt="First page of the extended paper"></div>
+      <div class="meta"><h2>Paper</h2><p>Extended version, 13 pages, with the step-by-step trace and prompts in the appendix.</p><span class="open">Open PDF ↗</span></div>
+    </a>
+    <a class="card" href="../retrank-NTCIR19-R2C2.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="thumb-cr.png" alt="First page of the camera-ready paper"></div>
+      <div class="meta"><h2>Paper, camera-ready</h2><p>The version in the proceedings, 8 pages.</p><span class="open">Open PDF ↗</span></div>
+    </a>
+    <a class="card" href="../slides/retrank-R2C2-slides.pdf" target="_blank" rel="noopener">
+      <div class="thumb wide"><img src="thumb-slides.png" alt="Title slide of the talk"></div>
+      <div class="meta"><h2>Slides</h2><p>Oral talk, Wed 9 Dec 14:03, Room 2. 16 slides plus backup.</p><span class="open">Open PDF ↗</span></div>
+    </a>
+    <a class="card" href="../poster/NTCIR19-R2C2-MagnaniA-poster.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="thumb-poster.png" alt="The A0 poster"></div>
+      <div class="meta"><h2>Poster</h2><p>A0 portrait. Poster session Tue 8 Dec 12:30, 3F Cafeteria.</p><span class="open">Open PDF ↗</span></div>
+    </a>
+    <a class="card" href="../rehearsal/R2C2-rehearsal-pack-v5.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="thumb-pack.png" alt="First page of the rehearsal pack"></div>
+      <div class="meta"><h2>Preparation material</h2><p>Step-by-step pipeline walkthrough, talk beats, poster notes and Q&amp;A, as one PDF.</p><span class="open">Open PDF ↗</span></div>
+    </a>
+  </div>
+
+  <div class="facts">
+    <span>Official results: <b>first on HMR, accuracy and nugget precision</b></span>
+    <span>Main run HMR <b>0.963</b> · accuracy <b>0.953</b></span>
+    <span>64 officially scored questions</span>
+  </div>
+</div>
