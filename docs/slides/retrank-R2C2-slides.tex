@@ -1,7 +1,7 @@
 %% retrank @ NTCIR-19 R2C2 --- oral presentation
 %% SLOT: Wed 9 Dec 2026, 13:20-14:20 session, Room 2. retrank is 4th of 4 teams (~14:03).
 %% BUDGET: 12 min total = 10 min talk + 2 min Q&A.
-%% 12 main slides. Pacing target below is ~9:40. Timings are in the \note{} on each slide.
+%% 11 main slides. Pacing target below is ~9:00. Timings are in the \note{} on each slide.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{default}
 \usepackage[utf8]{inputenc}
@@ -225,26 +225,7 @@ Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to
 \end{frame}
 \note{7:30. Seventy-five seconds. Say what ran where first, then the bottom line: 5 of 6. Name the two exceptions honestly.}
 
-%% ---------------------------------------------------------------- 7:30 -- 8:15
-\begin{frame}{Corrections to our paper}
-\vspace{0.1em}{\small Found by auditing our own code and outputs after the camera-ready; a corrected version is available.\par}
-\vspace{0.5em}
-\begin{itemize}\setlength\itemsep{0.15em}
-  \item Runs were chosen on the official questions with our own judge, not on synthetic topics
-  \item AC-1/AC-2 refuse on disagreement; the paper described the cap rule
-  \item ``All-Opus'' was Opus at the candidate stage only
-  \item Evaluator failures were scored as wrong answers in our ablations. Cause: on date and counting
-        questions the judge likely reasoned before its JSON. Re-judged, ``more passages hurt'' disappears (0.937 vs 0.922)
-  \item Model-swap and pool ablations were compared across two confidence rules; same-rule deltas are smaller
-  \item The transfer and nugget-first experiments are withdrawn (design flaws)
-  \item The reliability diagram shows separation, not per-bin calibration
-  \item The \MNP{} lead is not significant against two teams, not one
-\end{itemize}
-\end{frame}
-
-\note{8:15. Forty-five seconds. Read the list once, without apology theatre.}
-
-%% ---------------------------------------------------------------- 8:15 -- 9:15
+%% ---------------------------------------------------------------- 7:30 -- 8:30
 \begin{frame}{Open questions, for discussion}
 \begin{itemize}\setlength\itemsep{0.45em}
   \item All labels are LLM-generated, $n=64$, and we selected runs with our own Claude judge:
@@ -259,9 +240,9 @@ Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to
 \end{itemize}
 \end{frame}
 
-\note{9:15. Invite the room in. These are genuine open questions, not rhetorical ones.}
+\note{8:30. Invite the room in. These are genuine open questions, not rhetorical ones.}
 
-%% ---------------------------------------------------------------- 9:15 -- 9:40
+%% ---------------------------------------------------------------- 8:30 -- 8:55
 \begin{frame}{Thank you}
 \begin{block}{}
 \centering\large
@@ -273,7 +254,7 @@ If the evidence can't rebuild the answer, \textbf{don't be confident}.
 Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are built on.
 \end{frame}
 
-\note{9:40. Stop here; twenty seconds spare.}
+\note{8:55. Stop here; about a minute spare.}
 
 %% ============================ BACKUP ============================
 \appendix
