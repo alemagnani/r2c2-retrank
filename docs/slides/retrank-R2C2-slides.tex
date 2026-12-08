@@ -1,7 +1,7 @@
 %% retrank @ NTCIR-19 R2C2 --- oral presentation
 %% SLOT: Wed 9 Dec 2026, 13:20-14:20 session, Room 2. retrank is 4th of 4 teams (~14:03).
 %% BUDGET: 12 min total = 10 min talk + 2 min Q&A.
-%% 15 main slides. Pacing target below is ~10:00. Timings are in the \note{} on each slide.
+%% 12 main slides. Pacing target below is ~9:40. Timings are in the \note{} on each slide.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{default}
 \usepackage[utf8]{inputenc}
@@ -128,31 +128,7 @@ $\RO=1$ if $W$ is empty; $\RU=1$ if $C$ is empty.}
 \end{frame}
 \note{2:15. The heart of the talk. Answer, write the evidence as claims, rebuild the answer from the claims alone; if it does not come back, do not be confident. Forty-five seconds.}
 
-\begin{frame}{Why not just threshold the model's confidence?}
-\small The wrong answers came with confidence \hl{70--100}, as high as the right ones. A threshold on the model's score (or refusing on any order-preserving
-recalibration of it) mostly can't separate them; rebuilding the answer can --- on 5 of 6 models.\\[0.5em]
-\centering\footnotesize\setlength\tabcolsep{4pt}
-\begin{tabular}{lcccccc}
-\toprule
-\HMR, official questions & Haiku & Sonnet & Opus & gpt-5.6-sol & gpt-5.6-luna & gpt-4.1-mini\\
-\midrule
-Model's own confidence & 0.40 & 0.56 & 0.30 & 0.43 & 0.56 & 0.58\\
-Best confidence threshold$^\ast$ & 0.53 & 0.75 & 0.75 & \textbf{0.86} & 0.77 & 0.58\\
-\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & 0.73 & \textbf{0.83} & \textbf{0.97}\\
-\midrule
-Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to$.92 & .95$\to$.94 & .92$\to$.92\\
-\bottomrule
-\end{tabular}\\[0.5em]
-\raggedright\scriptsize $^\ast$Best cut-off on the model's own confidence (every cut-off tried, in hindsight) keeping at least our rule's accuracy.
-\textbf{Exception: gpt-5.6-sol}, where refusing below 0.99 does better.
-Claude: one model end to end, our judge; GPT: simplified pipeline, GPT-5.5 judge; 2--4 errors per model.
-\textbf{Opus barely gains}: its rebuild agreed with 2 of its 4 errors. On 246 synthetic questions the errors mostly
-come with low confidence (often the answer wasn't retrieved), so a threshold is enough and the rebuild check adds
-almost nothing: it matters for \emph{confident} errors.
-\end{frame}
-\note{2:45. Thirty seconds. This is why the method makes sense: confident errors look like right answers to a threshold.}
-
-%% ---------------------------------------------------------------- 2:45 -- 3:25
+%% ---------------------------------------------------------------- 2:45 -- 3:15
 \begin{frame}{What our runs scored}
 \vfill
 \centering
@@ -170,10 +146,142 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \par{\small Official scores, 64 topics, LLM-judged. Best \MNP{} 0.840.\par}
 \vfill
 \end{frame}
-\note{2:45. Thirty seconds. Just the table.}
 
-%% ---------------------------------------------------------------- 3:25 -- 4:05
-\begin{frame}{After the results, check 1: is \HMR{} driven by $\RO$?}
+\note{3:15. Thirty seconds. Just the table.}
+
+%% ---------------------------------------------------------------- 3:15 -- 4:15
+\begin{frame}{Why not just threshold the model's own confidence?}
+\begin{itemize}\setlength\itemsep{0.5em}
+  \item The usual fix: refuse when the model's own confidence is below a cut-off
+  \item Our pipeline (Sonnet 4.6), official questions: the two wrong answers came with confidence
+        \hl{0.88 and 0.90}, as high as the right ones
+\end{itemize}
+\vspace{0.5em}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Sonnet 4.6, official questions (64) & \HMR & Accuracy\\
+\midrule
+Model's own confidence & 0.56 & 0.95\\
+Best confidence threshold$^\ast$ (refuse below 0.88) & 0.75 & 0.92\\
+\textbf{Our rule}: refuse when the rebuilt answer differs & \textbf{0.96} & 0.92\\
+\bottomrule
+\end{tabular}\\[0.6em]
+\raggedright\scriptsize $^\ast$Every cut-off tried, in hindsight, keeping at least our rule's accuracy; also covers any
+order-preserving recalibration of the score. Sonnet rerun end to end, scored by our Claude judge.
+\end{frame}
+\note{4:15. Sixty seconds. Confident errors look like right answers to a threshold. Even the best cut-off, picked after seeing the labels, stays far below the rebuild check at the same accuracy.}
+
+%% ---------------------------------------------------------------- 4:15 -- 5:00
+\begin{frame}{A second test set: synthetic questions}
+\begin{itemize}\setlength\itemsep{0.55em}
+  \item The official set gives each model only \textbf{2--4 wrong answers}: too few to test a confidence rule
+  \item So we built \textbf{246 synthetic questions}: written by Sonnet from corpus articles on
+        other films, each with a known answer
+  \item Answered from our own index, not BITEM's passages
+  \item Same pipeline, with \textbf{one model at every stage}: Haiku 4.5, Sonnet 4.6 or Opus 4.7
+        (Sonnet's prompts), on both question sets; labels from our Claude judge
+\end{itemize}
+\end{frame}
+\note{5:00. Forty-five seconds. Introduce the synthetic set and the one-model-end-to-end setup before showing any result on it.}
+
+%% ---------------------------------------------------------------- 5:00 -- 6:15
+\begin{frame}{On synthetic questions, a threshold is already enough}
+\centering
+\includegraphics[width=0.80\textwidth]{../figures/fig_refusal_tradeoff.pdf}\\[-0.2em]
+\raggedright\small
+Each dot: one of 84 confidence rules (cut-offs, refusals, caps). Dashed: confidence threshold only.
+\begin{itemize}\setlength\itemsep{0.15em}
+  \item \textbf{Synthetic} (blue): errors are mostly questions whose answer wasn't retrieved; the model says it
+        doesn't know or is unsure. Own confidence already scores \HMR{} 0.82--0.87; the best threshold 0.89, our rule 0.88--0.92
+  \item \textbf{Official} (orange): own confidence 0.30--0.56; our rule sits far above the dashed line
+  \item The synthetic set is the easier test: most of its errors are unsure ones; the rebuild check matters for \emph{confident} errors
+\end{itemize}
+\end{frame}
+\note{6:15. Seventy-five seconds. Blue: dashed line and dots overlap, a threshold is enough. Orange: the square is far above the dashed line. Accuracy when the answer is in the pool 0.90-0.97, when it is not 0.11-0.23.}
+
+%% ---------------------------------------------------------------- 6:15 -- 7:30
+\begin{frame}{Does it work across models?}
+\small Claude: one model at every stage, our judge. GPT: simplified pipeline (no claim check), GPT-5.5 judge.\\[0.5em]
+\centering\footnotesize\setlength\tabcolsep{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+\HMR, official questions & Haiku & Sonnet & Opus & gpt-5.6-sol & gpt-5.6-luna & gpt-4.1-mini\\
+\midrule
+Model's own confidence & 0.40 & 0.56 & 0.30 & 0.43 & 0.56 & 0.58\\
+Best confidence threshold$^\ast$ & 0.53 & 0.75 & 0.75 & \textbf{0.86} & 0.77 & 0.58\\
+\textbf{Our rule} (nothing to tune) & \textbf{0.95} & \textbf{0.96} & \textbf{0.78} & 0.73 & \textbf{0.83} & \textbf{0.97}\\
+\midrule
+Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to$.92 & .95$\to$.94 & .92$\to$.92\\
+\bottomrule
+\end{tabular}\\[0.6em]
+\raggedright\small
+\begin{itemize}\setlength\itemsep{0.2em}
+  \item Every model is overconfident on its own; our rule beats the best threshold on \textbf{5 of 6}
+  \item Exception: \textbf{gpt-5.6-sol}, where refusing below 0.99 does better
+  \item \textbf{Opus} gains least: its rebuild agreed with 2 of its 4 errors
+\end{itemize}
+{\scriptsize $^\ast$Every cut-off tried, in hindsight, keeping at least our rule's accuracy. 2--4 errors per model.\par}
+\end{frame}
+\note{7:30. Seventy-five seconds. Say what ran where first, then the bottom line: 5 of 6. Name the two exceptions honestly.}
+
+%% ---------------------------------------------------------------- 7:30 -- 8:15
+\begin{frame}{Corrections to our paper}
+\vspace{0.1em}{\small Found by auditing our own code and outputs after the camera-ready; a corrected version is available.\par}
+\vspace{0.5em}
+\begin{itemize}\setlength\itemsep{0.15em}
+  \item Runs were chosen on the official questions with our own judge, not on synthetic topics
+  \item AC-1/AC-2 refuse on disagreement; the paper described the cap rule
+  \item ``All-Opus'' was Opus at the candidate stage only
+  \item Evaluator failures were scored as wrong answers in our ablations. Cause: on date and counting
+        questions the judge likely reasoned before its JSON. Re-judged, ``more passages hurt'' disappears (0.937 vs 0.922)
+  \item Model-swap and pool ablations were compared across two confidence rules; same-rule deltas are smaller
+  \item The transfer and nugget-first experiments are withdrawn (design flaws)
+  \item The reliability diagram shows separation, not per-bin calibration
+  \item The \MNP{} lead is not significant against two teams, not one
+\end{itemize}
+\end{frame}
+
+\note{8:15. Forty-five seconds. Read the list once, without apology theatre.}
+
+%% ---------------------------------------------------------------- 8:15 -- 9:15
+\begin{frame}{Open questions, for discussion}
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item All labels are LLM-generated, $n=64$, and we selected runs with our own Claude judge:
+        how far does any of this hold with human judgments?
+  \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the \hl{upper tail}
+        of confidence. A three-valued verifier (cap 25 / 60 / unchanged) is too coarse there ---
+        what is the right finer signal?
+  \item The verifier shares the generator's model family. Would a cross-family verifier
+        make agreement more informative?
+  \item How should \HMR{} be reported when a run has only 2--7 wrong answers?
+  \item Refusing everything scores \HMR{} 0.974. Should \HMR{} always be reported with accuracy, and rules be chosen on larger synthetic sets?
+\end{itemize}
+\end{frame}
+
+\note{9:15. Invite the room in. These are genuine open questions, not rhetorical ones.}
+
+%% ---------------------------------------------------------------- 9:15 -- 9:40
+\begin{frame}{Thank you}
+\begin{block}{}
+\centering\large
+Our retrieval came last; the task let us build on others'.\\[0.3em]
+If the evidence can't rebuild the answer, \textbf{don't be confident}.
+\end{block}
+\vspace{0.8em}
+\centering
+Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are built on.
+\end{frame}
+
+\note{9:40. Stop here; twenty seconds spare.}
+
+%% ============================ BACKUP ============================
+\appendix
+\begin{frame}[plain]\centering\vfill
+{\Large\bfseries\color{ink} Backup}\vfill
+\end{frame}
+
+\begin{frame}{Backup: After the results, check 1: is \HMR{} driven by $\RO$?}
 \begin{itemize}\setlength\itemsep{0.55em}
   \item Official: $\RU\in[0.96,1.00]$ across our four runs, but $\RO\in[0.79,0.95]$ ---
         \HMR{} follows $\RO$
@@ -186,10 +294,8 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 Lesson: suppress confident errors; don't make correct answers more confident.
 \end{block}
 \end{frame}
-\note{3:15. Thirty seconds. This is the main finding. Say the lesson slowly.}
 
-%% ---------------------------------------------------------------- 4:05 -- 5:15
-\begin{frame}{Check 2: what did our confidence rule actually do?}
+\begin{frame}{Backup: Check 2: what did our confidence rule actually do?}
 \begin{columns}[T]
 \begin{column}{0.52\textwidth}
 \small Same answers, only the confidence rule changes (official, 64 topics):\\[0.4em]
@@ -216,10 +322,8 @@ Refuse, answers at 100 (= AC-1) & 0.97\\
 \vspace{0.6em}
 {\small At this accuracy, \HMR{} is decided by a handful of topics.\par}
 \end{frame}
-\note{4:15. Sixty seconds. This is the most important slide: say it straight. "We found this auditing our own outputs after the paper."}
 
-%% ---------------------------------------------------------------- 5:15 -- 6:00
-\begin{frame}{Check 3: can we trust our own judge?}
+\begin{frame}{Backup: Check 3: can we trust our own judge?}
 \vspace{0.1em}{\small We tuned against a Claude judge; the official labels come from Qwen-3.5 and GPT-5.5.}
 \vspace{0.5em}
 \begin{itemize}\setlength\itemsep{0.55em}
@@ -232,10 +336,8 @@ Refuse, answers at 100 (= AC-1) & 0.97\\
 \vspace{0.6em}
 {\small We treat the judge as a diagnostic, not as validated.\par}
 \end{frame}
-\note{4:50. Thirty-five seconds. Lead with the weakness, not the 0.0004.}
 
-%% ---------------------------------------------------------------- 4:50 -- 5:50
-\begin{frame}{New experiment: one model for the whole pipeline}
+\begin{frame}{Backup: New experiment: one model for the whole pipeline}
 \vspace{0.1em}{\small Haiku 4.5, Sonnet 4.6 or Opus 4.7 at \emph{every} LLM stage, verifier included; Sonnet's prompts.
 Two question sets: the 64 official ones (BITEM's passages) and 246 \textbf{synthetic} ones
 with a known answer (our own index). Labels from a Sonnet judge (official 0039 computed).\par}
@@ -259,10 +361,8 @@ Opus   & 0.78 & 0.85 & \hl{6} & 0.94 & 4 & \hl{0.78}\\
   \item AUC: how well self-confidence ranks right above wrong answers. Prompts were written for Sonnet
 \end{itemize}
 \end{frame}
-\note{5:50. Sixty seconds. One model end to end, so no mixing. Point at the Opus row: Opus was not the most modest in this fixed-prompt experiment. Naive substitution, not a ranking of models; the official-topic HMR is our judge's, not an official score.}
 
-%% ---------------------------------------------------------------- 5:50 -- 6:35
-\begin{frame}{Synthetic questions: a different, richer test}
+\begin{frame}{Backup: Synthetic questions: a different, richer test}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
 \begin{itemize}\setlength\itemsep{0.45em}
@@ -289,10 +389,8 @@ Opus & 0.95 & 0.23\\
 \end{column}
 \end{columns}
 \end{frame}
-\note{6:35. Forty-five seconds. The official set has so few errors that it barely tests a confidence rule; synthetic questions give about four times as many wrong answers. Careful: the two sets also differ in retrieval, so "harder" is not proven.}
 
-%% ---------------------------------------------------------------- 6:35 -- 7:35
-\begin{frame}{What if we had calibrated on synthetic questions only?}
+\begin{frame}{Backup: What if we had calibrated on synthetic questions only?}
 \centering
 \includegraphics[width=0.80\textwidth]{../figures/fig_refusal_tradeoff.pdf}\\[-0.2em]
 \raggedright\small
@@ -304,10 +402,8 @@ Each point is one of 84 confidence rules (thresholds, refusals, caps).
   \item With no accuracy loss allowed (caps only) the choice transfers for Sonnet and Opus, not for Haiku
 \end{itemize}
 \end{frame}
-\note{7:35. Sixty seconds. Point at the top-left triangles: refusing everything. Under HMR a refusal is a wrong answer at 0.05, and R_U is 1 when nothing is right. So HMR must be read with accuracy. Then: among the six no-threshold verifier rules, synthetic questions alone would have found the rule we submitted. Accuracy cost of that rule on official topics: 0.92 to 0.86 (Haiku), 0.95 to 0.92 (Sonnet).}
 
-%% ---------------------------------------------------------------- 7:35 -- 8:10
-\begin{frame}{Check 4: a verifier cap on GPT, and no LLM}
+\begin{frame}{Backup: Check 4: a verifier cap on GPT, and no LLM}
 \begin{columns}[T]
 \begin{column}{0.50\textwidth}
 \begin{block}{The 25/60 cap on three GPT models}
@@ -336,60 +432,6 @@ gpt-4.1-mini & 0.58$\to$0.90 & $+$0.32\\
 \end{block}
 \end{column}
 \end{columns}
-\end{frame}
-\note{8:10. Thirty-five seconds. This is the cleanest evidence that the rule helps. GPT judge scoring GPT answers can share family bias; say so if asked.}
-
-%% ---------------------------------------------------------------- 8:25 -- 9:00
-\begin{frame}{Corrections to our paper}
-\vspace{0.1em}{\small Found by auditing our own code and outputs after the camera-ready; a corrected version is available.\par}
-\vspace{0.5em}
-\begin{itemize}\setlength\itemsep{0.15em}
-  \item Runs were chosen on the official questions with our own judge, not on synthetic topics
-  \item AC-1/AC-2 refuse on disagreement; the paper described the cap rule
-  \item ``All-Opus'' was Opus at the candidate stage only
-  \item Evaluator failures were scored as wrong answers in our ablations. Cause: on date and counting
-        questions the judge likely reasoned before its JSON. Re-judged, ``more passages hurt'' disappears (0.937 vs 0.922)
-  \item Model-swap and pool ablations were compared across two confidence rules; same-rule deltas are smaller
-  \item The transfer and nugget-first experiments are withdrawn (design flaws)
-  \item The reliability diagram shows separation, not per-bin calibration
-  \item The \MNP{} lead is not significant against two teams, not one
-\end{itemize}
-\end{frame}
-\note{8:45. Thirty-five seconds. Read the list once, without apology theatre.}
-
-%% ---------------------------------------------------------------- 9:00 -- 9:40
-\begin{frame}{Open questions, for discussion}
-\begin{itemize}\setlength\itemsep{0.45em}
-  \item All labels are LLM-generated, $n=64$, and we selected runs with our own Claude judge:
-        how far does any of this hold with human judgments?
-  \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the \hl{upper tail}
-        of confidence. A three-valued verifier (cap 25 / 60 / unchanged) is too coarse there ---
-        what is the right finer signal?
-  \item The verifier shares the generator's model family. Would a cross-family verifier
-        make agreement more informative?
-  \item How should \HMR{} be reported when a run has only 2--7 wrong answers?
-  \item Refusing everything scores \HMR{} 0.974. Should \HMR{} always be reported with accuracy, and rules be chosen on larger synthetic sets?
-\end{itemize}
-\end{frame}
-\note{9:30. Invite the room in. These are genuine open questions, not rhetorical ones.}
-
-%% ---------------------------------------------------------------- 9:40 -- 10:00
-\begin{frame}{Thank you}
-\begin{block}{}
-\centering\large
-Our retrieval came last; the task let us build on others'.\\[0.3em]
-At high accuracy, \HMR{} is decided by a handful of topics --- \textbf{check what your confidence rule actually does}.
-\end{block}
-\vspace{0.8em}
-\centering
-Thanks to the R2C2 organisers, and to BITEM, whose passages our main runs are built on.
-\end{frame}
-\note{9:50. Stop here; ten seconds spare.}
-
-%% ============================ BACKUP ============================
-\appendix
-\begin{frame}[plain]\centering\vfill
-{\Large\bfseries\color{ink} Backup}\vfill
 \end{frame}
 
 \begin{frame}{Backup: one question through the pipeline (topic 0001, AC-2)}
