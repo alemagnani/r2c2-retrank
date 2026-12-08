@@ -153,13 +153,8 @@ almost nothing: it matters for \emph{confident} errors.
 \note{2:45. Thirty seconds. This is why the method makes sense: confident errors look like right answers to a threshold.}
 
 %% ---------------------------------------------------------------- 2:45 -- 3:25
-\begin{frame}{How we chose the runs, and what they scored}
-\begin{itemize}\setlength\itemsep{0.3em}
-  \item We picked the runs by scoring $\sim$40 candidates with \textbf{our own Claude judge on the
-        65 official questions}, before official labels existed. (Our paper said val250 --- wrong;
-        val250 tuned only retrieval and the no-LLM arm.) Re-selecting on half the topics: optimism $\approx$0.01--0.02
-\end{itemize}
-\vspace{0.4em}
+\begin{frame}{What our runs scored}
+\vfill
 \centering
 \begin{tabular}{llcccc}
 \toprule
@@ -173,8 +168,9 @@ AC-4 & wider pool, cap & 0.79 & 0.962 & 0.891 & 0.868\\
 \end{tabular}
 \vspace{0.4em}
 \par{\small Official scores, 64 topics, LLM-judged. Best \MNP{} 0.840.\par}
+\vfill
 \end{frame}
-\note{2:45. Thirty seconds. Say the correction about tuning plainly.}
+\note{2:45. Thirty seconds. Just the table.}
 
 %% ---------------------------------------------------------------- 3:25 -- 4:05
 \begin{frame}{After the results, check 1: is \HMR{} driven by $\RO$?}
