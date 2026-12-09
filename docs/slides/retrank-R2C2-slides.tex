@@ -228,14 +228,13 @@ Accuracy: own $\to$ our rule & .92$\to$.86 & .95$\to$.92 & .94$\to$.92 & .94$\to
 %% ---------------------------------------------------------------- 7:30 -- 8:30
 \begin{frame}{Open questions, for discussion}
 \begin{itemize}\setlength\itemsep{0.45em}
-  \item All labels are LLM-generated, $n=64$, and we selected runs with our own Claude judge:
-        how far does any of this hold with human judgments?
   \item $\RU$ is near saturation; almost all headroom is in $\RO$, in the \hl{upper tail}
         of confidence. A three-valued verifier (cap 25 / 60 / unchanged) is too coarse there ---
         what is the right finer signal?
+  \item \textbf{Were we lucky?} It all rests on very few wrong answers. At a larger scale our rule
+        might not hold, and other teams' proposals look like very good options
   \item The verifier shares the generator's model family. Would a cross-family verifier
         make agreement more informative?
-  \item How should \HMR{} be reported when a run has only 2--7 wrong answers?
   \item Refusing everything scores \HMR{} 0.974. Should \HMR{} always be reported with accuracy, and rules be chosen on larger synthetic sets?
 \end{itemize}
 \end{frame}
